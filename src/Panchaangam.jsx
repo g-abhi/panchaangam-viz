@@ -1954,6 +1954,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
             setNodePos(nextNodePos);
             setLiveSky({ sun, moon, tithi });
             onUpdate({
+                simJD,
                 date: formatInTz(simJD, location.timezone, true),
                 amantha,
                 purnimantha,
@@ -3079,32 +3080,40 @@ export default function Panchaangam() {
     const [anchorJD, setAnchorJD] = useState(nowJD);
     const anchorDateStr = fromJD(anchorJD).toISOString().slice(0, 10);
 
-    // Speed Constraints (Days per Second)
+    // Speed Constraints (Days per Second) — supports forward (+) and backward (-) simulation
     const MIN_SPEED = 1 / 86400; // Real Time (1 sec = 1 sec)
     const MAX_SPEED = 365;       // 1 Year per second
+    const isRealTimeRate = Math.abs(speed - MIN_SPEED) <= MIN_SPEED * 0.15;
+    const isAtCurrentTime = Math.abs((data.simJD ?? anchorJD) - toJD(Date.now())) <= 2 / 1440; // within ±2 minutes of now
+    const isTrulyLive = !paused && isRealTimeRate && isAtCurrentTime;
 
-    // Helper to map slider value (0-100) to speed (Logarithmic)
+    // Helper to map bidirectional slider value (-100..100) to signed speed (Logarithmic)
     const sliderToSpeed = (val) => {
-        if (val <= 0) return MIN_SPEED;
-        if (val >= 100) return MAX_SPEED;
+        if (Math.abs(val) < 0.05) return MIN_SPEED;
+        const sign = val < 0 ? -1 : 1;
+        const mag = Math.min(100, Math.abs(val));
+        if (mag >= 100) return sign * MAX_SPEED;
         const minLog = Math.log(MIN_SPEED);
         const maxLog = Math.log(MAX_SPEED);
         const scale = (maxLog - minLog) / 100;
-        return Math.exp(minLog + scale * val);
+        return sign * Math.exp(minLog + scale * mag);
     };
 
-    // Helper to map speed to slider value (0-100)
+    // Helper to map signed speed to bidirectional slider value (-100..100)
     const speedToSlider = (s) => {
-        if (s <= MIN_SPEED) return 0;
-        if (s >= MAX_SPEED) return 100;
+        const sign = s < 0 ? -1 : 1;
+        const absS = Math.abs(s);
+        if (absS <= MIN_SPEED) return s < 0 ? -0.1 : 0;
+        if (absS >= MAX_SPEED) return sign * 100;
         const minLog = Math.log(MIN_SPEED);
         const maxLog = Math.log(MAX_SPEED);
-        return ((Math.log(s) - minLog) / (maxLog - minLog)) * 100;
+        return sign * (((Math.log(absS) - minLog) / (maxLog - minLog)) * 100);
     };
 
     const formatSpeed = (s) => {
-        if (s <= MIN_SPEED * 1.1) return UI_STRINGS[lang].realTime;
-
+        if (Math.abs(s - MIN_SPEED) <= MIN_SPEED * 0.15) return UI_STRINGS[lang].realTime;
+        const signPrefix = s < 0 ? '-' : '';
+        const absS = Math.abs(s);
 
         const units = [
             { val: 365, label: UI_STRINGS[lang].year, mult: 1 / 365 },
@@ -3116,12 +3125,12 @@ export default function Panchaangam() {
         ];
 
         for (let unit of units) {
-            if (s >= unit.val) {
-                const val = s * (unit.mult || 1);
-                return `${val.toFixed(1).replace(/\.0$/, '')} ${unit.label} / ${UI_STRINGS[lang].sec}`;
+            if (absS >= unit.val) {
+                const val = absS * (unit.mult || 1);
+                return `${signPrefix}${val.toFixed(1).replace(/\.0$/, '')} ${unit.label} / ${UI_STRINGS[lang].sec}`;
             }
         }
-        return `${s.toFixed(3)} ${UI_STRINGS[lang].day} / ${UI_STRINGS[lang].sec}`; // Fallback
+        return `${signPrefix}${absS.toFixed(3)} ${UI_STRINGS[lang].day} / ${UI_STRINGS[lang].sec}`; // Fallback
     };
 
     useEffect(() => {
@@ -3139,9 +3148,11 @@ export default function Panchaangam() {
         return () => { isMounted = false; };
     }, []);
 
-    // Sync input components when speed changes (via slider or external)
+    // Sync input components when speed changes (via slider or external), preserving sign for reverse
     useEffect(() => {
         if (isInputFocused) return;
+        const absSpeed = Math.abs(speed);
+        const signPrefix = speed < 0 ? '-' : '';
         const units = [
             { id: 'yr', val: 365 },
             { id: 'mo', val: 30 },
@@ -3151,9 +3162,9 @@ export default function Panchaangam() {
             { id: 'sec', val: 1 / 86400 }
         ];
         for (let u of units) {
-            if (speed >= u.val * 0.99) {
-                const val = (speed / u.val).toFixed(2).replace(/\.?0+$/, '');
-                setSpeedInput(val);
+            if (absSpeed >= u.val * 0.99) {
+                const val = (absSpeed / u.val).toFixed(2).replace(/\.?0+$/, '');
+                setSpeedInput(`${signPrefix}${val}`);
                 setSpeedUnit(u.id);
                 break;
             }
@@ -3409,10 +3420,42 @@ export default function Panchaangam() {
                                     <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-none truncate">
                                         {ui.title}
                                     </h1>
-                                    <Badge variant={paused ? "outline" : "live"} className="shrink-0 py-0.5 px-2 text-[9px] tracking-[0.14em] hidden sm:inline-flex">
-                                        <span className={`w-1.5 h-1.5 rounded-full ${paused ? 'bg-muted-foreground' : 'bg-emerald-400 animate-pulse'}`} />
-                                        {paused ? (lang === 'te' ? 'ఆపివేత' : 'Paused') : (lang === 'te' ? 'లైవ్' : 'Live')}
-                                    </Badge>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setAnchorJD(toJD(Date.now()));
+                                            setSpeed(MIN_SPEED);
+                                            setPaused(false);
+                                        }}
+                                        title={
+                                            paused
+                                                ? (lang === 'te' ? 'ప్రస్తుత సమయం & 1 సె./సె. వేగంతో తిరిగి ప్రారంభించండి' : 'Click to jump to current time at 1 sec/sec')
+                                                : isTrulyLive
+                                                    ? (lang === 'te' ? 'ప్రస్తుత సమయం & నిజమైన వేగంతో నడుస్తోంది (1 సె./సె.)' : 'Live at current date/time (1 sec/sec)')
+                                                    : (lang === 'te' ? 'ప్రస్తుత సమయం & 1 సె./సె. వేగానికి తిరిగి వెళ్లండి' : 'Click to return to current date/time at 1 sec/sec')
+                                        }
+                                        className="shrink-0 hidden sm:inline-flex cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/60 rounded-full transition-opacity hover:opacity-90"
+                                    >
+                                        <Badge
+                                            variant={isTrulyLive ? "live" : "outline"}
+                                            className={`py-0.5 px-2 text-[9px] tracking-[0.14em] transition-colors ${
+                                                !paused && !isTrulyLive
+                                                    ? 'text-white/45 border-white/15 bg-white/[0.04] hover:text-white/75 hover:border-white/30'
+                                                    : ''
+                                            }`}
+                                        >
+                                            <span
+                                                className={`w-1.5 h-1.5 rounded-full ${
+                                                    paused
+                                                        ? 'bg-muted-foreground'
+                                                        : isTrulyLive
+                                                            ? 'bg-emerald-400 animate-pulse'
+                                                            : 'bg-white/35'
+                                                }`}
+                                            />
+                                            {paused ? (lang === 'te' ? 'ఆపివేత' : 'Paused') : (lang === 'te' ? 'లైవ్' : 'Live')}
+                                        </Badge>
+                                    </button>
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                     {/* Language Toggle */}
@@ -3530,10 +3573,22 @@ export default function Panchaangam() {
                                             <Slider
                                                 value={[speedToSlider(speed)]}
                                                 onValueChange={vals => setSpeed(sliderToSpeed(vals[0]))}
+                                                min={-100}
                                                 max={100}
                                                 step={0.1}
                                                 className="py-1"
                                             />
+                                            <div className="flex justify-between items-center text-[9px] uppercase tracking-[0.12em] text-white/35 px-0.5 select-none">
+                                                <span>← {lang === 'te' ? 'వెనక్కి' : 'Reverse'}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSpeed(MIN_SPEED)}
+                                                    className={`cursor-pointer transition-colors ${isRealTimeRate ? 'text-emerald-400/90 font-semibold' : 'hover:text-white/70'}`}
+                                                >
+                                                    {lang === 'te' ? '1 సె./సె.' : '1 sec/s'}
+                                                </button>
+                                                <span>{lang === 'te' ? 'ముందుకు' : 'Forward'} →</span>
+                                            </div>
                                         </div>
 
                                         <div className="flex gap-1.5 shrink-0 justify-end">
