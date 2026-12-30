@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { detectEclipse, riseTransFixed, calcLagnamFixed } from '@/lib/eclipseHelpers';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Html, useTexture } from '@react-three/drei';
@@ -132,7 +132,7 @@ const UI_STRINGS = {
         funFactsSubtitle: "Where Vedic tradition meets orbital mechanics",
         highlightedValuesNote: "Highlighted values indicate the current applicable values.",
         currentJupiterRasi: "Jupiter's Current Rasi",
-        scaleNote: "Planetary radii to exact NASA/JPL scale relative to Earth. Sun & orbital distances compressed for visibility."
+        scaleNote: "Inner planets enlarged for visibility; outer planets, Sun & orbital distances compressed proportionally."
     },
     te: {
         title: "పంచాంగం",
@@ -233,7 +233,7 @@ const UI_STRINGS = {
         funFactsSubtitle: "భారతీయ సంప్రదాయం మరియు ఆధునిక ఖగోళ శాస్త్రం",
         highlightedValuesNote: "హైలైట్ చేసిన విలువలు ప్రస్తుతం వర్తించే విలువలను సూచిస్తాయి.",
         currentJupiterRasi: "గురుడి ప్రస్తుత రాశి",
-        scaleNote: "గ్రహాల వ్యాసార్థాలు భూమితో పోలిస్తే ఖచ్చితమైన NASA/JPL నిష్పత్తిలో ఉన్నాయి. సూర్యుడు & కక్ష్య దూరాలు వీక్షణ కోసం కుదించబడ్డాయి."
+        scaleNote: "చిన్న గ్రహాలు స్పష్టంగా కనిపించేందుకు పెద్దవిగా చూపబడ్డాయి; పెద్ద గ్రహాలు, సూర్యుడు & కక్ష్య దూరాలు నిష్పత్తిలో కుదించబడ్డాయి."
     }
 };
 
@@ -1031,10 +1031,11 @@ const toDMS = (deg) => {
     return `${d}° ${m.toString().padStart(2, '0')}'`;
 };
 
-function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, labelScale = 1, showPadas = false, bandWidth = 10 }) {
+function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, labelScale = 1, showPadas = false, bandWidth = 10, focused = false, dimmed = false }) {
     const angleStep = (Math.PI * 2) / segments;
     const innerR = radius - bandWidth / 2;
     const outerR = radius + bandWidth / 2;
+    const dimFactor = dimmed ? 0.35 : 1.0;
 
     return (
         <group>
@@ -1043,21 +1044,21 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                 <ringGeometry args={[innerR, outerR, 160]} />
                 <meshBasicMaterial
                     color={color}
-                    opacity={0.09}
+                    opacity={focused ? 0.2 : 0.13 * dimFactor}
                     transparent
                     side={THREE.DoubleSide}
                     depthWrite={false}
                 />
             </mesh>
 
-            {/* Crisp inner & outer hairline rims */}
+            {/* Bold inner & outer rims */}
             <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[innerR - 0.12, innerR + 0.12, 160]} />
-                <meshBasicMaterial color={color} opacity={0.45} transparent side={THREE.DoubleSide} depthWrite={false} />
+                <ringGeometry args={[innerR - 1.4, innerR + 1.4, 160]} />
+                <meshBasicMaterial color={color} opacity={focused ? 1.0 : 0.85 * dimFactor} transparent side={THREE.DoubleSide} depthWrite={false} />
             </mesh>
             <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[outerR - 0.12, outerR + 0.12, 160]} />
-                <meshBasicMaterial color={color} opacity={0.55} transparent side={THREE.DoubleSide} depthWrite={false} />
+                <ringGeometry args={[outerR - 1.6, outerR + 1.6, 160]} />
+                <meshBasicMaterial color={color} opacity={focused ? 1.0 : 0.95 * dimFactor} transparent side={THREE.DoubleSide} depthWrite={false} />
             </mesh>
 
             {/* Main segment dividers */}
@@ -1067,11 +1068,11 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
 
                 return (
                     <group key={`div-${i}`} rotation={[0, angle, 0]}>
-                        <mesh position={[radius, 0, 0]}>
-                            <boxGeometry args={[bandWidth, 0.08, isRasiAlignment ? 0.45 : 0.16]} />
+                        <mesh position={[radius, 0.1, 0]}>
+                            <boxGeometry args={[bandWidth, 0.35, isRasiAlignment ? 2.6 : 1.2]} />
                             <meshBasicMaterial
                                 color={isRasiAlignment ? "#fbbf24" : color}
-                                opacity={isRasiAlignment ? 0.95 : 0.45}
+                                opacity={isRasiAlignment ? 1.0 : 0.85}
                                 transparent
                             />
                         </mesh>
@@ -1086,16 +1087,16 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                     const subAngle = (i * angleStep) + (p * (angleStep / 4));
                     const globalPadaIdx = i * 4 + p;
                     const isRasiBound = globalPadaIdx % 9 === 0;
-                    const tickLen = isRasiBound ? bandWidth : (bandWidth * 0.42);
+                    const tickLen = isRasiBound ? bandWidth : (bandWidth * 0.45);
                     const tickPos = isRasiBound ? radius : (outerR - tickLen / 2);
 
                     return (
                         <group key={`pada-${i}-${p}`} rotation={[0, subAngle, 0]}>
-                            <mesh position={[tickPos, 0.02, 0]}>
-                                <boxGeometry args={[tickLen, 0.06, isRasiBound ? 0.4 : (isActiveNak ? 0.18 : 0.1)]} />
+                            <mesh position={[tickPos, 0.12, 0]}>
+                                <boxGeometry args={[tickLen, 0.25, isRasiBound ? 2.2 : (isActiveNak ? 0.95 : 0.55)]} />
                                 <meshBasicMaterial
                                     color={isRasiBound ? "#fbbf24" : (isActiveNak ? "#fef08a" : color)}
-                                    opacity={isRasiBound ? 0.95 : (isActiveNak ? 0.85 : 0.4)}
+                                    opacity={isRasiBound ? 1.0 : (isActiveNak ? 0.95 : 0.65)}
                                     transparent
                                 />
                             </mesh>
@@ -1109,8 +1110,8 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                 const pAngle = (activeIndex * angleStep) + ((pIdx + 0.5) * (angleStep / 4));
                 return (
                     <group key={`active-pada-${pIdx}`} rotation={[0, pAngle, 0]}>
-                        <Html position={[innerR + bandWidth * 0.28, 0.8, 0]} center distanceFactor={115} zIndexRange={[90, 0]} style={{ pointerEvents: 'none' }}>
-                            <span className="text-[10px] font-sans font-semibold tabular-nums text-amber-200 bg-black/75 border border-amber-400/50 rounded px-1.5 py-0.5 shadow">
+                        <Html position={[innerR + bandWidth * 0.28, 1.4, 0]} center distanceFactor={420} zIndexRange={[90, 0]} style={{ pointerEvents: 'none' }}>
+                            <span className="text-[11px] font-sans font-semibold tabular-nums text-amber-200 bg-black/80 border border-amber-400/60 rounded px-1.5 py-0.5 shadow">
                                 P{pIdx + 1}
                             </span>
                         </Html>
@@ -1134,7 +1135,7 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                                 <ringGeometry args={[innerR, outerR, 40, 1, -angleStep / 2, angleStep]} />
                                 <meshBasicMaterial
                                     color={color}
-                                    opacity={0.32}
+                                    opacity={focused ? 0.62 : 0.42 * (dimmed ? 0.65 : 1)}
                                     transparent
                                     side={THREE.DoubleSide}
                                     depthWrite={false}
@@ -1144,16 +1145,16 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
 
                         {/* Label */}
                         <Html
-                            position={[radius, 0.4, 0]}
+                            position={[radius, 0.8, 0]}
                             center
-                            distanceFactor={140}
+                            distanceFactor={520}
                             zIndexRange={[100, 0]}
                             style={{ pointerEvents: 'none' }}
                         >
                             <div className="relative flex flex-col items-center group pointer-events-auto">
                                 {/* The Label Pill */}
                                 <div
-                                    className={`transition-all duration-500 cursor-help px-3 py-1 rounded-full whitespace-nowrap font-semibold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)] opacity-100' : 'opacity-60 group-hover:opacity-100'}`}
+                                    className={`transition-all duration-500 cursor-help px-3 py-1 rounded-full whitespace-nowrap font-semibold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)] opacity-100' : dimmed ? 'opacity-20 group-hover:opacity-100' : 'opacity-60 group-hover:opacity-100'}`}
                                     style={{
                                         transform: `scale(${isSelected ? 1.4 : 1.1})`,
                                         backgroundColor: isSelected ? undefined : 'rgba(0,0,0,0.6)',
@@ -1209,12 +1210,53 @@ function ResponsiveCameraRig({ baseFov = 45, referenceAspect = 1.25, maxFov = 96
     return null;
 }
 
-function CameraFollower({ target, targetsRef }) {
-    const { controls } = useThree();
+function CameraFollower({ target, targetsRef, viewPreset }) {
+    const { controls, camera } = useThree();
     const targetPosRef = useRef(new THREE.Vector3());
+    const presetActiveRef = useRef(false);
+    const presetGoalPosRef = useRef(new THREE.Vector3());
+    const presetGoalTargetRef = useRef(new THREE.Vector3());
+    const lastPresetStampRef = useRef(0);
+
+    useEffect(() => {
+        if (!controls) return;
+        const cancelPreset = () => { presetActiveRef.current = false; };
+        controls.addEventListener('start', cancelPreset);
+        return () => controls.removeEventListener('start', cancelPreset);
+    }, [controls]);
+
+    useEffect(() => {
+        if (!viewPreset || viewPreset.stamp === lastPresetStampRef.current) return;
+        lastPresetStampRef.current = viewPreset.stamp;
+        if (viewPreset.position) {
+            presetGoalPosRef.current.set(...viewPreset.position);
+            if (viewPreset.followTarget === 'EARTH' && targetsRef.current?.earth) {
+                targetsRef.current.earth.getWorldPosition(presetGoalTargetRef.current);
+                presetGoalPosRef.current.add(presetGoalTargetRef.current);
+            } else {
+                presetGoalTargetRef.current.set(...(viewPreset.target || [0, 0, 0]));
+            }
+            presetActiveRef.current = true;
+        }
+    }, [viewPreset, targetsRef]);
 
     useFrame(() => {
         if (!controls || !targetsRef.current) return;
+
+        if (presetActiveRef.current) {
+            camera.position.lerp(presetGoalPosRef.current, 0.1);
+            controls.target.lerp(presetGoalTargetRef.current, 0.1);
+            controls.minDistance = 8;
+            controls.maxDistance = 3200;
+            controls.update();
+            if (
+                camera.position.distanceTo(presetGoalPosRef.current) < 1.5 &&
+                controls.target.distanceTo(presetGoalTargetRef.current) < 1.5
+            ) {
+                presetActiveRef.current = false;
+            }
+            return;
+        }
 
         const targetPos = targetPosRef.current;
         targetPos.set(0, 0, 0);
@@ -1222,25 +1264,25 @@ function CameraFollower({ target, targetsRef }) {
 
         if (target === 'EARTH' && targetsRef.current.earth) {
             targetsRef.current.earth.getWorldPosition(targetPos);
-            minD = 4.5; maxD = 1400;
+            minD = 20; maxD = 2400;
         } else if (target === 'MOON' && targetsRef.current.moon) {
             targetsRef.current.moon.getWorldPosition(targetPos);
-            minD = 1.6; maxD = 1400;
+            minD = 8; maxD = 2400;
         } else if (target === 'RAHU' && targetsRef.current.rahu) {
             targetsRef.current.rahu.getWorldPosition(targetPos);
-            minD = 1.2; maxD = 1400;
+            minD = 6; maxD = 2400;
         } else if (target === 'KETU' && targetsRef.current.ketu) {
             targetsRef.current.ketu.getWorldPosition(targetPos);
-            minD = 1.2; maxD = 1400;
+            minD = 6; maxD = 2400;
         } else if (target?.startsWith('PLANET_')) {
             const ref = targetsRef.current[target.toLowerCase()];
             if (ref) {
                 ref.getWorldPosition(targetPos);
-                minD = 4; maxD = 1400;
+                minD = 16; maxD = 2400;
             }
         } else {
             // SUN
-            minD = 28; maxD = 1400;
+            minD = 32; maxD = 2400;
         }
 
         controls.target.lerp(targetPos, 0.1);
@@ -1251,7 +1293,188 @@ function CameraFollower({ target, targetsRef }) {
     return null;
 }
 
-function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, targetsRef, onFocus, focusTarget, eclipse }) {
+function SunCorona({ radius }) {
+    const texture = useMemo(() => {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const c = size / 2;
+        const grad = ctx.createRadialGradient(c, c, radius * 0.1, c, c, c);
+        grad.addColorStop(0.0, 'rgba(255, 244, 196, 0.95)');
+        grad.addColorStop(0.22, 'rgba(255, 196, 77, 0.55)');
+        grad.addColorStop(0.48, 'rgba(245, 130, 32, 0.18)');
+        grad.addColorStop(0.75, 'rgba(234, 88, 12, 0.05)');
+        grad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+        return tex;
+    }, [radius]);
+
+    useEffect(() => () => texture.dispose(), [texture]);
+
+    return (
+        <sprite scale={[radius * 4.6, radius * 4.6, 1]} depthWrite={false}>
+            <spriteMaterial
+                map={texture}
+                transparent
+                blending={THREE.AdditiveBlending}
+                depthWrite={false}
+                toneMapped={false}
+                opacity={0.85}
+            />
+        </sprite>
+    );
+}
+
+function OrbitalTrail({ radius, angleDeg, arcDeg = 42, color = '#fbbf24', opacity = 0.7, y = 0 }) {
+    const geometry = useMemo(() => {
+        const segments = 32;
+        const positions = new Float32Array((segments + 1) * 3);
+        const colors = new Float32Array((segments + 1) * 3);
+        const baseColor = new THREE.Color(color);
+        const endRad = THREE.MathUtils.degToRad(angleDeg);
+        const spanRad = THREE.MathUtils.degToRad(arcDeg);
+
+        for (let i = 0; i <= segments; i++) {
+            const t = i / segments; // 0 = tail, 1 = head (planet)
+            const a = endRad - (1 - t) * spanRad;
+            positions[i * 3] = radius * Math.cos(a);
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = -radius * Math.sin(a);
+            const fade = Math.pow(t, 1.8);
+            colors[i * 3] = baseColor.r * fade;
+            colors[i * 3 + 1] = baseColor.g * fade;
+            colors[i * 3 + 2] = baseColor.b * fade;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        return geo;
+    }, [radius, angleDeg, arcDeg, color, y]);
+
+    const lineObj = useMemo(() => {
+        const mat = new THREE.LineBasicMaterial({
+            vertexColors: true,
+            transparent: true,
+            opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+        });
+        return new THREE.Line(geometry, mat);
+    }, [geometry, opacity]);
+
+    useEffect(() => {
+        return () => {
+            geometry.dispose();
+            lineObj.material.dispose();
+        };
+    }, [geometry, lineObj]);
+
+    return <primitive object={lineObj} />;
+}
+
+function TithiElongationArc({ sunLong, moonLong, radius = R_MOON_ORBIT * 1.48, tithiLabel, lang = 'en', active = false }) {
+    const startAngle = THREE.MathUtils.degToRad(sunLong || 0);
+    const elong = ((((moonLong || 0) - (sunLong || 0)) % 360) + 360) % 360;
+    const sweepRad = THREE.MathUtils.degToRad(Math.max(2, elong));
+    const midAngle = startAngle + sweepRad / 2;
+
+    const arcGeo = useMemo(() => {
+        const pts = [];
+        const steps = 48;
+        for (let i = 0; i <= steps; i++) {
+            const a = startAngle + (i / steps) * sweepRad;
+            pts.push(new THREE.Vector3(radius * Math.cos(a), 0.25, -radius * Math.sin(a)));
+        }
+        return new THREE.BufferGeometry().setFromPoints(pts);
+    }, [startAngle, sweepRad, radius]);
+
+    const arcLine = useMemo(() => {
+        const mat = new THREE.LineBasicMaterial({
+            color: active ? '#fde047' : '#facc15',
+            transparent: true,
+            opacity: active ? 1.0 : 0.72,
+            depthWrite: false,
+        });
+        return new THREE.Line(arcGeo, mat);
+    }, [arcGeo, active]);
+
+    useEffect(() => {
+        return () => {
+            arcGeo.dispose();
+            arcLine.material.dispose();
+        };
+    }, [arcGeo, arcLine]);
+
+    return (
+        <group>
+            {/* Subtle translucent wedge for the current elongation angle */}
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
+                <ringGeometry args={[R_EARTH * 1.08, radius, 48, 1, startAngle, sweepRad]} />
+                <meshBasicMaterial
+                    color={active ? '#fde047' : '#eab308'}
+                    opacity={active ? 0.28 : 0.11}
+                    transparent
+                    side={THREE.DoubleSide}
+                    depthWrite={false}
+                />
+            </mesh>
+            <primitive object={arcLine} />
+            <Html
+                position={[radius * 1.2 * Math.cos(midAngle), 2.2, -radius * 1.2 * Math.sin(midAngle)]}
+                center
+                distanceFactor={110}
+                zIndexRange={[110, 0]}
+                style={{ pointerEvents: 'none' }}
+            >
+                <div
+                    className={`px-2.5 py-1 rounded-xl backdrop-blur-md border font-sans whitespace-nowrap text-center transition-all ${
+                        active
+                            ? 'bg-black/90 border-yellow-400/80 shadow-[0_0_16px_rgba(250,204,21,0.5)]'
+                            : 'bg-black/70 border-yellow-400/40'
+                    }`}
+                >
+                    <div className="text-[11px] font-semibold text-yellow-200 tabular-nums leading-tight">
+                        {Math.round(elong)}°{tithiLabel ? ` · ${tithiLabel}` : ''}
+                    </div>
+                    <div className="text-[9px] text-white/60 leading-tight mt-0.5">
+                        {lang === 'te' ? 'సూర్య–చంద్ర కోణం (12° = 1 తిథి)' : 'Sun–Moon angle (12° = 1 Tithi)'}
+                    </div>
+                </div>
+            </Html>
+        </group>
+    );
+}
+
+function EclipseShadowCone({ type }) {
+    if (!type) return null;
+    const isLunar = type === 'LUNAR';
+    const length = isLunar ? R_MOON_ORBIT * 1.85 : R_MOON_ORBIT * 1.05;
+    const rStart = isLunar ? R_EARTH * 0.92 : R_MOON * 0.88;
+    const rEnd = isLunar ? R_EARTH * 0.28 : 0.4;
+    const color = isLunar ? '#ef4444' : '#f59e0b';
+    const offsetX = isLunar ? length / 2 + R_EARTH * 0.35 : -length / 2;
+
+    return (
+        <mesh position={[offsetX, 0, 0]} rotation={[0, 0, isLunar ? -Math.PI / 2 : Math.PI / 2]}>
+            <cylinderGeometry args={[rEnd, rStart, length, 32, 1, true]} />
+            <meshBasicMaterial
+                color={color}
+                opacity={isLunar ? 0.22 : 0.26}
+                transparent
+                side={THREE.DoubleSide}
+                blending={THREE.AdditiveBlending}
+                depthWrite={false}
+            />
+        </mesh>
+    );
+}
+
+function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, targetsRef, onFocus, focusTarget, eclipse, highlightedLimb }) {
     // ... rest of the component
     const sunMesh = useRef();
     const earthOrbit = useRef();
@@ -1281,6 +1504,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 
     const [activeRasi, setActiveRasi] = useState(0);
     const [activeNak, setActiveNak] = useState(0);
+    const [liveSky, setLiveSky] = useState({ sun: 0, moon: 0, tithi: '' });
     const elapsed = useRef(0);
     const last = useRef(null);
     const earthPosVecRef = useRef(new THREE.Vector3());
@@ -1571,6 +1795,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
             if (nextNodePos) {
                 setNodePos(nextNodePos);
             }
+            setLiveSky({ sun, moon, tithi });
             onUpdate({
                 date: formatInTz(simJD, location.timezone, true),
                 amantha,
@@ -1705,20 +1930,23 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 
     return (
         <group>
-            {/* Sun */}
-            <mesh ref={sunMesh} onClick={(e) => { e.stopPropagation(); onFocus?.('SUN'); }}>
-                <sphereGeometry args={[R_SUN_VIS, 64, 64]} />
-                <meshStandardMaterial
-                    map={sunMap}
-                    emissiveMap={sunMap}
-                    emissive="#FF8C00"
-                    emissiveIntensity={1}
-                    toneMapped={true}
-                />
-                <Html position={[0, R_SUN_VIS + 2.2, 0]} center distanceFactor={150}>
-                    <div onClick={() => onFocus?.('SUN')} className={`text-[15px] px-3.5 py-1 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'SUN' ? 'text-yellow-100 bg-yellow-500/30 border-yellow-400/60 shadow-[0_0_15px_rgba(234,179,8,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20 shadow-[0_0_15px_rgba(255,140,0,0.2)]'}`}>{ui.sun}</div>
-                </Html>
-            </mesh>
+            {/* Sun + Corona */}
+            <group>
+                <SunCorona radius={R_SUN_VIS} />
+                <mesh ref={sunMesh} onClick={(e) => { e.stopPropagation(); onFocus?.('SUN'); }}>
+                    <sphereGeometry args={[R_SUN_VIS, 64, 64]} />
+                    <meshStandardMaterial
+                        map={sunMap}
+                        emissiveMap={sunMap}
+                        emissive="#FF8C00"
+                        emissiveIntensity={1}
+                        toneMapped={true}
+                    />
+                    <Html position={[0, R_SUN_VIS + 4.5, 0]} center distanceFactor={380}>
+                        <div onClick={() => onFocus?.('SUN')} className={`text-[15px] px-3.5 py-1 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'SUN' ? 'text-yellow-100 bg-yellow-500/30 border-yellow-400/60 shadow-[0_0_15px_rgba(234,179,8,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20 shadow-[0_0_15px_rgba(255,140,0,0.2)]'}`}>{ui.sun}</div>
+                    </Html>
+                </mesh>
+            </group>
             <pointLight intensity={0.8} distance={0} decay={0} color="#fffaed" />
             <hemisphereLight intensity={0.25} groundColor="#111111" color="#ffffff" />
             {/* Spotlight for dramatic Moon Phases - DISABLED for Accuracy */
@@ -1747,7 +1975,9 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 color="#f59e0b" // warm solar amber
                 activeIndex={activeRasi}
                 labelScale={1.3}
-                bandWidth={30}
+                bandWidth={42}
+                focused={highlightedLimb === 'rasi'}
+                dimmed={highlightedLimb === 'nakshatra' || highlightedLimb === 'tithi'}
             />
 
             {/* Sun Position Beam (Geocentric - from Earth) */}
@@ -1759,7 +1989,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                     active={true}
                     beamMeshRef={sunBeamMeshRef}
                     offset={R_EARTH}
-                    beamWidth={5.5}
+                    beamWidth={highlightedLimb === 'rasi' || highlightedLimb === 'tithi' ? 8.5 : 5.5}
                 />
             </group>
 
@@ -1773,7 +2003,9 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 activeIndex={activeNak}
                 labelScale={1.05}
                 showPadas={true}
-                bandWidth={30}
+                bandWidth={42}
+                focused={highlightedLimb === 'nakshatra' || highlightedLimb === 'janmaRasi'}
+                dimmed={highlightedLimb === 'rasi'}
             />
 
             {/* Dynamic Moon Beam projection from Earth */}
@@ -1785,7 +2017,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                     active={true}
                     beamMeshRef={moonBeamMeshRef}
                     offset={R_EARTH} // Earth radius
-                    beamWidth={3.5}
+                    beamWidth={highlightedLimb === 'nakshatra' || highlightedLimb === 'janmaRasi' || highlightedLimb === 'tithi' ? 6.5 : 3.5}
                 />
             </group>
 
@@ -1818,16 +2050,33 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                                 clearcoat={0.3}
                                 clearcoatRoughness={0.1}
                             />
-                            <Html position={[0, R_EARTH + 1.0, 0]} center distanceFactor={48}>
-                                <div onClick={() => onFocus?.('EARTH')} className={`text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'EARTH' ? 'text-blue-100 bg-blue-500/30 border-blue-400/60 shadow-[0_0_15px_rgba(96,165,250,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20'}`}>{ui.earth}</div>
+                            <Html position={[0, R_EARTH + 5.2, 0]} center distanceFactor={115}>
+                                <div onClick={() => onFocus?.('EARTH')} className={`text-[12px] px-2.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'EARTH' ? 'text-blue-100 bg-blue-500/30 border-blue-400/60 shadow-[0_0_15px_rgba(96,165,250,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20'}`}>{ui.earth}</div>
                             </Html>
                         </mesh>
                     </group>
 
-                    {/* Rahu / Ketu (Geocentric - orbiting Earth) */}
+                    {/* Rahu / Ketu + Live Tithi Elongation Arc + Moon Trail (Geocentric - orbiting Earth) */}
                     <group ref={nodeGroupRef}>
                         <LunarNodes nodePos={nodePos} lang={location.lang} onFocus={onFocus} focusTarget={focusTarget} targetsRef={targetsRef} />
+                        <TithiElongationArc
+                            sunLong={liveSky.sun}
+                            moonLong={liveSky.moon}
+                            tithiLabel={liveSky.tithi}
+                            lang={location.lang}
+                            active={highlightedLimb === 'tithi'}
+                        />
+                        <OrbitalTrail
+                            radius={R_MOON_ORBIT}
+                            angleDeg={liveSky.moon}
+                            arcDeg={65}
+                            color={eclipse?.type === 'LUNAR' ? '#f87171' : '#e2e8f0'}
+                            opacity={0.75}
+                        />
                     </group>
+
+                    {/* Lunar Eclipse Shadow Cone extending from Earth away from Sun */}
+                    {eclipse?.type === 'LUNAR' && <EclipseShadowCone type="LUNAR" />}
 
                     <group ref={moonOrbit}>
                         <mesh ref={(el) => { moonMesh.current = el; if (targetsRef) targetsRef.current.moon = el; }} position={[R_MOON_ORBIT, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('MOON'); }}>
@@ -1840,8 +2089,8 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                                 emissive={eclipse?.type === 'LUNAR' ? "#991b1b" : "#000000"}
                                 emissiveIntensity={eclipse?.type === 'LUNAR' ? 0.5 : 0}
                             />
-                            <Html position={[0, R_MOON + 0.55, 0]} center distanceFactor={30}>
-                                <div onClick={() => onFocus?.('MOON')} className={`text-[9px] px-1.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'MOON'
+                            <Html position={[0, R_MOON + 2.6, 0]} center distanceFactor={85}>
+                                <div onClick={() => onFocus?.('MOON')} className={`text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'MOON'
                                     ? 'text-white bg-white/30 border-white/60 shadow-[0_0_10px_rgba(255,255,255,0.4)]'
                                     : eclipse?.type === 'LUNAR'
                                         ? 'text-red-100 bg-red-900/60 border-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.5)]'
@@ -1849,6 +2098,11 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                                     }`}>{ui.moon}</div>
                             </Html>
                         </mesh>
+                        {eclipse?.type === 'SOLAR' && (
+                            <group position={[R_MOON_ORBIT, 0, 0]}>
+                                <EclipseShadowCone type="SOLAR" />
+                            </group>
+                        )}
                     </group>
 
                     {/* Moon Orbit Trajectory (Relative to Earth) */}
@@ -1868,12 +2122,12 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 
             {/* Earth Orbit Trajectory (Avg radius) */}
             <mesh rotation={[-Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[auToVisual(1.0) - 0.15, auToVisual(1.0) + 0.15, 128]} />
+                <ringGeometry args={[auToVisual(1.0) - 0.45, auToVisual(1.0) + 0.45, 128]} />
                 <meshStandardMaterial
                     color="#60a5fa"
                     emissive="#60a5fa"
                     emissiveIntensity={0.6}
-                    opacity={0.45}
+                    opacity={0.6}
                     transparent
                     side={THREE.DoubleSide}
                 />
@@ -1913,32 +2167,35 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 // --- NAVAGRAHA COMPONENTS ---
 
 // Master visualization scale — changing this single value rescales the entire solar system
-const AU_SCALE = 100;
+// (Ephemeris angles, rotation periods, and simulation speed are 100% independent of visual radii.)
+const AU_SCALE = 230;
 const auToVisual = (au) => AU_SCALE * Math.sqrt(au);
 
-// Exact NASA/JPL mean radii relative to Earth (R⊕ = 6,371 km)
-const R_EARTH = 1.8;                // 4x original scale for clear Earth/Moon visibility
-const R_MOON = R_EARTH * 0.2727;    // 1,737.4 km / 6,371 km → 0.491
-const R_MOON_ORBIT = 6.0;           // Proportional clearance around Earth
-const R_SUN_VIS = 24.0;             // Larger than Jupiter (20.18), fits inside Mercury orbit (62.2)
+// Visual radii tuned for unmistakable inner-planet visibility with zero orbital overlap
+// (preserving size ordering: Sun > Jupiter > Saturn > Earth > Venus > Mars > Mercury > Moon)
+const R_EARTH = 10.5;               // ~5.8x original radius for bold Earth visibility
+const R_MOON = 3.4;                 // ~6.9x original radius for clear lunar phase viewing
+const R_MOON_ORBIT = 22.0;          // Generous separation around Earth with zero Venus overlap
+const R_NODE_ORBIT = R_MOON_ORBIT * 1.28; // Rahu/Ketu nodes just outside Moon's orbit (~28.2)
+const R_SUN_VIS = 24.0;             // Largest body, balanced so inner planets stay prominent
 
-// Derived layout constants (all relative to Saturn's orbit ~308.8)
+// Derived layout constants (all relative to Saturn's orbit ~571.3)
 const R_SATURN_ORBIT = auToVisual(9.537);
-const R_VIS_NAK = R_SATURN_ORBIT * 1.28;           // Nakshatra wheel — ~395.3 units
-const R_VIS_RASI = R_SATURN_ORBIT * 1.38;          // Rasi wheel — ~426.1 units (clean concentric gap)
-const R_VIS_CONSTELLATION = R_SATURN_ORBIT * 1.50; // Beams & Constellations — ~463.2 units
+const R_VIS_NAK = R_SATURN_ORBIT * 1.28;           // Nakshatra wheel — ~731.3 units
+const R_VIS_RASI = R_SATURN_ORBIT * 1.38;          // Rasi wheel — ~788.4 units (clean concentric gap)
+const R_VIS_CONSTELLATION = R_SATURN_ORBIT * 1.50; // Beams & Constellations — ~857.0 units
 
 const PLANET_DATA = [
-    { id: 2, name: { en: "Mercury", te: "బుధుడు" }, color: "#9ca3af", relRadius: 0.3829, au: 0.387, rotationPeriod: 58.646 },       // Sidereal days
-    { id: 3, name: { en: "Venus", te: "శుక్రుడు" }, color: "#fff7ed", relRadius: 0.9499, au: 0.723, rotationPeriod: -243.025 },     // Retrograde
-    { id: 4, name: { en: "Mars", te: "కుజుడు" }, color: "#fb7185", relRadius: 0.5320, au: 1.524, rotationPeriod: 1.025957 },
-    { id: 5, name: { en: "Jupiter", te: "గురుడు" }, color: "#fbbf24", relRadius: 11.209, au: 5.203, rotationPeriod: 0.41354 },
-    { id: 6, name: { en: "Saturn", te: "శని" }, color: "#fcd34d", relRadius: 9.449, au: 9.537, rotationPeriod: 0.44401, ring: true }
+    { id: 2, name: { en: "Mercury", te: "బుధుడు" }, color: "#9ca3af", relRadius: 0.3829, visRadius: 7.5, au: 0.387, rotationPeriod: 58.646 },       // Sidereal days
+    { id: 3, name: { en: "Venus", te: "శుక్రుడు" }, color: "#fff7ed", relRadius: 0.9499, visRadius: 8.5, au: 0.723, rotationPeriod: -243.025 },     // Retrograde
+    { id: 4, name: { en: "Mars", te: "కుజుడు" }, color: "#fb7185", relRadius: 0.5320, visRadius: 8.2, au: 1.524, rotationPeriod: 1.025957 },
+    { id: 5, name: { en: "Jupiter", te: "గురుడు" }, color: "#fbbf24", relRadius: 11.209, visRadius: 19.0, au: 5.203, rotationPeriod: 0.41354 },
+    { id: 6, name: { en: "Saturn", te: "శని" }, color: "#fcd34d", relRadius: 9.449, visRadius: 16.0, au: 9.537, rotationPeriod: 0.44401, ring: true }
 ];
 
 function PlanetOrbit({ data, ephemeris, lang, map, simJDRef, onFocus, targetsRef, focusTarget }) {
     const meshRef = useRef();
-    const { au, color, relRadius, ring, name, rotationPeriod, id } = data;
+    const { au, color, relRadius, visRadius, ring, name, rotationPeriod, id } = data;
     const distance = auToVisual(au);
     const targetKey = `planet_${id}`;
 
@@ -1960,7 +2217,7 @@ function PlanetOrbit({ data, ephemeris, lang, map, simJDRef, onFocus, targetsRef
         }
     });
 
-    const displayRadius = R_EARTH * relRadius;
+    const displayRadius = visRadius ?? R_EARTH * relRadius;
     const handleClick = (e) => { if (e?.stopPropagation) e.stopPropagation(); onFocus?.(`PLANET_${id}`); };
     const isActive3D = focusTarget === `PLANET_${id}`;
 
@@ -1968,9 +2225,20 @@ function PlanetOrbit({ data, ephemeris, lang, map, simJDRef, onFocus, targetsRef
         <group>
             {/* Orbit Path */}
             <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[distance - 0.15, distance + 0.15, 128]} />
-                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} opacity={0.35} transparent side={THREE.DoubleSide} />
+                <ringGeometry args={[distance - 0.45, distance + 0.45, 128]} />
+                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.45} opacity={0.52} transparent side={THREE.DoubleSide} />
             </mesh>
+
+            {/* Fading motion trail for fast inner planets */}
+            {id <= 4 && ephemeris && (
+                <OrbitalTrail
+                    radius={distance}
+                    angleDeg={ephemeris.long}
+                    arcDeg={id === 2 ? 52 : id === 3 ? 38 : 28}
+                    color={color}
+                    opacity={0.75}
+                />
+            )}
 
             {/* Planet Mesh */}
             <mesh ref={meshRef} onClick={handleClick}>
@@ -1993,14 +2261,14 @@ function PlanetOrbit({ data, ephemeris, lang, map, simJDRef, onFocus, targetsRef
 
                 {/* Label scaled proportionally to body radius */}
                 <Html
-                    position={[0, displayRadius + Math.max(0.8, displayRadius * 0.14), 0]}
+                    position={[0, displayRadius + Math.max(2.6, displayRadius * 0.26), 0]}
                     center
-                    distanceFactor={Math.min(140, Math.max(32, 32 + displayRadius * 4.5))}
+                    distanceFactor={Math.min(380, Math.max(220, 190 + displayRadius * 9))}
                     zIndexRange={[100, 0]}
                 >
                     <div
                         onClick={handleClick}
-                        className={`${displayRadius > 5 ? 'text-[12px] px-2.5 py-0.5' : 'text-[10px] px-2 py-0.5'} rounded-full backdrop-blur-md border tracking-[0.12em] uppercase font-sans whitespace-nowrap font-semibold cursor-pointer transition-all ${isActive3D ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-white/90 bg-black/60 border-white/20 hover:bg-white/20'}`}
+                        className={`${displayRadius > 10 ? 'text-[14px] px-3 py-0.5' : 'text-[13px] px-2.5 py-0.5'} rounded-full backdrop-blur-md border tracking-[0.12em] uppercase font-sans whitespace-nowrap font-semibold cursor-pointer transition-all ${isActive3D ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-white/90 bg-black/60 border-white/20 hover:bg-white/20'}`}
                     >
                         {name[lang] || name.en}
                     </div>
@@ -2018,25 +2286,25 @@ function LunarNodes({ nodePos, lang, onFocus, focusTarget, targetsRef }) {
         <group>
             {/* Rahu */}
             <group rotation={[0, THREE.MathUtils.degToRad(nodePos.rahu), 0]}>
-                <group position={[7.6, 0, 0]}>
+                <group position={[R_NODE_ORBIT, 0, 0]}>
                     <mesh ref={(el) => { if (targetsRef?.current) targetsRef.current.rahu = el; }} rotation={[Math.PI / 2, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('RAHU'); }}>
-                        <torusGeometry args={[0.5, 0.14, 12, 24]} />
+                        <torusGeometry args={[1.5, 0.4, 12, 24]} />
                         <meshStandardMaterial color="#4ade80" emissive="#4ade80" emissiveIntensity={2} />
                     </mesh>
-                    <Html position={[0, 1.1, 0]} center distanceFactor={28}>
-                        <div onClick={() => onFocus?.('RAHU')} className={`text-[9px] font-sans tracking-[0.12em] uppercase font-semibold px-1.5 py-0.5 rounded cursor-pointer transition-all ${focusTarget === 'RAHU' ? 'text-emerald-200 bg-emerald-500/30 border border-emerald-400/60 shadow-[0_0_10px_rgba(74,222,128,0.5)]' : 'text-emerald-400 bg-black/70 hover:bg-emerald-900/40'}`}>{rahuLabel}</div>
+                    <Html position={[0, 3.8, 0]} center distanceFactor={85}>
+                        <div onClick={() => onFocus?.('RAHU')} className={`text-[11px] font-sans tracking-[0.12em] uppercase font-semibold px-2 py-0.5 rounded cursor-pointer transition-all ${focusTarget === 'RAHU' ? 'text-emerald-200 bg-emerald-500/30 border border-emerald-400/60 shadow-[0_0_10px_rgba(74,222,128,0.5)]' : 'text-emerald-400 bg-black/70 hover:bg-emerald-900/40'}`}>{rahuLabel}</div>
                     </Html>
                 </group>
             </group>
             {/* Ketu */}
             <group rotation={[0, THREE.MathUtils.degToRad(nodePos.ketu), 0]}>
-                <group position={[7.6, 0, 0]}>
+                <group position={[R_NODE_ORBIT, 0, 0]}>
                     <mesh ref={(el) => { if (targetsRef?.current) targetsRef.current.ketu = el; }} rotation={[Math.PI / 2, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('KETU'); }}>
-                        <torusGeometry args={[0.5, 0.14, 12, 24]} />
+                        <torusGeometry args={[1.5, 0.4, 12, 24]} />
                         <meshStandardMaterial color="#f87171" emissive="#f87171" emissiveIntensity={2} />
                     </mesh>
-                    <Html position={[0, 1.1, 0]} center distanceFactor={28}>
-                        <div onClick={() => onFocus?.('KETU')} className={`text-[9px] font-sans tracking-[0.12em] uppercase font-semibold px-1.5 py-0.5 rounded cursor-pointer transition-all ${focusTarget === 'KETU' ? 'text-rose-200 bg-rose-500/30 border border-rose-400/60 shadow-[0_0_10px_rgba(248,113,113,0.5)]' : 'text-rose-400 bg-black/70 hover:bg-rose-900/40'}`}>{ketuLabel}</div>
+                    <Html position={[0, 3.8, 0]} center distanceFactor={85}>
+                        <div onClick={() => onFocus?.('KETU')} className={`text-[11px] font-sans tracking-[0.12em] uppercase font-semibold px-2 py-0.5 rounded cursor-pointer transition-all ${focusTarget === 'KETU' ? 'text-rose-200 bg-rose-500/30 border border-rose-400/60 shadow-[0_0_10px_rgba(248,113,113,0.5)]' : 'text-rose-400 bg-black/70 hover:bg-rose-900/40'}`}>{ketuLabel}</div>
                     </Html>
                 </group>
             </group>
@@ -2059,8 +2327,13 @@ const HelpIcon = ({ text }) => (
     </Tooltip>
 );
 
-const DataBox = ({ label, value, until, color, help, ui, subtitle, pada }) => (
-    <div className="min-w-0 flex flex-col justify-start group/box">
+const DataBox = ({ label, value, until, color, help, ui, subtitle, pada, isActive = false, onHover, onLeave, onClick }) => (
+    <div
+        onMouseEnter={onHover}
+        onMouseLeave={onLeave}
+        onClick={onClick}
+        className={`min-w-0 flex flex-col justify-start group/box rounded-lg transition-colors ${onClick ? 'cursor-pointer -m-1.5 p-1.5 hover:bg-white/[0.05]' : ''} ${isActive ? 'bg-primary/10 ring-1 ring-primary/40' : ''}`}
+    >
         <div className="flex items-center justify-between gap-1 mb-1">
             {help ? (
                 <Tooltip>
@@ -2418,6 +2691,13 @@ export default function Panchaangam() {
     };
 
     const [cameraTarget, setCameraTarget] = useState(getInitialFocus);
+    const [highlightedLimb, setHighlightedLimb] = useState(null);
+    const [showLegend, setShowLegend] = useState(false);
+    const [viewPreset, setViewPreset] = useState(null);
+    const triggerPreset = useCallback((id, config) => {
+        if (config.focus) setCameraTarget(config.focus);
+        setViewPreset({ id, ...config, stamp: Date.now() });
+    }, []);
 
     // 1. Sync state to URL (UI -> URL)
     useEffect(() => {
@@ -3236,7 +3516,21 @@ export default function Panchaangam() {
                                             </div>
                                         </div>
 
-                                        <DataBox label={ui.tithi} value={data.tithi} until={data.tithiUntil} ui={ui} color="text-yellow-400" help={ui.tithiDesc} />
+                                        <DataBox
+                                            label={ui.tithi}
+                                            value={data.tithi}
+                                            until={data.tithiUntil}
+                                            ui={ui}
+                                            color="text-yellow-400"
+                                            help={ui.tithiDesc}
+                                            isActive={highlightedLimb === 'tithi'}
+                                            onHover={() => setHighlightedLimb('tithi')}
+                                            onLeave={() => setHighlightedLimb(null)}
+                                            onClick={() => {
+                                                setHighlightedLimb('tithi');
+                                                triggerPreset('earth-moon', { position: [0, 52, 84], followTarget: 'EARTH', focus: 'EARTH' });
+                                            }}
+                                        />
                                         <DataBox label={ui.varam} value={data.varam} ui={ui} color="text-yellow-400" help={ui.varamDesc} />
                                         <DataBox
                                             label={ui.nakshatra}
@@ -3247,10 +3541,56 @@ export default function Panchaangam() {
                                             help={ui.nakshatraDesc}
                                             pada={data.pada}
                                             subtitle={`${ui.pada} ${data.pada}`}
+                                            isActive={highlightedLimb === 'nakshatra'}
+                                            onHover={() => setHighlightedLimb('nakshatra')}
+                                            onLeave={() => setHighlightedLimb(null)}
+                                            onClick={() => {
+                                                setHighlightedLimb('nakshatra');
+                                                triggerPreset('chakra', { position: [0, 1840, 140], target: [0, 0, 0], focus: 'SUN' });
+                                            }}
                                         />
-                                        <DataBox label={ui.janmaRasi} value={data.janmaRasi} ui={ui} color="text-yellow-400" help={ui.janmaRasiDesc} />
-                                        <DataBox label={ui.souramanaMasam} value={data.soura} ui={ui} color="text-yellow-400" help={ui.rasiDesc} />
-                                        <DataBox label={ui.lagnam} value={data.lagnam} ui={ui} color="text-yellow-400" help={ui.lagnamDesc} />
+                                        <DataBox
+                                            label={ui.janmaRasi}
+                                            value={data.janmaRasi}
+                                            ui={ui}
+                                            color="text-yellow-400"
+                                            help={ui.janmaRasiDesc}
+                                            isActive={highlightedLimb === 'janmaRasi'}
+                                            onHover={() => setHighlightedLimb('janmaRasi')}
+                                            onLeave={() => setHighlightedLimb(null)}
+                                            onClick={() => {
+                                                setHighlightedLimb('janmaRasi');
+                                                setCameraTarget('MOON');
+                                            }}
+                                        />
+                                        <DataBox
+                                            label={ui.souramanaMasam}
+                                            value={data.soura}
+                                            ui={ui}
+                                            color="text-yellow-400"
+                                            help={ui.rasiDesc}
+                                            isActive={highlightedLimb === 'rasi'}
+                                            onHover={() => setHighlightedLimb('rasi')}
+                                            onLeave={() => setHighlightedLimb(null)}
+                                            onClick={() => {
+                                                setHighlightedLimb('rasi');
+                                                triggerPreset('chakra', { position: [0, 1840, 140], target: [0, 0, 0], focus: 'SUN' });
+                                            }}
+                                        />
+                                        <DataBox
+                                            label={ui.lagnam}
+                                            value={data.lagnam}
+                                            ui={ui}
+                                            color="text-yellow-400"
+                                            help={ui.lagnamDesc}
+                                            isActive={highlightedLimb === 'lagnam'}
+                                            onHover={() => setHighlightedLimb('lagnam')}
+                                            onLeave={() => setHighlightedLimb(null)}
+                                            onClick={() => {
+                                                setHighlightedLimb('lagnam');
+                                                triggerPreset('earth-moon', { position: [0, 52, 84], followTarget: 'EARTH', focus: 'EARTH' });
+                                            }}
+                                        />
                                         <DataBox label={ui.yoga} value={data.yoga} until={data.yogaUntil} ui={ui} color="text-yellow-400" help={ui.yogaDesc} />
                                         <DataBox label={ui.karana} value={data.karana} until={data.karanaUntil} ui={ui} color="text-yellow-400" help={ui.karanaDesc} />
                                     </div>
@@ -3537,7 +3877,7 @@ export default function Panchaangam() {
                     <div className={`flex-1 min-w-0 min-h-0 relative ${isDraggingPanel ? 'pointer-events-none select-none' : ''}`}>
                         <Canvas
                             key={canvasKey}
-                            camera={{ position: [0, 145, 225], fov: 45, far: 10000 }}
+                            camera={{ position: [0, 320, 510], fov: 45, far: 10000 }}
                             dpr={[1, 2]}
                             gl={{ powerPreference: 'default', antialias: true, failIfMajorPerformanceCaveat: false }}
                             resize={{ scroll: true, debounce: 50 }}
@@ -3572,9 +3912,9 @@ export default function Panchaangam() {
                             }}
                         >
                             <Stars radius={700} depth={150} count={8000} factor={8} saturation={0} fade speed={0.2} />
-                            <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={setCameraTarget} focusTarget={cameraTarget} eclipse={data.eclipse} />
+                            <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={setCameraTarget} focusTarget={cameraTarget} eclipse={data.eclipse} highlightedLimb={highlightedLimb} />
                             <ResponsiveCameraRig />
-                            <CameraFollower target={cameraTarget} targetsRef={celestialRefs} />
+                            <CameraFollower target={cameraTarget} targetsRef={celestialRefs} viewPreset={viewPreset} />
                             <OrbitControls makeDefault enableDamping dampingFactor={0.05} />
                         </Canvas>
                         {contextLost && (
@@ -3651,6 +3991,104 @@ export default function Panchaangam() {
                             </div>
                         );
                     })()}
+
+                    {/* Quick Camera View Presets Bar + Compact Legend Toggle */}
+                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 max-w-[calc(100%-2rem)]">
+                        {showLegend && (
+                            <div className="w-[270px] sm:w-[300px] rounded-2xl bg-[#0a0b10]/92 backdrop-blur-md border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.75)] p-3 space-y-2 text-[11px] animate-panel-enter">
+                                <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+                                    <span className="font-semibold uppercase tracking-[0.12em] text-primary text-[10px]">
+                                        {lang === 'te' ? '3D రంగుల వివరణ' : 'Visual Guide'}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowLegend(false)}
+                                        className="text-white/50 hover:text-white text-xs leading-none px-1"
+                                        aria-label="Close visual guide"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                                <div className="space-y-1.5 text-white/80">
+                                    <div className="flex items-start gap-2">
+                                        <span className="w-2.5 h-2.5 rounded-sm bg-yellow-400/50 border border-yellow-400 shrink-0 mt-0.5" />
+                                        <span>{lang === 'te' ? 'పసుపు ఫ్యాన్: తిథి కోణం (సూర్య–చంద్ర దూరం, 12° = 1 తిథి)' : 'Yellow wedge: Tithi angle (Sun–Moon, 12° = 1 Tithi)'}</span>
+                                    </div>
+                                    <div className="flex items-start gap-2">
+                                        <span className="w-2.5 h-2.5 rounded-sm bg-amber-500/60 border border-amber-400 shrink-0 mt-0.5" />
+                                        <span>{lang === 'te' ? 'కాషాయ చక్రం & కిరణం: ప్రస్తుత సూర్య రాశి' : 'Amber wheel & beam: active Sun Rasi'}</span>
+                                    </div>
+                                    <div className="flex items-start gap-2">
+                                        <span className="w-2.5 h-2.5 rounded-sm bg-sky-400/60 border border-sky-300 shrink-0 mt-0.5" />
+                                        <span>{lang === 'te' ? 'నీలం చక్రం & కిరణం: ప్రస్తుత చంద్ర నక్షత్రం' : 'Cyan wheel & beam: active Moon Nakshatra'}</span>
+                                    </div>
+                                    <div className="flex items-start gap-2">
+                                        <span className="w-2.5 h-2.5 rounded-full border-2 border-emerald-400 shrink-0 mt-0.5" />
+                                        <span>{lang === 'te' ? 'ఆకుపచ్చ / గులాబీ రింగ్స్: రాహు / కేతు' : 'Green / pink rings: Rahu / Ketu nodes'}</span>
+                                    </div>
+                                    <div className="flex items-start gap-2">
+                                        <span className="w-2.5 h-2.5 rounded-sm bg-red-500/50 border border-red-400 shrink-0 mt-0.5" />
+                                        <span>{lang === 'te' ? 'ఎరుపు / కాషాయ శంకువు: గ్రహణ ఛాయ (గ్రహణ రోజులలో)' : 'Red / amber cone: eclipse shadow (on eclipse dates)'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        <div className="flex items-center gap-1 px-1.5 py-1.5 rounded-full bg-[#0a0b10]/85 backdrop-blur-md border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.65)] overflow-x-auto max-w-full">
+                        {[
+                            {
+                                id: 'chakra',
+                                label: lang === 'te' ? 'చక్రం' : 'Chakra',
+                                action: () => triggerPreset('chakra', { position: [0, 1840, 140], target: [0, 0, 0], focus: 'SUN' }),
+                            },
+                            {
+                                id: 'solar',
+                                label: lang === 'te' ? 'సౌర వ్యవస్థ' : 'Solar',
+                                action: () => triggerPreset('solar', { position: [0, 320, 510], target: [0, 0, 0], focus: 'SUN' }),
+                            },
+                            {
+                                id: 'earth-moon',
+                                label: lang === 'te' ? 'భూమి–చంద్ర' : 'Earth–Moon',
+                                action: () => triggerPreset('earth-moon', { position: [0, 52, 84], followTarget: 'EARTH', focus: 'EARTH' }),
+                            },
+                            {
+                                id: 'reset',
+                                label: lang === 'te' ? 'రీసెట్' : 'Reset',
+                                action: () => {
+                                    setHighlightedLimb(null);
+                                    triggerPreset('solar', { position: [0, 320, 510], target: [0, 0, 0], focus: 'SUN' });
+                                },
+                            },
+                        ].map((preset) => {
+                            const isSelected = viewPreset?.id === preset.id && preset.id !== 'reset';
+                            return (
+                                <button
+                                    key={preset.id}
+                                    type="button"
+                                    onClick={preset.action}
+                                    className={`px-3 py-1 rounded-full text-[10.5px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-all ${
+                                        isSelected
+                                            ? 'bg-primary/20 text-primary border border-primary/45'
+                                            : 'text-white/70 hover:text-white hover:bg-white/10 border border-transparent'
+                                    }`}
+                                >
+                                    {preset.label}
+                                </button>
+                            );
+                        })}
+                        <span className="w-px h-4 bg-white/15 shrink-0 mx-0.5" />
+                        <button
+                            type="button"
+                            onClick={() => setShowLegend((v) => !v)}
+                            className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-all ${
+                                showLegend
+                                    ? 'bg-primary/20 text-primary border border-primary/45'
+                                    : 'text-white/70 hover:text-white hover:bg-white/10 border border-transparent'
+                            }`}
+                        >
+                            {lang === 'te' ? 'వివరణ' : 'Legend'}
+                        </button>
+                        </div>
+                    </div>
 
                     {/* Desktop Collapse Button (when panel is open) */}
                     {isPanelVisible && (
