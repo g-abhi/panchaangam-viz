@@ -1568,22 +1568,22 @@ function TithiElongationArc({ sunLong, moonLong, radius = R_MOON_ORBIT * 1.48, t
             <Html
                 position={[radius * 1.2 * Math.cos(midAngle), 2.2, -radius * 1.2 * Math.sin(midAngle)]}
                 center
-                distanceFactor={110}
+                distanceFactor={175}
                 zIndexRange={[110, 0]}
             >
                 <div
                     onClick={(e) => { e.stopPropagation(); onFocus?.('TITHI'); }}
                     title={lang === 'te' ? 'తిథి కోణంపై ఫోకస్ చేయండి' : 'Focus Tithi elongation angle'}
-                    className={`px-2.5 py-1 rounded-xl backdrop-blur-md border font-sans whitespace-nowrap text-center cursor-pointer transition-all ${
+                    className={`px-4 py-2 rounded-2xl backdrop-blur-md border font-sans whitespace-nowrap text-center cursor-pointer transition-all ${
                         isFocused
-                            ? 'bg-black/90 border-yellow-400/90 shadow-[0_0_18px_rgba(250,204,21,0.65)] scale-105'
-                            : 'bg-black/70 border-yellow-400/40 hover:bg-black/85 hover:border-yellow-300/70'
+                            ? 'bg-black/90 border-yellow-400/90 shadow-[0_0_22px_rgba(250,204,21,0.7)] scale-105'
+                            : 'bg-black/75 border-yellow-400/50 hover:bg-black/90 hover:border-yellow-300/80 shadow-[0_0_12px_rgba(250,204,21,0.2)]'
                     }`}
                 >
-                    <div className="text-[11px] font-semibold text-yellow-200 tabular-nums leading-tight">
+                    <div className="text-[14px] font-bold text-yellow-200 tabular-nums leading-tight">
                         {Math.round(elong)}°{tithiLabel ? ` · ${tithiLabel}` : ''}
                     </div>
-                    <div className="text-[9px] text-white/60 leading-tight mt-0.5">
+                    <div className="text-[12px] text-white/80 leading-tight mt-1">
                         {lang === 'te' ? 'సూర్య–చంద్ర కోణం (12° = 1 తిథి)' : 'Sun–Moon angle (12° = 1 Tithi)'}
                     </div>
                 </div>
@@ -2941,24 +2941,57 @@ export default function Panchaangam() {
         return 'EARTH';
     };
 
+    const VIEW_PRESET_CONFIGS = {
+        'chakra': { position: [0, 2480, 190], target: [0, 0, 0], focus: 'SUN' },
+        'solar': { position: [0, 420, 670], target: [0, 0, 0], focus: 'SUN' },
+        'earth-moon': { position: [0, 72, 112], followTarget: 'EARTH', focus: 'EARTH' },
+    };
+
+    const getViewSlugFromUrl = () => {
+        try {
+            const normalizeView = (raw) => {
+                if (!raw) return '';
+                const v = raw.toLowerCase().trim().replace(/_/g, '-');
+                return VIEW_PRESET_CONFIGS[v] ? v : '';
+            };
+            const searchView = normalizeView(new URLSearchParams(window.location.search).get('view'));
+            if (searchView) return searchView;
+            const hash = window.location.hash;
+            const qIdx = hash.indexOf('?');
+            if (qIdx !== -1) {
+                const hashView = normalizeView(new URLSearchParams(hash.slice(qIdx)).get('view'));
+                if (hashView) return hashView;
+            }
+        } catch (_) { }
+        return '';
+    };
+
+    const getInitialViewPreset = () => {
+        const slug = getViewSlugFromUrl();
+        if (!slug) return null;
+        return { id: slug, ...VIEW_PRESET_CONFIGS[slug], stamp: Date.now() };
+    };
+
     const [cameraTarget, setCameraTarget] = useState(getInitialFocus);
     const [highlightedLimb, setHighlightedLimb] = useState(null);
     const [showLegend, setShowLegend] = useState(false);
-    const [viewPreset, setViewPreset] = useState(null);
+    const [viewPreset, setViewPreset] = useState(getInitialViewPreset);
     const triggerPreset = useCallback((id, config) => {
         if (config.focus) setCameraTarget(config.focus);
         setViewPreset({ id, ...config, stamp: Date.now() });
     }, []);
 
-    // 1. Sync focus & detail-box tab state to URL (UI -> URL)
-    // Uses history.pushState so Cloudflare Web Analytics SPA tracking and Back/Forward work.
+    // 1. Sync focus, detail-box tab, and quick view preset state to URL (UI -> URL)
+    // Uses history.pushState so browser Back/Forward works cleanly.
     const hasMountedUrlSyncRef = useRef(false);
     useEffect(() => {
         const focusSlug = getSlugFromTarget(cameraTarget);
         const tabSlug = getSlugFromTab(activeTab);
+        const viewSlug = viewPreset?.id && VIEW_PRESET_CONFIGS[viewPreset.id] ? viewPreset.id : '';
         const searchParams = new URLSearchParams(window.location.search);
         const currentSearchFocus = searchParams.get('focus') || '';
         const currentSearchTab = searchParams.get('tab') || '';
+        const currentSearchView = searchParams.get('view') || '';
 
         const hash = window.location.hash;
         const qIdx = hash.indexOf('?');
@@ -2966,12 +2999,15 @@ export default function Panchaangam() {
         const hashParams = new URLSearchParams(qIdx !== -1 ? hash.slice(qIdx) : '');
         const currentHashFocus = hashParams.get('focus') || '';
         const currentHashTab = hashParams.get('tab') || '';
+        const currentHashView = hashParams.get('view') || '';
 
         const unchanged =
             currentSearchFocus === focusSlug &&
             currentSearchTab === tabSlug &&
+            currentSearchView === viewSlug &&
             !currentHashFocus &&
-            !currentHashTab;
+            !currentHashTab &&
+            !currentHashView;
         if (unchanged) {
             hasMountedUrlSyncRef.current = true;
             return;
@@ -2987,6 +3023,11 @@ export default function Panchaangam() {
         } else {
             searchParams.delete('tab');
         }
+        if (viewSlug) {
+            searchParams.set('view', viewSlug);
+        } else {
+            searchParams.delete('view');
+        }
 
         const qs = searchParams.toString();
         const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${baseHash}`;
@@ -2996,13 +3037,14 @@ export default function Panchaangam() {
             hasMountedUrlSyncRef.current = true;
             window.history.replaceState(null, '', nextUrl);
         }
-    }, [cameraTarget, activeTab]);
+    }, [cameraTarget, activeTab, viewPreset]);
 
     // 2. Listen for URL changes (URL -> UI)
     useEffect(() => {
         const handleUrlChange = () => {
             setCameraTarget(getInitialFocus());
             setActiveTab(getInitialTab());
+            setViewPreset(getInitialViewPreset());
         };
         window.addEventListener('hashchange', handleUrlChange);
         window.addEventListener('popstate', handleUrlChange);
