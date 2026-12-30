@@ -29,7 +29,9 @@ const UI_STRINGS = {
         samvathsaram: "Year",
         samvathsaramDesc: "The 60-year Jovian cycle in the Vedic calendar, each year having a unique name.",
         amanthaMasam: "Lunar Month",
-        amanthaMasamDesc: "The lunar month ending with Amavasya (New Moon). Common in South India.",
+        amanthaMasamDesc: "Amantha (ends at Amavasya / New Moon, South & West India) and Purnimantha (ends at Pournami / Full Moon, North India). Both match in Shukla Paksha; Purnimantha is one month ahead in Krishna Paksha.",
+        amanthaShort: "Amantha",
+        purnimanthaShort: "Purnimantha",
         souramanaMasam: "Solar Month",
         tithi: "Tithi",
         tithiDesc: "The Lunar day, calculated based on the angular distance between the Sun and Moon (12° per Tithi).",
@@ -123,8 +125,10 @@ const UI_STRINGS = {
         simTime: "అనుకరణ స్థానిక సమయం",
         samvathsaram: "సంవత్సరం",
         samvathsaramDesc: "60 సంవత్సరాల బృహస్పతి చక్రం, ప్రతి సంవత్సరానికి ఒక ప్రత్యేక పేరు ఉంటుంది.",
-        amanthaMasam: "అమాంత మాసం",
-        amanthaMasamDesc: "అమావాస్యతో ముగిసే చంద్ర మాసం. ఇది దక్షిణ భారత దేశంలో ప్రాచుర్యంలో ఉంది.",
+        amanthaMasam: "చాంద్రమాన మాసం",
+        amanthaMasamDesc: "అమాంత (అమావాస్యతో ముగిసేది, దక్షిణ & పశ్చిమ భారతం) మరియు పూర్ణిమాంత (పూర్ణిమతో ముగిసేది, ఉత్తర భారతం). శుక్ల పక్షంలో రెండూ ఒకటే; కృష్ణ పక్షంలో పూర్ణిమాంత ఒక నెల ముందు ఉంటుంది.",
+        amanthaShort: "అమాంత",
+        purnimanthaShort: "పూర్ణిమాంత",
         souramanaMasam: "సౌరమాన మాసం",
         tithi: "తిథి",
         tithiDesc: "సూర్యచంద్రుల మధ్య దూరం ఆధారంగా లెక్కించబడే చాంద్రమాన దినం (ప్రతి తిథికి 12°).",
@@ -436,220 +440,269 @@ const RASHI_CONSTELLATIONS = {
     "Pisces": { points: [[0.1, 0.1], [0.4, 0.4], [0.5, 0.5], [0.6, 0.6], [0.9, 0.9], [0.3, 0.7], [0.1, 0.1]] } // Resonant fishes
 };
 
-// Comprehensive mapping for all 27 Nakshatras with realistic star patterns relative to their segment
-// Comprehensive mapping for all 27 Nakshatras with realistic star patterns relative to their segment
+// All 27 Nakshatras with recognizable astronomical asterism shapes & explicit edge pairs
+// Coordinates are normalized [x, y] in [0, 1] where [0.5, 0.5] is the center.
 const NAKSHATRA_CONSTELLATIONS = {
-    // 1. Ashwini (Aries - Beta/Gamma Arietis)
+    // 1. Ashwini — Horse's head arc in Aries (Hamal, Sheratan, Mesarthim)
     "Ashwini": {
-        points: [
-            [0.8, 0.4], [0.5, 0.6], [0.2, 0.5] // Hamal(alpha), Sheratan(beta), Mesarthim(gamma)
-        ],
-        yogataras: [1] // Sheratan (Beta Ari)
+        label: "Aries (β/γ Ari)",
+        points: [[0.18, 0.48], [0.44, 0.62], [0.68, 0.58], [0.84, 0.34]],
+        edges: [[0, 1], [1, 2], [2, 3]],
+        yogataras: [1]
     },
-    // 2. Bharani (Aries - 35, 39, 41 Arietis)
+    // 2. Bharani — Musca Borealis triangle (35, 39, 41 Ari)
     "Bharani": {
-        points: [
-            [0.3, 0.4], [0.5, 0.8], [0.7, 0.4] // The triangle of Musca Borealis / 41 Ari
-        ],
-        yogataras: [1] // 41 Arietis
+        label: "41 Arietis",
+        points: [[0.25, 0.30], [0.50, 0.80], [0.76, 0.35]],
+        edges: [[0, 1], [1, 2], [2, 0]],
+        yogataras: [1]
     },
-    // 3. Krittika (Pleiades - η Tau)
+    // 3. Krittika — Pleiades (7 Sisters) / Flame-razor
     "Krittika": {
+        label: "Flame · Pleiades (M45)",
         points: [
-            [0.35, 0.35], [0.45, 0.45], [0.5, 0.6], [0.65, 0.7], // Handle
-            [0.65, 0.7], [0.8, 0.6], [0.85, 0.4], [0.75, 0.25], [0.5, 0.6] // The Cup/Sisters
+            [0.20, 0.42], [0.36, 0.54], [0.50, 0.60],
+            [0.64, 0.72], [0.80, 0.56], [0.76, 0.34], [0.56, 0.36],
+            [0.44, 0.76]
         ],
-        yogataras: [2] // Alcyone (Eta Tauri)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 2], [2, 7]],
+        yogataras: [2]
     },
-    // 4. Rohini (Taurus - Aldebaran)
+    // 4. Rohini — Chariot V-shape (Hyades & Aldebaran)
     "Rohini": {
+        label: "Chariot · Aldebaran",
         points: [
-            [0.1, 0.9], [0.35, 0.6], [0.5, 0.4], [0.65, 0.6], [0.9, 0.9], // Hyades V-shape
-            [0.35, 0.6], [0.65, 0.6] // Cross-bar
+            [0.14, 0.84], [0.32, 0.58], [0.50, 0.30], [0.68, 0.58], [0.86, 0.84]
         ],
-        yogataras: [2] // Aldebaran (Alpha Tauri)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4]],
+        yogataras: [3]
     },
-    // 5. Mrigashira (Orion - Meissa/Bellatrix)
+    // 5. Mrigashira — Deer's head with branching antlers
     "Mrigashira": {
+        label: "Deer's Head (λ Ori)",
         points: [
-            [0.2, 0.3], [0.5, 0.8], [0.8, 0.3], // Head and Shoulders
-            [0.45, 0.75], [0.55, 0.75], [0.5, 0.85], [0.45, 0.75] // Meissa triangle (Head)
+            [0.50, 0.20], [0.36, 0.52], [0.64, 0.52], [0.50, 0.64], // face
+            [0.26, 0.86], [0.16, 0.70], [0.74, 0.86], [0.84, 0.70]  // antlers
         ],
-        yogataras: [5] // Meissa (Lambda Ori)
+        edges: [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [1, 5], [2, 6], [2, 7]],
+        yogataras: [3]
     },
-    // 6. Arudra (Orion - Betelgeuse)
+    // 6. Arudra — Teardrop / radiant diamond (Betelgeuse)
     "Arudra": {
+        label: "Teardrop · Betelgeuse",
         points: [
-            [0.5, 0.5], [0.3, 0.7], [0.2, 0.9], // Shoulder to Club path
-            [0.5, 0.5], [0.7, 0.3] // To Belt hint
+            [0.50, 0.88], [0.30, 0.46], [0.50, 0.16], [0.70, 0.46]
         ],
-        yogataras: [0] // Betelgeuse (Alpha Ori)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]],
+        yogataras: [2]
     },
-    // 7. Punarvasu (Gemini - Castor/Pollux)
+    // 7. Punarvasu — Bow & arrow (Castor & Pollux)
     "Punarvasu": {
+        label: "Bow · Castor & Pollux",
         points: [
-            [0.2, 0.8], [0.2, 0.3], // Castor's torso
-            [0.5, 0.8], [0.5, 0.3], // Pollux's torso
-            [0.2, 0.8], [0.5, 0.8]  // Heads connected
+            [0.26, 0.84], [0.60, 0.68], [0.68, 0.50], [0.60, 0.32], [0.26, 0.16], // bow arc
+            [0.18, 0.50], [0.86, 0.50]                                            // arrow
         ],
-        yogataras: [0, 2] // Castor, Pollux
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4], [5, 6]],
+        yogataras: [0, 4]
     },
-    // 8. Pushyami (Cancer - Delta Cancri)
+    // 8. Pushyami — Lotus blossom (δ Cnc)
     "Pushyami": {
+        label: "Lotus · Cancer (δ Cnc)",
         points: [
-            [0.5, 0.5], [0.3, 0.2], // Leg
-            [0.5, 0.5], [0.7, 0.2], // Leg
-            [0.5, 0.5], [0.5, 0.8], // Body
-            [0.3, 0.9], [0.5, 0.8], [0.7, 0.9] // Claws
+            [0.50, 0.16], [0.50, 0.34], // stem
+            [0.50, 0.84], [0.30, 0.68], [0.70, 0.68], // center & inner petals
+            [0.16, 0.48], [0.84, 0.48]                // outer petals
         ],
-        yogataras: [0] // Asellus Australis (Delta Cnc)
+        edges: [[0, 1], [1, 3], [1, 4], [3, 2], [4, 2], [1, 5], [5, 3], [1, 6], [6, 4]],
+        yogataras: [1]
     },
-    // 9. Ashlesha (Hydra - Epsilon Hydrae)
+    // 9. Ashlesha — Coiled serpent head of Hydra (ε Hyd)
     "Ashlesha": {
+        label: "Hydra's Head",
         points: [
-            [0.5, 0.2], [0.8, 0.4], [0.7, 0.7], [0.4, 0.8], [0.2, 0.6], [0.3, 0.3], [0.5, 0.2] // Circular Head
+            [0.22, 0.62], [0.30, 0.80], [0.52, 0.82], [0.64, 0.64], [0.52, 0.48], [0.34, 0.46],
+            [0.62, 0.34], [0.82, 0.18] // neck trailing down
         ],
-        yogataras: [3] // Epsilon Hydrae
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [4, 6], [6, 7]],
+        yogataras: [2]
     },
-    // 10. Magha (Leo - Regulus)
+    // 10. Magha — Iconic Leo Sickle / backwards question mark (Regulus)
     "Magha": {
+        label: "Leo Sickle · Regulus",
         points: [
-            [0.5, 0.1], [0.3, 0.15], [0.2, 0.4], [0.35, 0.7], [0.6, 0.8], [0.8, 0.6], [0.6, 0.4], [0.3, 0.15] // The Sickle
+            [0.68, 0.18], [0.66, 0.44], [0.50, 0.58], [0.34, 0.68], [0.36, 0.84], [0.56, 0.88]
         ],
-        yogataras: [1] // Regulus (Alpha Leo)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+        yogataras: [0]
     },
-    // 11. Purva Phalguni (Leo - Delta Leonis)
+    // 11. Purva Phalguni — Couch / hindquarters box of Leo (Zosma / Chertan)
     "Purva Phalguni": {
+        label: "Leo Hindquarters",
         points: [
-            [0.2, 0.3], [0.8, 0.3], [0.8, 0.8], [0.2, 0.8], [0.2, 0.3] // Middle body box
+            [0.24, 0.72], [0.66, 0.76], [0.76, 0.34], [0.28, 0.30]
         ],
-        yogataras: [3] // Zosma (Delta Leo)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 0]],
+        yogataras: [1]
     },
-    // 12. Uttara Phalguni (Leo - Beta Leonis)
+    // 12. Uttara Phalguni — Lion's tail triangle (Denebola / β Leo)
     "Uttara Phalguni": {
+        label: "Denebola (β Leo)",
         points: [
-            [0.2, 0.8], [0.5, 0.5], [0.9, 0.2], // Back leg to Tail
-            [0.5, 0.5], [0.7, 0.8] // Hind quarter
+            [0.28, 0.76], [0.28, 0.28], [0.80, 0.50]
         ],
-        yogataras: [2] // Denebola (Beta Leo)
+        edges: [[0, 1], [1, 2], [2, 0]],
+        yogataras: [2]
     },
-    // 13. Hasta (Corvus - Delta Corvi)
+    // 13. Hasta — Open Hand / 5-finger palm (associated with Corvus)
     "Hasta": {
+        label: "Open Hand (Corvus)",
         points: [
-            [0.2, 0.2], [0.8, 0.3], [0.7, 0.8], [0.3, 0.7], [0.2, 0.2], // Quad
-            [0.7, 0.8], [0.5, 0.9] // Beak
+            [0.36, 0.16], [0.62, 0.16],               // wrist
+            [0.28, 0.44], [0.68, 0.46],               // palm sides
+            [0.14, 0.56],                             // thumb tip
+            [0.28, 0.80],                             // index finger
+            [0.44, 0.88],                             // middle finger
+            [0.58, 0.82],                             // ring finger
+            [0.74, 0.70]                              // pinky finger
         ],
-        yogataras: [2] // Algorab (Delta Crv)
+        edges: [
+            [0, 1], [1, 3], [3, 2], [2, 0],           // palm
+            [2, 4], [2, 5], [2, 6], [3, 6], [3, 7], [3, 8] // 5 splayed fingers
+        ],
+        yogataras: [3]
     },
-    // 14. Chitra (Virgo - Spica)
+    // 14. Chitra — Bright jewel Spica in Virgo (α Vir)
     "Chitra": {
+        label: "Spica (α Vir)",
         points: [
-            [0.5, 0.5], [0.3, 0.9], [0.7, 0.9], [0.5, 0.5], // The Spike
-            [0.5, 0.5], [0.5, 0.1] // Stem
+            [0.50, 0.50], [0.24, 0.76], [0.76, 0.72], [0.50, 0.16], [0.50, 0.86]
         ],
-        yogataras: [0] // Spica (Alpha Vir)
+        edges: [[1, 0], [2, 0], [3, 0], [4, 0]],
+        yogataras: [0]
     },
-    // 15. Swati (Boötes - Arcturus)
+    // 15. Swati — Boötes kite with Arcturus at the base (α Boo)
     "Swati": {
+        label: "Boötes · Arcturus",
         points: [
-            [0.5, 0.1], [0.5, 0.4], // Leg
-            [0.5, 0.4], [0.2, 0.7], [0.5, 0.9], [0.8, 0.7], [0.5, 0.4] // Bottom of Kite
+            [0.50, 0.16], [0.30, 0.44], [0.72, 0.46],
+            [0.24, 0.70], [0.50, 0.88], [0.74, 0.72]
         ],
-        yogataras: [1] // Arcturus (Alpha Boo)
+        edges: [[0, 1], [0, 2], [1, 3], [3, 4], [4, 5], [5, 2], [1, 2]],
+        yogataras: [0]
     },
-    // 16. Vishakha (Libra - Alpha/Beta Librae)
+    // 16. Vishakha — Triumphal archway / torana (Libra)
     "Vishakha": {
+        label: "Archway · Libra",
         points: [
-            [0.2, 0.2], [0.5, 0.8], [0.8, 0.2], // The Arch
-            [0.5, 0.8], [0.5, 0.9] // Hanger
+            [0.20, 0.16], [0.22, 0.62], [0.50, 0.84], [0.78, 0.62], [0.80, 0.16]
         ],
-        yogataras: [0, 2] // Zubenelgenubi, Zubeneschamali
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 3]],
+        yogataras: [1, 3]
     },
-    // 17. Anuradha (Scorpio - Delta Scorpii)
+    // 17. Anuradha — Scorpius three-prong crown / lotus arc (β/δ/π Sco)
     "Anuradha": {
+        label: "Scorpius Crown",
         points: [
-            [0.2, 0.8], [0.5, 0.6], [0.8, 0.8], // Claws
-            [0.5, 0.6], [0.5, 0.1] // Path to Heart
+            [0.34, 0.80], [0.52, 0.58], [0.46, 0.34], [0.28, 0.18], // curved brow
+            [0.76, 0.52]                                             // stem toward Antares
         ],
-        yogataras: [1] // Dschubba (Delta Sco)
+        edges: [[0, 1], [1, 2], [2, 3], [1, 4]],
+        yogataras: [1]
     },
-    // 18. Jyeshtha (Scorpio - Antares)
+    // 18. Jyeshtha — Antares heart flanked by σ/τ Sco (α Sco)
     "Jyeshtha": {
+        label: "Antares (α Sco)",
         points: [
-            [0.2, 0.3], [0.5, 0.5], [0.8, 0.7], // Flank stars
-            [0.5, 0.5], [0.5, 0.1] // The Heart connection
+            [0.26, 0.72], [0.50, 0.54], [0.72, 0.34], [0.84, 0.18]
         ],
-        yogataras: [1] // Antares (Alpha Sco)
+        edges: [[0, 1], [1, 2], [2, 3]],
+        yogataras: [1]
     },
-    // 19. Mula (Scorpio - Lambda Scorpii)
+    // 19. Mula — Scorpius tail hook & stinger (λ/υ Sco · Shaula)
     "Mula": {
+        label: "Scorpius Sting",
         points: [
-            [0.1, 0.8], [0.3, 0.4], [0.6, 0.3], [0.8, 0.5], [0.9, 0.8], [0.7, 0.9], [0.6, 0.7] // Curved Sting hook
+            [0.22, 0.84], [0.28, 0.56], [0.40, 0.32], [0.60, 0.24], [0.78, 0.34], [0.82, 0.54], [0.68, 0.58]
         ],
-        yogataras: [5] // Shaula (Lambda Sco)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]],
+        yogataras: [5]
     },
-    // 20. Purvashadha (Sagittarius - Kaus Media)
+    // 20. Purvashadha — Sagittarius Teapot bow & spout (δ/ε Sgr)
     "Purvashadha": {
+        label: "Sagittarius Spout",
         points: [
-            [0.3, 0.2], [0.7, 0.2], [0.7, 0.6], [0.3, 0.6], [0.3, 0.2], // Pot body
-            [0.7, 0.4], [0.9, 0.5] // Spout
+            [0.22, 0.32], [0.56, 0.20], [0.54, 0.62], [0.78, 0.80], [0.84, 0.50]
         ],
-        yogataras: [0] // Kaus Media (Delta Sgr)
+        edges: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 2]],
+        yogataras: [2]
     },
-    // 21. Uttarashadha (Sagittarius - Nunki)
+    // 21. Uttarashadha — Sagittarius Teapot lid & handle (σ/ζ Sgr · Nunki)
     "Uttarashadha": {
+        label: "Sagittarius Lid",
         points: [
-            [0.3, 0.7], [0.7, 0.7], [0.8, 0.5], [0.7, 0.3], [0.3, 0.3], // Handle
-            [0.3, 0.7], [0.4, 0.9], [0.7, 0.7] // Lid
+            [0.26, 0.68], [0.54, 0.82], [0.78, 0.64], [0.74, 0.28], [0.30, 0.26]
         ],
-        yogataras: [2] // Nunki (Sigma Sgr)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2]],
+        yogataras: [2]
     },
-    // 22. Shravana (Aquila - Altair)
+    // 22. Shravana — Aquila flying eagle / 3-star Altair line
     "Shravana": {
+        label: "Aquila · Altair",
         points: [
-            [0.2, 0.4], [0.5, 0.5], [0.8, 0.6], // Altair line
-            [0.5, 0.5], [0.4, 0.1], [0.6, 0.1], [0.5, 0.5] // Eagle Body
+            [0.34, 0.72], [0.50, 0.58], [0.66, 0.44], // Tarazed, Altair, Alshain
+            [0.18, 0.42], [0.82, 0.70],               // wings
+            [0.44, 0.18]                              // tail
         ],
-        yogataras: [1] // Altair (Alpha Aql)
+        edges: [[0, 1], [1, 2], [0, 3], [2, 4], [1, 5]],
+        yogataras: [1]
     },
-    // 23. Dhanista (Delphinus - Beta Delphini)
+    // 23. Dhanista — Hourglass drum (Damaru / Delphinus)
     "Dhanista": {
+        label: "Drum (Delphinus)",
         points: [
-            [0.3, 0.6], [0.5, 0.8], [0.7, 0.6], [0.5, 0.4], [0.3, 0.6], // Diamond head
-            [0.5, 0.4], [0.5, 0.1] // Tail
+            [0.26, 0.80], [0.74, 0.80], [0.50, 0.50], [0.26, 0.20], [0.74, 0.20]
         ],
-        yogataras: [3] // Rotanev (Beta Del)
+        edges: [[0, 1], [0, 2], [1, 2], [2, 3], [2, 4], [3, 4]],
+        yogataras: [2]
     },
-    // 24. Shatabhisha (Aquarius - Lambda Aquarii)
+    // 24. Shatabhisha — Circular ring of Aquarius (λ Aqr)
     "Shatabhisha": {
+        label: "Aquarius Ring",
         points: [
-            [0.5, 0.1], [0.8, 0.3], [0.9, 0.5], [0.8, 0.7], [0.5, 0.9], [0.2, 0.7], [0.1, 0.5], [0.2, 0.3], [0.5, 0.1] // Large Circle
+            [0.50, 0.86], [0.76, 0.76], [0.86, 0.50], [0.76, 0.24],
+            [0.50, 0.14], [0.24, 0.24], [0.14, 0.50], [0.24, 0.76]
         ],
-        yogataras: [0] // Lambda Aqr
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]],
+        yogataras: [0]
     },
-    // 25. Purva Bhadrapada (Pegasus - Alpha Pegasi)
+    // 25. Purva Bhadrapada — West side of Great Square of Pegasus
     "Purva Bhadrapada": {
+        label: "Pegasus (West)",
         points: [
-            [0.2, 0.2], [0.2, 0.8], [0.8, 0.8], [0.8, 0.2] // Front half Pegasus square
+            [0.32, 0.80], [0.68, 0.80], [0.68, 0.24], [0.32, 0.24]
         ],
-        yogataras: [1] // Markab (Alpha Peg)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 0]],
+        yogataras: [3]
     },
-    // 26. Uttara Bhadrapada (Pegasus/Andromeda - Gamma Pegasi)
+    // 26. Uttara Bhadrapada — East side of Great Square + Andromeda link
     "Uttara Bhadrapada": {
+        label: "Pegasus · Algenib",
         points: [
-            [0.2, 0.8], [0.8, 0.8], [0.8, 0.2], // Square part
-            [0.8, 0.8], [0.9, 0.9] // Link to Andromeda
+            [0.24, 0.78], [0.64, 0.78], [0.64, 0.22], [0.24, 0.22], [0.86, 0.88]
         ],
-        yogataras: [2] // Algenib (Gamma Peg)
+        edges: [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4]],
+        yogataras: [2]
     },
-    // 27. Revati (Pisces - Zeta Piscium)
+    // 27. Revati — Clear swimming fish silhouette (ζ Psc)
     "Revati": {
+        label: "Fish · Pisces (ζ Psc)",
         points: [
-            [0.1, 0.2], [0.4, 0.5], [0.1, 0.8], // V shape cord
-            [0.4, 0.5], [0.7, 0.2], // Extension to stinger
-            [0.7, 0.2], [0.8, 0.3], [0.9, 0.1], [0.7, 0.2] // Terminal Fish
+            [0.14, 0.72], [0.14, 0.28], [0.34, 0.50], // tail fin
+            [0.58, 0.72], [0.84, 0.50], [0.58, 0.28]  // fish body & head
         ],
-        yogataras: [1] // Zeta Piscium
+        edges: [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2]],
+        yogataras: [4]
     }
 };
 
@@ -805,56 +858,81 @@ const findUgadiJD = (year) => {
 /**
  * Constellation Renders a group of stars and connecting lines
  */
-function Constellation({ points, color, active, scale = 1, yogataras = [] }) {
-    const starRef = useRef();
+function Constellation({ points, edges, label, active, scale = 40, yogataras = [] }) {
+    const toVec = (p) => [0, p[1] * scale - scale / 2, (p[0] - 0.5) * scale];
 
-    useFrame(({ clock }) => {
-        if (starRef.current && active) {
-            const t = clock.getElapsedTime();
-            starRef.current.intensity = 1 + Math.sin(t * 3) * 0.5;
+    const linePositions = React.useMemo(() => {
+        if (edges && edges.length > 0) {
+            return new Float32Array(
+                edges.flatMap(([a, b]) => [...toVec(points[a]), ...toVec(points[b])])
+            );
         }
-    });
+        const pairs = [];
+        for (let i = 0; i < points.length - 1; i++) {
+            pairs.push(...toVec(points[i]), ...toVec(points[i + 1]));
+        }
+        return new Float32Array(pairs);
+    }, [points, edges, scale]);
 
     return (
         <group>
-            {/* Stars */}
+            {/* Stars (fast emissive spheres + soft halo on Yogataras, no heavy pointLights) */}
             {points.map((p, i) => {
-                const isYogatara = yogataras.includes(i);
-                // Highlight if it's a Yogatara (always visible), OR if it's the only star
-                const isHighlight = isYogatara || (points.length === 1);
+                const isYogatara = yogataras.includes(i) || points.length === 1;
+                const pos = toVec(p);
+                const r = isYogatara ? 1.35 : 0.65;
 
                 return (
-                    <group key={i} position={[0, p[1] * scale - (scale / 2), (p[0] - 0.5) * scale]}>
+                    <group key={i} position={pos}>
                         <mesh>
-                            <sphereGeometry args={[isHighlight ? 0.35 : 0.04, 16, 16]} />
-                            <meshStandardMaterial
-                                color={isHighlight ? "#ffffff" : "#e2e8f0"} // Neutral Stellar White
-                                emissive={isHighlight ? "#ffffff" : "#e2e8f0"}
-                                emissiveIntensity={isHighlight ? 50 : (active ? 2 : 0.5)}
+                            <sphereGeometry args={[r, 12, 12]} />
+                            <meshBasicMaterial
+                                color={isYogatara ? (active ? "#fef08a" : "#ffffff") : (active ? "#bae6fd" : "#cbd5e1")}
                                 transparent
-                                opacity={(active || isHighlight) ? 1 : 0.4}
+                                opacity={active ? 1 : (isYogatara ? 0.9 : 0.55)}
                             />
                         </mesh>
-                        {isHighlight && (
-                            <pointLight ref={starRef} distance={8} intensity={6} color="white" />
+                        {isYogatara && (
+                            <mesh>
+                                <sphereGeometry args={[r * (active ? 2.6 : 1.9), 12, 12]} />
+                                <meshBasicMaterial
+                                    color={active ? "#fbbf24" : "#93c5fd"}
+                                    transparent
+                                    opacity={active ? 0.28 : 0.14}
+                                    depthWrite={false}
+                                />
+                            </mesh>
                         )}
                     </group>
                 );
             })}
 
-            {/* Outline Lines - Uniform Silver - Tangential Plane */}
-            {points.length > 1 && (
-                <line>
+            {/* Clean constellation stroke lines using explicit edge pairs */}
+            {linePositions.length > 0 && (
+                <lineSegments>
                     <bufferGeometry>
-                        <float32BufferAttribute
+                        <bufferAttribute
                             attach="attributes-position"
-                            count={points.length}
-                            array={new Float32Array(points.flatMap(p => [0, p[1] * scale - (scale / 2), (p[0] - 0.5) * scale]))}
+                            count={linePositions.length / 3}
+                            array={linePositions}
                             itemSize={3}
                         />
                     </bufferGeometry>
-                    <lineBasicMaterial color="#94a3b8" transparent opacity={active ? 0.8 : 0.4} />
-                </line>
+                    <lineBasicMaterial
+                        color={active ? "#7dd3fc" : "#94a3b8"}
+                        transparent
+                        opacity={active ? 0.92 : 0.35}
+                    />
+                </lineSegments>
+            )}
+
+            {/* Subtle label on active constellation */}
+            {active && label && (
+                <Html position={[0, -scale * 0.62, 0]} center distanceFactor={140} zIndexRange={[80, 0]} style={{ pointerEvents: 'none' }}>
+                    <div className="px-2 py-0.5 rounded-full bg-[#0a0b10]/90 border border-sky-400/50 text-[10px] font-mono text-sky-200 whitespace-nowrap tracking-wide shadow-lg">
+                        {label}
+                    </div>
+                </Html>
             )}
         </group>
     );
@@ -1259,8 +1337,16 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
         const r2 = Math.floor(norm(s2) / 30);
 
         let amantha = "";
-        if (r1 === r2) amantha = ui.adhika + " " + MAASAMS[(r2 + 1) % 12];
-        else amantha = MAASAMS[r2];
+        let purnimantha = "";
+        if (r1 === r2) {
+            const adhikaIdx = (r2 + 1) % 12;
+            amantha = ui.adhika + " " + MAASAMS[adhikaIdx];
+            purnimantha = ui.adhika + " " + MAASAMS[adhikaIdx];
+        } else {
+            amantha = MAASAMS[r2];
+            // In Krishna Paksha (elong >= 180°), Purnimantha is already in the next month
+            purnimantha = elong >= 180 ? MAASAMS[(r2 + 1) % 12] : MAASAMS[r2];
+        }
 
         // 3. Soura Masam (Solar Month based on Sun's Rasi)
         const soura = RASIS[Math.floor(sun / 30)];
@@ -1400,6 +1486,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
             onUpdate({
                 date: formatInTz(simJD, location.timezone, true),
                 amantha,
+                purnimantha,
                 soura,
                 tithi,
                 nakshatra,
@@ -1750,9 +1837,10 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                         <group position={[R_VIS_CONSTELLATION, 0, 0]}>
                             <Constellation
                                 points={points}
-                                color="#94a3b8" // Neutral Silver
+                                edges={data?.edges}
+                                label={data?.label}
                                 active={isSelected}
-                                scale={40}
+                                scale={44}
                                 yogataras={yogataras}
                             />
                         </group>
@@ -1913,7 +2001,7 @@ const HelpIcon = ({ text }) => (
 );
 
 const DataBox = ({ label, value, until, color, help, ui, subtitle, pada }) => (
-    <Card className="bg-white/[0.04] border border-white/10 hover:border-yellow-500/40 transition-all group/box overflow-hidden rounded-xl backdrop-blur-sm">
+    <Card className="bg-[#12141c] border border-white/10 hover:border-yellow-500/40 transition-all group/box overflow-hidden rounded-xl">
         <CardContent className="p-3 sm:p-3.5">
             <div className="flex items-center justify-between gap-1 mb-1.5">
                 {help ? (
@@ -1973,6 +2061,8 @@ export default function Panchaangam() {
     const [data, setData] = useState({
         date: '...',
         maasam: '...',
+        amantha: '...',
+        purnimantha: '...',
         tithi: '...',
         paksha: '...',
         nakshatra: '...',
@@ -2006,6 +2096,200 @@ export default function Panchaangam() {
     const [isPanelVisible, setIsPanelVisible] = useState(() =>
         typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
     );
+    const [isDesktop, setIsDesktop] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+    );
+    const DEFAULT_PANEL_WIDTH_PX = 410;
+    const DEFAULT_SHEET_HEIGHT_VH = 52;
+    const MIN_PANEL_WIDTH_PX = 280;
+    const MIN_CANVAS_WIDTH_PX = 280;
+    const MIN_SHEET_HEIGHT_VH = 22;
+    const MAX_SHEET_HEIGHT_VH = 82;
+
+    const clampPanelWidth = (widthPx, containerWidth = window.innerWidth) => {
+        const dividerW = 8;
+        const maxW = Math.max(MIN_PANEL_WIDTH_PX, containerWidth - MIN_CANVAS_WIDTH_PX - dividerW);
+        return Math.round(Math.max(MIN_PANEL_WIDTH_PX, Math.min(maxW, widthPx)));
+    };
+
+    const clampSheetHeight = (vh, containerHeight = window.innerHeight) => {
+        const safeH = Math.max(containerHeight, 1);
+        const minVhFromPx = (160 / safeH) * 100;
+        const maxVhFromPx = ((safeH - 160) / safeH) * 100;
+        const minVh = Math.max(MIN_SHEET_HEIGHT_VH, minVhFromPx);
+        const maxVh = Math.min(MAX_SHEET_HEIGHT_VH, Math.max(minVh, maxVhFromPx));
+        return Math.max(minVh, Math.min(maxVh, vh));
+    };
+
+    const splitContainerRef = useRef(null);
+    const activeDragCleanupRef = useRef(null);
+    const [panelWidthPx, setPanelWidthPx] = useState(DEFAULT_PANEL_WIDTH_PX);
+    const [sheetHeightVh, setSheetHeightVh] = useState(DEFAULT_SHEET_HEIGHT_VH);
+    const [isDraggingPanel, setIsDraggingPanel] = useState(false);
+
+    useEffect(() => {
+        const onResize = () => {
+            const desktop = window.innerWidth >= 1024;
+            setIsDesktop(desktop);
+            const rect = splitContainerRef.current?.getBoundingClientRect();
+            if (desktop) {
+                setPanelWidthPx(prev => clampPanelWidth(prev, rect?.width || window.innerWidth));
+            } else {
+                setSheetHeightVh(prev => clampSheetHeight(prev, rect?.height || window.innerHeight));
+            }
+        };
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
+
+    useEffect(() => {
+        return () => {
+            activeDragCleanupRef.current?.();
+        };
+    }, []);
+
+    const handlePanelResizeStart = (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        activeDragCleanupRef.current?.();
+
+        const dividerEl = e.currentTarget;
+        const pointerId = e.pointerId;
+        const rect = splitContainerRef.current?.getBoundingClientRect() || {
+            left: 0,
+            top: 0,
+            right: window.innerWidth,
+            bottom: window.innerHeight,
+            width: window.innerWidth,
+            height: window.innerHeight,
+        };
+        const desktop = window.innerWidth >= 1024;
+        const grabOffset = desktop
+            ? e.clientX - (rect.left + panelWidthPx)
+            : e.clientY - (rect.bottom - (sheetHeightVh / 100) * rect.height);
+
+        const prevCursor = document.body.style.cursor;
+        const prevUserSelect = document.body.style.userSelect;
+        document.body.style.cursor = desktop ? 'col-resize' : 'row-resize';
+        document.body.style.userSelect = 'none';
+        setIsDraggingPanel(true);
+
+        try {
+            dividerEl.setPointerCapture(pointerId);
+        } catch {
+            // Pointer capture may fail on synthetic events; window listeners still handle drag.
+        }
+
+        let rafId = null;
+        let pendingValue = null;
+
+        const flushUpdate = () => {
+            rafId = null;
+            if (pendingValue === null) return;
+            const nextVal = pendingValue;
+            pendingValue = null;
+            if (desktop) {
+                setPanelWidthPx(nextVal);
+            } else {
+                setSheetHeightVh(nextVal);
+            }
+        };
+
+        const onPointerMove = (moveEvent) => {
+            if (desktop) {
+                pendingValue = clampPanelWidth(moveEvent.clientX - rect.left - grabOffset, rect.width);
+            } else {
+                const nextPanelHeightPx = rect.bottom - (moveEvent.clientY - grabOffset);
+                pendingValue = clampSheetHeight((nextPanelHeightPx / Math.max(rect.height, 1)) * 100, rect.height);
+            }
+            if (rafId === null) {
+                rafId = window.requestAnimationFrame(flushUpdate);
+            }
+        };
+
+        const cleanup = () => {
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (pendingValue !== null) {
+                if (desktop) {
+                    setPanelWidthPx(pendingValue);
+                } else {
+                    setSheetHeightVh(pendingValue);
+                }
+                pendingValue = null;
+            }
+            setIsDraggingPanel(false);
+            document.body.style.cursor = prevCursor;
+            document.body.style.userSelect = prevUserSelect;
+            try {
+                if (dividerEl.hasPointerCapture?.(pointerId)) {
+                    dividerEl.releasePointerCapture(pointerId);
+                }
+            } catch {
+                // Ignore if already released.
+            }
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', cleanup);
+            window.removeEventListener('pointercancel', cleanup);
+            window.removeEventListener('blur', cleanup);
+            if (activeDragCleanupRef.current === cleanup) {
+                activeDragCleanupRef.current = null;
+            }
+        };
+
+        activeDragCleanupRef.current = cleanup;
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', cleanup);
+        window.addEventListener('pointercancel', cleanup);
+        window.addEventListener('blur', cleanup);
+    };
+
+    const handlePanelResizeReset = () => {
+        const rect = splitContainerRef.current?.getBoundingClientRect();
+        if (window.innerWidth >= 1024) {
+            setPanelWidthPx(clampPanelWidth(DEFAULT_PANEL_WIDTH_PX, rect?.width || window.innerWidth));
+        } else {
+            setSheetHeightVh(clampSheetHeight(DEFAULT_SHEET_HEIGHT_VH, rect?.height || window.innerHeight));
+        }
+    };
+
+    const handlePanelResizeKeyDown = (e) => {
+        const step = e.shiftKey ? (isDesktop ? 64 : 8) : (isDesktop ? 24 : 3);
+        const rect = splitContainerRef.current?.getBoundingClientRect();
+        if (isDesktop) {
+            const containerW = rect?.width || window.innerWidth;
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                setPanelWidthPx(prev => clampPanelWidth(prev - step, containerW));
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                setPanelWidthPx(prev => clampPanelWidth(prev + step, containerW));
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                setPanelWidthPx(MIN_PANEL_WIDTH_PX);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                setPanelWidthPx(clampPanelWidth(containerW, containerW));
+            }
+        } else {
+            const containerH = rect?.height || window.innerHeight;
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setSheetHeightVh(prev => clampSheetHeight(prev + step, containerH));
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setSheetHeightVh(prev => clampSheetHeight(prev - step, containerH));
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                setSheetHeightVh(clampSheetHeight(0, containerH));
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                setSheetHeightVh(clampSheetHeight(100, containerH));
+            }
+        }
+    };
     // Focus Helpers
     const getTargetFromSlug = (slug) => {
         if (!slug) return 'EARTH';
@@ -2305,7 +2589,10 @@ export default function Panchaangam() {
 
     return (
         <TooltipProvider delayDuration={0}>
-            <div className="h-[100dvh] w-full bg-[#050508] text-white selection:bg-yellow-500/30 overflow-hidden flex flex-col lg:flex-row relative">
+            <div
+                ref={splitContainerRef}
+                className="h-[100dvh] w-full bg-[#050508] text-white selection:bg-yellow-500/30 overflow-hidden flex flex-col-reverse lg:flex-row relative"
+            >
                 {/* Global Style overrides for native components */}
                 <style dangerouslySetInnerHTML={{
                     __html: `
@@ -2314,22 +2601,20 @@ export default function Panchaangam() {
                     cursor: pointer;
                 }
             `}} />
-                {/* Mobile Backdrop */}
-                {isPanelVisible && (
-                    <div
-                        className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-30 lg:hidden"
-                        onClick={() => setIsPanelVisible(false)}
-                    />
-                )}
-                {/* Side Control Panel (Desktop) / Bottom Sheet Drawer (Mobile) */}
+                {/* Side Control Panel (Desktop Left) / Bottom Split Pane (Mobile Bottom) — never overlays canvas */}
                 <aside
-                    className={`fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t border-white/10 bg-[#0a0b10]/95 backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col shadow-2xl lg:static lg:inset-auto lg:h-[100dvh] lg:rounded-none lg:border-t-0 lg:border-r lg:border-white/10 lg:flex-none lg:shadow-none ${isPanelVisible ? 'translate-y-0 max-h-[82dvh] lg:max-h-none lg:w-[440px] xl:w-[480px] opacity-100' : 'translate-y-full pointer-events-none max-h-0 lg:translate-y-0 lg:w-0 lg:opacity-0 lg:overflow-hidden'}`}
+                    style={
+                        isPanelVisible
+                            ? isDesktop
+                                ? { width: `${panelWidthPx}px` }
+                                : { height: `${sheetHeightVh}dvh` }
+                            : isDesktop
+                                ? { width: '0px' }
+                                : { height: '0px' }
+                    }
+                    className={`relative z-40 shrink-0 bg-[#08090d] flex flex-col border-t border-white/10 lg:h-[100dvh] lg:border-t-0 lg:border-r lg:border-white/10 ${isDraggingPanel ? 'transition-none select-none' : 'transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]'} ${isPanelVisible ? 'opacity-100' : 'opacity-0 overflow-hidden pointer-events-none border-0'}`}
                 >
-                    {/* Mobile drag handle */}
-                    <div className="flex justify-center pt-2.5 pb-1 lg:hidden">
-                        <div className="w-10 h-1 rounded-full bg-white/20" />
-                    </div>
-                    <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-4 sm:px-6 pb-8 pt-3 lg:pt-6 space-y-5 w-full lg:w-[440px] xl:w-[480px]">
+                    <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-4 sm:px-5 pb-8 pt-4 lg:pt-6 space-y-5 w-full">
                         {/* Header */}
                         <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
                             <div className="min-w-0">
@@ -2358,8 +2643,9 @@ export default function Panchaangam() {
                                 </div>
                                 <button
                                     onClick={() => setIsPanelVisible(false)}
-                                    className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-white"
+                                    className="p-2 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-colors"
                                     aria-label="Close panel"
+                                    title="Close"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
                                 </button>
@@ -2753,7 +3039,35 @@ export default function Panchaangam() {
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <DataBox label={ui.samvathsaram} value={data.samvathsaram} ui={ui} color="text-yellow-400" help={ui.samvathsaramDesc} />
                                     <DataBox label={ui.ayanam} value={data.ayanam} ui={ui} color="text-amber-300" help={ui.ayanamDesc} />
-                                    <DataBox label={ui.amanthaMasam} value={data.amantha} ui={ui} color="text-yellow-400" help={ui.amanthaMasamDesc} />
+                                    <Card className="bg-[#12141c] border border-white/10 hover:border-yellow-500/40 transition-all overflow-hidden rounded-xl">
+                                        <CardContent className="p-3 sm:p-3.5">
+                                            <div className="flex items-center justify-between gap-1 mb-1.5">
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <div className="flex items-center gap-1.5 cursor-help group/label min-w-0">
+                                                            <div className="text-[10px] sm:text-[11px] text-white/55 group-hover/label:text-white transition-colors uppercase tracking-[0.14em] font-semibold truncate">{ui.amanthaMasam}</div>
+                                                            <svg className="w-3.5 h-3.5 shrink-0 text-yellow-500/50 group-hover/label:text-yellow-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                            </svg>
+                                                        </div>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent side="right" className="w-60 p-3 bg-neutral-900 border-white/15 text-white/90 text-xs leading-relaxed">
+                                                        {ui.amanthaMasamDesc}
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <div className="flex items-baseline justify-between gap-2">
+                                                    <span className="text-[10px] text-white/45 uppercase tracking-wider shrink-0">{ui.amanthaShort}</span>
+                                                    <span className="text-sm sm:text-[15px] font-semibold text-yellow-400 truncate">{data.amantha}</span>
+                                                </div>
+                                                <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-white/10">
+                                                    <span className="text-[10px] text-white/45 uppercase tracking-wider shrink-0">{ui.purnimanthaShort}</span>
+                                                    <span className="text-sm sm:text-[15px] font-semibold text-amber-300 truncate">{data.purnimantha}</span>
+                                                </div>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
                                     <DataBox label={ui.tithi} value={data.tithi} until={data.tithiUntil} ui={ui} color="text-yellow-400" help={ui.tithiDesc} />
                                     <DataBox
                                         label={ui.nakshatra}
@@ -2775,7 +3089,7 @@ export default function Panchaangam() {
 
                                 {/* Sunrise / Sunset Row */}
                                 <div className="grid grid-cols-2 gap-2.5">
-                                    <Card className="bg-white/[0.04] border border-white/10 hover:border-amber-500/40 transition-all rounded-xl overflow-hidden">
+                                    <Card className="bg-[#12141c] border border-white/10 hover:border-amber-500/40 transition-all rounded-xl overflow-hidden">
                                         <CardContent className="p-3 sm:p-3.5">
                                             <div className="flex items-center gap-1.5 mb-1">
                                                 <span className="text-sm">🌅</span>
@@ -2784,7 +3098,7 @@ export default function Panchaangam() {
                                             <div className="text-sm sm:text-[15px] tracking-tight leading-none text-amber-400 font-mono font-semibold">{data.sunrise || '---'}</div>
                                         </CardContent>
                                     </Card>
-                                    <Card className="bg-white/[0.04] border border-white/10 hover:border-orange-500/40 transition-all rounded-xl overflow-hidden">
+                                    <Card className="bg-[#12141c] border border-white/10 hover:border-orange-500/40 transition-all rounded-xl overflow-hidden">
                                         <CardContent className="p-3 sm:p-3.5">
                                             <div className="flex items-center gap-1.5 mb-1">
                                                 <span className="text-sm">🌇</span>
@@ -2875,7 +3189,7 @@ export default function Panchaangam() {
                                         {limbs.map((limb, i) => {
                                             const isOpen = expandedLimb === limb.key;
                                             return (
-                                                <Card key={limb.key} className="bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden">
+                                                <Card key={limb.key} className="bg-[#12141c] border border-white/10 rounded-2xl overflow-hidden">
                                                     <CardContent className="p-3.5 space-y-2">
                                                         <div className="flex items-start justify-between gap-2">
                                                             <div className="min-w-0">
@@ -2938,7 +3252,7 @@ export default function Panchaangam() {
                             </div>
 
                             {(FUN_FACTS[lang] || FUN_FACTS.en).map((fact) => (
-                                <Card key={fact.id} className="bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden">
+                                <Card key={fact.id} className="bg-[#12141c] border border-white/10 rounded-2xl overflow-hidden">
                                     <CardContent className="p-4 space-y-3">
                                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.14em] bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">
                                             {fact.badge}
@@ -2983,11 +3297,35 @@ export default function Panchaangam() {
                     </div>
                 </aside>
 
-                {/* Main Area (Canvas & Global Overlays) */}
-                <main className="flex-1 relative flex flex-col bg-black min-w-0 h-[100dvh]">
+                {/* Shared Draggable Split-Pane Divider (horizontal on mobile, vertical on desktop) */}
+                {isPanelVisible && (
+                    <div
+                        onPointerDown={handlePanelResizeStart}
+                        onDoubleClick={handlePanelResizeReset}
+                        onKeyDown={handlePanelResizeKeyDown}
+                        tabIndex={0}
+                        className={`relative z-50 shrink-0 touch-none select-none flex items-center justify-center transition-colors group outline-none h-2.5 w-full cursor-row-resize lg:h-full lg:w-2 lg:cursor-col-resize before:content-[''] before:absolute before:-inset-y-2 before:inset-x-0 lg:before:inset-y-0 lg:before:-inset-x-2 focus-visible:bg-yellow-500/35 ${isDraggingPanel ? 'bg-yellow-500/45' : 'bg-white/10 hover:bg-yellow-500/30'}`}
+                        role="separator"
+                        aria-orientation={isDesktop ? "vertical" : "horizontal"}
+                        aria-label="Resize split view"
+                        aria-valuemin={isDesktop ? MIN_PANEL_WIDTH_PX : MIN_SHEET_HEIGHT_VH}
+                        aria-valuemax={isDesktop ? Math.max(MIN_PANEL_WIDTH_PX, (splitContainerRef.current?.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 1280)) - MIN_CANVAS_WIDTH_PX - 8) : MAX_SHEET_HEIGHT_VH}
+                        aria-valuenow={isDesktop ? Math.round(panelWidthPx) : Math.round(sheetHeightVh)}
+                        title="Drag to resize • Double-click to reset"
+                    >
+                        <div className={`rounded-full transition-all w-12 h-1 lg:w-0.5 lg:h-12 ${isDraggingPanel ? 'bg-yellow-300 scale-110 shadow-[0_0_10px_rgba(250,204,21,0.7)]' : 'bg-white/35 group-hover:bg-yellow-400 group-focus-visible:bg-yellow-300'}`} />
+                    </div>
+                )}
 
-                    <div className="flex-1">
-                        <Canvas camera={{ position: [0, 145, 225], fov: 45, far: 10000 }} dpr={[1, 2]}>
+                {/* Main Area (Canvas & Global Overlays) */}
+                <main className="flex-1 relative z-0 isolate overflow-hidden flex flex-col bg-black min-w-0 min-h-0">
+
+                    <div className={`flex-1 min-w-0 min-h-0 relative ${isDraggingPanel ? 'pointer-events-none select-none' : ''}`}>
+                        <Canvas
+                            camera={{ position: [0, 145, 225], fov: 45, far: 10000 }}
+                            dpr={[1, 2]}
+                            resize={{ scroll: true, debounce: 0 }}
+                        >
                             <Stars radius={700} depth={150} count={8000} factor={8} saturation={0} fade speed={0.2} />
                             <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={setCameraTarget} focusTarget={cameraTarget} eclipse={data.eclipse} />
                             <CameraFollower target={cameraTarget} targetsRef={celestialRefs} />
@@ -2995,23 +3333,42 @@ export default function Panchaangam() {
                         </Canvas>
                     </div>
 
-                    {/* Desktop Collapse/Expand Floating Button */}
-                    <button
-                        onClick={() => setIsPanelVisible(!isPanelVisible)}
-                        className="hidden lg:flex absolute bottom-6 left-6 z-50 w-11 h-11 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 text-white shadow-2xl transition-all hover:bg-yellow-500/20 hover:border-yellow-500/50 items-center justify-center"
-                        aria-label={isPanelVisible ? "Hide panel" : "Show panel"}
-                    >
-                        <svg
-                            className={`w-5 h-5 transition-transform duration-500 ${isPanelVisible ? 'rotate-0' : 'rotate-180'}`}
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    {/* Desktop Collapse Button (when panel is open) */}
+                    {isPanelVisible && (
+                        <button
+                            onClick={() => setIsPanelVisible(false)}
+                            className="hidden lg:flex absolute bottom-6 left-6 z-50 w-11 h-11 rounded-full bg-[#0a0b10] border border-white/15 text-white shadow-2xl transition-all hover:bg-yellow-500/20 hover:border-yellow-500/50 items-center justify-center"
+                            aria-label="Hide panel"
                         >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-                        </svg>
-                    </button>
+                            <svg
+                                className="w-5 h-5"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                            </svg>
+                        </button>
+                    )}
+
+                    {/* Minimal Top-Left Expand Trigger (when collapsed) */}
+                    {!isPanelVisible && (
+                        <button
+                            onClick={() => setIsPanelVisible(true)}
+                            className="fixed lg:absolute top-4 left-4 z-40 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0a0b10] border border-white/15 hover:border-yellow-500/50 text-white hover:text-yellow-300 shadow-2xl transition-all text-xs sm:text-sm font-bold uppercase tracking-[0.14em] group"
+                            aria-label="Open Panchaangam panel"
+                        >
+                            <span>{ui.title}</span>
+                            <svg
+                                className="w-4 h-4 text-yellow-400/80 group-hover:text-yellow-300 group-hover:translate-x-0.5 transition-transform"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    )}
 
                     {/* Floating Language Toggle (when detailed panel is collapsed) */}
                     {!isPanelVisible && (
-                        <div className="fixed lg:absolute top-4 right-4 z-40 flex bg-[#0a0b10]/85 backdrop-blur-xl rounded-xl p-1 border border-white/15 shadow-2xl">
+                        <div className="fixed lg:absolute top-4 right-4 z-40 flex bg-[#0a0b10] rounded-xl p-1 border border-white/15 shadow-2xl">
                             <button
                                 onClick={() => setLang('en')}
                                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${lang === 'en' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/55 hover:text-white'}`}
@@ -3025,42 +3382,6 @@ export default function Panchaangam() {
                                 తె
                             </button>
                         </div>
-                    )}
-
-                    {/* Collapsed 5-Limb Floating HUD Pill (Desktop) */}
-                    {!isPanelVisible && (
-                        <button
-                            onClick={() => setIsPanelVisible(true)}
-                            className="hidden lg:flex absolute bottom-6 left-20 z-40 items-center gap-4 px-5 py-2.5 rounded-2xl bg-[#0a0b10]/85 backdrop-blur-xl border border-white/15 hover:border-yellow-500/40 shadow-2xl transition-all text-left"
-                        >
-                            <div className="flex items-center gap-4 divide-x divide-white/10">
-                                <div className="text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.tithi}</span><span className="text-yellow-300 font-semibold">{data.tithi}</span></div>
-                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.varam}</span><span className="text-white/90 font-semibold">{data.varam}</span></div>
-                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.nakshatra}</span><span className="text-sky-300 font-semibold">{data.nakshatra} ({ui.pada} {data.pada})</span></div>
-                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.yoga}</span><span className="text-white/90 font-semibold">{data.yoga}</span></div>
-                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.karana}</span><span className="text-white/90 font-semibold">{data.karana}</span></div>
-                            </div>
-                        </button>
-                    )}
-
-                    {/* Mobile Floating Bottom Bar (when drawer is closed) */}
-                    {!isPanelVisible && (
-                        <button
-                            onClick={() => setIsPanelVisible(true)}
-                            className="lg:hidden fixed bottom-5 inset-x-4 z-30 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0a0b10]/90 backdrop-blur-xl border border-white/15 shadow-2xl text-left"
-                        >
-                            <div className="min-w-0">
-                                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow-400">
-                                    {ui.title} · {data.tithi}
-                                </div>
-                                <div className="text-xs text-white/80 truncate mt-0.5">
-                                    {data.nakshatra} ({ui.pada} {data.pada}) · {data.janmaRasi}
-                                </div>
-                            </div>
-                            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
-                                {ui.tabPanchaangam}
-                            </span>
-                        </button>
                     )}
                 </main>
             </div>
