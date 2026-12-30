@@ -24,7 +24,7 @@ export default function CookieConsent({ open, lang, currentChoice, onAccept, onD
 
     return (
         <div
-            className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-[90] rounded-2xl border border-white/15 bg-[#0e1118]/95 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] p-4 text-white"
+            className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-[90] rounded-2xl border border-border/90 bg-popover/95 backdrop-blur-xl shadow-[0_24px_70px_rgba(0,0,0,0.85)] p-4 text-foreground animate-panel-enter"
             role="dialog"
             aria-label={t.title}
         >

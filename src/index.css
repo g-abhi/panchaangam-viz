@@ -4,43 +4,60 @@
 
 @layer base {
   :root {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 47 96% 53%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84.2% 60.2%;
+    --background: 228 33% 4%;
+    --foreground: 210 30% 96%;
+    --surface: 226 28% 5.8%;
+    --card: 224 24% 8.5%;
+    --card-foreground: 210 30% 96%;
+    --popover: 225 26% 7.5%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 43 96% 56%;
+    --primary-foreground: 228 33% 5%;
+    --secondary: 222 20% 13%;
+    --secondary-foreground: 210 25% 92%;
+    --muted: 222 18% 12%;
+    --muted-foreground: 218 14% 60%;
+    --accent: 43 60% 14%;
+    --accent-foreground: 43 96% 72%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 47 96% 53%;
-    --radius: 0.5rem;
+    --border: 224 18% 16%;
+    --input: 224 18% 17%;
+    --ring: 43 96% 56%;
+    --radius: 0.75rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     touch-action: manipulation;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(72%) sepia(85%) saturate(543%) hue-rotate(3deg) brightness(101%) contrast(89%);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .observatory-panel {
+    @apply bg-surface/95 backdrop-blur-xl border-border/80;
+  }
+
+  .observatory-card {
+    @apply bg-card/90 border border-border/80 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.9)] transition-colors duration-200;
+  }
+
+  .telemetry-num {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -51,4 +68,12 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

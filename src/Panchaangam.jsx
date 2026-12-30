@@ -15,10 +15,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import StoryTutorial from "@/components/StoryTutorial";
 import CookieConsent from "@/components/CookieConsent";
+import { Badge } from "@/components/ui/badge";
 import {
     getMeasurementId,
     getStoredConsent,
@@ -973,7 +974,7 @@ function Constellation({ points, edges, label, active, scale = 40, yogataras = [
             {/* Subtle label on active constellation */}
             {active && label && (
                 <Html position={[0, -scale * 0.62, 0]} center distanceFactor={140} zIndexRange={[80, 0]} style={{ pointerEvents: 'none' }}>
-                    <div className="px-2 py-0.5 rounded-full bg-[#0a0b10]/90 border border-sky-400/50 text-[10px] font-mono text-sky-200 whitespace-nowrap tracking-wide shadow-lg">
+                    <div className="px-2 py-0.5 rounded-full bg-[#0a0b10]/90 border border-sky-400/50 text-[10px] font-sans tabular-nums text-sky-200 whitespace-nowrap tracking-wide shadow-lg">
                         {label}
                     </div>
                 </Html>
@@ -1098,7 +1099,7 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                 return (
                     <group key={`active-pada-${pIdx}`} rotation={[0, pAngle, 0]}>
                         <Html position={[innerR + bandWidth * 0.28, 0.8, 0]} center distanceFactor={115} zIndexRange={[90, 0]} style={{ pointerEvents: 'none' }}>
-                            <span className="text-[10px] font-mono font-black text-amber-200 bg-black/75 border border-amber-400/50 rounded px-1.5 py-0.5 shadow">
+                            <span className="text-[10px] font-sans font-semibold tabular-nums text-amber-200 bg-black/75 border border-amber-400/50 rounded px-1.5 py-0.5 shadow">
                                 P{pIdx + 1}
                             </span>
                         </Html>
@@ -1141,7 +1142,7 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                             <div className="relative flex flex-col items-center group pointer-events-auto">
                                 {/* The Label Pill */}
                                 <div
-                                    className={`transition-all duration-500 cursor-help px-3 py-1 rounded-full whitespace-nowrap font-bold tracking-tighter shadow-lg border backdrop-blur-md font-mono uppercase ${isSelected ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)] opacity-100' : 'opacity-60 group-hover:opacity-100'}`}
+                                    className={`transition-all duration-500 cursor-help px-3 py-1 rounded-full whitespace-nowrap font-semibold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)] opacity-100' : 'opacity-60 group-hover:opacity-100'}`}
                                     style={{
                                         transform: `scale(${isSelected ? 1.4 : 1.1})`,
                                         backgroundColor: isSelected ? undefined : 'rgba(0,0,0,0.6)',
@@ -1154,14 +1155,14 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                                 </div>
 
                                 {isSelected && (
-                                    <div className="text-[8px] text-white mt-1 font-mono animate-pulse opacity-90 bg-black/60 px-2 rounded tracking-widest shadow-[0_0_10px_rgba(255,255,255,0.3)] border border-white/20">
+                                    <div className="text-[8px] text-white mt-1 font-sans animate-pulse opacity-90 bg-black/60 px-2 rounded tracking-widest shadow-[0_0_10px_rgba(255,255,255,0.3)] border border-white/20">
                                         ACTIVE
                                     </div>
                                 )}
 
                                 {/* Custom CSS Tooltip (Refined Style & Format) */}
                                 <div className="absolute bottom-full mb-3 bg-black/90 backdrop-blur-xl border border-white/20 text-white rounded-xl p-5 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none w-max z-[9999] shadow-2xl scale-95 group-hover:scale-100 origin-bottom transform transition-all">
-                                    <div className="font-mono space-y-2">
+                                    <div className="font-sans tabular-nums space-y-2">
                                         <p className="font-bold text-yellow-500 text-2xl tracking-wide uppercase leading-none">{enName}</p>
                                         <p className="text-lg text-white/80 font-bold tracking-tight">{toDMS(degStart)} - {toDMS(degEnd)}</p>
                                     </div>
@@ -1704,7 +1705,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                     toneMapped={true}
                 />
                 <Html position={[0, R_SUN_VIS + 2.2, 0]} center distanceFactor={150}>
-                    <div onClick={() => onFocus?.('SUN')} className={`text-[15px] px-3.5 py-1 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-widest uppercase font-mono font-bold cursor-pointer transition-all ${focusTarget === 'SUN' ? 'text-yellow-100 bg-yellow-500/30 border-yellow-400/60 shadow-[0_0_15px_rgba(234,179,8,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20 shadow-[0_0_15px_rgba(255,140,0,0.2)]'}`}>{ui.sun}</div>
+                    <div onClick={() => onFocus?.('SUN')} className={`text-[15px] px-3.5 py-1 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'SUN' ? 'text-yellow-100 bg-yellow-500/30 border-yellow-400/60 shadow-[0_0_15px_rgba(234,179,8,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20 shadow-[0_0_15px_rgba(255,140,0,0.2)]'}`}>{ui.sun}</div>
                 </Html>
             </mesh>
             <pointLight intensity={0.8} distance={0} decay={0} color="#fffaed" />
@@ -1807,7 +1808,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                                 clearcoatRoughness={0.1}
                             />
                             <Html position={[0, R_EARTH + 1.0, 0]} center distanceFactor={48}>
-                                <div onClick={() => onFocus?.('EARTH')} className={`text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-widest uppercase font-mono font-bold cursor-pointer transition-all ${focusTarget === 'EARTH' ? 'text-blue-100 bg-blue-500/30 border-blue-400/60 shadow-[0_0_15px_rgba(96,165,250,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20'}`}>{ui.earth}</div>
+                                <div onClick={() => onFocus?.('EARTH')} className={`text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'EARTH' ? 'text-blue-100 bg-blue-500/30 border-blue-400/60 shadow-[0_0_15px_rgba(96,165,250,0.5)]' : 'text-white bg-black/50 border-white/20 hover:bg-white/20'}`}>{ui.earth}</div>
                             </Html>
                         </mesh>
                     </group>
@@ -1829,7 +1830,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                                 emissiveIntensity={eclipse?.type === 'LUNAR' ? 0.5 : 0}
                             />
                             <Html position={[0, R_MOON + 0.55, 0]} center distanceFactor={30}>
-                                <div onClick={() => onFocus?.('MOON')} className={`text-[9px] px-1.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-widest uppercase font-mono font-bold cursor-pointer transition-all ${focusTarget === 'MOON'
+                                <div onClick={() => onFocus?.('MOON')} className={`text-[9px] px-1.5 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-[0.12em] uppercase font-sans font-semibold cursor-pointer transition-all ${focusTarget === 'MOON'
                                     ? 'text-white bg-white/30 border-white/60 shadow-[0_0_10px_rgba(255,255,255,0.4)]'
                                     : eclipse?.type === 'LUNAR'
                                         ? 'text-red-100 bg-red-900/60 border-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.5)]'
@@ -1861,11 +1862,11 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                         <div className={`font-bold text-lg tracking-[0.2em] uppercase ${eclipse.type === 'SOLAR' ? 'text-amber-400 drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]' : 'text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]'}`}>
                             {eclipse.type === 'SOLAR' ? '🌑' : '🌕'} {eclipse.name}
                         </div>
-                        <div className={`text-xs font-mono uppercase tracking-widest mt-1 ${eclipse.type === 'SOLAR' ? 'text-amber-300/80' : 'text-red-400/80'}`}>
+                        <div className={`text-xs font-sans uppercase tracking-[0.12em] mt-1 ${eclipse.type === 'SOLAR' ? 'text-amber-300/80' : 'text-red-400/80'}`}>
                             {eclipse.classification} • {ui.eclipseActive || 'Active'}
                         </div>
                         {eclipse.magnitude > 0 && (
-                            <div className="text-[10px] font-mono text-white/60 mt-0.5 tracking-wider">
+                            <div className="text-[10px] font-sans tabular-nums text-white/60 mt-0.5 tracking-wider">
                                 MAG {eclipse.magnitude.toFixed(4)}
                             </div>
                         )}
@@ -2007,7 +2008,7 @@ function PlanetOrbit({ data, ephemeris, lang, map, simJDRef, onFocus, targetsRef
                 >
                     <div
                         onClick={handleClick}
-                        className={`${displayRadius > 5 ? 'text-[12px] px-2.5 py-0.5' : 'text-[10px] px-2 py-0.5'} rounded-full backdrop-blur-md border tracking-widest uppercase font-mono whitespace-nowrap font-bold cursor-pointer transition-all ${isActive3D ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-white/90 bg-black/60 border-white/20 hover:bg-white/20'}`}
+                        className={`${displayRadius > 5 ? 'text-[12px] px-2.5 py-0.5' : 'text-[10px] px-2 py-0.5'} rounded-full backdrop-blur-md border tracking-[0.12em] uppercase font-sans whitespace-nowrap font-semibold cursor-pointer transition-all ${isActive3D ? 'text-white bg-white/25 border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'text-white/90 bg-black/60 border-white/20 hover:bg-white/20'}`}
                     >
                         {name[lang] || name.en}
                     </div>
@@ -2031,7 +2032,7 @@ function LunarNodes({ nodePos, lang, onFocus, focusTarget, targetsRef }) {
                         <meshStandardMaterial color="#4ade80" emissive="#4ade80" emissiveIntensity={2} />
                     </mesh>
                     <Html position={[0, 1.1, 0]} center distanceFactor={28}>
-                        <div onClick={() => onFocus?.('RAHU')} className={`text-[9px] font-mono tracking-widest uppercase font-bold px-1 rounded cursor-pointer transition-all ${focusTarget === 'RAHU' ? 'text-emerald-200 bg-emerald-500/30 border border-emerald-400/60 shadow-[0_0_10px_rgba(74,222,128,0.5)]' : 'text-emerald-400 bg-black/70 hover:bg-emerald-900/40'}`}>{rahuLabel}</div>
+                        <div onClick={() => onFocus?.('RAHU')} className={`text-[9px] font-sans tracking-[0.12em] uppercase font-semibold px-1.5 py-0.5 rounded cursor-pointer transition-all ${focusTarget === 'RAHU' ? 'text-emerald-200 bg-emerald-500/30 border border-emerald-400/60 shadow-[0_0_10px_rgba(74,222,128,0.5)]' : 'text-emerald-400 bg-black/70 hover:bg-emerald-900/40'}`}>{rahuLabel}</div>
                     </Html>
                 </group>
             </group>
@@ -2043,7 +2044,7 @@ function LunarNodes({ nodePos, lang, onFocus, focusTarget, targetsRef }) {
                         <meshStandardMaterial color="#f87171" emissive="#f87171" emissiveIntensity={2} />
                     </mesh>
                     <Html position={[0, 1.1, 0]} center distanceFactor={28}>
-                        <div onClick={() => onFocus?.('KETU')} className={`text-[9px] font-mono tracking-widest uppercase font-bold px-1 rounded cursor-pointer transition-all ${focusTarget === 'KETU' ? 'text-rose-200 bg-rose-500/30 border border-rose-400/60 shadow-[0_0_10px_rgba(248,113,113,0.5)]' : 'text-rose-400 bg-black/70 hover:bg-rose-900/40'}`}>{ketuLabel}</div>
+                        <div onClick={() => onFocus?.('KETU')} className={`text-[9px] font-sans tracking-[0.12em] uppercase font-semibold px-1.5 py-0.5 rounded cursor-pointer transition-all ${focusTarget === 'KETU' ? 'text-rose-200 bg-rose-500/30 border border-rose-400/60 shadow-[0_0_10px_rgba(248,113,113,0.5)]' : 'text-rose-400 bg-black/70 hover:bg-rose-900/40'}`}>{ketuLabel}</div>
                     </Html>
                 </group>
             </group>
@@ -2112,12 +2113,12 @@ const DataBox = ({ label, value, until, color, help, ui, subtitle, pada }) => (
 );
 
 const MiniStat = ({ label, value, color, help }) => (
-    <div className="text-center group/mini font-mono">
+    <div className="text-center group/mini font-sans">
         <div className="flex items-center justify-center gap-1 mb-1">
-            <span className="text-lg text-white/50 uppercase tracking-widest font-bold">{label}</span>
+            <span className="text-lg text-white/50 uppercase tracking-widest font-semibold">{label}</span>
             {help && <HelpIcon text={help} />}
         </div>
-        <div className={`text-lg font-mono uppercase ${color}`}>{value}</div>
+        <div className={`text-lg font-sans tabular-nums uppercase ${color}`}>{value}</div>
     </div>
 );
 
@@ -2730,16 +2731,8 @@ export default function Panchaangam() {
         <TooltipProvider delayDuration={0}>
             <div
                 ref={splitContainerRef}
-                className="h-[100dvh] w-full bg-[#050508] text-white selection:bg-yellow-500/30 overflow-hidden flex flex-col-reverse lg:flex-row relative"
+                className="h-[100dvh] w-full bg-background text-foreground selection:bg-primary/25 overflow-hidden flex flex-col-reverse lg:flex-row relative"
             >
-                {/* Global Style overrides for native components */}
-                <style dangerouslySetInnerHTML={{
-                    __html: `
-                input[type="date"]::-webkit-calendar-picker-indicator {
-                    filter: invert(72%) sepia(85%) saturate(543%) hue-rotate(3deg) brightness(101%) contrast(89%);
-                    cursor: pointer;
-                }
-            `}} />
                 {/* Side Control Panel (Desktop Left) / Bottom Split Pane (Mobile Bottom) — never overlays canvas */}
                 <aside
                     style={
@@ -2751,34 +2744,40 @@ export default function Panchaangam() {
                                 ? { width: '0px' }
                                 : { height: '0px' }
                     }
-                    className={`relative z-40 shrink-0 bg-[#08090d] flex flex-col border-t border-white/10 lg:h-[100dvh] lg:border-t-0 lg:border-r lg:border-white/10 ${isDraggingPanel ? 'transition-none select-none' : 'transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]'} ${isPanelVisible ? 'opacity-100' : 'opacity-0 overflow-hidden pointer-events-none border-0'}`}
+                    className={`relative z-40 shrink-0 observatory-panel flex flex-col border-t lg:h-[100dvh] lg:border-t-0 lg:border-r ${isDraggingPanel ? 'transition-none select-none' : 'transition-all duration-300 ease-observatory'} ${isPanelVisible ? 'opacity-100' : 'opacity-0 overflow-hidden pointer-events-none border-0'}`}
                 >
                     <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-4 sm:px-5 pb-8 pt-4 lg:pt-6 space-y-5 w-full">
                         {/* Header */}
-                        <div className="pb-4 border-b border-white/10 space-y-1.5">
+                        <div className="pb-4 border-b border-border/80 space-y-2">
                             <div className="flex items-center justify-between gap-3">
-                                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none truncate min-w-0">
-                                    {ui.title}
-                                </h1>
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-none truncate">
+                                        {ui.title}
+                                    </h1>
+                                    <Badge variant={paused ? "outline" : "live"} className="shrink-0 py-0.5 px-2 text-[9px] tracking-[0.14em] hidden sm:inline-flex">
+                                        <span className={`w-1.5 h-1.5 rounded-full ${paused ? 'bg-muted-foreground' : 'bg-emerald-400 animate-pulse'}`} />
+                                        {paused ? (lang === 'te' ? 'ఆపివేత' : 'Paused') : (lang === 'te' ? 'లైవ్' : 'Live')}
+                                    </Badge>
+                                </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                     {/* Language Toggle */}
-                                    <div className="flex items-center bg-white/5 rounded-xl p-1 border border-white/10 h-9">
+                                    <div className="flex items-center bg-secondary/60 rounded-xl p-1 border border-border/80 h-9">
                                         <button
                                             onClick={() => setLang('en')}
-                                            className={`px-2.5 h-full text-xs font-bold rounded-lg transition-all flex items-center ${lang === 'en' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/50 hover:text-white'}`}
+                                            className={`px-2.5 h-full text-xs font-semibold rounded-lg transition-all duration-200 flex items-center ${lang === 'en' ? 'bg-primary text-primary-foreground shadow-[0_0_18px_rgba(245,184,30,0.28)]' : 'text-muted-foreground hover:text-foreground'}`}
                                         >
                                             EN
                                         </button>
                                         <button
                                             onClick={() => setLang('te')}
-                                            className={`px-2.5 h-full text-xs font-bold rounded-lg transition-all flex items-center ${lang === 'te' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/50 hover:text-white'}`}
+                                            className={`px-2.5 h-full text-xs font-semibold rounded-lg transition-all duration-200 flex items-center ${lang === 'te' ? 'bg-primary text-primary-foreground shadow-[0_0_18px_rgba(245,184,30,0.28)]' : 'text-muted-foreground hover:text-foreground'}`}
                                         >
                                             తె
                                         </button>
                                     </div>
                                     <button
                                         onClick={() => setShowTutorial(true)}
-                                        className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-yellow-300 hover:border-yellow-500/40 transition-colors flex items-center justify-center"
+                                        className="w-9 h-9 rounded-xl bg-secondary/60 border border-border/80 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors duration-200 flex items-center justify-center"
                                         aria-label="Open quick tour"
                                         title={lang === 'te' ? 'త్వరిత పరిచయం' : 'Quick tour'}
                                     >
@@ -2786,7 +2785,7 @@ export default function Panchaangam() {
                                     </button>
                                     <button
                                         onClick={() => setIsPanelVisible(false)}
-                                        className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-colors flex items-center justify-center"
+                                        className="w-9 h-9 rounded-xl bg-secondary/60 border border-border/80 text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors duration-200 flex items-center justify-center"
                                         aria-label="Close panel"
                                         title="Close"
                                     >
@@ -2794,39 +2793,39 @@ export default function Panchaangam() {
                                     </button>
                                 </div>
                             </div>
-                            <p className="text-[10.5px] sm:text-[11px] text-yellow-400/80 uppercase tracking-[0.12em] font-medium">
+                            <p className="text-[10.5px] sm:text-[11px] text-primary/80 uppercase tracking-[0.14em] font-medium">
                                 {ui.subtitle}
                             </p>
                         </div>
 
                         {/* Tab Switcher */}
-                        <div className="grid grid-cols-3 gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/10">
+                        <div className="grid grid-cols-3 gap-1 bg-secondary/45 p-1 rounded-xl border border-border/80">
                             <button
                                 onClick={() => setActiveTab('panchaangam')}
-                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all truncate ${activeTab === 'panchaangam' ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 shadow-sm' : 'text-white/50 hover:text-white/80 border border-transparent'}`}
+                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 truncate ${activeTab === 'panchaangam' ? 'bg-accent text-accent-foreground border border-primary/35 shadow-sm' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}
                             >
                                 {ui.tabPanchaangam}
                             </button>
                             <button
                                 onClick={() => setActiveTab('glance')}
-                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all truncate ${activeTab === 'glance' ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 shadow-sm' : 'text-white/50 hover:text-white/80 border border-transparent'}`}
+                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 truncate ${activeTab === 'glance' ? 'bg-accent text-accent-foreground border border-primary/35 shadow-sm' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}
                             >
                                 {ui.tabGlance}
                             </button>
                             <button
                                 onClick={() => setActiveTab('funfacts')}
-                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all truncate ${activeTab === 'funfacts' ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 shadow-sm' : 'text-white/50 hover:text-white/80 border border-transparent'}`}
+                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 truncate ${activeTab === 'funfacts' ? 'bg-accent text-accent-foreground border border-primary/35 shadow-sm' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}
                             >
                                 {ui.tabFunFacts}
                             </button>
                         </div>
 
                         {activeTab === 'panchaangam' ? (
-                        <div className="space-y-6">
+                        <div className="space-y-5 animate-panel-enter">
                             {/* Temporal Anchor & Simulation Speed */}
                             <div className="space-y-4">
                                 <div className="flex flex-col gap-3">
-                                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-white/[0.04] p-2.5 rounded-2xl border border-white/10">
+                                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-card/75 p-2.5 rounded-2xl border border-border/80">
                                         <div className="flex-1 flex flex-col gap-2 px-1">
                                             <div className="flex flex-wrap justify-between items-center gap-2">
                                                 <label className="text-[10px] text-white/50 uppercase tracking-[0.18em] font-bold">{ui.speed}</label>
@@ -2844,23 +2843,26 @@ export default function Panchaangam() {
                                                         onBlur={() => setIsInputFocused(false)}
                                                         className="w-14 h-7 bg-black/40 border-white/10 text-xs tabular-nums text-yellow-400 font-semibold text-center p-0 focus:border-yellow-500/50 rounded-lg"
                                                     />
-                                                    <select
-                                                        value={speedUnit}
-                                                        onChange={(e) => {
-                                                            const unit = e.target.value;
-                                                            setSpeedUnit(unit);
-                                                            const num = parseFloat(speedInput);
-                                                            if (!isNaN(num)) setSpeed(num * SPEED_UNIT_VALUES[unit]);
-                                                        }}
-                                                        className="h-7 bg-black/40 border border-white/10 rounded-lg text-[10px] font-bold uppercase tracking-wider px-2 outline-none focus:border-yellow-500/50 text-yellow-400 cursor-pointer hover:bg-white/10 transition-colors"
-                                                    >
-                                                        <option value="sec" className="bg-neutral-900 text-yellow-500">{ui.sec}</option>
-                                                        <option value="min" className="bg-neutral-900 text-yellow-500">{ui.min}</option>
-                                                        <option value="hr" className="bg-neutral-900 text-yellow-500">{ui.hour}</option>
-                                                        <option value="day" className="bg-neutral-900 text-yellow-500">{ui.day}</option>
-                                                        <option value="mo" className="bg-neutral-900 text-yellow-500">{ui.month}</option>
-                                                        <option value="yr" className="bg-neutral-900 text-yellow-500">{ui.year}</option>
-                                                    </select>
+                                                    <div className="relative flex items-center">
+                                                        <select
+                                                            value={speedUnit}
+                                                            onChange={(e) => {
+                                                                const unit = e.target.value;
+                                                                setSpeedUnit(unit);
+                                                                const num = parseFloat(speedInput);
+                                                                if (!isNaN(num)) setSpeed(num * SPEED_UNIT_VALUES[unit]);
+                                                            }}
+                                                            className="appearance-none h-7 bg-black/40 border border-border rounded-lg text-[10px] font-semibold uppercase tracking-wider pl-2.5 pr-6 outline-none focus:border-primary/50 text-primary cursor-pointer hover:bg-secondary/60 transition-colors"
+                                                        >
+                                                            <option value="sec" className="bg-popover text-primary">{ui.sec}</option>
+                                                            <option value="min" className="bg-popover text-primary">{ui.min}</option>
+                                                            <option value="hr" className="bg-popover text-primary">{ui.hour}</option>
+                                                            <option value="day" className="bg-popover text-primary">{ui.day}</option>
+                                                            <option value="mo" className="bg-popover text-primary">{ui.month}</option>
+                                                            <option value="yr" className="bg-popover text-primary">{ui.year}</option>
+                                                        </select>
+                                                        <ChevronDown className="w-3.5 h-3.5 text-primary/80 pointer-events-none absolute right-1.5" />
+                                                    </div>
                                                     <span className="text-[10px] text-white/40 font-semibold uppercase">/ {ui.sec}</span>
                                                 </div>
                                             </div>
@@ -3178,11 +3180,12 @@ export default function Panchaangam() {
                                     );
                                 })()}
 
-                                {/* Single Main Panchaangam Box — implicit 2-column grid, no nested sub-box fills/outlines */}
-                                <div className="rounded-2xl border border-white/10 bg-[#0e1118] p-4 sm:p-5 space-y-4">
-                                    <div className="pb-3.5 border-b border-white/[0.08] space-y-0.5">
-                                        <div className="text-xs sm:text-[13px] text-white/75 font-medium tabular-nums tracking-[0.04em]">{data.date}</div>
-                                        <div className="text-xs sm:text-[13px] text-yellow-400 font-semibold tracking-[0.04em]">{formatLocationName(location, lang)}</div>
+                                {/* Single Main Panchaangam Box — ShadCN Card with implicit 2-column grid */}
+                                <Card className="rounded-2xl observatory-card overflow-hidden">
+                                    <CardContent className="p-4 sm:p-5 space-y-4">
+                                    <div className="pb-3.5 border-b border-border/70 space-y-0.5">
+                                        <div className="text-xs sm:text-[13px] text-foreground/80 font-medium tabular-nums tracking-[0.03em]">{data.date}</div>
+                                        <div className="text-xs sm:text-[13px] text-primary font-semibold tracking-[0.03em]">{formatLocationName(location, lang)}</div>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-x-5 gap-y-4 items-start">
@@ -3257,7 +3260,8 @@ export default function Panchaangam() {
                                             <div className="text-[15px] tracking-tight leading-snug text-yellow-400 font-semibold tabular-nums">{data.sunset || '---'}</div>
                                         </div>
                                     </div>
-                                </div>
+                                    </CardContent>
+                                </Card>
                             </div>
 
                             {/* Engine Stats */}
@@ -3349,7 +3353,7 @@ export default function Panchaangam() {
                                         {limbs.map((limb, i) => {
                                             const isOpen = expandedLimb === limb.key;
                                             return (
-                                                <Card key={limb.key} className="bg-[#12141c] border border-white/10 rounded-2xl overflow-hidden">
+                                                <Card key={limb.key} className="observatory-card hover:border-primary/35 rounded-2xl overflow-hidden">
                                                     <CardContent className="p-3.5 space-y-2">
                                                         <div className="flex items-start justify-between gap-2">
                                                             <div className="min-w-0">
@@ -3405,18 +3409,18 @@ export default function Panchaangam() {
                         </div>
                         ) : (
                         /* Fun Facts Tab (English & Telugu) */
-                        <div className="space-y-4">
+                        <div className="space-y-4 animate-panel-enter">
                             <div className="space-y-1">
-                                <h2 className="text-base font-bold text-white">{ui.funFactsTitle}</h2>
-                                <p className="text-xs text-white/50">{ui.funFactsSubtitle}</p>
+                                <h2 className="text-base font-bold text-foreground">{ui.funFactsTitle}</h2>
+                                <p className="text-xs text-muted-foreground">{ui.funFactsSubtitle}</p>
                             </div>
 
                             {(FUN_FACTS[lang] || FUN_FACTS.en).map((fact) => (
-                                <Card key={fact.id} className="bg-[#12141c] border border-white/10 rounded-2xl overflow-hidden">
+                                <Card key={fact.id} className="observatory-card hover:border-primary/35 rounded-2xl overflow-hidden">
                                     <CardContent className="p-4 space-y-3">
-                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.14em] bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">
+                                        <Badge variant="gold">
                                             {fact.badge}
-                                        </span>
+                                        </Badge>
                                         <h3 className="text-sm sm:text-[15px] font-bold text-white leading-snug">
                                             {fact.title}
                                         </h3>
@@ -3488,7 +3492,7 @@ export default function Panchaangam() {
                         onDoubleClick={handlePanelResizeReset}
                         onKeyDown={handlePanelResizeKeyDown}
                         tabIndex={0}
-                        className={`relative z-50 shrink-0 touch-none select-none flex items-center justify-center transition-colors group outline-none h-2.5 w-full cursor-row-resize lg:h-full lg:w-2 lg:cursor-col-resize before:content-[''] before:absolute before:-inset-y-2 before:inset-x-0 lg:before:inset-y-0 lg:before:-inset-x-2 focus-visible:bg-yellow-500/35 ${isDraggingPanel ? 'bg-yellow-500/45' : 'bg-white/10 hover:bg-yellow-500/30'}`}
+                        className={`relative z-50 shrink-0 touch-none select-none flex items-center justify-center transition-colors duration-200 group outline-none h-2.5 w-full cursor-row-resize lg:h-full lg:w-2 lg:cursor-col-resize before:content-[''] before:absolute before:-inset-y-2 before:inset-x-0 lg:before:inset-y-0 lg:before:-inset-x-2 focus-visible:bg-primary/35 ${isDraggingPanel ? 'bg-primary/40' : 'bg-border/70 hover:bg-primary/30'}`}
                         role="separator"
                         aria-orientation={isDesktop ? "vertical" : "horizontal"}
                         aria-label="Resize split view"

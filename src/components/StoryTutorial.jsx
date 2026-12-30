@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 const SLIDE_DURATION_MS = 5500;
 const TICK_MS = 50;
@@ -10,35 +11,35 @@ const STORY_SLIDES = {
             id: 'welcome',
             badge: 'Welcome',
             title: 'Your Live 3D Panchaangam',
-            body: 'Watch the Sun, Moon, planets, and all 27 Nakshatras move together using high-precision Swiss Ephemeris astronomy.',
+            body: 'An astronomy visualization tool to understand the Vedic calendar. Watch the Sun, Moon, planets, and stars move in real time.',
             cta: null,
         },
         {
             id: 'orbit',
             badge: '3D Controls',
-            title: 'Orbit, Zoom & Focus',
-            body: 'Drag to rotate the sky, scroll or pinch to zoom, and click the Sun, Earth, Moon, Rahu, Ketu, or any planet to follow it.',
+            title: 'Explore the Cosmos',
+            body: 'Drag to look around, scroll or pinch to zoom, and tap the Sun, Earth, Moon, or any planet to follow it.',
             cta: null,
         },
         {
             id: 'time',
             badge: 'Time & Place',
-            title: 'Travel Anywhere & Anytime',
-            body: 'Adjust the simulation speed, pause, jump to any date (1900–2100), or pick your city for local Sunrise, Sunset, and Lagnam.',
+            title: 'Explore Any Date or City',
+            body: 'Speed up time, pause, pick any date (1900–2100), or search your city for local sunrise, sunset, and daily timings.',
             cta: null,
         },
         {
             id: 'split',
             badge: 'Workspace',
-            title: 'Drag to Resize in Tandem',
-            body: 'Slide the divider bar between the 3D sky and the Panchaangam panel — both adjust smoothly. Double-click to reset or collapse for full screen.',
+            title: 'Resize Both Views Together',
+            body: 'Drag the bar between the 3D view and the details panel to adjust both sizes smoothly. Double-click to reset.',
             cta: null,
         },
         {
             id: 'learn',
             badge: 'Explore More',
-            title: 'At a Glance, Fun Facts & Telugu',
-            body: 'Switch tabs to learn the 5 limbs of Panchaangam, discover cosmic stories like star-named months, or toggle EN / తె anytime.',
+            title: 'Guides, Stories & Telugu',
+            body: 'Open the tabs to understand the cosmos, read fun facts, or switch between English and Telugu anytime.',
             cta: 'Start Exploring',
         },
     ],
@@ -47,35 +48,35 @@ const STORY_SLIDES = {
             id: 'welcome',
             badge: 'స్వాగతం',
             title: 'మీ లైవ్ 3D పంచాంగం',
-            body: 'అత్యంత ఖచ్చితమైన స్విస్ ఎఫెమెరిస్ గణనలతో సూర్యుడు, చంద్రుడు, గ్రహాలు మరియు 27 నక్షత్రాల కదలికను 3Dలో చూడండి.',
+            body: 'వేద క్యాలెండర్‌ను సులభంగా అర్థం చేసుకోవడానికి రూపొందించిన ఖగోళ దృశ్యమాన సాధనం. సూర్యుడు, చంద్రుడు, గ్రహాలు మరియు నక్షత్రాల కదలికను లైవ్‌లో చూడండి.',
             cta: null,
         },
         {
             id: 'orbit',
             badge: '3D నియంత్రణలు',
-            title: 'తిప్పండి, జూమ్ & ఫోకస్ చేయండి',
-            body: 'ఆకాశాన్ని తిప్పడానికి డ్రాగ్ చేయండి, జూమ్ చేయండి. సూర్యుడు, భూమి, చంద్రుడు, రాహు, కేతు లేదా ఏ గ్రహాన్నైనా క్లిక్ చేసి ఫోకస్ చేయండి.',
+            title: 'విశ్వాన్ని తిప్పి చూడండి',
+            body: 'చుట్టూ చూడటానికి డ్రాగ్ చేయండి, జూమ్ చేయండి. సూర్యుడు, భూమి, చంద్రుడు లేదా ఏ గ్రహాన్నైనా క్లిక్ చేసి దగ్గరగా చూడండి.',
             cta: null,
         },
         {
             id: 'time',
             badge: 'సమయం & ప్రదేశం',
-            title: 'ఏ తేదీకైనా, ఏ ఊరికైనా వెళ్లండి',
-            body: 'వేగాన్ని మార్చండి, ఆపండి, 1900–2100 మధ్య ఏ తేదీనైనా ఎంచుకోండి. మీ నగరానికి తగిన సూర్యోదయం, సూర్యాస్తమయం, లగ్నం చూడండి.',
+            title: 'ఏ తేదీనైనా, ఏ ఊరినైనా చూడండి',
+            body: 'వేగాన్ని మార్చండి, ఆపండి, 1900–2100 మధ్య ఏ తేదీనైనా ఎంచుకోండి. మీ నగరానికి తగిన సూర్యోదయం, సూర్యాస్తమయం, రోజువారీ వివరాలు చూడండి.',
             cta: null,
         },
         {
             id: 'split',
             badge: 'లేఅవుట్',
-            title: 'బార్ డ్రాగ్ చేసి సైజ్ మార్చండి',
-            body: '3D ఆకాశం మరియు పంచాంగం ప్యానెల్ మధ్య ఉన్న బార్‌ను లాగండి — రెండూ ఒకేసారి సర్దుబాటు అవుతాయి. రీసెట్ చేయడానికి డబుల్ క్లిక్ చేయండి.',
+            title: 'రెండు వైపులా సైజ్ మార్చండి',
+            body: '3D దృశ్యం మరియు వివరాల ప్యానెల్ మధ్య ఉన్న బార్‌ను లాగండి — రెండూ ఒకేసారి సర్దుబాటు అవుతాయి. రీసెట్ చేయడానికి డబుల్ క్లిక్ చేయండి.',
             cta: null,
         },
         {
             id: 'learn',
             badge: 'మరింత తెలుసుకోండి',
-            title: 'సంక్షిప్తంగా, విశేషాలు & తెలుగు',
-            body: 'పంచాంగం 5 అంగాలను మరియు నక్షత్ర మాసాల వంటి ఆసక్తికర విషయాలను ట్యాబ్‌లలో చూడండి. ఎప్పుడైనా EN / తె మార్చుకోవచ్చు.',
+            title: 'మార్గదర్శిని, విశేషాలు & తెలుగు',
+            body: 'విశ్వాన్ని అర్థం చేసుకోండి, ఆసక్తికర విషయాలు చదవండి, లేదా ఎప్పుడైనా EN / తె మార్చుకోండి.',
             cta: 'ప్రారంభించండి',
         },
     ],
@@ -170,8 +171,8 @@ function SlideArt({ id }) {
                     <text x="130" y="49" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="6.5" fontWeight="600" letterSpacing="0.8">AT A GLANCE</text>
                     <text x="196" y="49" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="6.5" fontWeight="600" letterSpacing="0.8">FUN FACTS</text>
                     <rect x="30" y="70" width="94" height="48" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" />
-                    <text x="42" y="88" fill="#facc15" fontSize="9" fontWeight="700">5 Limbs</text>
-                    <text x="42" y="103" fill="rgba(255,255,255,0.5)" fontSize="7.5">Tithi · Nakshatra · Yoga</text>
+                    <text x="42" y="88" fill="#facc15" fontSize="9" fontWeight="700">Calendar Guide</text>
+                    <text x="42" y="103" fill="rgba(255,255,255,0.5)" fontSize="7.5">Understand the cosmos</text>
                     <rect x="136" y="70" width="94" height="48" rx="10" fill="rgba(250,204,21,0.08)" stroke="rgba(250,204,21,0.28)" />
                     <text x="148" y="88" fill="#fde047" fontSize="9" fontWeight="700">EN / తె</text>
                     <text x="148" y="103" fill="rgba(255,255,255,0.6)" fontSize="7.5">Instant bilingual switch</text>
@@ -285,7 +286,7 @@ export default function StoryTutorial({ open, onClose, lang, onLangChange }) {
                 onPointerDown={() => { holdRef.current = true; }}
                 onPointerUp={() => { holdRef.current = false; }}
                 onPointerLeave={() => { holdRef.current = false; }}
-                className="relative w-full max-w-[380px] rounded-[28px] border border-white/15 bg-gradient-to-b from-[#131724] via-[#0c0f18] to-[#080a10] shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col cursor-pointer"
+                className="relative w-full max-w-[380px] rounded-[28px] border border-border/90 bg-gradient-to-b from-card via-surface to-background shadow-[0_32px_100px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col cursor-pointer animate-panel-enter"
                 style={{ minHeight: '500px' }}
             >
                 {/* Segmented Progress Bars */}
@@ -361,9 +362,9 @@ export default function StoryTutorial({ open, onClose, lang, onLangChange }) {
                 {/* Slide Content */}
                 <div className="flex-1 px-6 pt-5 pb-6 flex flex-col justify-between gap-5">
                     <div className="space-y-2.5">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] bg-yellow-400/15 text-yellow-300 border border-yellow-400/30">
+                        <Badge variant="gold">
                             {current.badge}
-                        </span>
+                        </Badge>
                         <h2 className="text-xl sm:text-[22px] font-bold tracking-tight text-white leading-snug">
                             {current.title}
                         </h2>

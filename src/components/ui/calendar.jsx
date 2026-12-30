@@ -40,10 +40,10 @@ function CustomCaption({ displayMonth }) {
                 <select
                     value={currentMonth.getMonth()}
                     onChange={(e) => goToMonth(setMonth(currentMonth, parseInt(e.target.value)))}
-                    className="bg-neutral-800 text-yellow-500 font-bold border border-white/10 rounded-lg px-2 py-1.5 text-sm cursor-pointer hover:bg-neutral-700 outline-none appearance-auto font-mono"
+                    className="bg-neutral-800 text-yellow-500 font-semibold border border-white/10 rounded-lg px-2 py-1.5 text-sm cursor-pointer hover:bg-neutral-700 outline-none appearance-auto font-sans"
                 >
                     {months.map((m) => (
-                        <option key={m.value} value={m.value} className="bg-neutral-900 font-mono">
+                        <option key={m.value} value={m.value} className="bg-neutral-900 font-sans">
                             {m.label}
                         </option>
                     ))}
@@ -51,7 +51,7 @@ function CustomCaption({ displayMonth }) {
                 <select
                     value={currentMonth.getFullYear()}
                     onChange={(e) => goToMonth(setYear(currentMonth, parseInt(e.target.value)))}
-                    className="bg-neutral-800 text-yellow-500 font-bold border border-white/10 rounded-lg px-2 py-1.5 text-sm cursor-pointer hover:bg-neutral-700 outline-none appearance-auto font-mono"
+                    className="bg-neutral-800 text-yellow-500 font-semibold border border-white/10 rounded-lg px-2 py-1.5 text-sm cursor-pointer hover:bg-neutral-700 outline-none appearance-auto font-sans"
                 >
                     {years.map((y) => (
                         <option key={y.value} value={y.value} className="bg-neutral-900">
@@ -86,7 +86,7 @@ function Calendar({
     return (
         <DayPicker
             showOutsideDays={showOutsideDays}
-            className={cn("p-3 bg-neutral-950 border border-white/10 rounded-xl shadow-2xl font-mono", className)}
+            className={cn("p-3 bg-neutral-950 border border-white/10 rounded-xl shadow-2xl font-sans", className)}
             classNames={{
                 months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0 text-white",
                 month: "space-y-4 relative overflow-visible",
@@ -95,12 +95,12 @@ function Calendar({
                 nav: "hidden",
                 table: "w-full border-collapse space-y-1",
                 head_row: "flex justify-between px-1",
-                head_cell: "text-white/30 rounded-md w-9 font-normal text-[0.8rem] uppercase tracking-wider text-center py-2 font-mono",
+                head_cell: "text-white/30 rounded-md w-9 font-normal text-[0.8rem] uppercase tracking-wider text-center py-2 font-sans",
                 row: "flex w-full mt-2 justify-between px-1",
                 cell: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-white/5 [&:has([aria-selected])]:bg-white/10 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
                 day: cn(
                     buttonVariants({ variant: "ghost" }),
-                    "h-9 w-9 p-0 font-normal aria-selected:opacity-100 font-mono text-white/70 hover:bg-yellow-500/20 hover:text-yellow-500 transition-all active:scale-95 rounded-lg"
+                    "h-9 w-9 p-0 font-normal aria-selected:opacity-100 font-sans tabular-nums text-white/70 hover:bg-yellow-500/20 hover:text-yellow-500 transition-all active:scale-95 rounded-lg"
                 ),
                 day_range_end: "day-range-end",
                 day_selected: "!bg-yellow-500 !text-black hover:bg-yellow-500 hover:text-black focus:bg-yellow-500 focus:text-black font-bold rounded-lg shadow-[0_0_15px_rgba(234,179,8,0.4)]",
@@ -111,7 +111,7 @@ function Calendar({
                 day_hidden: "invisible",
                 dropdown_month: "mr-1",
                 dropdown_year: "ml-1",
-                dropdown: "bg-transparent text-white font-medium hover:bg-white/10 border border-white/10 rounded-sm px-1 py-0.5 text-sm cursor-pointer outline-none appearance-none text-center min-w-[80px] font-mono",
+                dropdown: "bg-transparent text-white font-medium hover:bg-white/10 border border-white/10 rounded-sm px-1 py-0.5 text-sm cursor-pointer outline-none appearance-none text-center min-w-[80px] font-sans",
                 ...classNames,
             }}
             components={{
