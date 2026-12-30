@@ -49,7 +49,16 @@
 
 @layer components {
   .observatory-panel {
-    @apply bg-surface/95 backdrop-blur-xl border-border/80;
+    @apply bg-surface border-border/80;
+    isolation: isolate;
+    contain: layout style paint;
+  }
+
+  .panel-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    will-change: scroll-position;
+    transform: translateZ(0);
   }
 
   .observatory-card {

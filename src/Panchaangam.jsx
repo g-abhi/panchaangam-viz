@@ -18,16 +18,13 @@ import { format } from "date-fns";
 import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import StoryTutorial from "@/components/StoryTutorial";
-import CookieConsent from "@/components/CookieConsent";
 import FeedbackModal from "@/components/FeedbackModal";
+import EntityInfoPopup from "@/components/EntityInfoPopup";
+import SiderealSolarModal from "@/components/SiderealSolarModal";
+import MoonCycleModal from "@/components/MoonCycleModal";
+import { PLANETARY_DIRECTION_TABLE, GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, RASI_NAMES, formatDegInRasi } from "@/data/astrologyData";
+import { Orbit, Crown, Sparkles, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import {
-    getMeasurementId,
-    getStoredConsent,
-    setStoredConsent,
-    enableAnalytics,
-    disableAnalytics,
-} from "@/lib/analytics";
 
 // --- DATA ---
 // --- LOCALIZATION & DATA ---
@@ -72,6 +69,8 @@ const UI_STRINGS = {
         dakshinayanam: "Dakshinayanam",
         sunrise: "Sunrise",
         sunset: "Sunset",
+        moonrise: "Moonrise",
+        moonset: "Moonset",
         observerLoc: "Observer Location",
         searchCity: "Search City",
         activeStation: "Active Station",
@@ -174,6 +173,8 @@ const UI_STRINGS = {
         dakshinayanam: "దక్షిణాయనం",
         sunrise: "సూర్యోదయం",
         sunset: "సూర్యాస్తమయం",
+        moonrise: "చంద్రోదయం",
+        moonset: "చంద్రాస్తమయం",
         observerLoc: "వీక్షక స్థానం",
         searchCity: "నగరం వెతకండి",
         activeStation: "క్రియాశీల కేంద్రం",
@@ -399,10 +400,34 @@ const FUN_FACTS = {
             body: "Unlike lunar calendars that follow the Moon, the Gregorian calendar is a purely solar calendar designed to keep solstices and equinoxes from drifting. Earth takes 365.2422 days to complete one tropical year around the Sun, so a 365-day year shifts the Winter Solstice ~6 hours later each year (Dec 21 at 9 AM → 3 PM → 9 PM → Dec 22 at 3 AM). Adding February 29 every 4 years resets the clock by 24 hours — and because 365.2422 is slightly less than 365.25 (~11 min/year overcorrection), century years not divisible by 400 (like 1700, 1800, 1900) skip the leap day. This locks the Winter Solstice to Dec 21–22 (rarely Dec 20 or 23) for millennia."
         },
         {
+            id: "leap_year_adhika_comparison",
+            badge: "Leap Years vs. Adhika Maasam",
+            title: "Gregorian Leap Day vs. Vedic Adhika Maasam",
+            body: "Both calendars solve the same astronomical mismatch — integer days or lunar months don't divide evenly into a solar year — but with very different strategies. While the Gregorian calendar inserts one extra day (Feb 29) using a fixed arithmetic rule, the Vedic lunisolar calendar inserts an entire extra lunar month (Adhika Maasam) determined directly from real-time astronomy whenever a lunar month (New Moon to New Moon) passes without a Sankranti (the Sun crossing into a new sidereal Rasi). Rarely, when two Sankrantis fall inside one lunar month, a month is skipped (Kshaya Maasam)."
+        },
+        {
             id: "calendar_comparison",
             badge: "Side-by-Side",
             title: "How Major Calendars Track the Sky",
             body: "Different calendar systems anchor themselves to different astronomical cycles — the Sun's tilt (seasons), the Moon's phases, or fixed background stars:"
+        },
+        {
+            id: "spin_orbit_directions",
+            badge: "Solar System Motion",
+            title: "Which Way Planets Spin & Orbit",
+            body: "Viewed from above the solar system's north pole, Earth and the five classical Navagraha planets (Mercury, Venus, Mars, Jupiter, and Saturn) all orbit the Sun counterclockwise — and the Moon orbits Earth counterclockwise too. Almost all of them also spin counterclockwise (prograde) on their axes, a leftover from the swirling gas cloud that formed our solar system. The notable exception here is Venus (spins clockwise / retrograde, tilted 177.4°), likely knocked off-axis by a giant ancient collision."
+        },
+        {
+            id: "moon_motion_phases",
+            badge: "Lunar Cycle & Tithis",
+            title: "Moon Motion, Tidal Locking & Why Phases Happen",
+            body: "The Moon doesn't shine on its own — phases occur because our viewing angle of its sunlit half shifts as it orbits Earth counterclockwise. Standard English notation tracks the cycle from New Moon (NM, 0°) → Waxing Crescent (WC) → First Quarter (FQ, 90°) → Waxing Gibbous (WG) → Full Moon (FM, 180°; its ~5.1° orbital tilt usually lets Earth's shadow miss) → Waning Gibbous (NG) → Third/Last Quarter (TQ/LQ, 270°) → Waning Crescent (NC). In Vedic astronomy, this same Sun–Moon angle (elongation) is divided into 30 equal Tithis of 12° each (360° ÷ 30): 15 waxing Tithis in Shukla Paksha (0° → 180°, ending at Pournami) and 15 waning Tithis in Krishna Paksha (180° → 360°, ending at Amavasya). Because the Moon is tidally locked, it rotates once on its axis for each orbit (~27.32 d sidereal month), keeping one face toward Earth — yet a full phase/Tithi cycle takes 29.53 days (synodic month) because Earth moves forward ~26.9° around the Sun, so the Moon needs ~2.2 extra days to realign with the Sun."
+        },
+        {
+            id: "moon_path_changes",
+            badge: "Sky Shifts & 18.6-Yr Cycle",
+            title: "How the Moon's Path Changes Daily, Monthly & Yearly",
+            body: "Tracking the Moon from the same spot, its arc never repeats twice: (1) Daily shift — orbiting counterclockwise in the same direction Earth spins, it moves ~13.2° eastward each day against the stars, so moonrise occurs ~50 minutes later on average each day (varying roughly 30–70 min with latitude and season). (2) Monthly arc — Earth's 23.4° tilt combined with the Moon's 5.1° orbital tilt makes the Moon swing high north and low south each 27.3-day orbit. (3) Seasonal flip — in the Northern Hemisphere, a winter Full Moon sits opposite a low Sun and rides high overhead, while a summer Full Moon stays low. (4) 18.6-year Lunar Standstill — solar gravity slowly rotates the lunar nodes (Rahu & Ketu) backward every 18.61 years, shifting the Moon's maximum monthly swing between ±18.3° (Minor Standstill) and ±28.5° (Major Standstill, as in 2024–2025)."
         }
     ],
     te: [
@@ -461,10 +486,34 @@ const FUN_FACTS = {
             body: "చంద్రుని అనుసరించే చాంద్రమాన క్యాలెండర్లకు భిన్నంగా, గ్రెగోరియన్ క్యాలెండర్ పూర్తిగా సౌర క్యాలెండర్ — అయనాంతాలు మరియు విషువత్తులు మారకుండా ఉంచడమే దీని ప్రధాన లక్ష్యం. భూమి సూర్యుని చుట్టూ ఒక సాయన సంవత్సరం (tropical year) పూర్తి చేయడానికి 365.2422 రోజులు పడుతుంది. అందుకే 365 రోజుల సంవత్సరంలో శీతాకాల అయనాంతం ప్రతి ఏటా ~6 గంటలు ఆలస్యంగా వస్తుంది (డిసెంబర్ 21 ఉ.9 → మ.3 → రా.9 → డిసెంబర్ 22 ఉ.3). ప్రతి 4 ఏళ్లకు ఫిబ్రవరి 29 చేర్చడం వల్ల 24 గంటలు వెనక్కి సర్దుబాటు అవుతుంది. అలాగే 365.25 కంటే 365.2422 కొంచెం తక్కువ (~11 ని./ఏడాది) కాబట్టి, 400తో భాగించబడని శతాబ్దపు సంవత్సరాలు (1700, 1800, 1900) లీప్ ఇయర్స్ కావు. దీంతో శీతాకాల అయనాంతం డిసెంబర్ 21–22 (అరుదుగా 20 లేదా 23) వద్దే నిలకడగా ఉంటుంది."
         },
         {
+            id: "leap_year_adhika_comparison",
+            badge: "లీప్ ఇయర్స్ vs అధిక మాసం",
+            title: "గ్రెగోరియన్ లీప్ రోజు vs వైదిక అధిక మాసం",
+            body: "రెండు క్యాలెండర్లూ ఒకే ఖగోళ తేడాను సరిచేస్తాయి — పూర్తి రోజులు లేదా చాంద్రమాసాలు సౌర సంవత్సరంలో సరిగ్గా విభజించబడవు. గ్రెగోరియన్ క్యాలెండర్ స్థిర గణిత నియమంతో ప్రతి ~4 ఏళ్లకు ఒక అదనపు రోజు (ఫిబ్రవరి 29) చేరుస్తుంది. వైదిక పంచాంగం మాత్రం ప్రత్యక్ష ఖగోళ గణన ద్వారా, ఒక చాంద్రమాసంలో (అమావాస్య నుండి అమావాస్య వరకు) ఏ సూర్య సంక్రమణ (సూర్యుడు కొత్త రాశిలోకి ప్రవేశించడం) జరగనప్పుడు పూర్తి అధిక మాసాన్ని చేరుస్తుంది. అరుదుగా ఒకే చాంద్రమాసంలో రెండు సంక్రమణలు వచ్చినప్పుడు ఒక మాసం తగ్గుతుంది (క్షయ మాసం)."
+        },
+        {
             id: "calendar_comparison",
             badge: "తులనాత్మక పట్టిక",
             title: "ప్రముఖ క్యాలెండర్లు ఆకాశాన్ని ఎలా కొలుస్తాయి?",
             body: "విభిన్న క్యాలెండర్ విధానాలు వేర్వేరు ఖగోళ చక్రాలను ఆధారంగా చేసుకుంటాయి — భూమి వంపు (ఋతువులు), చంద్రుని కళలు, లేదా స్థిర నక్షత్రాలు:"
+        },
+        {
+            id: "spin_orbit_directions",
+            badge: "సౌర వ్యవస్థ గమనం",
+            title: "గ్రహాలు ఏ దిశలో తిరుగుతాయి?",
+            body: "సౌర వ్యవస్థ ఉత్తర ధ్రువం పై నుండి చూస్తే భూమి మరియు ఐదు నవగ్రహ గ్రహాలు (బుధుడు, శుక్రుడు, కుజుడు, గురుడు, శని) సూర్యుని చుట్టూ అపసవ్య దిశలో (CCW) తిరుగుతాయి; చంద్రుడు కూడా భూమి చుట్టూ అపసవ్య దిశలోనే తిరుగుతాడు. ఇవన్నీ దాదాపుగా తమ అక్షాలపై కూడా అపసవ్య దిశలోనే భ్రమిస్తాయి — ఇది సౌర వ్యవస్థ ఏర్పడినప్పటి వాయు మేఘం తిరిగిన దిశ వారసత్వం. ఇందులో ప్రత్యేక మినహాయింపు శుక్రుడు (సవ్య దిశ / CW, 177.4° వంపు)."
+        },
+        {
+            id: "moon_motion_phases",
+            badge: "చంద్ర కళలు & తిథులు",
+            title: "చంద్రుని గమనం, టైడల్ లాకింగ్ & కళలు ఎందుకు ఏర్పడతాయి?",
+            body: "చంద్రునికి స్వయం ప్రకాశం లేదు — భూమి చుట్టూ అపసవ్య దిశలో తిరుగుతున్నప్పుడు దానిపై సూర్యకాంతి పడే సగ భాగాన్ని మనం వేర్వేరు కోణాలలో చూడటం వల్లే కళలు ఏర్పడతాయి. ఆంగ్ల సంకేతాలలో: New Moon (NM, 0°) → Waxing Crescent (WC) → First Quarter (FQ, 90°) → Waxing Gibbous (WG) → Full Moon (FM, 180°) → Waning Gibbous (NG) → Third/Last Quarter (TQ/LQ, 270°) → Waning Crescent (NC). వైదిక జ్యోతిష్యంలో ఇదే సూర్య–చంద్ర కోణాన్ని 12° చొప్పున 30 తిథులుగా విభజిస్తారు (360° ÷ 30): శుక్ల పక్షం (0° → 180°, పూర్ణిమతో ముగుస్తుంది) 15 తిథులు, కృష్ణ పక్షం (180° → 360°, అమావాస్యతో ముగుస్తుంది) 15 తిథులు. టైడల్ లాకింగ్ వల్ల చంద్రుడు ఒకసారి తన చుట్టూ తిరగడానికి మరియు భూమిని చుట్టడానికి (~27.32 రోజుల నక్షత్ర మాసం) ఒకే సమయం పడుతుంది — అందుకే ఒకే వైపు కనిపిస్తుంది. కానీ భూమి ~26.9° ముందుకు కదలడంతో మళ్లీ అమావాస్యకు చేరడానికి ~2.2 రోజులు అదనంగా పట్టి సంయుత/తిథి మాసం 29.53 రోజులు అవుతుంది."
+        },
+        {
+            id: "moon_path_changes",
+            badge: "18.6 ఏళ్ల చంద్ర చక్రం",
+            title: "చంద్రుని మార్గం రోజూ, నెలా, ఏడాది ఎలా మారుతుంది?",
+            body: "(1) రోజువారీ మార్పు: చంద్రుడు భూమి భ్రమణ దిశలోనే రోజుకు ~13.2° తూర్పుకు కదులుతాడు; అందుకే చంద్రోదయం సగటున ప్రతిరోజూ ~50 ని. (అక్షాంశాన్ని బట్టి ~30–70 ని.) ఆలస్యమవుతుంది. (2) నెలవారీ మార్పు: భూమి 23.4° వంపు + చంద్ర కక్ష్య 5.1° వంపు వల్ల ప్రతి 27.3 రోజుల్లో చంద్రుడు ఆకాశంలో ఎత్తు నుండి తక్కువకు మారుతాడు. (3) ఋతువుల మార్పు: ఉత్తరార్ధగోళంలో చలికాల పూర్ణిమ చాలా ఎత్తుగా, ఎండాకాల పూర్ణిమ తక్కువ ఎత్తులో ప్రయాణిస్తుంది. (4) 18.6 ఏళ్ల చంద్ర స్థిర చక్రం: సూర్యుని గురుత్వాకర్షణ వల్ల రాహు–కేతు పాతాలు ప్రతి 18.61 ఏళ్లకు వెనక్కి తిరిగి, చంద్రుని గరిష్ఠ కోణాన్ని ±18.3° (Minor Standstill) నుండి ±28.5° (Major Standstill, 2024–2025) మధ్య మారుస్తాయి."
         }
     ]
 };
@@ -881,6 +930,44 @@ const getEstimateTz = (lon) => {
     return "UTC";
 };
 
+// Returns the UTC Julian Day corresponding to 00:00:00 local time for the observer's date containing `jd`
+const getLocalMidnightJD = (jd, timezone) => {
+    try {
+        const refDate = fromJD(jd);
+        const ymdParts = new Intl.DateTimeFormat('en-US', {
+            timeZone: timezone,
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric'
+        }).formatToParts(refDate);
+        const getNum = (parts, type) => parseInt(parts.find(p => p.type === type)?.value || '0', 10);
+        const y = getNum(ymdParts, 'year');
+        const m = getNum(ymdParts, 'month');
+        const d = getNum(ymdParts, 'day');
+
+        const wallUtc = new Date(Date.UTC(y, m - 1, d, 0, 0, 0));
+        const tzParts = new Intl.DateTimeFormat('en-US', {
+            timeZone: timezone,
+            year: 'numeric', month: 'numeric', day: 'numeric',
+            hour: 'numeric', minute: 'numeric', second: 'numeric',
+            hour12: false
+        }).formatToParts(wallUtc);
+        const hr = getNum(tzParts, 'hour') % 24;
+        const apparentLocal = Date.UTC(
+            getNum(tzParts, 'year'),
+            getNum(tzParts, 'month') - 1,
+            getNum(tzParts, 'day'),
+            hr,
+            getNum(tzParts, 'minute'),
+            getNum(tzParts, 'second')
+        );
+        const offsetMs = apparentLocal - wallUtc.getTime();
+        return toJD(wallUtc.getTime() - offsetMs);
+    } catch {
+        return Math.floor(jd + 0.5) - 0.5;
+    }
+};
+
 const findNM = (jd, direction) => {
     let currentJD = jd + (direction * 0.5); // Jump out of current basin
     for (let i = 0; i < 12; i++) {
@@ -1276,7 +1363,7 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, a
                                         e.stopPropagation();
                                         onFocus?.(`${targetPrefix.toUpperCase()}_${i}`);
                                     }}
-                                    className={`transition-all duration-500 cursor-pointer px-3.5 py-1 rounded-full whitespace-nowrap font-bold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected || focusTarget === `${targetPrefix.toUpperCase()}_${i}` ? 'text-white border-white/90 opacity-100' : dimmed ? 'opacity-25 group-hover:opacity-100' : 'opacity-75 group-hover:opacity-100'}`}
+                                    className={`touch-manipulation transition-all duration-500 cursor-pointer px-3.5 py-1 rounded-full whitespace-nowrap font-bold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected || focusTarget === `${targetPrefix.toUpperCase()}_${i}` ? 'text-white border-white/90 opacity-100' : dimmed ? 'opacity-25 group-hover:opacity-100' : 'opacity-75 group-hover:opacity-100'}`}
                                     style={{
                                         transform: `scale(${isSelected ? 1.55 : 1.12})`,
                                         backgroundColor: isSelected
@@ -1300,13 +1387,13 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, a
                                 )}
 
                                 {/* Custom CSS Tooltip (Refined Style & Format) */}
-                                <div className="absolute bottom-full mb-3 bg-black/90 backdrop-blur-xl border border-white/20 text-white rounded-xl p-5 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none w-max z-[9999] shadow-2xl scale-95 group-hover:scale-100 origin-bottom transform transition-all">
+                                <div className="absolute bottom-full mb-3 bg-[#090b12] border border-white/20 text-white rounded-xl p-5 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none w-max z-[9999] shadow-2xl scale-95 group-hover:scale-100 origin-bottom transform transition-all">
                                     <div className="font-sans tabular-nums space-y-2">
                                         <p className="font-bold text-yellow-500 text-2xl tracking-wide uppercase leading-none">{enName}</p>
                                         <p className="text-lg text-white/80 font-bold tracking-tight">{toDMS(degStart)} - {toDMS(degEnd)}</p>
                                     </div>
                                     {/* Arrow */}
-                                    <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-black/90"></div>
+                                    <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-[#090b12]"></div>
                                 </div>
                             </div>
                         </Html>
@@ -1338,16 +1425,62 @@ function ResponsiveCameraRig({ baseFov = 45, referenceAspect = 1.25, maxFov = 96
 }
 
 function CameraFollower({ target, targetsRef, viewPreset }) {
-    const { controls, camera } = useThree();
+    const { controls, camera, size } = useThree();
     const targetPosRef = useRef(new THREE.Vector3());
+    const radialRef = useRef(new THREE.Vector3());
     const presetActiveRef = useRef(false);
     const presetGoalPosRef = useRef(new THREE.Vector3());
     const presetGoalTargetRef = useRef(new THREE.Vector3());
     const lastPresetStampRef = useRef(0);
+    const lastFramedTargetRef = useRef(null);
+    const zodiacReleasedRef = useRef(false);
+
+    const frameZodiacTarget = useCallback((tKey, tight = false) => {
+        const obj = targetsRef.current?.[tKey.toLowerCase()];
+        if (!obj) return false;
+        obj.updateWorldMatrix(true, false);
+        const pos = targetPosRef.current;
+        obj.getWorldPosition(pos);
+        const radial = radialRef.current.set(pos.x, 0, pos.z);
+        if (radial.lengthSq() > 0.001) {
+            radial.normalize();
+        } else {
+            radial.set(1, 0, 0);
+        }
+
+        const isPada = tKey.startsWith('PADA_');
+        const isNak = tKey.startsWith('NAK_');
+        const aspect = Math.max(0.4, size.width / Math.max(1, size.height));
+        const halfVFovRad = THREE.MathUtils.degToRad((camera.fov || 45) / 2);
+        const desiredWidth = isPada
+            ? (tight ? 180 : 250)
+            : isNak
+                ? (tight ? 260 : 360)
+                : (tight ? 470 : 760);
+        const idealDist = desiredWidth / (2 * aspect * Math.tan(halfVFovRad));
+        const dist = THREE.MathUtils.clamp(idealDist, 180, 900);
+
+        // Elevated ~70° pitch slightly inward toward the Sun so the arc sits upright
+        const camY = dist * 0.935;
+        const inward = dist * 0.355;
+
+        presetGoalTargetRef.current.copy(pos);
+        presetGoalPosRef.current.set(
+            pos.x - radial.x * inward,
+            pos.y + camY,
+            pos.z - radial.z * inward
+        );
+        presetActiveRef.current = true;
+        zodiacReleasedRef.current = false;
+        return true;
+    }, [targetsRef, camera, size.width, size.height]);
 
     useEffect(() => {
         if (!controls) return;
-        const cancelPreset = () => { presetActiveRef.current = false; };
+        const cancelPreset = () => {
+            presetActiveRef.current = false;
+            zodiacReleasedRef.current = true;
+        };
         controls.addEventListener('start', cancelPreset);
         return () => controls.removeEventListener('start', cancelPreset);
     }, [controls]);
@@ -1355,6 +1488,12 @@ function CameraFollower({ target, targetsRef, viewPreset }) {
     useEffect(() => {
         if (!viewPreset || viewPreset.stamp === lastPresetStampRef.current) return;
         lastPresetStampRef.current = viewPreset.stamp;
+        if (viewPreset.zodiacTarget) {
+            if (frameZodiacTarget(viewPreset.zodiacTarget, Boolean(viewPreset.tight))) {
+                lastFramedTargetRef.current = viewPreset.zodiacTarget;
+            }
+            return;
+        }
         if (viewPreset.position) {
             presetGoalPosRef.current.set(...viewPreset.position);
             if (viewPreset.followTarget === 'EARTH' && targetsRef.current?.earth) {
@@ -1364,24 +1503,50 @@ function CameraFollower({ target, targetsRef, viewPreset }) {
                 presetGoalTargetRef.current.set(...(viewPreset.target || [0, 0, 0]));
             }
             presetActiveRef.current = true;
+            zodiacReleasedRef.current = false;
+            lastFramedTargetRef.current = target;
         }
-    }, [viewPreset, targetsRef]);
+    }, [viewPreset, targetsRef, frameZodiacTarget, target]);
 
     useFrame(() => {
         if (!controls || !targetsRef.current) return;
 
+        const isZodiacTarget =
+            target?.startsWith('RASI_') ||
+            target?.startsWith('NAK_') ||
+            target?.startsWith('PADA_');
+
+        // One-shot smooth camera glide whenever a new Rasi/Nakshatra/Pada is selected
+        if (isZodiacTarget && lastFramedTargetRef.current !== target) {
+            if (frameZodiacTarget(target)) {
+                lastFramedTargetRef.current = target;
+            }
+        } else if (!isZodiacTarget && lastFramedTargetRef.current !== target) {
+            lastFramedTargetRef.current = target;
+            zodiacReleasedRef.current = false;
+        }
+
         if (presetActiveRef.current) {
-            camera.position.lerp(presetGoalPosRef.current, 0.1);
-            controls.target.lerp(presetGoalTargetRef.current, 0.1);
-            controls.minDistance = 12;
+            camera.position.lerp(presetGoalPosRef.current, 0.12);
+            controls.target.lerp(presetGoalTargetRef.current, 0.12);
+            controls.minDistance = isZodiacTarget ? 110 : 12;
             controls.maxDistance = 4200;
             controls.update();
             if (
-                camera.position.distanceTo(presetGoalPosRef.current) < 1.5 &&
-                controls.target.distanceTo(presetGoalTargetRef.current) < 1.5
+                camera.position.distanceTo(presetGoalPosRef.current) < 2.0 &&
+                controls.target.distanceTo(presetGoalTargetRef.current) < 2.0
             ) {
                 presetActiveRef.current = false;
+                if (isZodiacTarget) zodiacReleasedRef.current = true;
             }
+            return;
+        }
+
+        // Let user freely pan/pinch-zoom around a stationary Rasi/Nakshatra once framed
+        if (isZodiacTarget && zodiacReleasedRef.current) {
+            controls.minDistance = target.startsWith('PADA_') ? 80 : 110;
+            controls.maxDistance = 4200;
+            controls.update();
             return;
         }
 
@@ -1406,10 +1571,10 @@ function CameraFollower({ target, targetsRef, viewPreset }) {
             minD = 24; maxD = 3600;
         } else if (target?.startsWith('PADA_') && targetsRef.current[target.toLowerCase()]) {
             targetsRef.current[target.toLowerCase()].getWorldPosition(targetPos);
-            minD = 80; maxD = 3600;
+            minD = 80; maxD = 4200;
         } else if ((target?.startsWith('RASI_') || target?.startsWith('NAK_')) && targetsRef.current[target.toLowerCase()]) {
             targetsRef.current[target.toLowerCase()].getWorldPosition(targetPos);
-            minD = 120; maxD = 3600;
+            minD = 110; maxD = 4200;
         } else if (target?.startsWith('PLANET_')) {
             const ref = targetsRef.current[target.toLowerCase()];
             if (ref) {
@@ -1653,7 +1818,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
     const last = useRef(null);
     const earthPosVecRef = useRef(new THREE.Vector3());
     const ugadiCache = useRef({});
-    const epheCache = useRef({ day: -1, sunrise: null, sunset: null, location: null });
+    const epheCache = useRef({ dayKey: '', sunrise: null, sunset: null, moonrise: null, moonset: null, location: null });
 
     // Navagraha State (60Hz refs for smooth synchronized orbital motion + React state for trails/UI)
     const [planetPos, setPlanetPos] = useState({});
@@ -1888,32 +2053,43 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
             const varamIdx = new Date(localDateStr).getDay();
             const varam = VARAMS[varamIdx];
 
-            // 10. Location-based (Sunrise, Sunset, Lagnam)
+            // 10. Location-based (Sunrise, Sunset, Moonrise, Moonset, Lagnam)
             let sunrise = epheCache.current.sunrise || "---";
             let sunset = epheCache.current.sunset || "---";
-            const simDateFloor = Math.floor(simJD + 0.5); // Midnight anchor
+            let moonrise = epheCache.current.moonrise || "---";
+            let moonset = epheCache.current.moonset || "---";
+            const dayKey = `${localDateStr}|${location.lat.toFixed(2)}|${location.lon.toFixed(2)}|${location.timezone}`;
 
-            if (epheCache.current.day !== simDateFloor ||
-                epheCache.current.location?.lat !== location.lat ||
-                epheCache.current.location?.lon !== location.lon) {
-
+            if (epheCache.current.dayKey !== dayKey) {
                 try {
                     const geopos = [location.lon, location.lat, location.alt];
-                    // Sunrise — use fixed wrapper with proper C API pointer signatures
-                    const riseJD = riseTransFixed(swe, simJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 1, geopos, 1013.25, 15);
-                    if (riseJD) {
-                        sunrise = formatInTz(riseJD, location.timezone, false, simJD);
-                    }
+                    const localMidJD = getLocalMidnightJD(simJD, location.timezone);
+                    const formatEventOnDay = (eventJD) => {
+                        if (!eventJD) return "---";
+                        const evDateStr = fromJD(eventJD).toLocaleDateString('en-US', { timeZone: location.timezone });
+                        if (evDateStr !== localDateStr) {
+                            return formatInTz(eventJD, location.timezone, false) + " (+1)";
+                        }
+                        return formatInTz(eventJD, location.timezone, false);
+                    };
 
-                    // Sunset
-                    const setJD = riseTransFixed(swe, simJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 2, geopos, 1013.25, 15);
-                    if (setJD) {
-                        sunset = formatInTz(setJD, location.timezone, false, simJD);
-                    }
+                    // Sunrise & Sunset for the observer's local calendar day
+                    const riseJD = riseTransFixed(swe, localMidJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 1, geopos, 1013.25, 15);
+                    if (riseJD) sunrise = formatEventOnDay(riseJD);
 
-                    epheCache.current = { ...epheCache.current, day: simDateFloor, sunrise, sunset, location: { ...location } };
+                    const setJD = riseTransFixed(swe, localMidJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 2, geopos, 1013.25, 15);
+                    if (setJD) sunset = formatEventOnDay(setJD);
+
+                    // Moonrise & Moonset for the observer's local calendar day
+                    const mRiseJD = riseTransFixed(swe, localMidJD, swe.SE_MOON, swe.SEFLG_SWIEPH, 1, geopos, 1013.25, 15);
+                    moonrise = mRiseJD ? formatEventOnDay(mRiseJD) : "---";
+
+                    const mSetJD = riseTransFixed(swe, localMidJD, swe.SE_MOON, swe.SEFLG_SWIEPH, 2, geopos, 1013.25, 15);
+                    moonset = mSetJD ? formatEventOnDay(mSetJD) : "---";
+
+                    epheCache.current = { ...epheCache.current, dayKey, sunrise, sunset, moonrise, moonset, location: { ...location } };
                 } catch (e) {
-                    console.error("Sunrise/Sunset Calculation Error:", e);
+                    console.error("Rise/Set Calculation Error:", e);
                 }
             }
 
@@ -1939,9 +2115,19 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 
             // 1. Starry Planets (snapshot from 60Hz ref for React trails/overlays)
             const pPos = { ...planetPosRef.current };
-            // Jupiter's Rasi (determines Pushkaralu)
-            const jupGeo = swe.calc_ut(simJD, swe.SE_JUPITER, flags);
-            const jupiterRasiIdx = jupGeo ? Math.floor(norm(jupGeo[0]) / 30) : 0;
+            // Geocentric sidereal Lahiri longitudes for all 9 Navagrahas (used by Rasi/Graha popups)
+            const grahaLongs = {
+                SUN: sun,
+                MOON: moon,
+                RAHU: nodePosRef.current.rahu,
+                KETU: nodePosRef.current.ketu,
+            };
+            for (let i = 0; i < PLANET_DATA.length; i++) {
+                const pid = PLANET_DATA[i].id;
+                const geoRes = swe.calc_ut(simJD, pid, flags);
+                if (geoRes) grahaLongs[`PLANET_${pid}`] = norm(geoRes[0]);
+            }
+            const jupiterRasiIdx = Number.isFinite(grahaLongs.PLANET_5) ? Math.floor(grahaLongs.PLANET_5 / 30) : 0;
             const jupiterRasi = RASIS[jupiterRasiIdx];
 
             // 2. Nodes (snapshot from 60Hz ref)
@@ -1962,6 +2148,9 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 tithi,
                 nakshatra,
                 pada,
+                moonActiveNakIdx: moonIdx,
+                moonActivePada: pada,
+                grahaLongs,
                 janmaRasi,
                 janmaRasiIdx,
                 jupiterRasi,
@@ -1978,6 +2167,8 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 ayanam,
                 sunrise,
                 sunset,
+                moonrise,
+                moonset,
                 lagnam,
                 lagnamLong,
                 nakshatraUntil,
@@ -2587,6 +2778,9 @@ export default function Panchaangam() {
         paksha: '...',
         nakshatra: '...',
         pada: 1,
+        moonActiveNakIdx: null,
+        moonActivePada: null,
+        grahaLongs: {},
         janmaRasi: '...',
         janmaRasiIdx: 0,
         jupiterRasi: '...',
@@ -2602,6 +2796,10 @@ export default function Panchaangam() {
         ayanamsa: 0,
         ayanam: '...',
         lagnamLong: 0,
+        sunrise: '---',
+        sunset: '---',
+        moonrise: '---',
+        moonset: '---',
         nakshatraUntil: '...',
         tithiUntil: '...',
         yogaUntil: '...',
@@ -2974,9 +3172,44 @@ export default function Panchaangam() {
     };
 
     const [cameraTarget, setCameraTarget] = useState(getInitialFocus);
+    const [selectedEntity, setSelectedEntity] = useState(null);
+    const [siderealModalOpen, setSiderealModalOpen] = useState(false);
+    const [siderealModalPlanet, setSiderealModalPlanet] = useState('venus');
+    const [moonCycleModalOpen, setMoonCycleModalOpen] = useState(false);
     const [highlightedLimb, setHighlightedLimb] = useState(null);
     const [showLegend, setShowLegend] = useState(false);
     const [viewPreset, setViewPreset] = useState(getInitialViewPreset);
+    const handleSceneSelect = useCallback((target) => {
+        setCameraTarget(target);
+        if (
+            target &&
+            (target === 'SUN' ||
+                target === 'MOON' ||
+                target === 'EARTH' ||
+                target === 'RAHU' ||
+                target === 'KETU' ||
+                target.startsWith('PLANET_') ||
+                target.startsWith('RASI_') ||
+                target.startsWith('NAK_'))
+        ) {
+            setSelectedEntity(target);
+        }
+    }, []);
+    const handleOpenSiderealModal = useCallback((planetId = 'venus') => {
+        setSiderealModalPlanet(planetId);
+        setSiderealModalOpen(true);
+    }, []);
+    const presetStampRef = useRef(1);
+    const handleZoomToZodiac = useCallback((target) => {
+        if (!target) return;
+        presetStampRef.current += 1;
+        setCameraTarget(target);
+        setViewPreset({ id: 'zodiac-zoom', zodiacTarget: target, tight: true, stamp: presetStampRef.current });
+        // On narrow mobile screens the popup covers most of the 3D view; dismiss it so the zoomed wedge is visible
+        if (typeof window !== 'undefined' && window.innerWidth < 640) {
+            setSelectedEntity(null);
+        }
+    }, []);
     const triggerPreset = useCallback((id, config) => {
         if (config.focus) setCameraTarget(config.focus);
         setViewPreset({ id, ...config, stamp: Date.now() });
@@ -3342,32 +3575,7 @@ export default function Panchaangam() {
         }
     };
 
-    const hasAnalyticsConfigured = Boolean(getMeasurementId());
     const [showFeedback, setShowFeedback] = useState(false);
-    const [analyticsConsent, setAnalyticsConsent] = useState(() => getStoredConsent());
-    const [showConsentDialog, setShowConsentDialog] = useState(() =>
-        Boolean(getMeasurementId()) && getStoredConsent() === null
-    );
-
-    useEffect(() => {
-        if (hasAnalyticsConfigured && analyticsConsent === 'accepted') {
-            enableAnalytics();
-        }
-    }, [hasAnalyticsConfigured, analyticsConsent]);
-
-    const handleAcceptAnalytics = () => {
-        setStoredConsent('accepted');
-        setAnalyticsConsent('accepted');
-        setShowConsentDialog(false);
-        enableAnalytics();
-    };
-
-    const handleDeclineAnalytics = () => {
-        setStoredConsent('declined');
-        setAnalyticsConsent('declined');
-        setShowConsentDialog(false);
-        disableAnalytics();
-    };
 
     // Update location with language so SolarSystem can access it
     useEffect(() => {
@@ -3410,14 +3618,14 @@ export default function Panchaangam() {
                                 ? { width: '0px' }
                                 : { height: '0px' }
                     }
-                    className={`relative z-40 shrink-0 observatory-panel flex flex-col border-t lg:h-[100dvh] lg:border-t-0 lg:border-r ${isDraggingPanel ? 'transition-none select-none' : 'transition-all duration-300 ease-observatory'} ${isPanelVisible ? 'opacity-100' : 'opacity-0 overflow-hidden pointer-events-none border-0'}`}
+                    className={`relative z-40 shrink-0 observatory-panel flex flex-col border-t lg:h-[100dvh] lg:border-t-0 lg:border-r ${isDraggingPanel ? 'transition-none select-none' : 'transition-[width,height,opacity] duration-300 ease-observatory'} ${isPanelVisible ? 'opacity-100' : 'opacity-0 overflow-hidden pointer-events-none border-0'}`}
                 >
-                    <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-4 sm:px-5 pb-8 pt-4 lg:pt-6 space-y-5 w-full">
+                    <div className="flex-1 overflow-y-auto no-scrollbar panel-scroll px-4 sm:px-5 pb-8 pt-4 lg:pt-6 space-y-5 w-full">
                         {/* Header */}
                         <div className="pb-4 border-b border-border/80 space-y-2">
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2.5 min-w-0">
-                                    <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-none truncate">
+                                    <h1 className="text-lg sm:text-xl font-bold tracking-tight text-foreground leading-none whitespace-nowrap">
                                         {ui.title}
                                     </h1>
                                     <button
@@ -3476,7 +3684,7 @@ export default function Panchaangam() {
                                     <button
                                         onClick={() => setShowTutorial(true)}
                                         className="w-9 h-9 rounded-xl bg-secondary/60 border border-border/80 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors duration-200 flex items-center justify-center"
-                                        aria-label="Open quick tour"
+                                        aria-label={lang === 'te' ? 'త్వరిత పరిచయం తెరవండి' : 'Open quick tour'}
                                         title={lang === 'te' ? 'త్వరిత పరిచయం' : 'Quick tour'}
                                     >
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -3484,8 +3692,8 @@ export default function Panchaangam() {
                                     <button
                                         onClick={() => setIsPanelVisible(false)}
                                         className="w-9 h-9 rounded-xl bg-secondary/60 border border-border/80 text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors duration-200 flex items-center justify-center"
-                                        aria-label="Close panel"
-                                        title="Close"
+                                        aria-label={lang === 'te' ? 'ప్యానెల్ మూసివేయి' : 'Close panel'}
+                                        title={lang === 'te' ? 'మూసివేయి' : 'Close'}
                                     >
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
                                     </button>
@@ -3595,7 +3803,7 @@ export default function Panchaangam() {
                                             <button
                                                 onClick={() => setPaused(!paused)}
                                                 className={`p-2.5 rounded-xl border border-white/5 transition-all ${paused ? 'bg-yellow-500 text-black' : 'bg-white/5 text-white/40 hover:text-white hover:bg-white/10'}`}
-                                                title={paused ? "Play" : "Pause"}
+                                                title={paused ? (lang === 'te' ? 'ప్లే' : 'Play') : (lang === 'te' ? 'పాజ్' : 'Pause')}
                                             >
                                                 {paused ? (
                                                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
@@ -3608,7 +3816,7 @@ export default function Panchaangam() {
                                                 <PopoverTrigger asChild>
                                                     <button
                                                         className="p-2.5 rounded-xl border border-white/5 bg-white/5 text-white/40 hover:text-white hover:bg-white/10 transition-all"
-                                                        title="Pick Date"
+                                                        title={lang === 'te' ? 'తేదీ ఎంచుకోండి' : 'Pick Date'}
                                                     >
                                                         <CalendarIcon className="h-4 w-4" />
                                                     </button>
@@ -3690,7 +3898,7 @@ export default function Panchaangam() {
                                             <button
                                                 onClick={() => setIsSearching(!isSearching)}
                                                 className={`p-2.5 rounded-xl border border-white/5 transition-all ${isSearching ? 'bg-yellow-500 text-black' : 'bg-white/5 text-white/40 hover:text-white hover:bg-white/10'}`}
-                                                title="Search Location"
+                                                title={lang === 'te' ? 'నగరం వెతకండి' : 'Search Location'}
                                             >
                                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -3705,7 +3913,7 @@ export default function Panchaangam() {
                                                     setSpeed(MIN_SPEED);
                                                 }}
                                                 className="p-2.5 bg-white/5 hover:bg-white/10 rounded-xl border border-white/5 transition-all text-white/40 hover:text-white"
-                                                title="Reset to Real Time"
+                                                title={lang === 'te' ? 'ప్రస్తుత సమయానికి రీసెట్' : 'Reset to Real Time'}
                                             >
                                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                             </button>
@@ -4032,8 +4240,8 @@ export default function Panchaangam() {
                                         <DataBox label={ui.karana} value={data.karana} until={data.karanaUntil} ui={ui} color="text-yellow-400" help={ui.karanaDesc} />
                                     </div>
 
-                                    {/* Sunrise / Sunset Row */}
-                                    <div className="grid grid-cols-2 gap-x-5 pt-3.5 border-t border-white/[0.08]">
+                                    {/* Sunrise / Sunset & Moonrise / Moonset Rows */}
+                                    <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 pt-3.5 border-t border-white/[0.08]">
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-1.5 mb-1">
                                                 <svg className="w-3.5 h-3.5 text-yellow-400/75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
@@ -4052,7 +4260,141 @@ export default function Panchaangam() {
                                             </div>
                                             <div className="text-[15px] tracking-tight leading-snug text-yellow-400 font-semibold tabular-nums">{data.sunset || '---'}</div>
                                         </div>
+                                        <div className="min-w-0">
+                                            <div className="flex items-center gap-1.5 mb-1">
+                                                <svg className="w-3.5 h-3.5 text-sky-300/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                                                </svg>
+                                                <div className="text-[10.5px] text-white/50 uppercase tracking-[0.11em] font-medium">{ui.moonrise}</div>
+                                            </div>
+                                            <div className="text-[15px] tracking-tight leading-snug text-sky-300 font-semibold tabular-nums">{data.moonrise || '---'}</div>
+                                        </div>
+                                        <div className="min-w-0">
+                                            <div className="flex items-center gap-1.5 mb-1">
+                                                <svg className="w-3.5 h-3.5 text-sky-300/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                                                </svg>
+                                                <div className="text-[10.5px] text-white/50 uppercase tracking-[0.11em] font-medium">{ui.moonset}</div>
+                                            </div>
+                                            <div className="text-[15px] tracking-tight leading-snug text-sky-300 font-semibold tabular-nums">{data.moonset || '---'}</div>
+                                        </div>
                                     </div>
+                                </div>
+                            </div>
+
+                            {/* Compact Navagraha Positions: Current Rasi vs. Lord of Rasi */}
+                            <div className="pt-3 border-t border-white/10 space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-yellow-500/80">
+                                        {lang === 'te' ? 'నవగ్రహ స్థితి (రాశి vs అధిపత్యం)' : 'Navagrahas — Current Rasi vs. Lord Of'}
+                                    </span>
+                                    <span className="text-[10px] text-white/40">
+                                        {lang === 'te' ? 'నిరయన' : 'Sidereal'}
+                                    </span>
+                                </div>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-left border-collapse text-[11px] leading-snug">
+                                        <thead>
+                                            <tr className="border-b border-white/10 text-white/45 uppercase tracking-[0.06em] text-[9.5px]">
+                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'గ్రహం' : 'Graha'}</th>
+                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'ప్రస్తుత రాశి' : 'Current Rasi'}</th>
+                                                <th className="py-1.5 font-semibold">{lang === 'te' ? 'రాశ్యాధిపతి' : 'Lord of Rasi'}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-white/[0.06]">
+                                            {NAVAGRAHA_KEYS.map((gKey) => {
+                                                const g = GRAHA_INFO[gKey];
+                                                if (!g) return null;
+                                                const lon = data.grahaLongs?.[gKey];
+                                                const hasLon = Number.isFinite(lon);
+                                                const normLon = hasLon ? ((lon % 360) + 360) % 360 : 0;
+                                                const rasiIdx = hasLon ? Math.floor(normLon / 30) : -1;
+                                                const rasiLabel = rasiIdx >= 0 ? (lang === 'te' ? RASI_NAMES.te[rasiIdx] : RASI_NAMES.en[rasiIdx]) : '—';
+                                                const lordLabels = g.lordOf.length > 0
+                                                    ? g.lordOf.map((idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            onClick={() => handleSceneSelect(`RASI_${idx}`)}
+                                                            className="text-amber-200/90 hover:text-amber-100 hover:underline underline-offset-2 text-left"
+                                                        >
+                                                            {lang === 'te' ? RASI_NAMES.te[idx] : RASI_NAMES.en[idx]}
+                                                        </button>
+                                                    ))
+                                                    : [<span key="none" className="text-white/40 italic">{g.isNode ? (lang === 'te' ? `లేదు (${g.sanskrit.te})` : `None (${g.sanskrit.en})`) : (lang === 'te' ? 'లేదు' : 'None')}</span>];
+
+                                                const teamObj = g.team ? GRAHA_TEAMS[g.team] : null;
+                                                const isTeamHead = teamObj && teamObj.head === gKey;
+
+                                                return (
+                                                    <tr key={gKey} className="hover:bg-white/[0.03] transition-colors">
+                                                        <td className="py-1.5 pr-2 whitespace-nowrap align-top">
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => handleSceneSelect(gKey)}
+                                                                className="inline-flex items-center gap-1.5 font-semibold text-white/90 hover:text-yellow-300 transition-colors text-left"
+                                                            >
+                                                                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: g.color }} />
+                                                                <span>{g.name[lang]}</span>
+                                                                {teamObj && (
+                                                                    <span
+                                                                        className="inline-flex items-center gap-0.5 shrink-0"
+                                                                        title={isTeamHead ? `${teamObj.label[lang]} (${teamObj.headTitle[lang]})` : teamObj.label[lang]}
+                                                                    >
+                                                                        {g.team === 'deva' ? (
+                                                                            <Sparkles className="w-3 h-3 text-amber-300/90" aria-label={teamObj.label[lang]} />
+                                                                        ) : (
+                                                                            <Shield className="w-3 h-3 text-sky-300/90" aria-label={teamObj.label[lang]} />
+                                                                        )}
+                                                                        {isTeamHead && (
+                                                                            <Crown className="w-3 h-3 text-amber-400" aria-label={teamObj.headTitle[lang]} />
+                                                                        )}
+                                                                    </span>
+                                                                )}
+                                                            </button>
+                                                        </td>
+                                                        <td className="py-1.5 pr-2 whitespace-nowrap align-top tabular-nums">
+                                                            {hasLon ? (
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleSceneSelect(`RASI_${rasiIdx}`)}
+                                                                    className="text-yellow-400 hover:text-yellow-300 hover:underline underline-offset-2 text-left"
+                                                                >
+                                                                    {rasiLabel} <span className="text-white/45 text-[10px] font-normal">{formatDegInRasi(normLon)}</span>
+                                                                </button>
+                                                            ) : (
+                                                                <span className="text-white/40">—</span>
+                                                            )}
+                                                        </td>
+                                                        <td className="py-1.5 align-top">
+                                                            <div className="flex flex-wrap gap-x-1.5 gap-y-0.5">
+                                                                {lordLabels.map((el, i) => (
+                                                                    <React.Fragment key={i}>
+                                                                        {i > 0 && <span className="text-white/30">·</span>}
+                                                                        {el}
+                                                                    </React.Fragment>
+                                                                ))}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-white/45 pt-0.5">
+                                    <span className="inline-flex items-center gap-1">
+                                        <Sparkles className="w-2.5 h-2.5 text-amber-300/90" />
+                                        <span>{GRAHA_TEAMS.deva.label[lang]}</span>
+                                    </span>
+                                    <span className="inline-flex items-center gap-1">
+                                        <Shield className="w-2.5 h-2.5 text-sky-300/90" />
+                                        <span>{GRAHA_TEAMS.asura.label[lang]}</span>
+                                    </span>
+                                    <span className="inline-flex items-center gap-1">
+                                        <Crown className="w-2.5 h-2.5 text-amber-400" />
+                                        <span>{lang === 'te' ? 'వర్గాధిపతి (గురు / శుక్ర)' : 'Team head'}</span>
+                                    </span>
                                 </div>
                             </div>
 
@@ -4200,7 +4542,7 @@ export default function Panchaangam() {
                         </div>
                         ) : (
                         /* Fun Facts Tab (English & Telugu) — single main card, no nested sub-boxes */
-                        <div className="space-y-4 animate-panel-enter">
+                        <div className="space-y-4">
                             <div className="space-y-1">
                                 <h2 className="text-base font-bold text-foreground">{ui.funFactsTitle}</h2>
                                 <p className="text-xs text-muted-foreground">{ui.funFactsSubtitle}</p>
@@ -4222,6 +4564,103 @@ export default function Panchaangam() {
                                             <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
                                                 {fact.body}
                                             </p>
+
+                                            {fact.id === 'leap_year_adhika_comparison' && (
+                                                <div className="pt-2.5 border-t border-border/60 overflow-x-auto">
+                                                    <table className="w-full text-left border-collapse text-[10.5px] leading-snug">
+                                                        <thead>
+                                                            <tr className="border-b border-border/60 text-foreground/75 uppercase tracking-[0.06em] text-[9.5px]">
+                                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'అంశం' : 'Aspect'}</th>
+                                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'గ్రెగోరియన్ లీప్ రోజు' : 'Gregorian Leap Day'}</th>
+                                                                <th className="py-1.5 font-semibold text-primary/90">{lang === 'te' ? 'వైదిక అధిక మాసం' : 'Vedic Adhika Maasam'}</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody className="divide-y divide-border/40 text-muted-foreground">
+                                                            {[
+                                                                {
+                                                                    aspect: lang === 'te' ? 'కారణం' : 'Drift cause',
+                                                                    greg: lang === 'te' ? '365.2422 − 365 ≈ +5.8 గం./ఏడాది' : '365.2422 − 365 ≈ +5.8 hr/yr',
+                                                                    vedic: lang === 'te' ? '365.256 − 354.37 ≈ +10.9 రో./ఏడాది' : '365.256 − 354.37 ≈ +10.9 d/yr'
+                                                                },
+                                                                {
+                                                                    aspect: lang === 'te' ? 'చేర్చేది' : 'Correction added',
+                                                                    greg: lang === 'te' ? '+1 రోజు (ఫిబ్రవరి 29)' : '+1 day (Feb 29)',
+                                                                    vedic: lang === 'te' ? '+1 చాంద్రమాసం (~29.53 రో.)' : '+1 lunar month (~29.53 d)'
+                                                                },
+                                                                {
+                                                                    aspect: lang === 'te' ? 'నిర్ణయ విధానం' : 'How triggered',
+                                                                    greg: lang === 'te' ? 'స్థిర గణిత నియమం (÷4; శతాబ్దం ÷400)' : 'Fixed rule (÷4; century ÷400)',
+                                                                    vedic: lang === 'te' ? 'ఖగోళ గణన — సూర్య సంక్రమణ లేని మాసం' : 'Astronomical — lunar month with no Sankranti'
+                                                                },
+                                                                {
+                                                                    aspect: lang === 'te' ? 'ఎంత తరచుగా' : 'Frequency',
+                                                                    greg: lang === 'te' ? '400 ఏళ్లలో 97 సార్లు (~4 ఏళ్లకోసారి)' : '97× per 400 yrs (~every 4 yrs)',
+                                                                    vedic: lang === 'te' ? '19 ఏళ్లలో ~7 సార్లు (~2.7 ఏళ్లకోసారి)' : '~7× per 19 yrs (~every 2.7 yrs)'
+                                                                },
+                                                                {
+                                                                    aspect: lang === 'te' ? 'ఏది స్థిరంగా ఉంటుంది' : 'Stays anchored to',
+                                                                    greg: lang === 'te' ? 'ఋతువులు / అయనాంతాలు (డిసెం. 21–22)' : 'Seasons / solstices (Dec 21–22)',
+                                                                    vedic: lang === 'te' ? 'చంద్ర కళలు + రాశి మాసాలు (నక్షత్ర)' : 'Moon phases + sidereal Rasi months'
+                                                                }
+                                                            ].map((row) => (
+                                                                <tr key={row.aspect}>
+                                                                    <td className="py-1.5 pr-2 font-semibold text-foreground/85 whitespace-nowrap align-top">{row.aspect}</td>
+                                                                    <td className="py-1.5 pr-2 align-top">{row.greg}</td>
+                                                                    <td className="py-1.5 align-top text-primary/90">{row.vedic}</td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            )}
+
+                                            {fact.id === 'moon_motion_phases' && (
+                                                <div className="pt-2.5 border-t border-border/60 space-y-3">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="w-full text-left border-collapse text-[10.5px] leading-snug">
+                                                            <thead>
+                                                                <tr className="border-b border-border/60 text-foreground/75 uppercase tracking-[0.06em] text-[9.5px]">
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'కళ (సంకేతం)' : 'Phase (Code)'}</th>
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'కోణం' : 'Angle'}</th>
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'కాంతి' : 'Lit'}</th>
+                                                                    <th className="py-1.5 font-semibold text-sky-300/90">{lang === 'te' ? 'వైదిక తిథి' : 'Vedic Tithi'}</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody className="divide-y divide-border/40 text-muted-foreground tabular-nums">
+                                                                {[
+                                                                    { phase: lang === 'te' ? 'New Moon (NM)' : 'New Moon (NM)', angle: '0°', lit: '0%', tithi: lang === 'te' ? 'అమావాస్య (30)' : 'Amavasya (30)' },
+                                                                    { phase: lang === 'te' ? 'Waxing Crescent (WC)' : 'Waxing Crescent (WC)', angle: '1°–89°', lit: '1–49%', tithi: lang === 'te' ? 'శుక్ల పాడ్యమి–సప్తమి' : 'Shukla 1–7' },
+                                                                    { phase: lang === 'te' ? 'First Quarter (FQ)' : 'First Quarter (FQ)', angle: '90°', lit: '50%', tithi: lang === 'te' ? 'శుక్ల అష్టమి' : 'Shukla Ashtami (8)' },
+                                                                    { phase: lang === 'te' ? 'Waxing Gibbous (WG)' : 'Waxing Gibbous (WG)', angle: '91°–179°', lit: '51–99%', tithi: lang === 'te' ? 'శుక్ల నవమి–చతుర్దశి' : 'Shukla 9–14' },
+                                                                    { phase: lang === 'te' ? 'Full Moon (FM)' : 'Full Moon (FM)', angle: '180°', lit: '100%', tithi: lang === 'te' ? 'పూర్ణిమ (15)' : 'Pournami (15)' },
+                                                                    { phase: lang === 'te' ? 'Waning Gibbous (NG)' : 'Waning Gibbous (NG)', angle: '181°–269°', lit: '99–51%', tithi: lang === 'te' ? 'కృష్ణ పాడ్యమి–సప్తమి' : 'Krishna 1–7' },
+                                                                    { phase: lang === 'te' ? 'Third Quarter (TQ / LQ)' : 'Third Quarter (TQ / LQ)', angle: '270°', lit: '50%', tithi: lang === 'te' ? 'కృష్ణ అష్టమి' : 'Krishna Ashtami (8)' },
+                                                                    { phase: lang === 'te' ? 'Waning Crescent (NC)' : 'Waning Crescent (NC)', angle: '271°–359°', lit: '49–1%', tithi: lang === 'te' ? 'కృష్ణ నవమి–చతుర్దశి' : 'Krishna 9–14' },
+                                                                ].map((row) => (
+                                                                    <tr key={row.angle}>
+                                                                        <td className="py-1 pr-2 font-semibold text-foreground/85 whitespace-nowrap">{row.phase}</td>
+                                                                        <td className="py-1 pr-2 whitespace-nowrap">{row.angle}</td>
+                                                                        <td className="py-1 pr-2 whitespace-nowrap">{row.lit}</td>
+                                                                        <td className="py-1 text-sky-300/90 whitespace-nowrap">{row.tithi}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setMoonCycleModalOpen(true)}
+                                                        className="w-full py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-[11px] font-semibold flex items-center justify-center gap-2 transition-colors"
+                                                    >
+                                                        <Orbit className="w-3.5 h-3.5" />
+                                                        <span>
+                                                            {lang === 'te'
+                                                                ? 'చంద్ర నక్షత్ర / సంయుత మాసం & టైడల్ లాక్ యానిమేషన్ తెరవండి'
+                                                                : 'Open Moon Sidereal & Tidal Lock Animation'}
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            )}
 
                                             {fact.id === 'calendar_comparison' && (
                                                 <div className="pt-2.5 border-t border-border/60 overflow-x-auto">
@@ -4296,6 +4735,51 @@ export default function Panchaangam() {
                                                 </div>
                                             )}
 
+                                            {fact.id === 'spin_orbit_directions' && (
+                                                <div className="pt-2.5 border-t border-border/60 space-y-3">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="w-full text-left border-collapse text-[10.5px] leading-snug">
+                                                            <thead>
+                                                                <tr className="border-b border-border/60 text-foreground/75 uppercase tracking-[0.06em] text-[9.5px]">
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'గ్రహం' : 'Planet'}</th>
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'భ్రమణం' : 'Spin'}</th>
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'కక్ష్య' : 'Orbit'}</th>
+                                                                    <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'వంపు' : 'Tilt'}</th>
+                                                                    <th className="py-1.5 font-semibold">{lang === 'te' ? 'వివరాలు' : 'Notes'}</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody className="divide-y divide-border/40 text-muted-foreground">
+                                                                {PLANETARY_DIRECTION_TABLE.map((row) => (
+                                                                    <tr key={row.id} className={row.highlight ? 'text-primary/95' : ''}>
+                                                                        <td className={`py-1.5 pr-2 font-semibold whitespace-nowrap align-top ${row.highlight ? 'text-primary' : 'text-foreground/85'}`}>
+                                                                            {row.planet[lang]}
+                                                                        </td>
+                                                                        <td className={`py-1.5 pr-2 whitespace-nowrap align-top ${row.retrograde ? 'text-amber-300 font-semibold' : ''}`}>
+                                                                            {row.spin[lang]}
+                                                                        </td>
+                                                                        <td className="py-1.5 pr-2 whitespace-nowrap align-top">{row.orbit[lang]}</td>
+                                                                        <td className="py-1.5 pr-2 whitespace-nowrap align-top tabular-nums">{row.tilt}</td>
+                                                                        <td className="py-1.5 align-top">{row.note[lang]}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleOpenSiderealModal('venus')}
+                                                        className="w-full py-2 px-3 rounded-xl bg-primary/15 hover:bg-primary/25 border border-primary/40 text-primary text-[11px] font-semibold flex items-center justify-center gap-2 transition-colors"
+                                                    >
+                                                        <Orbit className="w-3.5 h-3.5" />
+                                                        <span>
+                                                            {lang === 'te'
+                                                                ? 'నక్షత్ర దినం vs సౌర దినం యానిమేషన్ తెరవండి'
+                                                                : 'Open Sidereal vs Solar Day Animation'}
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            )}
+
                                             {fact.id === 'pushkaralu' && (
                                                 <div className="pt-2.5 border-t border-border/60 grid grid-cols-3 gap-x-3 gap-y-2">
                                                     {PUSHKARALU_RIVERS.map((river, idx) => {
@@ -4327,14 +4811,6 @@ export default function Panchaangam() {
                             >
                                 {lang === 'te' ? 'అభిప్రాయం / సమస్య తెలపండి' : 'Send feedback / report issue'}
                             </button>
-                            {hasAnalyticsConfigured && (
-                                <button
-                                    onClick={() => setShowConsentDialog(true)}
-                                    className="text-[10.5px] text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
-                                >
-                                    {lang === 'te' ? 'గోప్యత సెట్టింగులు' : 'Privacy & cookie settings'}
-                                </button>
-                            )}
                         </div>
                     </div>
                 </aside>
@@ -4362,7 +4838,7 @@ export default function Panchaangam() {
                 {/* Main Area (Canvas & Global Overlays) */}
                 <main className="flex-1 relative z-0 isolate overflow-hidden flex flex-col bg-black min-w-0 min-h-0">
 
-                    <div className={`flex-1 min-w-0 min-h-0 relative ${isDraggingPanel ? 'pointer-events-none select-none' : ''}`}>
+                    <div className={`flex-1 min-w-0 min-h-0 relative z-0 isolate ${isDraggingPanel ? 'pointer-events-none select-none' : ''}`}>
                         <Canvas
                             key={canvasKey}
                             camera={{ position: [0, 420, 670], fov: 45, far: 10000 }}
@@ -4400,10 +4876,18 @@ export default function Panchaangam() {
                             }}
                         >
                             <Stars radius={700} depth={150} count={8000} factor={8} saturation={0} fade speed={0.2} />
-                            <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={setCameraTarget} focusTarget={cameraTarget} eclipse={data.eclipse} highlightedLimb={highlightedLimb} />
+                            <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={handleSceneSelect} focusTarget={cameraTarget} eclipse={data.eclipse} highlightedLimb={highlightedLimb} />
                             <ResponsiveCameraRig />
                             <CameraFollower target={cameraTarget} targetsRef={celestialRefs} viewPreset={viewPreset} />
-                            <OrbitControls makeDefault enableDamping dampingFactor={0.05} />
+                            <OrbitControls
+                                makeDefault
+                                enableDamping
+                                dampingFactor={0.07}
+                                screenSpacePanning={false}
+                                zoomSpeed={1.0}
+                                rotateSpeed={0.75}
+                                panSpeed={0.85}
+                            />
                         </Canvas>
                         {contextLost && (
                             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/80 text-white/75 text-xs">
@@ -4425,6 +4909,21 @@ export default function Panchaangam() {
                         )}
                     </div>
 
+                    {/* Interactive Graha / Rasi / Nakshatra Info Popup (outside isolated Canvas stacking context) */}
+                    <EntityInfoPopup
+                        target={selectedEntity}
+                        lang={lang}
+                        grahaLongs={data.grahaLongs}
+                        moonActiveNakIdx={data.moonActiveNakIdx}
+                        moonActivePada={data.moonActivePada}
+                        panelVisible={isPanelVisible}
+                        onSelectTarget={handleSceneSelect}
+                        onClose={() => setSelectedEntity(null)}
+                        onOpenSiderealModal={handleOpenSiderealModal}
+                        onOpenMoonModal={() => setMoonCycleModalOpen(true)}
+                        onZoomToTarget={handleZoomToZodiac}
+                    />
+
                     {/* Non-overlapping Eclipse HUD Pill (viewport-anchored above 3D view) */}
                     {data.eclipse && (() => {
                         const isSolar = data.eclipse.type === 'SOLAR';
@@ -4439,7 +4938,7 @@ export default function Panchaangam() {
                         const eclipseClassLabel = classKeyMap[data.eclipse.classification] || data.eclipse.classification;
                         return (
                             <div
-                                className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 max-w-[calc(100%-2rem)] transition-all ${!isPanelVisible ? 'top-16 lg:top-4' : 'top-4'}`}
+                                className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-[200] max-w-[calc(100%-2rem)] transition-all ${!isPanelVisible ? 'top-16 lg:top-4' : 'top-4'}`}
                             >
                                 <div
                                     className={`flex items-center gap-2 sm:gap-2.5 px-3.5 py-1.5 rounded-full backdrop-blur-md border shadow-[0_8px_32px_rgba(0,0,0,0.65)] ${
@@ -4481,9 +4980,9 @@ export default function Panchaangam() {
                     })()}
 
                     {/* Quick Camera View Presets Bar + Compact Legend Toggle */}
-                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 max-w-[calc(100%-2rem)]">
+                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[250] flex flex-col items-center gap-2 max-w-[calc(100%-2rem)]">
                         {showLegend && (
-                            <div className="w-[270px] sm:w-[300px] rounded-2xl bg-[#0a0b10]/92 backdrop-blur-md border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.75)] p-3 space-y-2 text-[11px] animate-panel-enter">
+                            <div className="w-[270px] sm:w-[300px] rounded-2xl bg-[#0a0b10] border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.9)] p-3 space-y-2 text-[11px] animate-panel-enter">
                                 <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                                     <span className="font-semibold uppercase tracking-[0.12em] text-primary text-[10px]">
                                         {lang === 'te' ? '3D రంగుల వివరణ' : 'Visual Guide'}
@@ -4543,6 +5042,7 @@ export default function Panchaangam() {
                                 label: lang === 'te' ? 'రీసెట్' : 'Reset',
                                 action: () => {
                                     setHighlightedLimb(null);
+                                    setSelectedEntity(null);
                                     triggerPreset('solar', { position: [0, 420, 670], target: [0, 0, 0], focus: 'SUN' });
                                 },
                             },
@@ -4636,17 +5136,20 @@ export default function Panchaangam() {
                 lang={lang}
                 onLangChange={setLang}
             />
-            <CookieConsent
-                open={ready && !showTutorial && showConsentDialog}
-                lang={lang}
-                currentChoice={analyticsConsent}
-                onAccept={handleAcceptAnalytics}
-                onDecline={handleDeclineAnalytics}
-                onClose={() => setShowConsentDialog(false)}
-            />
             <FeedbackModal
                 open={showFeedback}
                 onClose={() => setShowFeedback(false)}
+                lang={lang}
+            />
+            <SiderealSolarModal
+                open={siderealModalOpen}
+                initialPlanetId={siderealModalPlanet}
+                onClose={() => setSiderealModalOpen(false)}
+                lang={lang}
+            />
+            <MoonCycleModal
+                open={moonCycleModalOpen}
+                onClose={() => setMoonCycleModalOpen(false)}
                 lang={lang}
             />
         </TooltipProvider>

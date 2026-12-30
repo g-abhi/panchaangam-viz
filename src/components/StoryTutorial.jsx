@@ -18,7 +18,7 @@ const STORY_SLIDES = {
             id: 'orbit',
             badge: '3D Controls',
             title: 'Explore the Cosmos',
-            body: 'Drag to look around, scroll or pinch to zoom, and tap the Sun, Earth, Moon, or any planet to follow it.',
+            body: 'Drag to look around, scroll or pinch to zoom, and tap any planetary body (graha), Rasi, or Nakshatra to follow it and view details.',
             cta: null,
         },
         {
@@ -62,7 +62,7 @@ const STORY_SLIDES = {
             id: 'orbit',
             badge: '3D నియంత్రణలు',
             title: 'విశ్వాన్ని తిప్పి చూడండి',
-            body: 'చుట్టూ చూడటానికి డ్రాగ్ చేయండి, జూమ్ చేయండి. సూర్యుడు, భూమి, చంద్రుడు లేదా ఏ గ్రహాన్నైనా క్లిక్ చేసి దగ్గరగా చూడండి.',
+            body: 'చుట్టూ చూడటానికి డ్రాగ్ చేయండి, జూమ్ చేయండి. ఏదైనా గ్రహం (planetary body), రాశి లేదా నక్షత్రాన్ని క్లిక్ చేసి దానిపై దృష్టి సారించి వివరాలు చూడండి.',
             cta: null,
         },
         {
@@ -389,7 +389,7 @@ export default function StoryTutorial({ open, onClose, lang, onLangChange }) {
 
     return (
         <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 select-none"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#05070e] p-4 select-none"
             role="dialog"
             aria-modal="true"
             aria-label="Panchaangam quick tour"

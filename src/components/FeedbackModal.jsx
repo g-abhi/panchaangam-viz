@@ -47,7 +47,7 @@ export default function FeedbackModal({ open, onClose, lang }) {
 
     return (
         <div
-            className="fixed inset-0 z-[105] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-4"
+            className="fixed inset-0 z-[105] flex items-center justify-center bg-[#05070e] p-3 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-label={t.title}
@@ -78,7 +78,7 @@ export default function FeedbackModal({ open, onClose, lang }) {
                 {/* Embedded Google Form */}
                 <div className="relative flex-1 min-h-0 bg-white">
                     {loading && (
-                        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-card/90 text-muted-foreground text-xs">
+                        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-card text-muted-foreground text-xs">
                             <Loader2 className="w-5 h-5 animate-spin text-primary" />
                             <span>{t.loading}</span>
                         </div>
