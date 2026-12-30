@@ -80,7 +80,17 @@
 
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9369155a74fb416faa0a22aa5b6c8df2"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- Cloudflare Web Analytics (disabled on localhost to avoid CORS errors and dev noise) -->
+  <script>
+    if (!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+      const cf = document.createElement('script');
+      cf.type = 'module';
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', '{"token": "9369155a74fb416faa0a22aa5b6c8df2"}');
+      document.body.appendChild(cf);
+    }
+  </script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 
 </html>
