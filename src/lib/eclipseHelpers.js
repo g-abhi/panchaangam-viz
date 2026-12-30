@@ -424,3 +424,49 @@ export function detectEclipse(swe, simJD, flags, location, ui, formatTime) {
 
     return null;
 }
+
+/**
+ * Compute the Sidereal Ascendant (Lagnam) in degrees [0, 360) using the
+ * underlying C `swe_houses` function with properly allocated output arrays.
+ * (The swisseph-wasm JS wrapper omits the cusps/ascmc pointers and returns a status code.)
+ *
+ * @param {object} swe - Initialized SwissEph instance
+ * @param {number} jd - Julian Day (UT)
+ * @param {number} lat - Observer latitude (degrees)
+ * @param {number} lon - Observer longitude (degrees)
+ * @param {number} ayanamsa - Lahiri ayanamsa (degrees)
+ * @returns {number|null} Sidereal ascendant longitude in [0, 360), or null on error
+ */
+export function calcLagnamFixed(swe, jd, lat, lon, ayanamsa) {
+    const mod = swe.SweModule;
+    if (!mod) return null;
+
+    const cusps = heapDoubles(mod, 13);
+    const ascmc = heapDoubles(mod, 10);
+
+    try {
+        // 'W' (Whole Sign) = charCode 87; falls back to 'P' (Placidus) = 80 if needed
+        let rc = mod.ccall(
+            'swe_houses',
+            'number',
+            ['number', 'number', 'number', 'number', 'number', 'number'],
+            [jd, lat, lon, 87, cusps.ptr, ascmc.ptr]
+        );
+        if (rc < 0) {
+            rc = mod.ccall(
+                'swe_houses',
+                'number',
+                ['number', 'number', 'number', 'number', 'number', 'number'],
+                [jd, lat, lon, 80, cusps.ptr, ascmc.ptr]
+            );
+        }
+        if (rc < 0) return null;
+
+        const ascTrop = ascmc.read()[0];
+        if (!Number.isFinite(ascTrop)) return null;
+        return (((ascTrop - ayanamsa) % 360) + 360) % 360;
+    } finally {
+        cusps.free();
+        ascmc.free();
+    }
+}
