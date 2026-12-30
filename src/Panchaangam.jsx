@@ -373,6 +373,36 @@ const FUN_FACTS = {
             badge: "Star-Named Months",
             title: "How Lunar Months Got Their Names & Order",
             body: "Each of the 12 lunar months (Maasams) is named after the Nakshatra (star group) where the Full Moon (Pournami) typically occurs that month. The order begins with Chaitra — the spring season when the Sun enters sidereal Aries (Mesha) and the Full Moon rises opposite it in Chitra (~180° away). Each month after that, Earth advances ~30° around the Sun, shifting the Full Moon by ~2–3 Nakshatras along the 27-star zodiac wheel (27 ÷ 12 ≈ 2.25)."
+        },
+        {
+            id: "chinese_vedic",
+            badge: "Lunisolar Parallels",
+            title: "Chinese New Year & the Vedic Calendar",
+            body: "Chinese New Year falls on the second New Moon after the Winter Solstice (late January to mid-February) — which in the Amantha Vedic calendar usually lands on Magha Shukla Padyami (occasionally Phalguna), about 1–2 lunar months before Ugadi (Chaitra Shukla Padyami). Remarkably, both traditions share core astronomical architecture: (1) New Moon-based lunar months with a leap month (Adhika Maasam / Rùnyuè) inserted ~7 times every 19 years whenever a month passes without a solar-sign boundary; (2) a 60-year cycle (60 Samvatsarams vs. 60 Ganzhi stems & branches) matching the Jupiter–Saturn orbital resonance; (3) 12-year zodiac divisions tied to Jupiter's orbit (12 Rasis vs. 12 Earthly Branches); and (4) lunar mansions along the Moon's path (27 Nakshatras vs. 28 Xiù)."
+        },
+        {
+            id: "solstice_precession",
+            badge: "Precession & Drift",
+            title: "Why Makar Sankranti Shifted ~24 Days Past the Solstice",
+            body: "The physical Winter Solstice (270° tropical) always occurs on Dec 21–22 — anchored as Dōngzhì in the Chinese calendar (using tropical Zhōngqì). Vedic Rashis are sidereal (fixed to background stars), so Earth's axial precession (~1° every 71.6 years) has shifted the star-based Makara Sankranti forward from ~285 CE (when both coincided) to Jan 14–15 today — a ~24.2° (~24-day) gap matching the Lahiri Ayanamsha."
+        },
+        {
+            id: "nakshatra_27_28",
+            badge: "Sacred Geometry",
+            title: "Why 27 Nakshatras Replaced the Earlier 28",
+            body: "Early Vedic texts counted 28 Nakshatras, including Abhijit (linked to the bright star Vega) between Uttarashadha and Shravana. Classical Siddhantic astronomy standardized on 27 because 360° divides cleanly into 27 equal spans of 13°20' (4 Padas of 3°20' each), aligning seamlessly with the 12 Rasis (27 × 4 = 108 = 12 × 9 Padas), and closely matches the Moon's 27.32-day sidereal orbit. Abhijit is still honored in special systems like Abhijit Muhurta."
+        },
+        {
+            id: "gregorian_leap_years",
+            badge: "Solar Precision",
+            title: "Why the Gregorian Calendar Uses Leap Years",
+            body: "Unlike lunar calendars that follow the Moon, the Gregorian calendar is a purely solar calendar designed to keep solstices and equinoxes from drifting. Earth takes 365.2422 days to complete one tropical year around the Sun, so a 365-day year shifts the Winter Solstice ~6 hours later each year (Dec 21 at 9 AM → 3 PM → 9 PM → Dec 22 at 3 AM). Adding February 29 every 4 years resets the clock by 24 hours — and because 365.2422 is slightly less than 365.25 (~11 min/year overcorrection), century years not divisible by 400 (like 1700, 1800, 1900) skip the leap day. This locks the Winter Solstice to Dec 21–22 (rarely Dec 20 or 23) for millennia."
+        },
+        {
+            id: "calendar_comparison",
+            badge: "Side-by-Side",
+            title: "How Major Calendars Track the Sky",
+            body: "Different calendar systems anchor themselves to different astronomical cycles — the Sun's tilt (seasons), the Moon's phases, or fixed background stars:"
         }
     ],
     te: [
@@ -405,6 +435,36 @@ const FUN_FACTS = {
             badge: "నక్షత్ర ఆధారిత మాసాలు",
             title: "చాంద్రమాన మాసాల పేర్లు & క్రమం ఎలా వచ్చాయి?",
             body: "12 చాంద్రమాన మాసాలలో ప్రతి మాసం పేరు ఆ నెలలో పూర్ణిమ (పౌర్ణమి) నాడు చంద్రుడు ఉండే నక్షత్రం ఆధారంగా వచ్చింది. వసంత ఋతువులో సూర్యుడు మేష రాశిలోకి ప్రవేశించినప్పుడు, దానికి ఎదురుగా (~180°) చిత్త నక్షత్రంలో పూర్ణిమ వస్తుంది — అందుకే చైత్ర మాసం మొదటి మాసంగా మొదలవుతుంది. ఆ తర్వాత ప్రతి నెలా భూమి సూర్యుని చుట్టూ ~30° ముందుకు కదులుతూ ఉండటంతో, పూర్ణిమ నక్షత్రం 27 నక్షత్రాల చక్రంలో ~2–3 నక్షత్రాలు (27 ÷ 12 ≈ 2.25) చొప్పున ముందుకు జరుగుతుంది."
+        },
+        {
+            id: "chinese_vedic",
+            badge: "చాంద్రసౌర పోలికలు",
+            title: "చైనీస్ న్యూ ఇయర్ & వైదిక పంచాంగం",
+            body: "చైనీస్ న్యూ ఇయర్ శీతాకాల అయనాంతం (డిసెంబర్ 21) తర్వాత వచ్చే రెండవ అమావాస్య రోజున (సాధారణంగా జనవరి చివర నుండి ఫిబ్రవరి మధ్యలో) వస్తుంది — ఇది అమాంత వైదిక పంచాంగంలో చాలాసార్లు మాఘ శుక్ల పాడ్యమి (అప్పుడప్పుడు ఫాల్గుణం) రోజునే పడుతుంది, అంటే ఉగాదికి (చైత్ర శుక్ల పాడ్యమికి) సుమారు 1–2 నెలల ముందు. ఆశ్చర్యకరంగా, ఈ రెండు క్యాలెండర్లూ ఒకే ఖగోళ సిద్ధాంతాలను పంచుకుంటాయి: (1) అమావాస్య నుండి మొదలయ్యే మాసాలు మరియు సూర్య సంక్రమణ జరగని నెలలో అధిక మాసం (Adhika Maasam / Rùnyuè) చేర్చడం (19 ఏళ్లలో ~7 సార్లు); (2) గురు–శని గ్రహ చక్రంపై ఆధారపడిన 60 ఏళ్ల కాలచక్రం (60 సంవత్సరాలు / 60 Ganzhi); (3) గురుడి ~12 ఏళ్ల కక్ష్యకు అనుగుణంగా 12 రాశుల / రాశి జంతువుల విభజన; మరియు (4) చంద్ర మార్గాన్ని నక్షత్ర మండలాలుగా విభజించడం (27 నక్షత్రాలు / 28 Xiù)."
+        },
+        {
+            id: "solstice_precession",
+            badge: "అయనాంశ & భ్రమణ విచలనం",
+            title: "మకర సంక్రాంతి అయనాంతం కంటే ~24 రోజులు ఎందుకు ఆలస్యంగా వస్తుంది?",
+            body: "వాస్తవ శీతాకాల అయనాంతం (270° సాయన/tropical) ఎప్పుడూ డిసెంబర్ 21–22న వస్తుంది — చైనీస్ క్యాలెండర్ దీనిని Dōngzhìగా (సాయన Zhōngqì ద్వారా) ఉపయోగిస్తుంది. కానీ వైదిక రాశులు నిరయన (నక్షత్ర ఆధారిత) విధానంలో ఉండటంతో, భూమి అక్ష విచలనం (ప్రతి ~71.6 ఏళ్లకు ~1°) కారణంగా క్రీ.శ. ~285లో ఒకే రోజు వచ్చిన మకర సంక్రాంతి నేడు జనవరి 14–15కి జరిగింది — ఇదే లాహిరి అయనాంశ (~24.2°) తేడా."
+        },
+        {
+            id: "nakshatra_27_28",
+            badge: "ఖగోళ గణితం",
+            title: "28 నక్షత్రాలకు బదులుగా 27 నక్షత్రాలను ఎందుకు ఉపయోగిస్తారు?",
+            body: "ప్రాచీన వైదిక గ్రంథాలలో ఉత్తరాషాఢ మరియు శ్రవణం మధ్య అభిజిత్ నక్షత్రంతో (Vega నక్షత్రం) కలిపి 28 నక్షత్రాలను లెక్కించారు. కానీ సిద్ధాంత జ్యోతిష్యంలో 360° వృత్తాన్ని 27 సమాన భాగాలుగా విభజిస్తే ప్రతి నక్షత్రానికి 13°20' (4 పాదాలు × 3°20') వస్తుంది, మరియు 12 రాశులతో ఖచ్చితంగా సరిపోతుంది (27 × 4 = 108 = 12 × 9 పాదాలు). అలాగే చంద్రుని నక్షత్ర కక్ష్యా కాలం (27.32 రోజులు) కూడా 27కే దగ్గరగా ఉంటుంది. అభిజిత్ ముహూర్తం వంటి ప్రత్యేక సందర్భాలలో అభిజిత్ నక్షత్రాన్ని ఇప్పటికీ గౌరవిస్తారు."
+        },
+        {
+            id: "gregorian_leap_years",
+            badge: "సౌర ఖచ్చితత్వం",
+            title: "గ్రెగోరియన్ క్యాలెండర్‌లో లీప్ ఇయర్స్ ఎందుకు ఉంటాయి?",
+            body: "చంద్రుని అనుసరించే చాంద్రమాన క్యాలెండర్లకు భిన్నంగా, గ్రెగోరియన్ క్యాలెండర్ పూర్తిగా సౌర క్యాలెండర్ — అయనాంతాలు మరియు విషువత్తులు మారకుండా ఉంచడమే దీని ప్రధాన లక్ష్యం. భూమి సూర్యుని చుట్టూ ఒక సాయన సంవత్సరం (tropical year) పూర్తి చేయడానికి 365.2422 రోజులు పడుతుంది. అందుకే 365 రోజుల సంవత్సరంలో శీతాకాల అయనాంతం ప్రతి ఏటా ~6 గంటలు ఆలస్యంగా వస్తుంది (డిసెంబర్ 21 ఉ.9 → మ.3 → రా.9 → డిసెంబర్ 22 ఉ.3). ప్రతి 4 ఏళ్లకు ఫిబ్రవరి 29 చేర్చడం వల్ల 24 గంటలు వెనక్కి సర్దుబాటు అవుతుంది. అలాగే 365.25 కంటే 365.2422 కొంచెం తక్కువ (~11 ని./ఏడాది) కాబట్టి, 400తో భాగించబడని శతాబ్దపు సంవత్సరాలు (1700, 1800, 1900) లీప్ ఇయర్స్ కావు. దీంతో శీతాకాల అయనాంతం డిసెంబర్ 21–22 (అరుదుగా 20 లేదా 23) వద్దే నిలకడగా ఉంటుంది."
+        },
+        {
+            id: "calendar_comparison",
+            badge: "తులనాత్మక పట్టిక",
+            title: "ప్రముఖ క్యాలెండర్లు ఆకాశాన్ని ఎలా కొలుస్తాయి?",
+            body: "విభిన్న క్యాలెండర్ విధానాలు వేర్వేరు ఖగోళ చక్రాలను ఆధారంగా చేసుకుంటాయి — భూమి వంపు (ఋతువులు), చంద్రుని కళలు, లేదా స్థిర నక్షత్రాలు:"
         }
     ]
 };
@@ -1031,7 +1091,7 @@ const toDMS = (deg) => {
     return `${d}° ${m.toString().padStart(2, '0')}'`;
 };
 
-function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, activePada = null, labelScale = 1, showPadas = false, bandWidth = 10, focused = false, dimmed = false }) {
+function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, activePada = null, labelScale = 1, showPadas = false, bandWidth = 10, focused = false, dimmed = false, targetPrefix = '', targetsRef = null, onFocus = null, focusTarget = null }) {
     const angleStep = (Math.PI * 2) / segments;
     const innerR = radius - bandWidth / 2;
     const outerR = radius + bandWidth / 2;
@@ -1136,16 +1196,23 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, a
                                 </mesh>
                             </>
                         )}
-                        <Html position={[innerR + bandWidth * 0.28, 1.8, 0]} center distanceFactor={640} zIndexRange={[isCurrentPada ? 115 : 92, 0]} style={{ pointerEvents: 'none' }}>
-                            <span
-                                className={`inline-block font-sans tabular-nums rounded px-2 py-0.5 border transition-all duration-300 ${
-                                    isCurrentPada
+                        <object3D
+                            position={[innerR + bandWidth * 0.28, 1.8, 0]}
+                            ref={(el) => { if (targetsRef?.current) targetsRef.current[`pada_${pIdx + 1}`] = el; }}
+                        />
+                        <Html position={[innerR + bandWidth * 0.28, 1.8, 0]} center distanceFactor={640} zIndexRange={[isCurrentPada ? 115 : 92, 0]}>
+                            <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); onFocus?.(`PADA_${pIdx + 1}`); }}
+                                title={`Focus Pada ${pIdx + 1}`}
+                                className={`inline-block font-sans tabular-nums rounded px-2 py-0.5 border cursor-pointer transition-all duration-300 ${
+                                    isCurrentPada || focusTarget === `PADA_${pIdx + 1}`
                                         ? 'text-[14px] font-bold text-black bg-amber-400 border-amber-100 shadow-[0_0_18px_rgba(251,191,36,0.95)] scale-125'
-                                        : 'text-[12px] font-semibold text-sky-200/80 bg-black/80 border-sky-400/40 shadow'
+                                        : 'text-[12px] font-semibold text-sky-200/80 bg-black/80 border-sky-400/40 shadow hover:bg-sky-500/30 hover:text-white'
                                 }`}
                             >
                                 P{pIdx + 1}
-                            </span>
+                            </button>
                         </Html>
                     </group>
                 );
@@ -1185,6 +1252,14 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, a
                             </>
                         )}
 
+                        {/* Focus anchor for URL ?focus=<rasi|nakshatra> */}
+                        {targetPrefix && (
+                            <object3D
+                                position={[radius, 1.0, 0]}
+                                ref={(el) => { if (targetsRef?.current) targetsRef.current[`${targetPrefix}_${i}`] = el; }}
+                            />
+                        )}
+
                         {/* Label */}
                         <Html
                             position={[radius, 1.0, 0]}
@@ -1196,7 +1271,12 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, a
                             <div className="relative flex flex-col items-center group pointer-events-auto">
                                 {/* The Label Pill */}
                                 <div
-                                    className={`transition-all duration-500 cursor-help px-3.5 py-1 rounded-full whitespace-nowrap font-bold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected ? 'text-white border-white/90 opacity-100' : dimmed ? 'opacity-25 group-hover:opacity-100' : 'opacity-75 group-hover:opacity-100'}`}
+                                    onClick={(e) => {
+                                        if (!targetPrefix) return;
+                                        e.stopPropagation();
+                                        onFocus?.(`${targetPrefix.toUpperCase()}_${i}`);
+                                    }}
+                                    className={`transition-all duration-500 cursor-pointer px-3.5 py-1 rounded-full whitespace-nowrap font-bold tracking-wide shadow-lg border backdrop-blur-md font-sans uppercase ${isSelected || focusTarget === `${targetPrefix.toUpperCase()}_${i}` ? 'text-white border-white/90 opacity-100' : dimmed ? 'opacity-25 group-hover:opacity-100' : 'opacity-75 group-hover:opacity-100'}`}
                                     style={{
                                         transform: `scale(${isSelected ? 1.55 : 1.12})`,
                                         backgroundColor: isSelected
@@ -1321,6 +1401,15 @@ function CameraFollower({ target, targetsRef, viewPreset }) {
         } else if (target === 'KETU' && targetsRef.current.ketu) {
             targetsRef.current.ketu.getWorldPosition(targetPos);
             minD = 8; maxD = 3600;
+        } else if (target === 'TITHI' && targetsRef.current.tithi) {
+            targetsRef.current.tithi.getWorldPosition(targetPos);
+            minD = 24; maxD = 3600;
+        } else if (target?.startsWith('PADA_') && targetsRef.current[target.toLowerCase()]) {
+            targetsRef.current[target.toLowerCase()].getWorldPosition(targetPos);
+            minD = 80; maxD = 3600;
+        } else if ((target?.startsWith('RASI_') || target?.startsWith('NAK_')) && targetsRef.current[target.toLowerCase()]) {
+            targetsRef.current[target.toLowerCase()].getWorldPosition(targetPos);
+            minD = 120; maxD = 3600;
         } else if (target?.startsWith('PLANET_')) {
             const ref = targetsRef.current[target.toLowerCase()];
             if (ref) {
@@ -1424,11 +1513,12 @@ function OrbitalTrail({ radius, angleDeg, arcDeg = 42, color = '#fbbf24', opacit
     return <primitive object={lineObj} />;
 }
 
-function TithiElongationArc({ sunLong, moonLong, radius = R_MOON_ORBIT * 1.48, tithiLabel, lang = 'en', active = false }) {
+function TithiElongationArc({ sunLong, moonLong, radius = R_MOON_ORBIT * 1.48, tithiLabel, lang = 'en', active = false, onFocus = null, focusTarget = null, targetsRef = null }) {
     const startAngle = THREE.MathUtils.degToRad(sunLong || 0);
     const elong = ((((moonLong || 0) - (sunLong || 0)) % 360) + 360) % 360;
     const sweepRad = THREE.MathUtils.degToRad(Math.max(2, elong));
     const midAngle = startAngle + sweepRad / 2;
+    const isFocused = active || focusTarget === 'TITHI';
 
     const arcGeo = useMemo(() => {
         const pts = [];
@@ -1471,18 +1561,23 @@ function TithiElongationArc({ sunLong, moonLong, radius = R_MOON_ORBIT * 1.48, t
                 />
             </mesh>
             <primitive object={arcLine} />
+            <object3D
+                position={[radius * 1.2 * Math.cos(midAngle), 2.2, -radius * 1.2 * Math.sin(midAngle)]}
+                ref={(el) => { if (targetsRef?.current) targetsRef.current.tithi = el; }}
+            />
             <Html
                 position={[radius * 1.2 * Math.cos(midAngle), 2.2, -radius * 1.2 * Math.sin(midAngle)]}
                 center
                 distanceFactor={110}
                 zIndexRange={[110, 0]}
-                style={{ pointerEvents: 'none' }}
             >
                 <div
-                    className={`px-2.5 py-1 rounded-xl backdrop-blur-md border font-sans whitespace-nowrap text-center transition-all ${
-                        active
-                            ? 'bg-black/90 border-yellow-400/80 shadow-[0_0_16px_rgba(250,204,21,0.5)]'
-                            : 'bg-black/70 border-yellow-400/40'
+                    onClick={(e) => { e.stopPropagation(); onFocus?.('TITHI'); }}
+                    title={lang === 'te' ? 'తిథి కోణంపై ఫోకస్ చేయండి' : 'Focus Tithi elongation angle'}
+                    className={`px-2.5 py-1 rounded-xl backdrop-blur-md border font-sans whitespace-nowrap text-center cursor-pointer transition-all ${
+                        isFocused
+                            ? 'bg-black/90 border-yellow-400/90 shadow-[0_0_18px_rgba(250,204,21,0.65)] scale-105'
+                            : 'bg-black/70 border-yellow-400/40 hover:bg-black/85 hover:border-yellow-300/70'
                     }`}
                 >
                     <div className="text-[11px] font-semibold text-yellow-200 tabular-nums leading-tight">
@@ -2045,6 +2140,10 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 bandWidth={44}
                 focused={highlightedLimb === 'rasi'}
                 dimmed={highlightedLimb === 'nakshatra' || highlightedLimb === 'tithi'}
+                targetPrefix="rasi"
+                targetsRef={targetsRef}
+                onFocus={onFocus}
+                focusTarget={focusTarget}
             />
 
             {/* Sun Position Beam (Geocentric - from Earth) */}
@@ -2074,6 +2173,10 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 bandWidth={44}
                 focused={highlightedLimb === 'nakshatra' || highlightedLimb === 'janmaRasi'}
                 dimmed={highlightedLimb === 'rasi'}
+                targetPrefix="nak"
+                targetsRef={targetsRef}
+                onFocus={onFocus}
+                focusTarget={focusTarget}
             />
 
             {/* Dynamic Moon Beam projection from Earth */}
@@ -2136,6 +2239,9 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                             tithiLabel={liveSky.tithi}
                             lang={location.lang}
                             active={highlightedLimb === 'tithi'}
+                            onFocus={onFocus}
+                            focusTarget={focusTarget}
+                            targetsRef={targetsRef}
                         />
                         <OrbitalTrail
                             radius={R_MOON_ORBIT}
@@ -2504,7 +2610,37 @@ export default function Panchaangam() {
     const [paused, setPaused] = useState(false);
     const [speed, setSpeed] = useState(1 / 86400); // Default to Real Time
     const [ready, setReady] = useState(false);
-    const [activeTab, setActiveTab] = useState('panchaangam');
+    const getTabFromSlug = (slug) => {
+        if (!slug) return 'panchaangam';
+        const s = slug.toLowerCase().trim().replace(/_/g, '-');
+        if (s === 'glance' || s === 'at-a-glance') return 'glance';
+        if (s === 'funfacts' || s === 'fun-facts') return 'funfacts';
+        return 'panchaangam';
+    };
+
+    const getSlugFromTab = (tab) => {
+        if (tab === 'glance') return 'at-a-glance';
+        if (tab === 'funfacts') return 'fun-facts';
+        return '';
+    };
+
+    const getInitialTab = () => {
+        try {
+            const searchParams = new URLSearchParams(window.location.search);
+            const searchTab = searchParams.get('tab');
+            if (searchTab) return getTabFromSlug(searchTab);
+            const hash = window.location.hash;
+            const qIdx = hash.indexOf('?');
+            if (qIdx !== -1) {
+                const hashParams = new URLSearchParams(hash.slice(qIdx));
+                const hashTab = hashParams.get('tab');
+                if (hashTab) return getTabFromSlug(hashTab);
+            }
+        } catch (_) { }
+        return 'panchaangam';
+    };
+
+    const [activeTab, setActiveTab] = useState(getInitialTab);
     const [expandedLimb, setExpandedLimb] = useState(null);
     const [isPanelVisible, setIsPanelVisible] = useState(() =>
         typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
@@ -2716,15 +2852,23 @@ export default function Panchaangam() {
             }
         }
     };
-    // Focus Helpers
+    // Focus Helpers (supports Earth, Sun, Moon, Rahu, Ketu, Planets, Tithi, Padas, Rasis, Nakshatras)
+    const toFocusSlug = (name) => name.toLowerCase().trim().replace(/\s+/g, '-');
+
     const getTargetFromSlug = (slug) => {
         if (!slug) return 'EARTH';
-        const s = slug.toLowerCase();
-        if (s === 'earth') return 'EARTH';
-        if (s === 'moon') return 'MOON';
-        if (s === 'sun') return 'SUN';
-        if (s === 'rahu') return 'RAHU';
-        if (s === 'ketu') return 'KETU';
+        const s = slug.toLowerCase().trim();
+        const normalized = s.replace(/_/g, '-');
+        if (normalized === 'earth') return 'EARTH';
+        if (normalized === 'moon') return 'MOON';
+        if (normalized === 'sun') return 'SUN';
+        if (normalized === 'rahu') return 'RAHU';
+        if (normalized === 'ketu') return 'KETU';
+        if (normalized === 'tithi') return 'TITHI';
+
+        // Pada mapping (pada-1 .. pada-4)
+        const padaMatch = normalized.match(/^pada-([1-4])$/);
+        if (padaMatch) return `PADA_${padaMatch[1]}`;
 
         // Planet mapping
         const pMap = {
@@ -2734,7 +2878,19 @@ export default function Panchaangam() {
             'jupiter': 'PLANET_5',
             'saturn': 'PLANET_6'
         };
-        return pMap[s] || 'EARTH';
+        if (pMap[normalized]) return pMap[normalized];
+
+        // Rasi mapping (e.g. aries, virgo, sagittarius, or rasi-virgo)
+        const rasiCandidate = normalized.replace(/^rasi-/, '');
+        const rasiIdx = RASIS_EN.findIndex(name => toFocusSlug(name) === rasiCandidate);
+        if (rasiIdx !== -1) return `RASI_${rasiIdx}`;
+
+        // Nakshatra mapping (e.g. ashwini, uttara-phalguni, or nak-uttara-phalguni)
+        const nakCandidate = normalized.replace(/^nak(shatra)?-/, '');
+        const nakIdx = NAKSHATRAS_EN.findIndex(name => toFocusSlug(name) === nakCandidate);
+        if (nakIdx !== -1) return `NAK_${nakIdx}`;
+
+        return 'EARTH';
     };
 
     const getSlugFromTarget = (target) => {
@@ -2743,7 +2899,19 @@ export default function Panchaangam() {
         if (target === 'MOON') return 'moon';
         if (target === 'RAHU') return 'rahu';
         if (target === 'KETU') return 'ketu';
+        if (target === 'TITHI') return 'tithi';
 
+        if (target.startsWith('PADA_')) {
+            return `pada-${target.split('_')[1]}`;
+        }
+        if (target.startsWith('RASI_')) {
+            const idx = parseInt(target.split('_')[1], 10);
+            return RASIS_EN[idx] ? toFocusSlug(RASIS_EN[idx]) : '';
+        }
+        if (target.startsWith('NAK_')) {
+            const idx = parseInt(target.split('_')[1], 10);
+            return NAKSHATRAS_EN[idx] ? toFocusSlug(NAKSHATRAS_EN[idx]) : '';
+        }
         if (target.startsWith('PLANET_')) {
             const id = parseInt(target.split('_')[1]);
             const p = PLANET_DATA.find(p => p.id === id);
@@ -2782,34 +2950,59 @@ export default function Panchaangam() {
         setViewPreset({ id, ...config, stamp: Date.now() });
     }, []);
 
-    // 1. Sync state to URL (UI -> URL)
+    // 1. Sync focus & detail-box tab state to URL (UI -> URL)
+    // Uses history.pushState so Cloudflare Web Analytics SPA tracking and Back/Forward work.
+    const hasMountedUrlSyncRef = useRef(false);
     useEffect(() => {
-        const slug = getSlugFromTarget(cameraTarget);
+        const focusSlug = getSlugFromTarget(cameraTarget);
+        const tabSlug = getSlugFromTab(activeTab);
         const searchParams = new URLSearchParams(window.location.search);
         const currentSearchFocus = searchParams.get('focus') || '';
+        const currentSearchTab = searchParams.get('tab') || '';
 
         const hash = window.location.hash;
         const qIdx = hash.indexOf('?');
         const baseHash = qIdx !== -1 ? hash.slice(0, qIdx) : hash;
         const hashParams = new URLSearchParams(qIdx !== -1 ? hash.slice(qIdx) : '');
         const currentHashFocus = hashParams.get('focus') || '';
+        const currentHashTab = hashParams.get('tab') || '';
 
-        if (currentSearchFocus === slug && !currentHashFocus) return;
+        const unchanged =
+            currentSearchFocus === focusSlug &&
+            currentSearchTab === tabSlug &&
+            !currentHashFocus &&
+            !currentHashTab;
+        if (unchanged) {
+            hasMountedUrlSyncRef.current = true;
+            return;
+        }
 
-        if (slug) {
-            searchParams.set('focus', slug);
+        if (focusSlug) {
+            searchParams.set('focus', focusSlug);
         } else {
             searchParams.delete('focus');
         }
+        if (tabSlug) {
+            searchParams.set('tab', tabSlug);
+        } else {
+            searchParams.delete('tab');
+        }
+
         const qs = searchParams.toString();
         const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${baseHash}`;
-        window.history.replaceState(null, '', nextUrl);
-    }, [cameraTarget]);
+        if (hasMountedUrlSyncRef.current) {
+            window.history.pushState(null, '', nextUrl);
+        } else {
+            hasMountedUrlSyncRef.current = true;
+            window.history.replaceState(null, '', nextUrl);
+        }
+    }, [cameraTarget, activeTab]);
 
     // 2. Listen for URL changes (URL -> UI)
     useEffect(() => {
         const handleUrlChange = () => {
             setCameraTarget(getInitialFocus());
+            setActiveTab(getInitialTab());
         };
         window.addEventListener('hashchange', handleUrlChange);
         window.addEventListener('popstate', handleUrlChange);
@@ -3015,13 +3208,77 @@ export default function Panchaangam() {
     };
 
     const [lang, setLang] = useState('en');
+
+    const getTutorialFromUrl = () => {
+        try {
+            const checkParams = (params) => {
+                const raw = (params.get('tutorial') || params.get('tour') || '').toLowerCase().trim();
+                return ['1', 'true', 'open', 'yes'].includes(raw);
+            };
+            if (checkParams(new URLSearchParams(window.location.search))) return true;
+            const hash = window.location.hash;
+            const qIdx = hash.indexOf('?');
+            if (qIdx !== -1 && checkParams(new URLSearchParams(hash.slice(qIdx)))) return true;
+        } catch {
+            // Ignore malformed URLs
+        }
+        return false;
+    };
+
     const [showTutorial, setShowTutorial] = useState(() => {
+        if (typeof window !== 'undefined' && getTutorialFromUrl()) return true;
         try {
             return window.localStorage.getItem('panchaangam_tutorial_seen_v1') !== '1';
         } catch {
             return false;
         }
     });
+
+    const hasMountedTutorialSyncRef = useRef(false);
+    useEffect(() => {
+        const searchParams = new URLSearchParams(window.location.search);
+        const currentRaw = (searchParams.get('tutorial') || searchParams.get('tour') || '').toLowerCase().trim();
+        const isCurrentOpen = ['1', 'true', 'open', 'yes'].includes(currentRaw);
+
+        const hash = window.location.hash;
+        const qIdx = hash.indexOf('?');
+        const baseHash = qIdx !== -1 ? hash.slice(0, qIdx) : hash;
+        const hashParams = new URLSearchParams(qIdx !== -1 ? hash.slice(qIdx) : '');
+        const hasHashTutorial = hashParams.has('tutorial') || hashParams.has('tour');
+
+        if (isCurrentOpen === showTutorial && !searchParams.has('tour') && !hasHashTutorial) {
+            hasMountedTutorialSyncRef.current = true;
+            return;
+        }
+
+        searchParams.delete('tour');
+        if (showTutorial) {
+            searchParams.set('tutorial', '1');
+        } else {
+            searchParams.delete('tutorial');
+        }
+
+        const qs = searchParams.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${baseHash}`;
+        if (hasMountedTutorialSyncRef.current) {
+            window.history.pushState(null, '', nextUrl);
+        } else {
+            hasMountedTutorialSyncRef.current = true;
+            window.history.replaceState(null, '', nextUrl);
+        }
+    }, [showTutorial]);
+
+    useEffect(() => {
+        const handleTutorialUrlChange = () => {
+            setShowTutorial(getTutorialFromUrl());
+        };
+        window.addEventListener('hashchange', handleTutorialUrlChange);
+        window.addEventListener('popstate', handleTutorialUrlChange);
+        return () => {
+            window.removeEventListener('hashchange', handleTutorialUrlChange);
+            window.removeEventListener('popstate', handleTutorialUrlChange);
+        };
+    }, []);
 
     const handleCloseTutorial = () => {
         setShowTutorial(false);
@@ -3868,6 +4125,57 @@ export default function Panchaangam() {
                                             <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
                                                 {fact.body}
                                             </p>
+
+                                            {fact.id === 'calendar_comparison' && (
+                                                <div className="pt-2.5 border-t border-border/60 overflow-x-auto">
+                                                    <table className="w-full text-left border-collapse text-[10.5px] leading-snug">
+                                                        <thead>
+                                                            <tr className="border-b border-border/60 text-foreground/75 uppercase tracking-[0.06em] text-[9.5px]">
+                                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'క్యాలెండర్' : 'Calendar'}</th>
+                                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'ఆధారం' : 'Tracks'}</th>
+                                                                <th className="py-1.5 pr-2 font-semibold">{lang === 'te' ? 'సంవత్సరం' : 'Year'}</th>
+                                                                <th className="py-1.5 font-semibold">{lang === 'te' ? 'అయనాంత విచలనం?' : 'Solstice Drift?'}</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody className="divide-y divide-border/40 text-muted-foreground">
+                                                            {[
+                                                                {
+                                                                    cal: lang === 'te' ? 'గ్రెగోరియన్ (సౌర)' : 'Gregorian (Solar)',
+                                                                    tracks: lang === 'te' ? 'భూమి వంపు / ఋతువులు (సాయన)' : "Earth's tilt / seasons (Tropical)",
+                                                                    len: lang === 'te' ? '365 / 366 రో.' : '365 or 366 d',
+                                                                    drift: lang === 'te' ? 'లేదు — లీప్ రోజులతో డిసెం. 21–22' : 'No — locked to Dec 21–22 via leap days'
+                                                                },
+                                                                {
+                                                                    cal: lang === 'te' ? 'చైనీస్ (చాంద్రసౌర)' : 'Chinese (Lunisolar)',
+                                                                    tracks: lang === 'te' ? 'చంద్ర కళలు + ఋతువులు (సాయన)' : "Moon phases + Earth's tilt (Tropical)",
+                                                                    len: lang === 'te' ? '~354 / ~384 రో.' : '~354 or ~384 d',
+                                                                    drift: lang === 'te' ? 'లేదు — అధిక మాసాలతో Dōngzhì స్థిరం' : 'No — leap months keep Dōngzhì anchored'
+                                                                },
+                                                                {
+                                                                    cal: lang === 'te' ? 'వైదిక (చాంద్రసౌర)' : 'Vedic (Lunisolar)',
+                                                                    tracks: lang === 'te' ? 'చంద్ర కళలు + నక్షత్రాలు (నిరయన)' : 'Moon phases + fixed stars (Sidereal)',
+                                                                    len: lang === 'te' ? '~354 / ~384 రో.' : '~354 or ~384 d',
+                                                                    drift: lang === 'te' ? 'అవును — 72 ఏళ్లకు ~1 రో.' : 'Yes — drifts ~1 day per 72 years',
+                                                                    highlight: true
+                                                                },
+                                                                {
+                                                                    cal: lang === 'te' ? 'ఇస్లామిక్ (చాంద్రమాన)' : 'Islamic (Pure Lunar)',
+                                                                    tracks: lang === 'te' ? 'చంద్ర కళలు మాత్రమే' : 'Moon phases only',
+                                                                    len: lang === 'te' ? '~354 రో.' : '~354 d',
+                                                                    drift: lang === 'te' ? 'అవును — ఏటా ~11 రో. వెనక్కి' : 'Yes — shifts back ~11 days every year'
+                                                                }
+                                                            ].map((row) => (
+                                                                <tr key={row.cal} className={row.highlight ? 'text-primary/95' : ''}>
+                                                                    <td className={`py-1.5 pr-2 font-semibold whitespace-nowrap align-top ${row.highlight ? 'text-primary' : 'text-foreground/85'}`}>{row.cal}</td>
+                                                                    <td className="py-1.5 pr-2 align-top">{row.tracks}</td>
+                                                                    <td className="py-1.5 pr-2 whitespace-nowrap tabular-nums align-top">{row.len}</td>
+                                                                    <td className="py-1.5 align-top">{row.drift}</td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            )}
 
                                             {fact.id === 'maasam_names' && (
                                                 <div className="pt-2.5 border-t border-border/60 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
