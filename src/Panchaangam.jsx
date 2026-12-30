@@ -17,6 +17,15 @@ import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import StoryTutorial from "@/components/StoryTutorial";
+import CookieConsent from "@/components/CookieConsent";
+import {
+    getMeasurementId,
+    getStoredConsent,
+    setStoredConsent,
+    enableAnalytics,
+    disableAnalytics,
+} from "@/lib/analytics";
 
 // --- DATA ---
 // --- LOCALIZATION & DATA ---
@@ -2650,6 +2659,48 @@ export default function Panchaangam() {
     };
 
     const [lang, setLang] = useState('en');
+    const [showTutorial, setShowTutorial] = useState(() => {
+        try {
+            return window.localStorage.getItem('panchaangam_tutorial_seen_v1') !== '1';
+        } catch {
+            return false;
+        }
+    });
+
+    const handleCloseTutorial = () => {
+        setShowTutorial(false);
+        try {
+            window.localStorage.setItem('panchaangam_tutorial_seen_v1', '1');
+        } catch {
+            // Ignore storage errors (private browsing, etc.)
+        }
+    };
+
+    const hasAnalyticsConfigured = Boolean(getMeasurementId());
+    const [analyticsConsent, setAnalyticsConsent] = useState(() => getStoredConsent());
+    const [showConsentDialog, setShowConsentDialog] = useState(() =>
+        Boolean(getMeasurementId()) && getStoredConsent() === null
+    );
+
+    useEffect(() => {
+        if (hasAnalyticsConfigured && analyticsConsent === 'accepted') {
+            enableAnalytics();
+        }
+    }, [hasAnalyticsConfigured, analyticsConsent]);
+
+    const handleAcceptAnalytics = () => {
+        setStoredConsent('accepted');
+        setAnalyticsConsent('accepted');
+        setShowConsentDialog(false);
+        enableAnalytics();
+    };
+
+    const handleDeclineAnalytics = () => {
+        setStoredConsent('declined');
+        setAnalyticsConsent('declined');
+        setShowConsentDialog(false);
+        disableAnalytics();
+    };
 
     // Update location with language so SolarSystem can access it
     useEffect(() => {
@@ -2704,40 +2755,48 @@ export default function Panchaangam() {
                 >
                     <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-4 sm:px-5 pb-8 pt-4 lg:pt-6 space-y-5 w-full">
                         {/* Header */}
-                        <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
-                            <div className="min-w-0">
-                                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight">
+                        <div className="pb-4 border-b border-white/10 space-y-1.5">
+                            <div className="flex items-center justify-between gap-3">
+                                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none truncate min-w-0">
                                     {ui.title}
                                 </h1>
-                                <p className="text-[10.5px] sm:text-[11px] text-yellow-400/80 uppercase tracking-[0.1em] font-medium mt-0.5 whitespace-nowrap">
-                                    {ui.subtitle}
-                                </p>
-                            </div>
-                            <div className="flex items-center gap-2 shrink-0">
-                                {/* Language Toggle */}
-                                <div className="flex bg-white/5 rounded-xl p-1 border border-white/10">
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                    {/* Language Toggle */}
+                                    <div className="flex items-center bg-white/5 rounded-xl p-1 border border-white/10 h-9">
+                                        <button
+                                            onClick={() => setLang('en')}
+                                            className={`px-2.5 h-full text-xs font-bold rounded-lg transition-all flex items-center ${lang === 'en' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/50 hover:text-white'}`}
+                                        >
+                                            EN
+                                        </button>
+                                        <button
+                                            onClick={() => setLang('te')}
+                                            className={`px-2.5 h-full text-xs font-bold rounded-lg transition-all flex items-center ${lang === 'te' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/50 hover:text-white'}`}
+                                        >
+                                            తె
+                                        </button>
+                                    </div>
                                     <button
-                                        onClick={() => setLang('en')}
-                                        className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${lang === 'en' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/50 hover:text-white'}`}
+                                        onClick={() => setShowTutorial(true)}
+                                        className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-yellow-300 hover:border-yellow-500/40 transition-colors flex items-center justify-center"
+                                        aria-label="Open quick tour"
+                                        title={lang === 'te' ? 'త్వరిత పరిచయం' : 'Quick tour'}
                                     >
-                                        EN
+                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                     </button>
                                     <button
-                                        onClick={() => setLang('te')}
-                                        className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${lang === 'te' ? 'bg-yellow-500 text-black shadow-[0_0_16px_rgba(234,179,8,0.3)]' : 'text-white/50 hover:text-white'}`}
+                                        onClick={() => setIsPanelVisible(false)}
+                                        className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-colors flex items-center justify-center"
+                                        aria-label="Close panel"
+                                        title="Close"
                                     >
-                                        తె
+                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
                                     </button>
                                 </div>
-                                <button
-                                    onClick={() => setIsPanelVisible(false)}
-                                    className="p-2 rounded-xl bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-colors"
-                                    aria-label="Close panel"
-                                    title="Close"
-                                >
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
-                                </button>
                             </div>
+                            <p className="text-[10.5px] sm:text-[11px] text-yellow-400/80 uppercase tracking-[0.12em] font-medium">
+                                {ui.subtitle}
+                            </p>
                         </div>
 
                         {/* Tab Switcher */}
@@ -3216,6 +3275,16 @@ export default function Panchaangam() {
                                 <p className="text-[10.5px] text-white/35 leading-relaxed pt-1">
                                     {ui.scaleNote}
                                 </p>
+                                {hasAnalyticsConfigured && (
+                                    <div className="pt-1 flex justify-end">
+                                        <button
+                                            onClick={() => setShowConsentDialog(true)}
+                                            className="text-[10.5px] text-white/40 hover:text-yellow-400 underline underline-offset-2 transition-colors"
+                                        >
+                                            {lang === 'te' ? 'గోప్యత సెట్టింగులు' : 'Privacy & cookie settings'}
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         </div>
                         ) : activeTab === 'glance' ? (
@@ -3550,6 +3619,20 @@ export default function Panchaangam() {
                     )}
                 </main>
             </div>
+            <StoryTutorial
+                open={ready && showTutorial}
+                onClose={handleCloseTutorial}
+                lang={lang}
+                onLangChange={setLang}
+            />
+            <CookieConsent
+                open={ready && !showTutorial && showConsentDialog}
+                lang={lang}
+                currentChoice={analyticsConsent}
+                onAccept={handleAcceptAnalytics}
+                onDecline={handleDeclineAnalytics}
+                onClose={() => setShowConsentDialog(false)}
+            />
         </TooltipProvider>
     );
 }
