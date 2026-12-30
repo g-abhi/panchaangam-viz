@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { detectEclipse, riseTransFixed } from '@/lib/eclipseHelpers';
+import { detectEclipse, riseTransFixed, calcLagnamFixed } from '@/lib/eclipseHelpers';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Html, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -53,6 +53,10 @@ const UI_STRINGS = {
         elongation: "Elongation",
         lagnam: "Lagnam",
         lagnamDesc: "The Ascendant: the Rasi or zodiac sign rising on the eastern horizon at a specific time and location.",
+        ayanam: "Ayanam",
+        ayanamDesc: "The Sun's six-month course: Uttarayanam (northward, Makara–Mithuna) or Dakshinayanam (southward, Karka–Dhanus).",
+        uttarayanam: "Uttarayanam",
+        dakshinayanam: "Dakshinayanam",
         sunrise: "Sunrise",
         sunset: "Sunset",
         observerLoc: "Observer Location",
@@ -144,6 +148,10 @@ const UI_STRINGS = {
         elongation: "నిడివి",
         lagnam: "లగ్నం",
         lagnamDesc: "తూర్పు దిగంతంలో ఉదయిస్తున్న రాశి చక్రం.",
+        ayanam: "అయనం",
+        ayanamDesc: "సూర్యుని ఆరు నెలల గమనం: ఉత్తరాయణం (మకర–మిథున రాశులు) లేదా దక్షిణాయనం (కర్కాటక–ధనుస్సు రాశులు).",
+        uttarayanam: "ఉత్తరాయణం",
+        dakshinayanam: "దక్షిణాయనం",
         sunrise: "సూర్యోదయం",
         sunset: "సూర్యాస్తమయం",
         observerLoc: "వీక్షక స్థానం",
@@ -320,6 +328,12 @@ const FUN_FACTS = {
             badge: "Etymology & Geometry",
             title: "The Sanskrit Word \"Bhugol\" Means Round Earth",
             body: "The Sanskrit word for Earth and geography is Bhugol (भूगोल / భూగోళం) — formed from \"Bhu\" (Earth) and \"Gola\" (sphere). Long before orbital photography, the very name encoded the understanding that our planet is spherical."
+        },
+        {
+            id: "shashtipurthi",
+            badge: "60-Year Cosmic Cycle",
+            title: "Why Shashtipurthi Celebrates 60 Years of Life",
+            body: "The Vedic calendar cycles through 60 named years (Samvatsarams), repeating endlessly. This matches the great planetary conjunction of Jupiter (~5 orbits = 59.3 yrs) and Saturn (~2 orbits = 58.9 yrs) returning near the same sky position. Celebrating Shashtipurthi at age 60 honors witnessing a full cycle of all 60 years."
         }
     ],
     te: [
@@ -340,6 +354,12 @@ const FUN_FACTS = {
             badge: "పద వ్యుత్పత్తి & ఖగోళం",
             title: "సంస్కృతంలో భూమిని \"భూగోళం\" అని పిలుస్తారు",
             body: "భూమిని మరియు భూగోళ శాస్త్రాన్ని సంస్కృతంలో \"భూగోళ\" (भूगोल / Bhugol) అంటారు. ఇందులో \"భూ\" అంటే భూమి, \"గోళ\" అంటే గోళాకారం (గుండ్రంగా ఉండేది) — భూమి గుండ్రంగా ఉందన్న అవగాహన ప్రాచీన భారత ఖగోళ శాస్త్రంలోనే ఉందని ఈ పేరు సూచిస్తుంది."
+        },
+        {
+            id: "shashtipurthi",
+            badge: "60 ఏళ్ల కాలచక్రం",
+            title: "60 ఏళ్లు నిండినప్పుడు షష్టిపూర్తి ఎందుకు జరుపుతారు?",
+            body: "భారతీయ పంచాంగంలో సంవత్సరాలు 60 పేర్లతో (సంవత్సరములు) చక్రంలా తిరుగుతూ ఉంటాయి. గురుడు (~5 ప్రదక్షిణలు = 59.3 సం.) మరియు శని (~2 ప్రదక్షిణలు = 58.9 సం.) దాదాపు 60 ఏళ్లకు ఒకసారి మళ్లీ ఒకే రాశి కలయికకు వస్తాయి. 60 సంవత్సరాల జీవితంలో ఆ మొత్తం 60 సంవత్సరాల చక్రాన్ని పూర్తి చేసినందుకు షష్టిపూర్తి వేడుక జరుపుకుంటారు."
         }
     ]
 };
@@ -877,40 +897,47 @@ const toDMS = (deg) => {
     return `${d}° ${m.toString().padStart(2, '0')}'`;
 };
 
-function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, labelScale = 1, showPadas = false, outerRadius }) {
+function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, labelScale = 1, showPadas = false, bandWidth = 10 }) {
     const angleStep = (Math.PI * 2) / segments;
+    const innerR = radius - bandWidth / 2;
+    const outerR = radius + bandWidth / 2;
 
     return (
         <group>
-            {/* The Ring Base */}
-            {/* The Ring Base - Solid Band for Chakra Alignment */}
+            {/* Subtle translucent band base */}
             <mesh rotation={[Math.PI / 2, 0, 0]}>
-                {/* Width 6 units (Radius +/- 3). Rasi (60) meets Nakshatra (54) exactly at 57 */}
-                <ringGeometry args={[radius - 3.0, radius + 3.0, 128]} />
+                <ringGeometry args={[innerR, outerR, 160]} />
                 <meshBasicMaterial
                     color={color}
-                    opacity={0.25}
+                    opacity={0.09}
                     transparent
                     side={THREE.DoubleSide}
-                    depthWrite={false} // Prevent z-fighting transparency issues
+                    depthWrite={false}
                 />
             </mesh>
 
-            {/* Dividers */}
+            {/* Crisp inner & outer hairline rims */}
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[innerR - 0.12, innerR + 0.12, 160]} />
+                <meshBasicMaterial color={color} opacity={0.45} transparent side={THREE.DoubleSide} depthWrite={false} />
+            </mesh>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[outerR - 0.12, outerR + 0.12, 160]} />
+                <meshBasicMaterial color={color} opacity={0.55} transparent side={THREE.DoubleSide} depthWrite={false} />
+            </mesh>
+
+            {/* Main segment dividers */}
             {labels.map((_, i) => {
-                // Main segment divider
                 const angle = i * angleStep;
                 const isRasiAlignment = showPadas && (i * 4) % 9 === 0;
 
                 return (
                     <group key={`div-${i}`} rotation={[0, angle, 0]}>
-                        {/* Main Divider - Full band width (6.0) */}
                         <mesh position={[radius, 0, 0]}>
-                            {/* Length 6.0 spans the 51-57 or 57-63 bands perfectly */}
-                            <boxGeometry args={[6.0, 0.05, isRasiAlignment ? 0.08 : 0.04]} />
+                            <boxGeometry args={[bandWidth, 0.08, isRasiAlignment ? 0.45 : 0.16]} />
                             <meshBasicMaterial
-                                color={isRasiAlignment ? "#FFD700" : "#FFFFFF"}
-                                opacity={isRasiAlignment ? 0.8 : 0.3}
+                                color={isRasiAlignment ? "#fbbf24" : color}
+                                opacity={isRasiAlignment ? 0.95 : 0.45}
                                 transparent
                             />
                         </mesh>
@@ -918,21 +945,23 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                 );
             })}
 
-            {/* Padas (Sub-dividers) - Only for Nakshatras */}
+            {/* Pada sub-dividers (only for Nakshatras) */}
             {showPadas && labels.map((_, i) => {
+                const isActiveNak = i === activeIndex;
                 return [1, 2, 3].map(p => {
                     const subAngle = (i * angleStep) + (p * (angleStep / 4));
                     const globalPadaIdx = i * 4 + p;
                     const isRasiBound = globalPadaIdx % 9 === 0;
+                    const tickLen = isRasiBound ? bandWidth : (bandWidth * 0.42);
+                    const tickPos = isRasiBound ? radius : (outerR - tickLen / 2);
 
                     return (
                         <group key={`pada-${i}-${p}`} rotation={[0, subAngle, 0]}>
-                            <mesh position={[radius, 0, 0]}>
-                                {/* Short tick for Padas */}
-                                <boxGeometry args={[isRasiBound ? 6.0 : 1.5, 0.03, isRasiBound ? 0.06 : 0.02]} />
+                            <mesh position={[tickPos, 0.02, 0]}>
+                                <boxGeometry args={[tickLen, 0.06, isRasiBound ? 0.4 : (isActiveNak ? 0.18 : 0.1)]} />
                                 <meshBasicMaterial
-                                    color={isRasiBound ? "#FFD700" : color}
-                                    opacity={isRasiBound ? 0.8 : 0.4}
+                                    color={isRasiBound ? "#fbbf24" : (isActiveNak ? "#fef08a" : color)}
+                                    opacity={isRasiBound ? 0.95 : (isActiveNak ? 0.85 : 0.4)}
                                     transparent
                                 />
                             </mesh>
@@ -941,39 +970,51 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
                 });
             })}
 
+            {/* Active Nakshatra Pada number badges (1, 2, 3, 4) */}
+            {showPadas && [0, 1, 2, 3].map(pIdx => {
+                const pAngle = (activeIndex * angleStep) + ((pIdx + 0.5) * (angleStep / 4));
+                return (
+                    <group key={`active-pada-${pIdx}`} rotation={[0, pAngle, 0]}>
+                        <Html position={[innerR + bandWidth * 0.28, 0.4, 0]} center distanceFactor={65} zIndexRange={[90, 0]} style={{ pointerEvents: 'none' }}>
+                            <span className="text-[10px] font-mono font-black text-amber-200 bg-black/75 border border-amber-400/50 rounded px-1.5 py-0.5 shadow">
+                                P{pIdx + 1}
+                            </span>
+                        </Html>
+                    </group>
+                );
+            })}
+
             {/* Labels and Highlights (Centered in segments) */}
             {labels.map((label, i) => {
                 const angle = (i + 0.5) * angleStep; // CCW (Prograde) distribution
                 const isSelected = i === activeIndex;
                 const degStart = i * (360 / segments);
                 const degEnd = (i + 1) * (360 / segments);
-                // Try to get English name if available in dataKeys (depends on mapping)
                 const enName = dataKeys && dataKeys[i] ? dataKeys[i] : label;
 
                 return (
                     <group key={`label-${i}`} rotation={[0, angle, 0]}>
-                        {/* Segment Fill */}
+                        {/* Active Segment Highlight Wedge */}
                         {isSelected && (
-                            <group>
-                                <mesh rotation={[Math.PI / 2, 0, 0]}>
-                                    <ringGeometry args={[radius - 3.0, radius + 3.0, 32, 1, -angleStep / 2, angleStep]} />
-                                    <meshBasicMaterial
-                                        color={color}
-                                        opacity={0.4}
-                                        transparent
-                                        side={THREE.DoubleSide}
-                                    />
-                                </mesh>
-                            </group>
+                            <mesh rotation={[Math.PI / 2, 0, 0]}>
+                                <ringGeometry args={[innerR, outerR, 40, 1, -angleStep / 2, angleStep]} />
+                                <meshBasicMaterial
+                                    color={color}
+                                    opacity={0.32}
+                                    transparent
+                                    side={THREE.DoubleSide}
+                                    depthWrite={false}
+                                />
+                            </mesh>
                         )}
 
                         {/* Label */}
                         <Html
-                            position={[radius + 1.8, 0, 0]}
+                            position={[radius, 0.2, 0]}
                             center
-                            distanceFactor={45}
+                            distanceFactor={75}
                             zIndexRange={[100, 0]}
-                            style={{ pointerEvents: 'none' }} // Let clicks pass through, but we need pointer-events-auto on the content for hover
+                            style={{ pointerEvents: 'none' }}
                         >
                             <div className="relative flex flex-col items-center group pointer-events-auto">
                                 {/* The Label Pill */}
@@ -1025,25 +1066,25 @@ function CameraFollower({ target, targetsRef }) {
 
         if (target === 'EARTH' && targetsRef.current.earth) {
             targetsRef.current.earth.getWorldPosition(targetPos);
-            minD = 1.5; maxD = 450;
+            minD = 2.5; maxD = 750;
         } else if (target === 'MOON' && targetsRef.current.moon) {
             targetsRef.current.moon.getWorldPosition(targetPos);
-            minD = 0.5; maxD = 450;
+            minD = 1.0; maxD = 750;
         } else if (target === 'RAHU' && targetsRef.current.rahu) {
             targetsRef.current.rahu.getWorldPosition(targetPos);
-            minD = 0.3; maxD = 450;
+            minD = 0.8; maxD = 750;
         } else if (target === 'KETU' && targetsRef.current.ketu) {
             targetsRef.current.ketu.getWorldPosition(targetPos);
-            minD = 0.3; maxD = 450;
+            minD = 0.8; maxD = 750;
         } else if (target?.startsWith('PLANET_')) {
             const ref = targetsRef.current[target.toLowerCase()];
             if (ref) {
                 ref.getWorldPosition(targetPos);
-                minD = 2; maxD = 450;
+                minD = 3; maxD = 750;
             }
         } else {
             // SUN
-            minD = 5; maxD = 450; // Use larger max distance to view the expanded Chakras (R=150)
+            minD = 14; maxD = 750;
         }
 
         controls.target.lerp(targetPos, 0.1);
@@ -1153,9 +1194,8 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
         const nIdx = Math.floor(moon / (360 / 27));
         if (nIdx !== activeNak) setActiveNak(nIdx);
 
-        // Update Sun & Moon beams to account for parallax (Point from Earth to current highlight segments on Sun-centered wheels)
-        // Hardcoded Visual Radii
-        const R_BEAM = 150;
+        // Update Sun & Moon beams to account for parallax
+        const R_BEAM = R_VIS_CONSTELLATION;
 
         if (targetsRef.current?.earth) {
             const earthPos = new THREE.Vector3();
@@ -1318,21 +1358,23 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
             }
         }
 
-        // 11. Lagnam (Ascendant)
+        // 11. Lagnam (Sidereal Ascendant via fixed WASM wrapper)
+        const ayanamsaVal = swe.get_ayanamsa_ut(simJD);
         let lagnam = "---";
         let lagnamLong = 0;
         try {
-            // Calculate Houses (try Whole Sign first, fallback to Placidus 'P')
-            let h = swe.houses(simJD, location.lat, location.lon, 'W');
-            if (!h || !h.ascmc) h = swe.houses(simJD, location.lat, location.lon, 'P');
-
-            if (h && h.ascmc) {
-                lagnamLong = norm(h.ascmc[0]);
-                lagnam = RASIS[Math.floor(lagnamLong / 30)] + " " + (ui?.lagnam || "Lagnam");
+            const asc = calcLagnamFixed(swe, simJD, location.lat, location.lon, ayanamsaVal);
+            if (asc !== null) {
+                lagnamLong = asc;
+                lagnam = RASIS[Math.floor(lagnamLong / 30)];
             }
         } catch (e) {
             console.error("Lagnam Calculation Error:", e);
         }
+
+        // 12. Ayanam (Sidereal Sun's northward/southward course)
+        // Uttarayanam: Makara (270°) through Mithuna (90°); Dakshinayanam: Karka (90°) through Dhanus (270°)
+        const ayanam = (sun >= 270 || sun < 90) ? ui.uttarayanam : ui.dakshinayanam;
 
         // --- NAVAGRAHA CALCULATIONS ---
 
@@ -1374,7 +1416,8 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 elong,
                 sun,
                 moon,
-                ayanamsa: swe.get_ayanamsa_ut(simJD),
+                ayanamsa: ayanamsaVal,
+                ayanam,
                 sunrise,
                 sunset,
                 lagnam,
@@ -1446,9 +1489,9 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
         // 3. Moon Orbit (Prograde CCW relative to Earth)
         // Moon orbit is rotated by beamRot in beam logic earlier
 
-        // Dynamic distance for Moon
+        // Dynamic distance for Moon (scaled 2x proportionally with Earth)
         if (moonOrbit.current) {
-            const mR = 1.5 * (moonPos[2] / 0.002569);
+            const mR = R_MOON_ORBIT * (moonPos[2] / 0.002569);
             const moonMeshGroup = moonOrbit.current.children[0];
             if (moonMeshGroup) moonMeshGroup.position.set(mR, 0, 0);
         }
@@ -1536,9 +1579,10 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 segments={12}
                 labels={RASIS}
                 dataKeys={RASIS_EN}
-                color="#f87171" // rose-400 equivalent
+                color="#f59e0b" // warm solar amber
                 activeIndex={activeRasi}
-                labelScale={1.5}
+                labelScale={1.3}
+                bandWidth={16}
             />
 
             {/* Sun Position Beam (Geocentric - from Earth) */}
@@ -1546,11 +1590,11 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 <HighlightBeam
                     angle={0}
                     radius={R_BEAM_LEN}
-                    color="#f87171"
+                    color="#f59e0b"
                     active={true}
                     beamMeshRef={sunBeamMeshRef}
-                    offset={R_EARTH} // Earth radius
-                    beamWidth={2.5}
+                    offset={R_EARTH}
+                    beamWidth={3.2}
                 />
             </group>
 
@@ -1560,11 +1604,11 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 segments={27}
                 labels={NAKSHATRAS}
                 dataKeys={NAKSHATRAS_EN}
-                color="#bae6fd" // Lighter blue (blue-200) for fresh look
+                color="#38bdf8" // celestial sky cyan
                 activeIndex={activeNak}
-                labelScale={1.2}
+                labelScale={1.05}
                 showPadas={true}
-                outerRadius={R_WHEEL_RASI} // Connect to Rasi wheel
+                bandWidth={16}
             />
 
             {/* Dynamic Moon Beam projection from Earth */}
@@ -1621,7 +1665,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                     </group>
 
                     <group ref={moonOrbit}>
-                        <mesh ref={(el) => { moonMesh.current = el; if (targetsRef) targetsRef.current.moon = el; }} position={[1.5, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('MOON'); }}>
+                        <mesh ref={(el) => { moonMesh.current = el; if (targetsRef) targetsRef.current.moon = el; }} position={[R_MOON_ORBIT, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('MOON'); }}>
                             <sphereGeometry args={[R_MOON, 32, 32]} />
                             <meshStandardMaterial
                                 map={moonMap}
@@ -1631,7 +1675,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                                 emissive={eclipse?.type === 'LUNAR' ? "#991b1b" : "#000000"}
                                 emissiveIntensity={eclipse?.type === 'LUNAR' ? 0.5 : 0}
                             />
-                            <Html position={[0, R_MOON + 0.45, 0]} center distanceFactor={45}>
+                            <Html position={[0, R_MOON + 0.65, 0]} center distanceFactor={55}>
                                 <div onClick={() => onFocus?.('MOON')} className={`text-[11px] px-2 py-0.5 rounded-full whitespace-nowrap backdrop-blur-sm border tracking-widest uppercase font-mono font-bold cursor-pointer transition-all ${focusTarget === 'MOON'
                                     ? 'text-white bg-white/30 border-white/60 shadow-[0_0_10px_rgba(255,255,255,0.4)]'
                                     : eclipse?.type === 'LUNAR'
@@ -1644,7 +1688,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 
                     {/* Moon Orbit Trajectory (Relative to Earth) */}
                     <mesh rotation={[Math.PI / 2, 0, 0]}>
-                        <ringGeometry args={[1.45, 1.55, 64]} />
+                        <ringGeometry args={[R_MOON_ORBIT - 0.08, R_MOON_ORBIT + 0.08, 64]} />
                         <meshStandardMaterial
                             color="#ffffff"
                             emissive="#ffffff"
@@ -1722,19 +1766,20 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
 // --- NAVAGRAHA COMPONENTS ---
 
 // Master visualization scale — changing this single value rescales the entire solar system
-const AU_SCALE = 30;
+const AU_SCALE = 52;
 const auToVisual = (au) => AU_SCALE * Math.sqrt(au);
 
 // Exact NASA/JPL mean radii relative to Earth (R⊕ = 6,371 km)
-const R_EARTH = 0.45;
-const R_MOON = R_EARTH * 0.2727;    // 1,737.4 km / 6,371 km
-const R_SUN_VIS = 6.5;              // Larger than Jupiter (5.04), fits inside Mercury orbit (18.7)
+const R_EARTH = 0.9;                // 2x larger for clear Earth/Moon visibility
+const R_MOON = R_EARTH * 0.2727;    // 1,737.4 km / 6,371 km → 0.245
+const R_MOON_ORBIT = 3.0;           // Proportional clearance around Earth
+const R_SUN_VIS = 12.5;             // Larger than Jupiter (10.09), fits inside Mercury orbit (32.3)
 
-// Derived layout constants (all relative to Saturn's orbit)
-const R_SATURN_ORBIT = auToVisual(9.537);   // ~92.6 units
-const R_VIS_NAK = R_SATURN_ORBIT * 1.4;     // Nakshatra wheel — ~130 units
-const R_VIS_RASI = R_SATURN_ORBIT * 1.5;    // Rasi wheel — ~139 units
-const R_VIS_CONSTELLATION = R_SATURN_ORBIT * 1.62; // Beams & Constellations — ~150 units
+// Derived layout constants (all relative to Saturn's orbit ~160.6)
+const R_SATURN_ORBIT = auToVisual(9.537);
+const R_VIS_NAK = R_SATURN_ORBIT * 1.28;           // Nakshatra wheel — ~205.6 units
+const R_VIS_RASI = R_SATURN_ORBIT * 1.38;          // Rasi wheel — ~221.6 units (clean concentric gap)
+const R_VIS_CONSTELLATION = R_SATURN_ORBIT * 1.50; // Beams & Constellations — ~240.9 units
 
 const PLANET_DATA = [
     { id: 2, name: { en: "Mercury", te: "బుధుడు" }, color: "#9ca3af", relRadius: 0.3829, au: 0.387, rotationPeriod: 58.646 },       // Sidereal days
@@ -1815,24 +1860,24 @@ function LunarNodes({ nodePos, lang, onFocus, focusTarget, targetsRef }) {
         <group>
             {/* Rahu */}
             <group rotation={[0, THREE.MathUtils.degToRad(nodePos.rahu), 0]}>
-                <group position={[2.0, 0, 0]}>
+                <group position={[3.8, 0, 0]}>
                     <mesh ref={(el) => { if (targetsRef?.current) targetsRef.current.rahu = el; }} rotation={[Math.PI / 2, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('RAHU'); }}>
-                        <torusGeometry args={[0.15, 0.05, 12, 24]} />
+                        <torusGeometry args={[0.28, 0.08, 12, 24]} />
                         <meshStandardMaterial color="#4ade80" emissive="#4ade80" emissiveIntensity={2} />
                     </mesh>
-                    <Html position={[0, 0.4, 0]} center distanceFactor={45}>
+                    <Html position={[0, 0.7, 0]} center distanceFactor={55}>
                         <div onClick={() => onFocus?.('RAHU')} className={`text-[9px] font-mono tracking-widest uppercase font-bold px-1 rounded cursor-pointer transition-all ${focusTarget === 'RAHU' ? 'text-emerald-200 bg-emerald-500/30 border border-emerald-400/60 shadow-[0_0_10px_rgba(74,222,128,0.5)]' : 'text-emerald-400 bg-black/70 hover:bg-emerald-900/40'}`}>{rahuLabel}</div>
                     </Html>
                 </group>
             </group>
             {/* Ketu */}
             <group rotation={[0, THREE.MathUtils.degToRad(nodePos.ketu), 0]}>
-                <group position={[2.0, 0, 0]}>
+                <group position={[3.8, 0, 0]}>
                     <mesh ref={(el) => { if (targetsRef?.current) targetsRef.current.ketu = el; }} rotation={[Math.PI / 2, 0, 0]} onClick={(e) => { e.stopPropagation(); onFocus?.('KETU'); }}>
-                        <torusGeometry args={[0.15, 0.05, 12, 24]} />
+                        <torusGeometry args={[0.28, 0.08, 12, 24]} />
                         <meshStandardMaterial color="#f87171" emissive="#f87171" emissiveIntensity={2} />
                     </mesh>
-                    <Html position={[0, 0.4, 0]} center distanceFactor={45}>
+                    <Html position={[0, 0.7, 0]} center distanceFactor={55}>
                         <div onClick={() => onFocus?.('KETU')} className={`text-[9px] font-mono tracking-widest uppercase font-bold px-1 rounded cursor-pointer transition-all ${focusTarget === 'KETU' ? 'text-rose-200 bg-rose-500/30 border border-rose-400/60 shadow-[0_0_10px_rgba(248,113,113,0.5)]' : 'text-rose-400 bg-black/70 hover:bg-rose-900/40'}`}>{ketuLabel}</div>
                     </Html>
                 </group>
@@ -1934,6 +1979,7 @@ export default function Panchaangam() {
         moon: 0,
         elong: 0,
         ayanamsa: 0,
+        ayanam: '...',
         lagnamLong: 0,
         nakshatraUntil: '...',
         tithiUntil: '...',
@@ -2695,6 +2741,7 @@ export default function Panchaangam() {
 
                                 <div className="grid grid-cols-2 gap-2.5">
                                     <DataBox label={ui.samvathsaram} value={data.samvathsaram} ui={ui} color="text-yellow-400" help={ui.samvathsaramDesc} />
+                                    <DataBox label={ui.ayanam} value={data.ayanam} ui={ui} color="text-amber-300" help={ui.ayanamDesc} />
                                     <DataBox label={ui.amanthaMasam} value={data.amantha} ui={ui} color="text-yellow-400" help={ui.amanthaMasamDesc} />
                                     <DataBox label={ui.tithi} value={data.tithi} until={data.tithiUntil} ui={ui} color="text-yellow-400" help={ui.tithiDesc} />
                                     <DataBox
@@ -2921,7 +2968,7 @@ export default function Panchaangam() {
                 <main className="flex-1 relative flex flex-col bg-black min-w-0 h-[100dvh]">
 
                     <div className="flex-1">
-                        <Canvas camera={{ position: [0, 30, 45], fov: 45, far: 10000 }} dpr={[1, 2]}>
+                        <Canvas camera={{ position: [0, 75, 115], fov: 45, far: 10000 }} dpr={[1, 2]}>
                             <Stars radius={200} depth={60} count={8000} factor={6} saturation={0} fade speed={0.2} />
                             <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={setCameraTarget} focusTarget={cameraTarget} eclipse={data.eclipse} />
                             <CameraFollower target={cameraTarget} targetsRef={celestialRefs} />
@@ -2942,6 +2989,22 @@ export default function Panchaangam() {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
                         </svg>
                     </button>
+
+                    {/* Collapsed 5-Limb Floating HUD Pill (Desktop) */}
+                    {!isPanelVisible && (
+                        <button
+                            onClick={() => setIsPanelVisible(true)}
+                            className="hidden lg:flex absolute bottom-6 left-20 z-40 items-center gap-4 px-5 py-2.5 rounded-2xl bg-[#0a0b10]/85 backdrop-blur-xl border border-white/15 hover:border-yellow-500/40 shadow-2xl transition-all text-left"
+                        >
+                            <div className="flex items-center gap-4 divide-x divide-white/10">
+                                <div className="text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.tithi}</span><span className="text-yellow-300 font-semibold">{data.tithi}</span></div>
+                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.varam}</span><span className="text-white/90 font-semibold">{data.varam}</span></div>
+                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.nakshatra}</span><span className="text-sky-300 font-semibold">{data.nakshatra} ({ui.pada} {data.pada})</span></div>
+                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.yoga}</span><span className="text-white/90 font-semibold">{data.yoga}</span></div>
+                                <div className="pl-4 text-[10px]"><span className="text-white/40 uppercase tracking-wider mr-1.5">{ui.karana}</span><span className="text-white/90 font-semibold">{data.karana}</span></div>
+                            </div>
+                        </button>
+                    )}
 
                     {/* Mobile Floating Bottom Bar (when drawer is closed) */}
                     {!isPanelVisible && (
