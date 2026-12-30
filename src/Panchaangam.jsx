@@ -290,8 +290,15 @@ const formatLocationName = (loc, lang) => {
     }
     if (lang !== 'te') return loc.name || '';
     if (loc.cityName || loc.stateName || loc.countryName) {
-        const city = loc.cityName ? (LOCATION_TE_MAP[loc.cityName] || loc.cityName) : '';
-        const state = loc.stateName ? (LOCATION_TE_MAP[loc.stateName] || loc.stateName) : '';
+        const hasMissingTe =
+            (loc.cityName && !LOCATION_TE_MAP[loc.cityName]) ||
+            (loc.stateName && !LOCATION_TE_MAP[loc.stateName]);
+        // Avoid jarring mixed-script names (e.g. "Austin, Texas, అమెరికా సంయుక్త రాష్ట్రాలు")
+        if (hasMissingTe) {
+            return [loc.cityName, loc.stateName, loc.countryName].filter(Boolean).join(', ');
+        }
+        const city = loc.cityName ? LOCATION_TE_MAP[loc.cityName] : '';
+        const state = loc.stateName ? LOCATION_TE_MAP[loc.stateName] : '';
         let country = '';
         if (loc.countryCode && teRegionNames) {
             try {
@@ -302,15 +309,16 @@ const formatLocationName = (loc, lang) => {
         } else if (loc.countryName) {
             country = LOCATION_TE_MAP[loc.countryName] || loc.countryName;
         }
+        if (loc.countryName && !country) {
+            return [loc.cityName, loc.stateName, loc.countryName].filter(Boolean).join(', ');
+        }
         return [city, state, country].filter(Boolean).join(', ');
     }
-    return (loc.name || '')
-        .split(',')
-        .map(part => {
-            const trimmed = part.trim();
-            return LOCATION_TE_MAP[trimmed] || trimmed;
-        })
-        .join(', ');
+    const parts = (loc.name || '').split(',').map(part => part.trim()).filter(Boolean);
+    if (parts.some(part => !LOCATION_TE_MAP[part])) {
+        return parts.join(', ');
+    }
+    return parts.map(part => LOCATION_TE_MAP[part]).join(', ');
 };
 
 const FUN_FACTS = {
@@ -331,13 +339,19 @@ const FUN_FACTS = {
             id: "bhugol",
             badge: "Etymology & Geometry",
             title: "The Sanskrit Word \"Bhugol\" Means Round Earth",
-            body: "The Sanskrit word for Earth and geography is Bhugol (भूगोल / భూగోళం) — formed from \"Bhu\" (Earth) and \"Gola\" (sphere). Long before orbital photography, the very name encoded the understanding that our planet is spherical."
+            body: "The Sanskrit word for Earth and geography is Bhugol (Bhugola / Bhugolam) — formed from \"Bhu\" (Earth) and \"Gola\" (sphere). Long before orbital photography, the very name encoded the understanding that our planet is spherical."
         },
         {
             id: "shashtipurthi",
             badge: "60-Year Cosmic Cycle",
             title: "Why Shashtipurthi Celebrates 60 Years of Life",
             body: "The Vedic calendar cycles through 60 named years (Samvatsarams), repeating endlessly. This matches the great planetary conjunction of Jupiter (~5 orbits = 59.3 yrs) and Saturn (~2 orbits = 58.9 yrs) returning near the same sky position. Celebrating Shashtipurthi at age 60 honors witnessing a full cycle of all 60 years."
+        },
+        {
+            id: "maasam_names",
+            badge: "Star-Named Months",
+            title: "How Lunar Months Got Their Names & Order",
+            body: "Each of the 12 lunar months (Maasams) is named after the Nakshatra (star group) where the Full Moon (Pournami) typically occurs that month. The order begins with Chaitra — the spring season when the Sun enters sidereal Aries (Mesha) and the Full Moon rises opposite it in Chitra (~180° away). Each month after that, Earth advances ~30° around the Sun, shifting the Full Moon by ~2–3 Nakshatras along the 27-star zodiac wheel (27 ÷ 12 ≈ 2.25)."
         }
     ],
     te: [
@@ -364,9 +378,30 @@ const FUN_FACTS = {
             badge: "60 ఏళ్ల కాలచక్రం",
             title: "60 ఏళ్లు నిండినప్పుడు షష్టిపూర్తి ఎందుకు జరుపుతారు?",
             body: "భారతీయ పంచాంగంలో సంవత్సరాలు 60 పేర్లతో (సంవత్సరములు) చక్రంలా తిరుగుతూ ఉంటాయి. గురుడు (~5 ప్రదక్షిణలు = 59.3 సం.) మరియు శని (~2 ప్రదక్షిణలు = 58.9 సం.) దాదాపు 60 ఏళ్లకు ఒకసారి మళ్లీ ఒకే రాశి కలయికకు వస్తాయి. 60 సంవత్సరాల జీవితంలో ఆ మొత్తం 60 సంవత్సరాల చక్రాన్ని పూర్తి చేసినందుకు షష్టిపూర్తి వేడుక జరుపుకుంటారు."
+        },
+        {
+            id: "maasam_names",
+            badge: "నక్షత్ర ఆధారిత మాసాలు",
+            title: "చాంద్రమాన మాసాల పేర్లు & క్రమం ఎలా వచ్చాయి?",
+            body: "12 చాంద్రమాన మాసాలలో ప్రతి మాసం పేరు ఆ నెలలో పూర్ణిమ (పౌర్ణమి) నాడు చంద్రుడు ఉండే నక్షత్రం ఆధారంగా వచ్చింది. వసంత ఋతువులో సూర్యుడు మేష రాశిలోకి ప్రవేశించినప్పుడు, దానికి ఎదురుగా (~180°) చిత్త నక్షత్రంలో పూర్ణిమ వస్తుంది — అందుకే చైత్ర మాసం మొదటి మాసంగా మొదలవుతుంది. ఆ తర్వాత ప్రతి నెలా భూమి సూర్యుని చుట్టూ ~30° ముందుకు కదులుతూ ఉండటంతో, పూర్ణిమ నక్షత్రం 27 నక్షత్రాల చక్రంలో ~2–3 నక్షత్రాలు (27 ÷ 12 ≈ 2.25) చొప్పున ముందుకు జరుగుతుంది."
         }
     ]
 };
+
+const MAASAM_NAKSHATRA_ORIGINS = [
+    { en: "Chitra", te: "చిత్త" },
+    { en: "Vishakha", te: "విశాఖ" },
+    { en: "Jyeshtha", te: "జ్యేష్ఠ" },
+    { en: "Purva / Uttara Ashadha", te: "పూర్వ / ఉత్తరాషాఢ" },
+    { en: "Shravana", te: "శ్రవణం" },
+    { en: "Purva / Uttara Bhadrapada", te: "పూర్వ / ఉత్తరాభాద్ర" },
+    { en: "Ashwini", te: "అశ్విని" },
+    { en: "Krittika", te: "కృత్తిక" },
+    { en: "Mrigashira", te: "మృగశిర" },
+    { en: "Pushyami", te: "పుష్యమి" },
+    { en: "Magha", te: "మఖ" },
+    { en: "Purva / Uttara Phalguni", te: "పూర్వ / ఉత్తర ఫల్గుణి" }
+];
 
 const SHUKLA_TE = ["శుక్ల పాడ్యమి", "శుక్ల విదియ", "శుక్ల తదియ", "శుక్ల చవితి", "శుక్ల పంచమి", "శుక్ల షష్ఠి", "శుక్ల సప్తమి", "శుక్ల అష్టమి", "శుక్ల నవమి", "శుక్ల దశమి", "శుక్ల ఏకాదశి", "శుక్ల ద్వాదశి", "శుక్ల త్రయోదశి", "శుక్ల చతుర్దశి", "పూర్ణిమ"];
 const SHUKLA_EN = ["Shukla Padyami", "Shukla Vidiya", "Shukla Tadiya", "Shukla Chavithi", "Shukla Panchami", "Shukla Shashthi", "Shukla Saptami", "Shukla Ashtami", "Shukla Navami", "Shukla Dashami", "Shukla Ekadashi", "Shukla Dwadashi", "Shukla Trayodashi", "Shukla Chaturdashi", "Pournami"];
@@ -1133,13 +1168,35 @@ function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, l
     );
 }
 
+function ResponsiveCameraRig({ baseFov = 45, referenceAspect = 1.25, maxFov = 96 }) {
+    const { camera, size } = useThree();
+
+    useEffect(() => {
+        if (!camera || !camera.isPerspectiveCamera || !size.width || !size.height) return;
+        const aspect = size.width / size.height;
+        if (aspect < referenceAspect) {
+            const baseHalfVRad = THREE.MathUtils.degToRad(baseFov / 2);
+            const targetHalfVRad = Math.atan(Math.tan(baseHalfVRad) * (referenceAspect / aspect));
+            camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(targetHalfVRad * 2), baseFov, maxFov);
+        } else {
+            camera.fov = baseFov;
+        }
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+    }, [camera, size.width, size.height, baseFov, referenceAspect, maxFov]);
+
+    return null;
+}
+
 function CameraFollower({ target, targetsRef }) {
-    const { controls, camera } = useThree();
+    const { controls } = useThree();
+    const targetPosRef = useRef(new THREE.Vector3());
 
     useFrame(() => {
         if (!controls || !targetsRef.current) return;
 
-        let targetPos = new THREE.Vector3(0, 0, 0);
+        const targetPos = targetPosRef.current;
+        targetPos.set(0, 0, 0);
         let minD = 10, maxD = 60;
 
         if (target === 'EARTH' && targetsRef.current.earth) {
@@ -1205,6 +1262,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
     const [activeNak, setActiveNak] = useState(0);
     const elapsed = useRef(0);
     const last = useRef(null);
+    const earthPosVecRef = useRef(new THREE.Vector3());
     const ugadiCache = useRef({});
     const epheCache = useRef({ day: -1, sunrise: null, sunset: null, location: null });
 
@@ -1276,7 +1334,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
         const R_BEAM = R_VIS_CONSTELLATION;
 
         if (targetsRef.current?.earth) {
-            const earthPos = new THREE.Vector3();
+            const earthPos = earthPosVecRef.current;
             targetsRef.current.earth.getWorldPosition(earthPos);
 
             // 1. Sun Beam (Geocentric Rashi)
@@ -1324,165 +1382,174 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
             }
         }
 
-        // --- PRECISE PANCHAANGAM LOGIC ---
-        // 1. Find the current lunar month's boundaries
-        const prevNM = findNM(simJD, -1);
-        const nextNM = findNM(simJD, 1);
-
-        // 2. Maasam Logic (Amantha)
-        // A month is named after the Rasi the sun enters during its duration.
-        const s1 = swe.calc_ut(prevNM, swe.SE_SUN, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL)[0];
-        const s2 = swe.calc_ut(nextNM, swe.SE_SUN, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL)[0];
-        const r1 = Math.floor(norm(s1) / 30);
-        const r2 = Math.floor(norm(s2) / 30);
-
-        let amantha = "";
-        let purnimantha = "";
-        if (r1 === r2) {
-            const adhikaIdx = (r2 + 1) % 12;
-            amantha = ui.adhika + " " + MAASAMS[adhikaIdx];
-            purnimantha = ui.adhika + " " + MAASAMS[adhikaIdx];
-        } else {
-            amantha = MAASAMS[r2];
-            // In Krishna Paksha (elong >= 180°), Purnimantha is already in the next month
-            purnimantha = elong >= 180 ? MAASAMS[(r2 + 1) % 12] : MAASAMS[r2];
-        }
-
-        // 3. Soura Masam (Solar Month based on Sun's Rasi)
-        const soura = RASIS[Math.floor(sun / 30)];
-
-        // 3. Samvathsaram (Changes exactly at the New Year / Ugadi)
-        if (!ugadiCache.current[year]) {
-            // First time in this Gregorian year, define the anchor
-            swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0); // Explicitly use Lahiri Ayanamsa
-            ugadiCache.current[year] = findUgadiJD(year);
-        }
-
-        const u = ugadiCache.current[year];
-        const isAfterUgadi = simJD >= (u - 0.001);
-
-        // Before Ugadi of current Gregorian year, we use the cycle of the previous Gregorian year.
-        const lAnchor = isAfterUgadi ? year : year - 1;
-        const samvathsaram = SAMVATHSARAMS[(lAnchor - 1987 + 60) % 60];
-
-        // 4. Tithi (Compact)
-        const tIdx = Math.floor(elong / 12);
-        const tithi = elong < 180 ? SHUKLA[tIdx] : KRISHNA[tIdx - 15];
-        const tithiTarget = (tIdx + 1) * 12;
-        const tEndJD = findTransitJD(simJD, tithiTarget, 'TITHI');
-        const tithiUntil = formatInTz(tEndJD, location.timezone, false, simJD);
-
-        // 5. Nakshatra (27 divisions, 4 Padas each = 108 Padas)
-        const nakSpan = 360 / 27;
-        const padaSpan = 360 / 108;
-        const moonIdx = Math.floor(moon / nakSpan);
-        const nakshatra = NAKSHATRAS[moonIdx];
-        const pada = Math.floor((moon % nakSpan) / padaSpan) + 1;
-        const janmaRasiIdx = Math.floor(moon / 30);
-        const janmaRasi = RASIS[janmaRasiIdx];
-        const nTarget = norm((moonIdx + 1) * nakSpan);
-        const nEndJD = findTransitJD(simJD, nTarget, 'NAK');
-        const nakshatraUntil = formatInTz(nEndJD, location.timezone, false, simJD);
-
-        // 6. Yoga (Sun + Moon / 13.33)
-        const yogaLong = norm(sun + moon);
-        const yogaIdx = Math.floor(yogaLong / (360 / 27));
-        const yoga = YOGAS[yogaIdx];
-        const yogaTarget = norm((yogaIdx + 1) * (360 / 27));
-        const yogaEndJD = findTransitJD(simJD, yogaTarget, 'YOGA');
-        const yogaUntil = formatInTz(yogaEndJD, location.timezone, false, simJD);
-
-        // 7. Karana (Half of Tithi, 6 degrees each)
-        let kIdx;
-        const totalHalfTithi = Math.floor(elong / 6);
-        if (totalHalfTithi === 0) kIdx = 10; // Kimstughna
-        else if (totalHalfTithi >= 57) kIdx = 7 + (totalHalfTithi - 57); // Shakuni...
-        else kIdx = ((totalHalfTithi - 1) % 7); // Bava...Vanija
-        const karana = KARANAS[kIdx];
-
-        const karanaTarget = (totalHalfTithi + 1) * 6;
-        const karanaEndJD = findTransitJD(simJD, karanaTarget, 'KARANA');
-        const karanaUntil = formatInTz(karanaEndJD, location.timezone, false, simJD);
-
-        // 8. Rasi
-        const rasi = RASIS[Math.floor(sun / 30)];
-
-        // 9. Varam (day of week in observer's local timezone)
-        // swe.day_of_week uses UTC-based JD which gives wrong results
-        // for timezones ahead of UTC (e.g., IST midnight = previous UTC day)
-        const simDateUtc = fromJD(simJD);
-        const localDateStr = simDateUtc.toLocaleDateString('en-US', { timeZone: location.timezone });
-        const varamIdx = new Date(localDateStr).getDay();
-        const varam = VARAMS[varamIdx];
-
-        // 10. Location-based (Sunrise, Sunset, Lagnam)
-        let sunrise = epheCache.current.sunrise || "---";
-        let sunset = epheCache.current.sunset || "---";
-        const simDateFloor = Math.floor(simJD + 0.5); // Midnight anchor
-
-        if (epheCache.current.day !== simDateFloor ||
-            epheCache.current.location?.lat !== location.lat ||
-            epheCache.current.location?.lon !== location.lon) {
-
-            try {
-                const geopos = [location.lon, location.lat, location.alt];
-                // Sunrise — use fixed wrapper with proper C API pointer signatures
-                const riseJD = riseTransFixed(swe, simJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 1, geopos, 1013.25, 15);
-                if (riseJD) {
-                    sunrise = formatInTz(riseJD, location.timezone, false, simJD);
-                }
-
-                // Sunset
-                const setJD = riseTransFixed(swe, simJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 2, geopos, 1013.25, 15);
-                if (setJD) {
-                    sunset = formatInTz(setJD, location.timezone, false, simJD);
-                }
-
-                epheCache.current = { day: simDateFloor, sunrise, sunset, location: { ...location } };
-            } catch (e) {
-                console.error("Sunrise/Sunset Calculation Error:", e);
-            }
-        }
-
-        // 11. Lagnam (Sidereal Ascendant via fixed WASM wrapper)
-        const ayanamsaVal = swe.get_ayanamsa_ut(simJD);
-        let lagnam = "---";
-        let lagnamLong = 0;
-        try {
-            const asc = calcLagnamFixed(swe, simJD, location.lat, location.lon, ayanamsaVal);
-            if (asc !== null) {
-                lagnamLong = asc;
-                lagnam = RASIS[Math.floor(lagnamLong / 30)];
-            }
-        } catch (e) {
-            console.error("Lagnam Calculation Error:", e);
-        }
-
-        // 12. Ayanam (Sidereal Sun's northward/southward course)
-        // Uttarayanam: Makara (270°) through Mithuna (90°); Dakshinayanam: Karka (90°) through Dhanus (270°)
-        const ayanam = (sun >= 270 || sun < 90) ? ui.uttarayanam : ui.dakshinayanam;
-
-        // --- NAVAGRAHA CALCULATIONS ---
-
-        // 1. Starry Planets (Heliocentric)
-        const pPos = {};
-        PLANET_DATA.forEach(p => {
-            // calc_ut with SEFLG_HELCTR for Heliocentric
-            const res = swe.calc_ut(simJD, p.id, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_HELCTR);
-            if (res) {
-                pPos[p.id] = { long: norm(res[0]), dist: res[2] };
-            }
-        });
-        setPlanetPos(pPos);
-
-        // Jupiter's Rasi (determines Pushkaralu)
-        const jupGeo = swe.calc_ut(simJD, swe.SE_JUPITER, flags);
-        const jupiterRasiIdx = jupGeo ? Math.floor(norm(jupGeo[0]) / 30) : 0;
-        const jupiterRasi = RASIS[jupiterRasiIdx];
-
-        // Throttle React UI state updates for smooth 60fps mobile performance
-        if (now - lastUiUpdateRef.current >= 0.12) {
+        // Throttle heavy Panchaangam, WASM binary-search, Intl formatting, and React state updates (~6.5Hz)
+        // while keeping 3D Sun/Moon/beam motion buttery smooth at 60Hz above/below.
+        if (now - lastUiUpdateRef.current >= 0.15) {
             lastUiUpdateRef.current = now;
+
+            // --- PRECISE PANCHAANGAM LOGIC ---
+            // 1. Find the current lunar month's boundaries
+            const prevNM = findNM(simJD, -1);
+            const nextNM = findNM(simJD, 1);
+
+            // 2. Maasam Logic (Amantha)
+            // A month is named after the Rasi the sun enters during its duration.
+            const s1 = swe.calc_ut(prevNM, swe.SE_SUN, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL)[0];
+            const s2 = swe.calc_ut(nextNM, swe.SE_SUN, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL)[0];
+            const r1 = Math.floor(norm(s1) / 30);
+            const r2 = Math.floor(norm(s2) / 30);
+
+            let amantha = "";
+            let purnimantha = "";
+            if (r1 === r2) {
+                const adhikaIdx = (r2 + 1) % 12;
+                amantha = ui.adhika + " " + MAASAMS[adhikaIdx];
+                purnimantha = ui.adhika + " " + MAASAMS[adhikaIdx];
+            } else {
+                amantha = MAASAMS[r2];
+                // In Krishna Paksha (elong >= 180°), Purnimantha is already in the next month
+                purnimantha = elong >= 180 ? MAASAMS[(r2 + 1) % 12] : MAASAMS[r2];
+            }
+
+            // 3. Soura Masam (Solar Month based on Sun's Rasi)
+            const soura = RASIS[Math.floor(sun / 30)];
+
+            // 3. Samvathsaram (Changes exactly at the New Year / Ugadi)
+            if (!ugadiCache.current[year]) {
+                // First time in this Gregorian year, define the anchor
+                swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0); // Explicitly use Lahiri Ayanamsa
+                ugadiCache.current[year] = findUgadiJD(year);
+            }
+
+            const u = ugadiCache.current[year];
+            const isAfterUgadi = simJD >= (u - 0.001);
+
+            // Before Ugadi of current Gregorian year, we use the cycle of the previous Gregorian year.
+            const lAnchor = isAfterUgadi ? year : year - 1;
+            const samvathsaram = SAMVATHSARAMS[(lAnchor - 1987 + 60) % 60];
+
+            // 4. Tithi (Compact)
+            const tIdx = Math.floor(elong / 12);
+            const tithi = elong < 180 ? SHUKLA[tIdx] : KRISHNA[tIdx - 15];
+            const tithiTarget = (tIdx + 1) * 12;
+            const tEndJD = findTransitJD(simJD, tithiTarget, 'TITHI');
+            const tithiUntil = formatInTz(tEndJD, location.timezone, false, simJD);
+
+            // 5. Nakshatra (27 divisions, 4 Padas each = 108 Padas)
+            const nakSpan = 360 / 27;
+            const padaSpan = 360 / 108;
+            const moonIdx = Math.floor(moon / nakSpan);
+            const nakshatra = NAKSHATRAS[moonIdx];
+            const pada = Math.floor((moon % nakSpan) / padaSpan) + 1;
+            const janmaRasiIdx = Math.floor(moon / 30);
+            const janmaRasi = RASIS[janmaRasiIdx];
+            const nTarget = norm((moonIdx + 1) * nakSpan);
+            const nEndJD = findTransitJD(simJD, nTarget, 'NAK');
+            const nakshatraUntil = formatInTz(nEndJD, location.timezone, false, simJD);
+
+            // 6. Yoga (Sun + Moon / 13.33)
+            const yogaLong = norm(sun + moon);
+            const yogaIdx = Math.floor(yogaLong / (360 / 27));
+            const yoga = YOGAS[yogaIdx];
+            const yogaTarget = norm((yogaIdx + 1) * (360 / 27));
+            const yogaEndJD = findTransitJD(simJD, yogaTarget, 'YOGA');
+            const yogaUntil = formatInTz(yogaEndJD, location.timezone, false, simJD);
+
+            // 7. Karana (Half of Tithi, 6 degrees each)
+            let kIdx;
+            const totalHalfTithi = Math.floor(elong / 6);
+            if (totalHalfTithi === 0) kIdx = 10; // Kimstughna
+            else if (totalHalfTithi >= 57) kIdx = 7 + (totalHalfTithi - 57); // Shakuni...
+            else kIdx = ((totalHalfTithi - 1) % 7); // Bava...Vanija
+            const karana = KARANAS[kIdx];
+
+            const karanaTarget = (totalHalfTithi + 1) * 6;
+            const karanaEndJD = findTransitJD(simJD, karanaTarget, 'KARANA');
+            const karanaUntil = formatInTz(karanaEndJD, location.timezone, false, simJD);
+
+            // 8. Rasi
+            const rasi = RASIS[Math.floor(sun / 30)];
+
+            // 9. Varam (day of week in observer's local timezone)
+            const simDateUtc = fromJD(simJD);
+            const localDateStr = simDateUtc.toLocaleDateString('en-US', { timeZone: location.timezone });
+            const varamIdx = new Date(localDateStr).getDay();
+            const varam = VARAMS[varamIdx];
+
+            // 10. Location-based (Sunrise, Sunset, Lagnam)
+            let sunrise = epheCache.current.sunrise || "---";
+            let sunset = epheCache.current.sunset || "---";
+            const simDateFloor = Math.floor(simJD + 0.5); // Midnight anchor
+
+            if (epheCache.current.day !== simDateFloor ||
+                epheCache.current.location?.lat !== location.lat ||
+                epheCache.current.location?.lon !== location.lon) {
+
+                try {
+                    const geopos = [location.lon, location.lat, location.alt];
+                    // Sunrise — use fixed wrapper with proper C API pointer signatures
+                    const riseJD = riseTransFixed(swe, simJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 1, geopos, 1013.25, 15);
+                    if (riseJD) {
+                        sunrise = formatInTz(riseJD, location.timezone, false, simJD);
+                    }
+
+                    // Sunset
+                    const setJD = riseTransFixed(swe, simJD, swe.SE_SUN, swe.SEFLG_SWIEPH, 2, geopos, 1013.25, 15);
+                    if (setJD) {
+                        sunset = formatInTz(setJD, location.timezone, false, simJD);
+                    }
+
+                    epheCache.current = { ...epheCache.current, day: simDateFloor, sunrise, sunset, location: { ...location } };
+                } catch (e) {
+                    console.error("Sunrise/Sunset Calculation Error:", e);
+                }
+            }
+
+            // 11. Lagnam (Sidereal Ascendant via fixed WASM wrapper)
+            const ayanamsaVal = swe.get_ayanamsa_ut(simJD);
+            let lagnam = "---";
+            let lagnamLong = 0;
+            try {
+                const asc = calcLagnamFixed(swe, simJD, location.lat, location.lon, ayanamsaVal);
+                if (asc !== null) {
+                    lagnamLong = asc;
+                    lagnam = RASIS[Math.floor(lagnamLong / 30)];
+                }
+            } catch (e) {
+                console.error("Lagnam Calculation Error:", e);
+            }
+
+            // 12. Ayanam (Sidereal Sun's northward/southward course)
+            // Uttarayanam: Makara (270°) through Mithuna (90°); Dakshinayanam: Karka (90°) through Dhanus (270°)
+            const ayanam = (sun >= 270 || sun < 90) ? ui.uttarayanam : ui.dakshinayanam;
+
+            // --- NAVAGRAHA CALCULATIONS ---
+
+            // 1. Starry Planets (Heliocentric)
+            const pPos = {};
+            PLANET_DATA.forEach(p => {
+                // calc_ut with SEFLG_HELCTR for Heliocentric
+                const res = swe.calc_ut(simJD, p.id, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL | swe.SEFLG_HELCTR);
+                if (res) {
+                    pPos[p.id] = { long: norm(res[0]), dist: res[2] };
+                }
+            });
+            // Jupiter's Rasi (determines Pushkaralu)
+            const jupGeo = swe.calc_ut(simJD, swe.SE_JUPITER, flags);
+            const jupiterRasiIdx = jupGeo ? Math.floor(norm(jupGeo[0]) / 30) : 0;
+            const jupiterRasi = RASIS[jupiterRasiIdx];
+
+            // 2. Nodes (Geocentric - Relative to Earth)
+            // Rahu = Mean Node (SE_MEAN_NODE = 10) or True Node (SE_TRUE_NODE = 11). Usually Mean for Panchangam.
+            const nodeRes = swe.calc_ut(simJD, swe.SE_MEAN_NODE, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL);
+            const nextNodePos = nodeRes
+                ? { rahu: norm(nodeRes[0]), ketu: norm(nodeRes[0] + 180) }
+                : null;
+
+            setPlanetPos(pPos);
+            if (nextNodePos) {
+                setNodePos(nextNodePos);
+            }
             onUpdate({
                 date: formatInTz(simJD, location.timezone, true),
                 amantha,
@@ -1539,16 +1606,6 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                     }
                 })()
             });
-        }
-
-        // 2. Nodes (Geocentric - Relative to Earth)
-        // Rahu = Mean Node (SE_MEAN_NODE = 10) or True Node (SE_TRUE_NODE = 11). Usually Mean for Panchangam.
-        // We use Moon Node (Mean) -> SE_MEAN_NODE
-        const nodeRes = swe.calc_ut(simJD, swe.SE_MEAN_NODE, swe.SEFLG_SWIEPH | swe.SEFLG_SIDEREAL);
-        if (nodeRes) {
-            const rahuLong = norm(nodeRes[0]);
-            const ketuLong = norm(rahuLong + 180);
-            setNodePos({ rahu: rahuLong, ketu: ketuLong });
         }
 
         // 3D Visualization updates (Physical Accuracy)
@@ -2001,50 +2058,48 @@ const HelpIcon = ({ text }) => (
 );
 
 const DataBox = ({ label, value, until, color, help, ui, subtitle, pada }) => (
-    <Card className="bg-[#12141c] border border-white/10 hover:border-yellow-500/40 transition-all group/box overflow-hidden rounded-xl">
-        <CardContent className="p-3 sm:p-3.5">
-            <div className="flex items-center justify-between gap-1 mb-1.5">
-                {help ? (
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <div className="flex items-center gap-1.5 cursor-help group/label min-w-0">
-                                <div className="text-[10px] sm:text-[11px] text-white/55 group-hover/label:text-white transition-colors uppercase tracking-[0.14em] font-semibold truncate">{label}</div>
-                                <svg className="w-3.5 h-3.5 shrink-0 text-yellow-500/50 group-hover/label:text-yellow-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </div>
-                        </TooltipTrigger>
-                        <TooltipContent side="right" className="w-60 p-3 bg-neutral-900 border-white/15 text-white/90 text-xs leading-relaxed z-50">
-                            {help}
-                        </TooltipContent>
-                    </Tooltip>
-                ) : (
-                    <div className="text-[10px] sm:text-[11px] text-white/55 uppercase tracking-[0.14em] font-semibold truncate">{label}</div>
-                )}
+    <div className="min-w-0 flex flex-col justify-start group/box">
+        <div className="flex items-center justify-between gap-1 mb-1">
+            {help ? (
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <div className="flex items-center gap-1.5 cursor-help group/label min-w-0">
+                            <div className="text-[10.5px] text-white/50 group-hover/label:text-white/90 transition-colors uppercase tracking-[0.11em] font-medium whitespace-nowrap truncate">{label}</div>
+                            <svg className="w-3.5 h-3.5 shrink-0 text-yellow-500/45 group-hover/label:text-yellow-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="right" className="w-60 p-3 bg-neutral-900 border-white/15 text-white/90 text-xs font-sans leading-relaxed z-50">
+                        {help}
+                    </TooltipContent>
+                </Tooltip>
+            ) : (
+                <div className="text-[10.5px] text-white/50 uppercase tracking-[0.11em] font-medium truncate">{label}</div>
+            )}
+        </div>
+        <div className={`text-[15px] font-semibold tracking-tight leading-snug ${color}`}>{value}</div>
+        {pada && (
+            <div className="mt-1.5 flex items-center gap-2">
+                <div className="flex gap-1 flex-1 max-w-[112px]" aria-label={`Pada ${pada} of 4`}>
+                    {[1, 2, 3, 4].map((p) => (
+                        <div
+                            key={p}
+                            className={`h-1 flex-1 rounded-full transition-colors ${p === pada ? 'bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.6)]' : 'bg-white/15'}`}
+                        />
+                    ))}
+                </div>
+                <span className="text-[10px] font-semibold text-yellow-300/90 uppercase tracking-[0.08em] tabular-nums shrink-0">
+                    {subtitle}
+                </span>
             </div>
-            <div className={`text-sm sm:text-[15px] font-semibold tracking-tight leading-snug ${color}`}>{value}</div>
-            {pada && (
-                <div className="mt-2 flex items-center gap-2">
-                    <div className="flex gap-1 flex-1" aria-label={`Pada ${pada} of 4`}>
-                        {[1, 2, 3, 4].map((p) => (
-                            <div
-                                key={p}
-                                className={`h-1 flex-1 rounded-full transition-colors ${p === pada ? 'bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.6)]' : 'bg-white/15'}`}
-                            />
-                        ))}
-                    </div>
-                    <span className="text-[10px] font-mono font-bold text-yellow-300/90 uppercase tracking-wider shrink-0">
-                        {subtitle}
-                    </span>
-                </div>
-            )}
-            {until && ui && (
-                <div className="text-[11px] text-white/50 mt-1.5 font-mono">
-                    {ui.untilPre} {until}{ui.untilPost}
-                </div>
-            )}
-        </CardContent>
-    </Card>
+        )}
+        {until && ui && (
+            <div className="text-[11px] text-white/45 mt-1 font-normal tabular-nums">
+                {ui.untilPre} {until}{ui.untilPost}
+            </div>
+        )}
+    </div>
 );
 
 const MiniStat = ({ label, value, color, help }) => (
@@ -2123,9 +2178,22 @@ export default function Panchaangam() {
 
     const splitContainerRef = useRef(null);
     const activeDragCleanupRef = useRef(null);
+    const contextRestoreTimerRef = useRef(null);
+    const canvasCleanupRef = useRef(null);
+    const [canvasKey, setCanvasKey] = useState(0);
+    const [contextLost, setContextLost] = useState(false);
     const [panelWidthPx, setPanelWidthPx] = useState(DEFAULT_PANEL_WIDTH_PX);
     const [sheetHeightVh, setSheetHeightVh] = useState(DEFAULT_SHEET_HEIGHT_VH);
     const [isDraggingPanel, setIsDraggingPanel] = useState(false);
+
+    useEffect(() => {
+        return () => {
+            if (contextRestoreTimerRef.current) {
+                window.clearTimeout(contextRestoreTimerRef.current);
+            }
+            canvasCleanupRef.current?.();
+        };
+    }, []);
 
     useEffect(() => {
         const onResize = () => {
@@ -2326,14 +2394,22 @@ export default function Panchaangam() {
         return '';
     };
 
-    // Initialize from URL (defaults to Earth)
+    // Initialize from URL query string or hash query (defaults to Earth)
     const getInitialFocus = () => {
         try {
+            const searchParams = new URLSearchParams(window.location.search);
+            const searchFocus = searchParams.get('focus');
+            if (searchFocus) {
+                return getTargetFromSlug(searchFocus);
+            }
             const hash = window.location.hash;
             const qIdx = hash.indexOf('?');
             if (qIdx !== -1) {
-                const params = new URLSearchParams(hash.slice(qIdx));
-                return getTargetFromSlug(params.get('focus'));
+                const hashParams = new URLSearchParams(hash.slice(qIdx));
+                const hashFocus = hashParams.get('focus');
+                if (hashFocus) {
+                    return getTargetFromSlug(hashFocus);
+                }
             }
         } catch (_) { }
         return 'EARTH';
@@ -2343,27 +2419,39 @@ export default function Panchaangam() {
 
     // 1. Sync state to URL (UI -> URL)
     useEffect(() => {
+        const slug = getSlugFromTarget(cameraTarget);
+        const searchParams = new URLSearchParams(window.location.search);
+        const currentSearchFocus = searchParams.get('focus') || '';
+
         const hash = window.location.hash;
         const qIdx = hash.indexOf('?');
-        const basePath = qIdx !== -1 ? hash.slice(0, qIdx) : hash;
-        const slug = getSlugFromTarget(cameraTarget);
-        const newParam = slug ? `?focus=${slug}` : '';
+        const baseHash = qIdx !== -1 ? hash.slice(0, qIdx) : hash;
+        const hashParams = new URLSearchParams(qIdx !== -1 ? hash.slice(qIdx) : '');
+        const currentHashFocus = hashParams.get('focus') || '';
 
-        // Only replace if currently different to avoid loops
-        const currentParams = new URLSearchParams(qIdx !== -1 ? hash.slice(qIdx) : '');
-        if (currentParams.get('focus') !== slug) {
-            window.history.replaceState(null, '', basePath + newParam);
+        if (currentSearchFocus === slug && !currentHashFocus) return;
+
+        if (slug) {
+            searchParams.set('focus', slug);
+        } else {
+            searchParams.delete('focus');
         }
+        const qs = searchParams.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${baseHash}`;
+        window.history.replaceState(null, '', nextUrl);
     }, [cameraTarget]);
 
     // 2. Listen for URL changes (URL -> UI)
     useEffect(() => {
-        const handleHashChange = () => {
-            const newTarget = getInitialFocus();
-            setCameraTarget(newTarget);
+        const handleUrlChange = () => {
+            setCameraTarget(getInitialFocus());
         };
-        window.addEventListener('hashchange', handleHashChange);
-        return () => window.removeEventListener('hashchange', handleHashChange);
+        window.addEventListener('hashchange', handleUrlChange);
+        window.addEventListener('popstate', handleUrlChange);
+        return () => {
+            window.removeEventListener('hashchange', handleUrlChange);
+            window.removeEventListener('popstate', handleUrlChange);
+        };
     }, []);
     const [location, setLocation] = useState({
         name: 'Hyderabad, Telangana, India',
@@ -2577,8 +2665,8 @@ export default function Panchaangam() {
                         <div className="absolute inset-0 border-4 border-t-yellow-500 rounded-full animate-spin shadow-[0_0_20px_rgba(234,179,8,0.3)]"></div>
                     </div>
                     <div className="space-y-4">
-                        <p className="text-4xl font-black tracking-tighter text-rustic-cream uppercase animate-pulse leading-none font-mono">{UI_STRINGS[lang].title}</p>
-                        <p className="text-[10px] text-yellow-500/50 uppercase tracking-[0.4em] font-bold font-mono">Initializing Cosmic Data</p>
+                        <p className="text-4xl font-bold tracking-tight text-rustic-cream uppercase animate-pulse leading-none">{UI_STRINGS[lang].title}</p>
+                        <p className="text-[11px] text-yellow-500/60 uppercase tracking-[0.28em] font-medium">Initializing Cosmic Data</p>
                     </div>
                 </div>
             </div>
@@ -2621,7 +2709,7 @@ export default function Panchaangam() {
                                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight">
                                     {ui.title}
                                 </h1>
-                                <p className="text-[11px] sm:text-xs text-yellow-400/80 uppercase tracking-[0.16em] font-medium mt-0.5 truncate">
+                                <p className="text-[10.5px] sm:text-[11px] text-yellow-400/80 uppercase tracking-[0.1em] font-medium mt-0.5 whitespace-nowrap">
                                     {ui.subtitle}
                                 </p>
                             </div>
@@ -2695,7 +2783,7 @@ export default function Panchaangam() {
                                                         }}
                                                         onFocus={() => setIsInputFocused(true)}
                                                         onBlur={() => setIsInputFocused(false)}
-                                                        className="w-14 h-7 bg-black/40 border-white/10 text-[11px] font-mono text-yellow-400 font-bold text-center p-0 focus:border-yellow-500/50 rounded-lg"
+                                                        className="w-14 h-7 bg-black/40 border-white/10 text-xs tabular-nums text-yellow-400 font-semibold text-center p-0 focus:border-yellow-500/50 rounded-lg"
                                                     />
                                                     <select
                                                         value={speedUnit}
@@ -2857,7 +2945,7 @@ export default function Panchaangam() {
                                                     value={cityQuery}
                                                     onChange={(e) => setCityQuery(e.target.value)}
                                                     placeholder={ui.searchCity + "..."}
-                                                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-500/50 transition-all font-mono"
+                                                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-yellow-500/50 transition-all"
                                                     autoFocus
                                                 />
                                                 {cityQuery && (
@@ -2914,7 +3002,7 @@ export default function Panchaangam() {
                                                             className="w-full text-left p-3 rounded-xl hover:bg-yellow-500 hover:text-black transition-all group border border-transparent hover:border-black/10"
                                                         >
                                                             <div className="text-sm font-bold truncate leading-tight">{city.name}</div>
-                                                            <div className="text-[10px] opacity-60 group-hover:opacity-100 font-mono tracking-tighter truncate">{city.stateName}, {city.countryName}</div>
+                                                            <div className="text-[10.5px] opacity-60 group-hover:opacity-100 truncate">{city.stateName}, {city.countryName}</div>
                                                         </button>
                                                     ))}
                                                 </div>
@@ -2925,12 +3013,7 @@ export default function Panchaangam() {
                             </div>
 
                             {/* Data Visualization */}
-                            <div className="space-y-6">
-                                <div className="flex flex-col gap-1 px-1">
-                                    <div className="text-sm text-white/60 uppercase tracking-[0.15em] font-bold mt-1">{data.date}</div>
-                                    <div className="text-sm text-yellow-500 font-mono uppercase tracking-widest font-black">{formatLocationName(location, lang)}</div>
-                                </div>
-
+                            <div className="space-y-5">
                                 {/* ── Eclipse Alert Card (NASA/ISRO Grade) ── */}
                                 {data.eclipse && (() => {
                                     const ecl = data.eclipse;
@@ -2974,7 +3057,7 @@ export default function Panchaangam() {
                                     }
 
                                     return (
-                                        <div className={`col-span-2 rounded-2xl border ${borderColor} bg-gradient-to-br ${gradientFrom} ${gradientTo} backdrop-blur-xl p-4 font-mono overflow-hidden relative`}>
+                                        <div className={`col-span-2 rounded-2xl border ${borderColor} bg-gradient-to-br ${gradientFrom} ${gradientTo} backdrop-blur-xl p-4 font-sans overflow-hidden relative`}>
                                             {/* Animated glow border effect */}
                                             <div className={`absolute inset-0 rounded-2xl opacity-20 pointer-events-none`} style={{
                                                 boxShadow: isSolar
@@ -3027,7 +3110,7 @@ export default function Panchaangam() {
                                                     {timeline.map((entry, i) => (
                                                         <div key={i} className={`flex justify-between text-[11px] ${entry.highlight ? 'text-white font-bold' : 'text-white/50'}`}>
                                                             <span className={entry.highlight ? accentText : ''}>{entry.label}</span>
-                                                            <span className="font-mono text-white/80">{entry.time}</span>
+                                                            <span className="tabular-nums text-white/80">{entry.time}</span>
                                                         </div>
                                                     ))}
                                                 </div>
@@ -3036,93 +3119,101 @@ export default function Panchaangam() {
                                     );
                                 })()}
 
-                                <div className="grid grid-cols-2 gap-2.5">
-                                    <DataBox label={ui.samvathsaram} value={data.samvathsaram} ui={ui} color="text-yellow-400" help={ui.samvathsaramDesc} />
-                                    <DataBox label={ui.ayanam} value={data.ayanam} ui={ui} color="text-amber-300" help={ui.ayanamDesc} />
-                                    <Card className="bg-[#12141c] border border-white/10 hover:border-yellow-500/40 transition-all overflow-hidden rounded-xl">
-                                        <CardContent className="p-3 sm:p-3.5">
-                                            <div className="flex items-center justify-between gap-1 mb-1.5">
+                                {/* Single Main Panchaangam Box — implicit 2-column grid, no nested sub-box fills/outlines */}
+                                <div className="rounded-2xl border border-white/10 bg-[#0e1118] p-4 sm:p-5 space-y-4">
+                                    <div className="pb-3.5 border-b border-white/[0.08] space-y-0.5">
+                                        <div className="text-xs sm:text-[13px] text-white/75 font-medium tabular-nums tracking-[0.04em]">{data.date}</div>
+                                        <div className="text-xs sm:text-[13px] text-yellow-400 font-semibold tracking-[0.04em]">{formatLocationName(location, lang)}</div>
+                                    </div>
+
+                                    <div className="grid grid-cols-2 gap-x-5 gap-y-4 items-start">
+                                        <DataBox label={ui.samvathsaram} value={data.samvathsaram} ui={ui} color="text-yellow-400" help={ui.samvathsaramDesc} />
+                                        <DataBox label={ui.ayanam} value={data.ayanam} ui={ui} color="text-yellow-400" help={ui.ayanamDesc} />
+
+                                        <div className="col-span-2 pt-3 border-t border-white/[0.07]">
+                                            <div className="flex items-center gap-1.5 mb-2">
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
                                                         <div className="flex items-center gap-1.5 cursor-help group/label min-w-0">
-                                                            <div className="text-[10px] sm:text-[11px] text-white/55 group-hover/label:text-white transition-colors uppercase tracking-[0.14em] font-semibold truncate">{ui.amanthaMasam}</div>
-                                                            <svg className="w-3.5 h-3.5 shrink-0 text-yellow-500/50 group-hover/label:text-yellow-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                                            <div className="text-[10.5px] text-white/50 group-hover/label:text-white/90 transition-colors uppercase tracking-[0.11em] font-medium truncate">{ui.amanthaMasam}</div>
+                                                            <svg className="w-3.5 h-3.5 shrink-0 text-yellow-500/45 group-hover/label:text-yellow-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
                                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                             </svg>
                                                         </div>
                                                     </TooltipTrigger>
-                                                    <TooltipContent side="right" className="w-60 p-3 bg-neutral-900 border-white/15 text-white/90 text-xs leading-relaxed">
+                                                    <TooltipContent side="right" className="w-60 p-3 bg-neutral-900 border-white/15 text-white/90 text-xs font-sans leading-relaxed">
                                                         {ui.amanthaMasamDesc}
                                                     </TooltipContent>
                                                 </Tooltip>
                                             </div>
-                                            <div className="space-y-1">
-                                                <div className="flex items-baseline justify-between gap-2">
-                                                    <span className="text-[10px] text-white/45 uppercase tracking-wider shrink-0">{ui.amanthaShort}</span>
-                                                    <span className="text-sm sm:text-[15px] font-semibold text-yellow-400 truncate">{data.amantha}</span>
+                                            <div className="grid grid-cols-2 gap-x-5">
+                                                <div className="min-w-0">
+                                                    <div className="text-[10px] text-white/45 uppercase tracking-[0.1em] font-medium">{ui.amanthaShort}</div>
+                                                    <div className="text-[15px] font-semibold tracking-tight text-yellow-400 mt-0.5 truncate">{data.amantha}</div>
                                                 </div>
-                                                <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-white/10">
-                                                    <span className="text-[10px] text-white/45 uppercase tracking-wider shrink-0">{ui.purnimanthaShort}</span>
-                                                    <span className="text-sm sm:text-[15px] font-semibold text-amber-300 truncate">{data.purnimantha}</span>
+                                                <div className="min-w-0">
+                                                    <div className="text-[10px] text-white/45 uppercase tracking-[0.1em] font-medium">{ui.purnimanthaShort}</div>
+                                                    <div className="text-[15px] font-semibold tracking-tight text-yellow-400 mt-0.5 truncate">{data.purnimantha}</div>
                                                 </div>
                                             </div>
-                                        </CardContent>
-                                    </Card>
-                                    <DataBox label={ui.tithi} value={data.tithi} until={data.tithiUntil} ui={ui} color="text-yellow-400" help={ui.tithiDesc} />
-                                    <DataBox
-                                        label={ui.nakshatra}
-                                        value={data.nakshatra}
-                                        until={data.nakshatraUntil}
-                                        ui={ui}
-                                        color="text-sky-300"
-                                        help={ui.nakshatraDesc}
-                                        pada={data.pada}
-                                        subtitle={`${ui.pada} ${data.pada}`}
-                                    />
-                                    <DataBox label={ui.janmaRasi} value={data.janmaRasi} ui={ui} color="text-sky-300" help={ui.janmaRasiDesc} />
-                                    <DataBox label={ui.souramanaMasam} value={data.soura} ui={ui} color="text-rose-300" help={ui.rasiDesc} />
-                                    <DataBox label={ui.varam} value={data.varam} ui={ui} color="text-yellow-400" help={ui.varamDesc} />
-                                    <DataBox label={ui.yoga} value={data.yoga} until={data.yogaUntil} ui={ui} color="text-yellow-400" help={ui.yogaDesc} />
-                                    <DataBox label={ui.karana} value={data.karana} until={data.karanaUntil} ui={ui} color="text-yellow-400" help={ui.karanaDesc} />
-                                    <DataBox label={ui.lagnam} value={data.lagnam} ui={ui} color="text-emerald-300" help={ui.lagnamDesc} />
-                                </div>
+                                        </div>
 
-                                {/* Sunrise / Sunset Row */}
-                                <div className="grid grid-cols-2 gap-2.5">
-                                    <Card className="bg-[#12141c] border border-white/10 hover:border-amber-500/40 transition-all rounded-xl overflow-hidden">
-                                        <CardContent className="p-3 sm:p-3.5">
+                                        <DataBox label={ui.tithi} value={data.tithi} until={data.tithiUntil} ui={ui} color="text-yellow-400" help={ui.tithiDesc} />
+                                        <DataBox label={ui.varam} value={data.varam} ui={ui} color="text-yellow-400" help={ui.varamDesc} />
+                                        <DataBox
+                                            label={ui.nakshatra}
+                                            value={data.nakshatra}
+                                            until={data.nakshatraUntil}
+                                            ui={ui}
+                                            color="text-yellow-400"
+                                            help={ui.nakshatraDesc}
+                                            pada={data.pada}
+                                            subtitle={`${ui.pada} ${data.pada}`}
+                                        />
+                                        <DataBox label={ui.janmaRasi} value={data.janmaRasi} ui={ui} color="text-yellow-400" help={ui.janmaRasiDesc} />
+                                        <DataBox label={ui.souramanaMasam} value={data.soura} ui={ui} color="text-yellow-400" help={ui.rasiDesc} />
+                                        <DataBox label={ui.lagnam} value={data.lagnam} ui={ui} color="text-yellow-400" help={ui.lagnamDesc} />
+                                        <DataBox label={ui.yoga} value={data.yoga} until={data.yogaUntil} ui={ui} color="text-yellow-400" help={ui.yogaDesc} />
+                                        <DataBox label={ui.karana} value={data.karana} until={data.karanaUntil} ui={ui} color="text-yellow-400" help={ui.karanaDesc} />
+                                    </div>
+
+                                    {/* Sunrise / Sunset Row */}
+                                    <div className="grid grid-cols-2 gap-x-5 pt-3.5 border-t border-white/[0.08]">
+                                        <div className="min-w-0">
                                             <div className="flex items-center gap-1.5 mb-1">
-                                                <span className="text-sm">🌅</span>
-                                                <div className="text-[10px] sm:text-[11px] text-white/55 uppercase tracking-[0.14em] font-semibold">{ui.sunrise}</div>
+                                                <svg className="w-3.5 h-3.5 text-yellow-400/75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v3m6.364 1.636l-2.121 2.121M5.636 7.636l2.121 2.121M3 16h18M7 16a5 5 0 0110 0" />
+                                                </svg>
+                                                <div className="text-[10.5px] text-white/50 uppercase tracking-[0.11em] font-medium">{ui.sunrise}</div>
                                             </div>
-                                            <div className="text-sm sm:text-[15px] tracking-tight leading-none text-amber-400 font-mono font-semibold">{data.sunrise || '---'}</div>
-                                        </CardContent>
-                                    </Card>
-                                    <Card className="bg-[#12141c] border border-white/10 hover:border-orange-500/40 transition-all rounded-xl overflow-hidden">
-                                        <CardContent className="p-3 sm:p-3.5">
+                                            <div className="text-[15px] tracking-tight leading-snug text-yellow-400 font-semibold tabular-nums">{data.sunrise || '---'}</div>
+                                        </div>
+                                        <div className="min-w-0">
                                             <div className="flex items-center gap-1.5 mb-1">
-                                                <span className="text-sm">🌇</span>
-                                                <div className="text-[10px] sm:text-[11px] text-white/55 uppercase tracking-[0.14em] font-semibold">{ui.sunset}</div>
+                                                <svg className="w-3.5 h-3.5 text-yellow-400/75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 10V7m6.364 2.636l-2.121 2.121M5.636 9.636l2.121 2.121M3 18h18M7 18a5 5 0 0110 0" />
+                                                </svg>
+                                                <div className="text-[10.5px] text-white/50 uppercase tracking-[0.11em] font-medium">{ui.sunset}</div>
                                             </div>
-                                            <div className="text-sm sm:text-[15px] tracking-tight leading-none text-orange-400 font-mono font-semibold">{data.sunset || '---'}</div>
-                                        </CardContent>
-                                    </Card>
+                                            <div className="text-[15px] tracking-tight leading-snug text-yellow-400 font-semibold tabular-nums">{data.sunset || '---'}</div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
                             {/* Engine Stats */}
-                            <div className="pt-4 border-t border-white/10 space-y-2.5">
+                            <div className="pt-3 border-t border-white/10 space-y-2.5">
                                 <div className="flex justify-between items-center">
-                                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-yellow-500/80">{ui.engineStats}</span>
-                                    <span className="text-emerald-400 font-mono text-[10px] uppercase font-bold">{ui.precision}</span>
+                                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-yellow-500/80">{ui.engineStats}</span>
+                                    <span className="text-emerald-400 text-[10.5px] uppercase font-semibold tracking-[0.08em]">{ui.precision}</span>
                                 </div>
-                                <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 font-mono text-[11px] text-white/55">
-                                    <div className="flex justify-between"><span>SUN</span><span>{data.sun?.toFixed(4)}°</span></div>
-                                    <div className="flex justify-between"><span>MOON</span><span>{data.moon?.toFixed(4)}°</span></div>
-                                    <div className="flex justify-between"><span>ELONG</span><span>{data.elong?.toFixed(4)}°</span></div>
-                                    <div className="flex justify-between"><span>AYAN</span><span>{data.ayanamsa?.toFixed(4)}°</span></div>
+                                <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[11px] tabular-nums text-white/55">
+                                    <div className="flex justify-between"><span className="text-white/40 uppercase tracking-[0.08em]">Sun</span><span>{data.sun?.toFixed(4)}°</span></div>
+                                    <div className="flex justify-between"><span className="text-white/40 uppercase tracking-[0.08em]">Moon</span><span>{data.moon?.toFixed(4)}°</span></div>
+                                    <div className="flex justify-between"><span className="text-white/40 uppercase tracking-[0.08em]">Elong</span><span>{data.elong?.toFixed(4)}°</span></div>
+                                    <div className="flex justify-between"><span className="text-white/40 uppercase tracking-[0.08em]">Ayan</span><span>{data.ayanamsa?.toFixed(4)}°</span></div>
                                 </div>
-                                <p className="text-[10px] text-white/35 leading-relaxed pt-1">
+                                <p className="text-[10.5px] text-white/35 leading-relaxed pt-1">
                                     {ui.scaleNote}
                                 </p>
                             </div>
@@ -3264,6 +3355,30 @@ export default function Panchaangam() {
                                             {fact.body}
                                         </p>
 
+                                        {fact.id === 'maasam_names' && (
+                                            <div className="pt-2 border-t border-white/10 space-y-2">
+                                                <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
+                                                    {MAASAM_NAKSHATRA_ORIGINS.map((origin, idx) => {
+                                                        const maasamName = (lang === 'te' ? MAASAMS_TE : MAASAMS_EN)[idx];
+                                                        const isCurrent = data.amantha === maasamName;
+                                                        return (
+                                                            <div
+                                                                key={MAASAMS_EN[idx]}
+                                                                className={`flex items-baseline justify-between gap-2 py-0.5 border-b border-white/[0.05] ${isCurrent ? 'text-yellow-300' : 'text-white/70'}`}
+                                                            >
+                                                                <span className={`font-semibold truncate tabular-nums ${isCurrent ? 'text-yellow-300' : 'text-white/85'}`}>
+                                                                    {idx + 1}. {maasamName}
+                                                                </span>
+                                                                <span className={`text-[10px] truncate shrink-0 max-w-[52%] text-right ${isCurrent ? 'text-yellow-400/90' : 'text-white/45'}`}>
+                                                                    ← {origin[lang]}
+                                                                </span>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        )}
+
                                         {fact.id === 'pushkaralu' && (
                                             <div className="pt-2 border-t border-white/10 space-y-2.5">
                                                 <div className="flex items-center justify-between text-xs">
@@ -3322,15 +3437,65 @@ export default function Panchaangam() {
 
                     <div className={`flex-1 min-w-0 min-h-0 relative ${isDraggingPanel ? 'pointer-events-none select-none' : ''}`}>
                         <Canvas
+                            key={canvasKey}
                             camera={{ position: [0, 145, 225], fov: 45, far: 10000 }}
                             dpr={[1, 2]}
-                            resize={{ scroll: true, debounce: 0 }}
+                            gl={{ powerPreference: 'default', antialias: true, failIfMajorPerformanceCaveat: false }}
+                            resize={{ scroll: true, debounce: 50 }}
+                            onCreated={({ gl }) => {
+                                canvasCleanupRef.current?.();
+                                const canvas = gl.domElement;
+                                const handleContextLost = (e) => {
+                                    e.preventDefault();
+                                    setContextLost(true);
+                                    if (contextRestoreTimerRef.current) {
+                                        window.clearTimeout(contextRestoreTimerRef.current);
+                                    }
+                                    // If the browser doesn't auto-restore WebGL within 1.5s, remount the Canvas cleanly.
+                                    contextRestoreTimerRef.current = window.setTimeout(() => {
+                                        setCanvasKey(prev => prev + 1);
+                                        setContextLost(false);
+                                    }, 1500);
+                                };
+                                const handleContextRestored = () => {
+                                    if (contextRestoreTimerRef.current) {
+                                        window.clearTimeout(contextRestoreTimerRef.current);
+                                        contextRestoreTimerRef.current = null;
+                                    }
+                                    setContextLost(false);
+                                };
+                                canvas.addEventListener('webglcontextlost', handleContextLost, false);
+                                canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
+                                canvasCleanupRef.current = () => {
+                                    canvas.removeEventListener('webglcontextlost', handleContextLost, false);
+                                    canvas.removeEventListener('webglcontextrestored', handleContextRestored, false);
+                                };
+                            }}
                         >
                             <Stars radius={700} depth={150} count={8000} factor={8} saturation={0} fade speed={0.2} />
                             <SolarSystem speed={speed} paused={paused} anchorJD={anchorJD} location={{ ...location, lang }} onUpdate={setData} sweReady={ready} targetsRef={celestialRefs} onFocus={setCameraTarget} focusTarget={cameraTarget} eclipse={data.eclipse} />
+                            <ResponsiveCameraRig />
                             <CameraFollower target={cameraTarget} targetsRef={celestialRefs} />
                             <OrbitControls makeDefault enableDamping dampingFactor={0.05} />
                         </Canvas>
+                        {contextLost && (
+                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/80 text-white/75 text-xs">
+                                <span>Restoring 3D view…</span>
+                                <button
+                                    onClick={() => {
+                                        if (contextRestoreTimerRef.current) {
+                                            window.clearTimeout(contextRestoreTimerRef.current);
+                                            contextRestoreTimerRef.current = null;
+                                        }
+                                        setContextLost(false);
+                                        setCanvasKey(prev => prev + 1);
+                                    }}
+                                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-medium transition-colors"
+                                >
+                                    Reload view
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                     {/* Desktop Collapse Button (when panel is open) */}
