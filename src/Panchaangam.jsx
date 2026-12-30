@@ -2008,7 +2008,7 @@ export default function Panchaangam() {
     );
     // Focus Helpers
     const getTargetFromSlug = (slug) => {
-        if (!slug) return 'SUN';
+        if (!slug) return 'EARTH';
         const s = slug.toLowerCase();
         if (s === 'earth') return 'EARTH';
         if (s === 'moon') return 'MOON';
@@ -2024,12 +2024,12 @@ export default function Panchaangam() {
             'jupiter': 'PLANET_5',
             'saturn': 'PLANET_6'
         };
-        return pMap[s] || 'SUN';
+        return pMap[s] || 'EARTH';
     };
 
     const getSlugFromTarget = (target) => {
-        if (!target || target === 'SUN') return '';
-        if (target === 'EARTH') return 'earth';
+        if (!target || target === 'EARTH') return '';
+        if (target === 'SUN') return 'sun';
         if (target === 'MOON') return 'moon';
         if (target === 'RAHU') return 'rahu';
         if (target === 'KETU') return 'ketu';
@@ -2042,7 +2042,7 @@ export default function Panchaangam() {
         return '';
     };
 
-    // Initialize from URL
+    // Initialize from URL (defaults to Earth)
     const getInitialFocus = () => {
         try {
             const hash = window.location.hash;
@@ -2052,7 +2052,7 @@ export default function Panchaangam() {
                 return getTargetFromSlug(params.get('focus'));
             }
         } catch (_) { }
-        return 'SUN';
+        return 'EARTH';
     };
 
     const [cameraTarget, setCameraTarget] = useState(getInitialFocus);
@@ -2830,6 +2830,9 @@ export default function Panchaangam() {
                                         name: ui.tithi,
                                         count: isTe ? '30 (15 శుక్ల + 15 కృష్ణ)' : '30 (15 Shukla + 15 Krishna)',
                                         desc: ui.tithiDesc,
+                                        note: isTe
+                                            ? 'గమనిక: క్రింది తిథుల క్రమం అమాంత మాసం ప్రకారం (అమావాస్యతో ముగుస్తుంది). పూర్ణిమాంత మాసంలో కృష్ణ పక్షం ముందుగా వచ్చి, నెల చివరి రోజు పూర్ణిమగా ఉంటుంది.'
+                                            : 'Note: The Tithi order below follows Amantha Masam (ending with Amavasya / New Moon). In Purnimantha Masam, Krishna Paksha comes first and the last day of the month is Pournami (Full Moon).',
                                         current: data.tithi,
                                         values: isTe ? [...SHUKLA_TE, ...KRISHNA_TE] : [...SHUKLA_EN, ...KRISHNA_EN]
                                     },
@@ -2891,6 +2894,11 @@ export default function Panchaangam() {
                                                             </span>
                                                         </div>
                                                         <p className="text-xs text-white/60 leading-relaxed">{limb.desc}</p>
+                                                        {limb.note && (
+                                                            <p className="text-[11px] text-amber-200/80 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                                                                {limb.note}
+                                                            </p>
+                                                        )}
                                                         <button
                                                             onClick={() => setExpandedLimb(isOpen ? null : limb.key)}
                                                             className="text-[11px] font-semibold text-yellow-400/90 hover:text-yellow-300 transition-colors flex items-center gap-1 pt-0.5"
