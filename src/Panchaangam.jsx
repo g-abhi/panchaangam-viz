@@ -19,6 +19,7 @@ import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import StoryTutorial from "@/components/StoryTutorial";
 import CookieConsent from "@/components/CookieConsent";
+import FeedbackModal from "@/components/FeedbackModal";
 import { Badge } from "@/components/ui/badge";
 import {
     getMeasurementId,
@@ -113,6 +114,10 @@ const UI_STRINGS = {
         eclipseDuration: "Duration",
         eclipseActive: "Active",
         eclipseGrahana: "Grahana",
+        eclipseUnknown: "Unknown",
+        eclipseMagShort: "MAG",
+        eclipseMinShort: "m",
+        eclipseSecShort: "s",
         tabPanchaangam: "Panchaangam",
         tabGlance: "At a Glance",
         tabFunFacts: "Fun Facts",
@@ -125,6 +130,7 @@ const UI_STRINGS = {
         hideList: "Hide list",
         funFactsTitle: "Astronomical Insights",
         funFactsSubtitle: "Where Vedic tradition meets orbital mechanics",
+        highlightedValuesNote: "Highlighted values indicate the current applicable values.",
         currentJupiterRasi: "Jupiter's Current Rasi",
         scaleNote: "Planetary radii to exact NASA/JPL scale relative to Earth. Sun & orbital distances compressed for visibility."
     },
@@ -134,7 +140,7 @@ const UI_STRINGS = {
         transitParams: "గ్రహ సంచార వివరాలు",
         simTime: "అనుకరణ స్థానిక సమయం",
         samvathsaram: "సంవత్సరం",
-        samvathsaramDesc: "60 సంవత్సరాల బృహస్పతి చక్రం, ప్రతి సంవత్సరానికి ఒక ప్రత్యేక పేరు ఉంటుంది.",
+        samvathsaramDesc: "60 సంవత్సరాల గురు గ్రహ చక్రం, ప్రతి సంవత్సరానికి ఒక ప్రత్యేక పేరు ఉంటుంది.",
         amanthaMasam: "చాంద్రమాన మాసం",
         amanthaMasamDesc: "అమాంత (అమావాస్యతో ముగిసేది, దక్షిణ & పశ్చిమ భారతం) మరియు పూర్ణిమాంత (పూర్ణిమతో ముగిసేది, ఉత్తర భారతం). శుక్ల పక్షంలో రెండూ ఒకటే; కృష్ణ పక్షంలో పూర్ణిమాంత ఒక నెల ముందు ఉంటుంది.",
         amanthaShort: "అమాంత",
@@ -209,6 +215,10 @@ const UI_STRINGS = {
         eclipseDuration: "వ్యవధి",
         eclipseActive: "క్రియాశీలం",
         eclipseGrahana: "గ్రహణం",
+        eclipseUnknown: "తెలియదు",
+        eclipseMagShort: "తీవ్రత",
+        eclipseMinShort: "ని.",
+        eclipseSecShort: "సె.",
         tabPanchaangam: "పంచాంగం",
         tabGlance: "ఒక్క చూపులో",
         tabFunFacts: "ఆసక్తికర విషయాలు",
@@ -221,7 +231,8 @@ const UI_STRINGS = {
         hideList: "జాబితా దాచండి",
         funFactsTitle: "ఖగోళ విజ్ఞాన విశేషాలు",
         funFactsSubtitle: "భారతీయ సంప్రదాయం మరియు ఆధునిక ఖగోళ శాస్త్రం",
-        currentJupiterRasi: "బృహస్పతి ప్రస్తుత రాశి",
+        highlightedValuesNote: "హైలైట్ చేసిన విలువలు ప్రస్తుతం వర్తించే విలువలను సూచిస్తాయి.",
+        currentJupiterRasi: "గురుడి ప్రస్తుత రాశి",
         scaleNote: "గ్రహాల వ్యాసార్థాలు భూమితో పోలిస్తే ఖచ్చితమైన NASA/JPL నిష్పత్తిలో ఉన్నాయి. సూర్యుడు & కక్ష్య దూరాలు వీక్షణ కోసం కుదించబడ్డాయి."
     }
 };
@@ -368,8 +379,8 @@ const FUN_FACTS = {
         {
             id: "pushkaralu",
             badge: "గ్రహ సంచారం",
-            title: "పుష్కరాలను నిర్ణయించేది బృహస్పతి ఉన్న రాశి",
-            body: "ప్రతి 12 సంవత్సరాలకు ఒకసారి భారతదేశంలోని 12 ప్రధాన నదులకు పుష్కరాలు జరుపుకుంటారు. ఏ నదికి పుష్కరాలు జరుగుతాయో బృహస్పతి (గురు గ్రహం) సూర్యుని చుట్టూ తన ~11.86 సంవత్సరాల కక్ష్యలో ప్రస్తుతం ఏ రాశిలో సంచరిస్తున్నాడో దాని ఆధారంగా నిర్ణయిస్తారు."
+            title: "పుష్కరాలను నిర్ణయించేది గురుడు ఉన్న రాశి",
+            body: "ప్రతి 12 సంవత్సరాలకు ఒకసారి భారతదేశంలోని 12 ప్రధాన నదులకు పుష్కరాలు జరుపుకుంటారు. ఏ నదికి పుష్కరాలు జరుగుతాయో గురుడు సూర్యుని చుట్టూ తన ~11.86 సంవత్సరాల కక్ష్యలో ప్రస్తుతం ఏ రాశిలో సంచరిస్తున్నాడో దాని ఆధారంగా నిర్ణయిస్తారు."
         },
         {
             id: "navagraha",
@@ -1598,7 +1609,7 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                         const d = simDate.getUTCDate();
 
                         const simDayKey = `${y}-${m + 1}-${d}`;
-                        const cacheKey = `${simDayKey}-${location.lat.toFixed(1)}-${location.lon.toFixed(1)}`;
+                        const cacheKey = `${simDayKey}-${location.lat.toFixed(1)}-${location.lon.toFixed(1)}-${location.lang || 'en'}`;
 
                         if (epheCache.current.eclipseKey === cacheKey) {
                             return epheCache.current.eclipseData;
@@ -1855,25 +1866,6 @@ function SolarSystem({ speed, paused, anchorJD, location, onUpdate, sweReady, ta
                 </group>
             </group>
 
-            {/* Eclipse Indicator */}
-            {eclipse && (
-                <Html position={[0, R_SUN_VIS + 3.5, 0]} center zIndexRange={[1000, 0]}>
-                    <div className="flex flex-col items-center" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }}>
-                        <div className={`font-bold text-lg tracking-[0.2em] uppercase ${eclipse.type === 'SOLAR' ? 'text-amber-400 drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]' : 'text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]'}`}>
-                            {eclipse.type === 'SOLAR' ? '🌑' : '🌕'} {eclipse.name}
-                        </div>
-                        <div className={`text-xs font-sans uppercase tracking-[0.12em] mt-1 ${eclipse.type === 'SOLAR' ? 'text-amber-300/80' : 'text-red-400/80'}`}>
-                            {eclipse.classification} • {ui.eclipseActive || 'Active'}
-                        </div>
-                        {eclipse.magnitude > 0 && (
-                            <div className="text-[10px] font-sans tabular-nums text-white/60 mt-0.5 tracking-wider">
-                                MAG {eclipse.magnitude.toFixed(4)}
-                            </div>
-                        )}
-                    </div>
-                </Html>
-            )}
-
             {/* Earth Orbit Trajectory (Avg radius) */}
             <mesh rotation={[-Math.PI / 2, 0, 0]}>
                 <ringGeometry args={[auToVisual(1.0) - 0.15, auToVisual(1.0) + 0.15, 128]} />
@@ -1940,7 +1932,7 @@ const PLANET_DATA = [
     { id: 2, name: { en: "Mercury", te: "బుధుడు" }, color: "#9ca3af", relRadius: 0.3829, au: 0.387, rotationPeriod: 58.646 },       // Sidereal days
     { id: 3, name: { en: "Venus", te: "శుక్రుడు" }, color: "#fff7ed", relRadius: 0.9499, au: 0.723, rotationPeriod: -243.025 },     // Retrograde
     { id: 4, name: { en: "Mars", te: "కుజుడు" }, color: "#fb7185", relRadius: 0.5320, au: 1.524, rotationPeriod: 1.025957 },
-    { id: 5, name: { en: "Jupiter", te: "బృహస్పతి" }, color: "#fbbf24", relRadius: 11.209, au: 5.203, rotationPeriod: 0.41354 },
+    { id: 5, name: { en: "Jupiter", te: "గురుడు" }, color: "#fbbf24", relRadius: 11.209, au: 5.203, rotationPeriod: 0.41354 },
     { id: 6, name: { en: "Saturn", te: "శని" }, color: "#fcd34d", relRadius: 9.449, au: 9.537, rotationPeriod: 0.44401, ring: true }
 ];
 
@@ -2678,6 +2670,7 @@ export default function Panchaangam() {
     };
 
     const hasAnalyticsConfigured = Boolean(getMeasurementId());
+    const [showFeedback, setShowFeedback] = useState(false);
     const [analyticsConsent, setAnalyticsConsent] = useState(() => getStoredConsent());
     const [showConsentDialog, setShowConsentDialog] = useState(() =>
         Boolean(getMeasurementId()) && getStoredConsent() === null
@@ -2798,23 +2791,29 @@ export default function Panchaangam() {
                             </p>
                         </div>
 
-                        {/* Tab Switcher */}
-                        <div className="grid grid-cols-3 gap-1 bg-secondary/45 p-1 rounded-xl border border-border/80">
+                        {/* Tab Switcher — clean underline tabs, no card box */}
+                        <div className="grid grid-cols-3 border-b border-border/80" role="tablist" aria-label="Content views">
                             <button
+                                role="tab"
+                                aria-selected={activeTab === 'panchaangam'}
                                 onClick={() => setActiveTab('panchaangam')}
-                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 truncate ${activeTab === 'panchaangam' ? 'bg-accent text-accent-foreground border border-primary/35 shadow-sm' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}
+                                className={`pb-2.5 pt-1 px-1.5 -mb-px text-[11px] uppercase tracking-[0.08em] transition-all duration-200 truncate cursor-pointer border-b-2 ${activeTab === 'panchaangam' ? 'border-primary text-primary font-bold' : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border font-semibold'}`}
                             >
                                 {ui.tabPanchaangam}
                             </button>
                             <button
+                                role="tab"
+                                aria-selected={activeTab === 'glance'}
                                 onClick={() => setActiveTab('glance')}
-                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 truncate ${activeTab === 'glance' ? 'bg-accent text-accent-foreground border border-primary/35 shadow-sm' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}
+                                className={`pb-2.5 pt-1 px-1.5 -mb-px text-[11px] uppercase tracking-[0.08em] transition-all duration-200 truncate cursor-pointer border-b-2 ${activeTab === 'glance' ? 'border-primary text-primary font-bold' : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border font-semibold'}`}
                             >
                                 {ui.tabGlance}
                             </button>
                             <button
+                                role="tab"
+                                aria-selected={activeTab === 'funfacts'}
                                 onClick={() => setActiveTab('funfacts')}
-                                className={`py-2 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 truncate ${activeTab === 'funfacts' ? 'bg-accent text-accent-foreground border border-primary/35 shadow-sm' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}
+                                className={`pb-2.5 pt-1 px-1.5 -mb-px text-[11px] uppercase tracking-[0.08em] transition-all duration-200 truncate cursor-pointer border-b-2 ${activeTab === 'funfacts' ? 'border-primary text-primary font-bold' : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border font-semibold'}`}
                             >
                                 {ui.tabFunFacts}
                             </button>
@@ -2825,7 +2824,7 @@ export default function Panchaangam() {
                             {/* Temporal Anchor & Simulation Speed */}
                             <div className="space-y-4">
                                 <div className="flex flex-col gap-3">
-                                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 bg-card/75 p-2.5 rounded-2xl border border-border/80">
+                                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pb-4 border-b border-border/70">
                                         <div className="flex-1 flex flex-col gap-2 px-1">
                                             <div className="flex flex-wrap justify-between items-center gap-2">
                                                 <label className="text-[10px] text-white/50 uppercase tracking-[0.18em] font-bold">{ui.speed}</label>
@@ -2916,8 +2915,8 @@ export default function Panchaangam() {
                                                 >
                                                     <Calendar
                                                         mode="single"
-                                                        fromYear={1900}
-                                                        toYear={2100}
+                                                        fromYear={1800}
+                                                        toYear={2399}
                                                         selected={anchorJD ? new Date(fromJD(anchorJD)) : undefined}
                                                         onSelect={(date) => {
                                                             if (date) {
@@ -3079,6 +3078,15 @@ export default function Panchaangam() {
                                 {data.eclipse && (() => {
                                     const ecl = data.eclipse;
                                     const isSolar = ecl.type === 'SOLAR';
+                                    const eclipseName = isSolar ? ui.solarEclipse : ui.lunarEclipse;
+                                    const classKeyMap = {
+                                        Total: ui.eclipseTotal,
+                                        Partial: ui.eclipsePartial,
+                                        Annular: ui.eclipseAnnular,
+                                        Penumbral: ui.eclipsePenumbral,
+                                        Hybrid: ui.eclipseHybrid,
+                                    };
+                                    const eclipseClassLabel = classKeyMap[ecl.classification] || ecl.classification || ui.eclipseUnknown;
                                     const gradientFrom = isSolar ? 'from-amber-900/30' : 'from-red-900/30';
                                     const gradientTo = isSolar ? 'to-amber-950/10' : 'to-red-950/10';
                                     const borderColor = isSolar ? 'border-amber-500/40' : 'border-red-500/40';
@@ -3092,8 +3100,8 @@ export default function Panchaangam() {
                                         if (!sec || sec <= 0) return null;
                                         const m = Math.floor(sec / 60);
                                         const s = Math.round(sec % 60);
-                                        if (m > 0) return `${m}m ${s}s`;
-                                        return `${s}s`;
+                                        if (m > 0) return `${m}${ui.eclipseMinShort} ${s}${ui.eclipseSecShort}`;
+                                        return `${s}${ui.eclipseSecShort}`;
                                     };
 
                                     // Build contact timeline entries
@@ -3107,13 +3115,13 @@ export default function Panchaangam() {
                                             if (c.thirdContact) timeline.push({ label: 'C3 · ' + (ui.eclipseTotality || 'Totality') + ' ◂', time: c.thirdContact });
                                             if (c.fourthContact) timeline.push({ label: 'C4 · ' + (ui.eclipseEnd || 'End'), time: c.fourthContact });
                                         } else {
-                                            if (c.penumbralBegin) timeline.push({ label: 'P1 · Penumbral ▸', time: c.penumbralBegin });
-                                            if (c.partialBegin) timeline.push({ label: 'U1 · Partial ▸', time: c.partialBegin });
+                                            if (c.penumbralBegin) timeline.push({ label: 'P1 · ' + ui.eclipsePenumbral + ' ▸', time: c.penumbralBegin });
+                                            if (c.partialBegin) timeline.push({ label: 'U1 · ' + ui.eclipsePartial + ' ▸', time: c.partialBegin });
                                             if (c.totalityBegin) timeline.push({ label: 'U2 · ' + (ui.eclipseTotality || 'Totality') + ' ▸', time: c.totalityBegin });
                                             if (c.maximum) timeline.push({ label: '● ' + (ui.eclipseMaximum || 'Maximum'), time: c.maximum, highlight: true });
                                             if (c.totalityEnd) timeline.push({ label: 'U3 · ' + (ui.eclipseTotality || 'Totality') + ' ◂', time: c.totalityEnd });
-                                            if (c.partialEnd) timeline.push({ label: 'U4 · Partial ◂', time: c.partialEnd });
-                                            if (c.penumbralEnd) timeline.push({ label: 'P4 · Penumbral ◂', time: c.penumbralEnd });
+                                            if (c.partialEnd) timeline.push({ label: 'U4 · ' + ui.eclipsePartial + ' ◂', time: c.partialEnd });
+                                            if (c.penumbralEnd) timeline.push({ label: 'P4 · ' + ui.eclipsePenumbral + ' ◂', time: c.penumbralEnd });
                                         }
                                     }
 
@@ -3132,38 +3140,47 @@ export default function Panchaangam() {
                                                 <div className="flex items-center gap-2">
                                                     <span className="text-xl">{icon}</span>
                                                     <div>
-                                                        <div className={`text-sm font-black uppercase tracking-[0.15em] ${accentText}`}>{ecl.name}</div>
+                                                        <div className={`text-sm font-black uppercase tracking-[0.15em] ${accentText}`}>{eclipseName}</div>
                                                         <div className="text-[10px] text-white/40 uppercase tracking-widest">{ui.eclipseGrahana || 'Grahana'}</div>
                                                     </div>
                                                 </div>
                                                 <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${badgeBg}`}>
-                                                    {ecl.classification || 'Unknown'}
+                                                    {eclipseClassLabel}
                                                 </span>
                                             </div>
 
                                             {/* Stats Row */}
-                                            <div className="grid grid-cols-3 gap-2 mb-3">
-                                                {ecl.magnitude > 0 && (
-                                                    <div className="bg-white/5 rounded-lg p-2 text-center">
-                                                        <div className="text-[9px] text-white/30 uppercase tracking-widest mb-0.5">{ui.eclipseMagnitude || 'Magnitude'}</div>
-                                                        <div className="text-sm text-white font-bold">{ecl.magnitude.toFixed(4)}</div>
+                                            {(() => {
+                                                const hasMag = ecl.magnitude > 0;
+                                                const hasObs = ecl.obscuration > 0;
+                                                const hasDur = Boolean(ecl.totalityDuration || ecl.overallDuration);
+                                                const statCount = [hasMag, hasObs, hasDur].filter(Boolean).length;
+                                                const gridCols = statCount >= 3 ? 'grid-cols-3' : statCount === 2 ? 'grid-cols-2' : 'grid-cols-1';
+                                                return statCount > 0 ? (
+                                                    <div className={`grid ${gridCols} gap-2 mb-3`}>
+                                                        {hasMag && (
+                                                            <div className="bg-white/5 rounded-lg p-2 text-center">
+                                                                <div className="text-[9px] text-white/40 uppercase tracking-widest mb-0.5">{ui.eclipseMagnitude || 'Magnitude'}</div>
+                                                                <div className="text-sm text-white font-bold tabular-nums">{ecl.magnitude.toFixed(4)}</div>
+                                                            </div>
+                                                        )}
+                                                        {hasObs && (
+                                                            <div className="bg-white/5 rounded-lg p-2 text-center">
+                                                                <div className="text-[9px] text-white/40 uppercase tracking-widest mb-0.5">{ui.eclipseObscuration || 'Obscuration'}</div>
+                                                                <div className="text-sm text-white font-bold tabular-nums">{ecl.obscuration.toFixed(1)}%</div>
+                                                            </div>
+                                                        )}
+                                                        {hasDur && (
+                                                            <div className="bg-white/5 rounded-lg p-2 text-center">
+                                                                <div className="text-[9px] text-white/40 uppercase tracking-widest mb-0.5">{ui.eclipseDuration || 'Duration'}</div>
+                                                                <div className="text-sm text-white font-bold tabular-nums">
+                                                                    {ecl.totalityDuration ? formatDur(ecl.totalityDuration) : (ecl.overallDuration ? `${Math.round(ecl.overallDuration)}${ui.eclipseMinShort}` : '—')}
+                                                                </div>
+                                                            </div>
+                                                        )}
                                                     </div>
-                                                )}
-                                                {ecl.obscuration > 0 && (
-                                                    <div className="bg-white/5 rounded-lg p-2 text-center">
-                                                        <div className="text-[9px] text-white/30 uppercase tracking-widest mb-0.5">{ui.eclipseObscuration || 'Obscuration'}</div>
-                                                        <div className="text-sm text-white font-bold">{ecl.obscuration.toFixed(1)}%</div>
-                                                    </div>
-                                                )}
-                                                {(ecl.totalityDuration || ecl.overallDuration) && (
-                                                    <div className="bg-white/5 rounded-lg p-2 text-center">
-                                                        <div className="text-[9px] text-white/30 uppercase tracking-widest mb-0.5">{ui.eclipseDuration || 'Duration'}</div>
-                                                        <div className="text-sm text-white font-bold">
-                                                            {ecl.totalityDuration ? formatDur(ecl.totalityDuration) : (ecl.overallDuration ? `${Math.round(ecl.overallDuration)}m` : '—')}
-                                                        </div>
-                                                    </div>
-                                                )}
-                                            </div>
+                                                ) : null;
+                                            })()}
 
                                             {/* Contact Timeline */}
                                             {timeline.length > 0 && (
@@ -3180,9 +3197,8 @@ export default function Panchaangam() {
                                     );
                                 })()}
 
-                                {/* Single Main Panchaangam Box — ShadCN Card with implicit 2-column grid */}
-                                <Card className="rounded-2xl observatory-card overflow-hidden">
-                                    <CardContent className="p-4 sm:p-5 space-y-4">
+                                {/* Panchaangam Fields — flat directly inside panel, no nested card box */}
+                                <div className="space-y-4">
                                     <div className="pb-3.5 border-b border-border/70 space-y-0.5">
                                         <div className="text-xs sm:text-[13px] text-foreground/80 font-medium tabular-nums tracking-[0.03em]">{data.date}</div>
                                         <div className="text-xs sm:text-[13px] text-primary font-semibold tracking-[0.03em]">{formatLocationName(location, lang)}</div>
@@ -3260,8 +3276,7 @@ export default function Panchaangam() {
                                             <div className="text-[15px] tracking-tight leading-snug text-yellow-400 font-semibold tabular-nums">{data.sunset || '---'}</div>
                                         </div>
                                     </div>
-                                    </CardContent>
-                                </Card>
+                                </div>
                             </div>
 
                             {/* Engine Stats */}
@@ -3279,16 +3294,6 @@ export default function Panchaangam() {
                                 <p className="text-[10.5px] text-white/35 leading-relaxed pt-1">
                                     {ui.scaleNote}
                                 </p>
-                                {hasAnalyticsConfigured && (
-                                    <div className="pt-1 flex justify-end">
-                                        <button
-                                            onClick={() => setShowConsentDialog(true)}
-                                            className="text-[10.5px] text-white/40 hover:text-yellow-400 underline underline-offset-2 transition-colors"
-                                        >
-                                            {lang === 'te' ? 'గోప్యత సెట్టింగులు' : 'Privacy & cookie settings'}
-                                        </button>
-                                    </div>
-                                )}
                             </div>
                         </div>
                         ) : activeTab === 'glance' ? (
@@ -3298,10 +3303,24 @@ export default function Panchaangam() {
                                 <h2 className="text-base font-bold text-white">{ui.glanceTitle}</h2>
                                 <p className="text-[11px] uppercase tracking-[0.16em] text-yellow-400/80 font-semibold">{ui.glanceSubtitle}</p>
                                 <p className="text-xs sm:text-[13px] text-white/70 leading-relaxed pt-1">{ui.glanceIntro}</p>
+                                <p className="text-[11px] text-primary/85 flex items-center gap-1.5 pt-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                                    <span>{ui.highlightedValuesNote}</span>
+                                </p>
                             </div>
 
                             {(() => {
                                 const isTe = lang === 'te';
+                                const getPlanetName = (id) => PLANET_DATA.find(p => p.id === id)?.name[lang] || '';
+                                const varamGrahas = [
+                                    ui.sun,
+                                    ui.moon,
+                                    getPlanetName(4), // Mars / కుజుడు
+                                    getPlanetName(2), // Mercury / బుధుడు
+                                    getPlanetName(5), // Jupiter / గురుడు
+                                    getPlanetName(3), // Venus / శుక్రుడు
+                                    getPlanetName(6)  // Saturn / శని
+                                ];
                                 const limbs = [
                                     {
                                         key: 'tithi',
@@ -3320,7 +3339,8 @@ export default function Panchaangam() {
                                         count: isTe ? '7 రోజులు' : '7 days',
                                         desc: ui.varamDesc,
                                         current: data.varam,
-                                        values: isTe ? VARAMS_TE : VARAMS_EN
+                                        values: isTe ? VARAMS_TE : VARAMS_EN,
+                                        valueSuffixes: varamGrahas
                                     },
                                     {
                                         key: 'nakshatra',
@@ -3349,139 +3369,145 @@ export default function Panchaangam() {
                                 ];
 
                                 return (
-                                    <div className="space-y-2.5">
-                                        {limbs.map((limb, i) => {
-                                            const isOpen = expandedLimb === limb.key;
-                                            return (
-                                                <Card key={limb.key} className="observatory-card hover:border-primary/35 rounded-2xl overflow-hidden">
-                                                    <CardContent className="p-3.5 space-y-2">
-                                                        <div className="flex items-start justify-between gap-2">
-                                                            <div className="min-w-0">
-                                                                <div className="flex items-center gap-2">
-                                                                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 text-[10px] font-bold shrink-0">
-                                                                        {i + 1}
-                                                                    </span>
-                                                                    <h3 className="text-sm font-bold text-white truncate">{limb.name}</h3>
-                                                                </div>
-                                                                <div className="text-[11px] text-amber-300/90 font-medium mt-1 pl-7">
-                                                                    {limb.current}
-                                                                </div>
+                                    <div className="divide-y divide-border/70 border-t border-border/70">
+                                            {limbs.map((limb, i) => {
+                                                const isOpen = expandedLimb === limb.key;
+                                                return (
+                                                    <div key={limb.key} className="py-4 space-y-2">
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            <div className="flex items-center gap-2 min-w-0">
+                                                                <span className="text-[11px] font-bold text-primary tabular-nums shrink-0">
+                                                                    {i + 1}.
+                                                                </span>
+                                                                <h3 className="text-sm font-bold text-foreground truncate">{limb.name}</h3>
                                                             </div>
-                                                            <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/70">
+                                                            <span className="shrink-0 text-[10.5px] font-medium text-muted-foreground tabular-nums">
                                                                 {limb.count}
                                                             </span>
                                                         </div>
-                                                        <p className="text-xs text-white/60 leading-relaxed">{limb.desc}</p>
+                                                        <p className="text-xs text-muted-foreground leading-relaxed">{limb.desc}</p>
                                                         {limb.note && (
-                                                            <p className="text-[11px] text-amber-200/80 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                                                            <p className="text-[11px] text-primary/80 border-l-2 border-primary/45 pl-2.5 leading-relaxed">
                                                                 {limb.note}
                                                             </p>
                                                         )}
                                                         <button
                                                             onClick={() => setExpandedLimb(isOpen ? null : limb.key)}
-                                                            className="text-[11px] font-semibold text-yellow-400/90 hover:text-yellow-300 transition-colors flex items-center gap-1 pt-0.5"
+                                                            className="text-[11px] font-semibold text-primary/90 hover:text-primary transition-colors flex items-center gap-1 pt-0.5"
                                                         >
                                                             <span>{isOpen ? ui.hideList : ui.showList}</span>
                                                             <span className="text-[10px]">{isOpen ? '▴' : '▾'}</span>
                                                         </button>
                                                         {isOpen && (
-                                                            <div className="pt-2 border-t border-white/10 flex flex-wrap gap-1.5">
+                                                            <div className="pt-2 border-t border-border/60 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
                                                                 {limb.values.map((val, idx) => {
                                                                     const isCurrent = limb.current && limb.current.startsWith(val);
+                                                                    const suffix = limb.valueSuffixes?.[idx];
                                                                     return (
                                                                         <span
                                                                             key={`${limb.key}-${idx}`}
-                                                                            className={`px-2 py-0.5 rounded-md text-[10px] border ${isCurrent ? 'bg-yellow-500/25 border-yellow-400/60 text-yellow-200 font-bold' : 'bg-white/[0.03] border-white/10 text-white/70'}`}
+                                                                            className={`truncate tabular-nums ${isCurrent ? 'text-primary font-bold' : 'text-foreground/65'}`}
                                                                         >
-                                                                            {idx + 1}. {val}
+                                                                            {idx + 1}. {val}{suffix ? ` (${suffix})` : ''}
                                                                         </span>
                                                                     );
                                                                 })}
                                                             </div>
                                                         )}
-                                                    </CardContent>
-                                                </Card>
-                                            );
-                                        })}
+                                                    </div>
+                                                );
+                                            })}
                                     </div>
                                 );
                             })()}
                         </div>
                         ) : (
-                        /* Fun Facts Tab (English & Telugu) */
+                        /* Fun Facts Tab (English & Telugu) — single main card, no nested sub-boxes */
                         <div className="space-y-4 animate-panel-enter">
                             <div className="space-y-1">
                                 <h2 className="text-base font-bold text-foreground">{ui.funFactsTitle}</h2>
                                 <p className="text-xs text-muted-foreground">{ui.funFactsSubtitle}</p>
+                                <p className="text-[11px] text-primary/85 flex items-center gap-1.5 pt-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                                    <span>{ui.highlightedValuesNote}</span>
+                                </p>
                             </div>
 
-                            {(FUN_FACTS[lang] || FUN_FACTS.en).map((fact) => (
-                                <Card key={fact.id} className="observatory-card hover:border-primary/35 rounded-2xl overflow-hidden">
-                                    <CardContent className="p-4 space-y-3">
-                                        <Badge variant="gold">
-                                            {fact.badge}
-                                        </Badge>
-                                        <h3 className="text-sm sm:text-[15px] font-bold text-white leading-snug">
-                                            {fact.title}
-                                        </h3>
-                                        <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed">
-                                            {fact.body}
-                                        </p>
+                            <div className="divide-y divide-border/70 border-t border-border/70">
+                                    {(FUN_FACTS[lang] || FUN_FACTS.en).map((fact) => (
+                                        <div key={fact.id} className="py-4 space-y-2.5">
+                                            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary/85">
+                                                {fact.badge}
+                                            </div>
+                                            <h3 className="text-sm sm:text-[15px] font-bold text-foreground leading-snug">
+                                                {fact.title}
+                                            </h3>
+                                            <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
+                                                {fact.body}
+                                            </p>
 
-                                        {fact.id === 'maasam_names' && (
-                                            <div className="pt-2 border-t border-white/10 space-y-2">
-                                                <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
+                                            {fact.id === 'maasam_names' && (
+                                                <div className="pt-2.5 border-t border-border/60 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
                                                     {MAASAM_NAKSHATRA_ORIGINS.map((origin, idx) => {
                                                         const maasamName = (lang === 'te' ? MAASAMS_TE : MAASAMS_EN)[idx];
                                                         const isCurrent = data.amantha === maasamName;
                                                         return (
                                                             <div
                                                                 key={MAASAMS_EN[idx]}
-                                                                className={`flex items-baseline justify-between gap-2 py-0.5 border-b border-white/[0.05] ${isCurrent ? 'text-yellow-300' : 'text-white/70'}`}
+                                                                className={`flex items-baseline justify-between gap-2 py-0.5 ${isCurrent ? 'text-primary' : 'text-foreground/75'}`}
                                                             >
-                                                                <span className={`font-semibold truncate tabular-nums ${isCurrent ? 'text-yellow-300' : 'text-white/85'}`}>
+                                                                <span className={`font-semibold truncate tabular-nums ${isCurrent ? 'text-primary' : 'text-foreground/85'}`}>
                                                                     {idx + 1}. {maasamName}
                                                                 </span>
-                                                                <span className={`text-[10px] truncate shrink-0 max-w-[52%] text-right ${isCurrent ? 'text-yellow-400/90' : 'text-white/45'}`}>
+                                                                <span className={`text-[10px] truncate shrink-0 max-w-[52%] text-right ${isCurrent ? 'text-primary/90' : 'text-muted-foreground'}`}>
                                                                     ← {origin[lang]}
                                                                 </span>
                                                             </div>
                                                         );
                                                     })}
                                                 </div>
-                                            </div>
-                                        )}
+                                            )}
 
-                                        {fact.id === 'pushkaralu' && (
-                                            <div className="pt-2 border-t border-white/10 space-y-2.5">
-                                                <div className="flex items-center justify-between text-xs">
-                                                    <span className="text-white/50">{ui.currentJupiterRasi}</span>
-                                                    <span className="font-semibold text-amber-300">
-                                                        {data.jupiterRasi} · {(PUSHKARALU_RIVERS[data.jupiterRasiIdx] || PUSHKARALU_RIVERS[0])[lang]}
-                                                    </span>
-                                                </div>
-                                                <div className="grid grid-cols-3 gap-1.5">
+                                            {fact.id === 'pushkaralu' && (
+                                                <div className="pt-2.5 border-t border-border/60 grid grid-cols-3 gap-x-3 gap-y-2">
                                                     {PUSHKARALU_RIVERS.map((river, idx) => {
                                                         const rasiName = (lang === 'te' ? RASIS_TE : RASIS_EN)[idx];
                                                         const isActive = idx === data.jupiterRasiIdx;
                                                         return (
                                                             <div
                                                                 key={river.en}
-                                                                className={`rounded-lg px-2 py-1.5 border text-[10px] leading-tight transition-colors ${isActive ? 'bg-amber-500/20 border-amber-400/60 text-amber-100' : 'bg-white/[0.02] border-white/5 text-white/50'}`}
+                                                                className="text-[10.5px] leading-tight min-w-0"
                                                             >
-                                                                <div className="font-semibold truncate">{rasiName}</div>
-                                                                <div className={`truncate ${isActive ? 'text-amber-300' : 'text-white/35'}`}>{river[lang]}</div>
+                                                                <div className={`font-semibold truncate ${isActive ? 'text-primary' : 'text-foreground/75'}`}>{rasiName}</div>
+                                                                <div className={`truncate ${isActive ? 'text-primary/85' : 'text-muted-foreground/70'}`}>{river[lang]}</div>
                                                             </div>
                                                         );
                                                     })}
                                                 </div>
-                                            </div>
-                                        )}
-                                    </CardContent>
-                                </Card>
-                            ))}
+                                            )}
+                                        </div>
+                                    ))}
+                            </div>
                         </div>
                         )}
+
+                        {/* Shared Panel Footer (visible on all tabs) */}
+                        <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                            <button
+                                onClick={() => setShowFeedback(true)}
+                                className="text-[10.5px] text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
+                            >
+                                {lang === 'te' ? 'అభిప్రాయం / సమస్య తెలపండి' : 'Send feedback / report issue'}
+                            </button>
+                            {hasAnalyticsConfigured && (
+                                <button
+                                    onClick={() => setShowConsentDialog(true)}
+                                    className="text-[10.5px] text-muted-foreground hover:text-primary underline underline-offset-2 transition-colors"
+                                >
+                                    {lang === 'te' ? 'గోప్యత సెట్టింగులు' : 'Privacy & cookie settings'}
+                                </button>
+                            )}
+                        </div>
                     </div>
                 </aside>
 
@@ -3571,6 +3597,61 @@ export default function Panchaangam() {
                         )}
                     </div>
 
+                    {/* Non-overlapping Eclipse HUD Pill (viewport-anchored above 3D view) */}
+                    {data.eclipse && (() => {
+                        const isSolar = data.eclipse.type === 'SOLAR';
+                        const eclipseName = isSolar ? ui.solarEclipse : ui.lunarEclipse;
+                        const classKeyMap = {
+                            Total: ui.eclipseTotal,
+                            Partial: ui.eclipsePartial,
+                            Annular: ui.eclipseAnnular,
+                            Penumbral: ui.eclipsePenumbral,
+                            Hybrid: ui.eclipseHybrid,
+                        };
+                        const eclipseClassLabel = classKeyMap[data.eclipse.classification] || data.eclipse.classification;
+                        return (
+                            <div
+                                className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 max-w-[calc(100%-2rem)] transition-all ${!isPanelVisible ? 'top-16 lg:top-4' : 'top-4'}`}
+                            >
+                                <div
+                                    className={`flex items-center gap-2 sm:gap-2.5 px-3.5 py-1.5 rounded-full backdrop-blur-md border shadow-[0_8px_32px_rgba(0,0,0,0.65)] ${
+                                        isSolar
+                                            ? 'bg-[#120d05]/85 border-amber-500/45 text-amber-200'
+                                            : 'bg-[#140709]/85 border-red-500/45 text-red-200'
+                                    }`}
+                                >
+                                    <span
+                                        className={`w-2 h-2 rounded-full shrink-0 animate-pulse ${
+                                            isSolar ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]' : 'bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.9)]'
+                                        }`}
+                                    />
+                                    <span className="text-xs leading-none shrink-0" aria-hidden="true">
+                                        {isSolar ? '🌑' : '🌕'}
+                                    </span>
+                                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap truncate">
+                                        {eclipseName}
+                                    </span>
+                                    {eclipseClassLabel && (
+                                        <>
+                                            <span className={`hidden sm:inline w-px h-3 shrink-0 ${isSolar ? 'bg-amber-400/30' : 'bg-red-400/30'}`} />
+                                            <span className={`hidden sm:inline text-[10px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap ${isSolar ? 'text-amber-300/90' : 'text-red-300/90'}`}>
+                                                {eclipseClassLabel}
+                                            </span>
+                                        </>
+                                    )}
+                                    {data.eclipse.magnitude > 0 && (
+                                        <>
+                                            <span className={`hidden md:inline w-px h-3 shrink-0 ${isSolar ? 'bg-amber-400/30' : 'bg-red-400/30'}`} />
+                                            <span className="hidden md:inline text-[10px] font-medium tabular-nums text-white/65 tracking-wider whitespace-nowrap">
+                                                {ui.eclipseMagShort} {data.eclipse.magnitude.toFixed(4)}
+                                            </span>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        );
+                    })()}
+
                     {/* Desktop Collapse Button (when panel is open) */}
                     {isPanelVisible && (
                         <button
@@ -3636,6 +3717,11 @@ export default function Panchaangam() {
                 onAccept={handleAcceptAnalytics}
                 onDecline={handleDeclineAnalytics}
                 onClose={() => setShowConsentDialog(false)}
+            />
+            <FeedbackModal
+                open={showFeedback}
+                onClose={() => setShowFeedback(false)}
+                lang={lang}
             />
         </TooltipProvider>
     );

@@ -25,7 +25,14 @@ const STORY_SLIDES = {
             id: 'time',
             badge: 'Time & Place',
             title: 'Explore Any Date or City',
-            body: 'Speed up time, pause, pick any date (1900–2100), or search your city for local sunrise, sunset, and daily timings.',
+            body: 'Speed up time, pause, pick any date (1800–2399), or search your city for local sunrise, sunset, and daily timings.',
+            cta: null,
+        },
+        {
+            id: 'eclipses',
+            badge: 'Eclipses',
+            title: 'Catch Solar & Lunar Eclipses',
+            body: 'We automatically show partial or total (complete) solar and lunar eclipses based on your selected location and time. A live alert pill appears above the 3D view, and the details card shows magnitude, obscuration, and local contact timings.',
             cta: null,
         },
         {
@@ -62,7 +69,14 @@ const STORY_SLIDES = {
             id: 'time',
             badge: 'సమయం & ప్రదేశం',
             title: 'ఏ తేదీనైనా, ఏ ఊరినైనా చూడండి',
-            body: 'వేగాన్ని మార్చండి, ఆపండి, 1900–2100 మధ్య ఏ తేదీనైనా ఎంచుకోండి. మీ నగరానికి తగిన సూర్యోదయం, సూర్యాస్తమయం, రోజువారీ వివరాలు చూడండి.',
+            body: 'వేగాన్ని మార్చండి, ఆపండి, 1800–2399 మధ్య ఏ తేదీనైనా ఎంచుకోండి. మీ నగరానికి తగిన సూర్యోదయం, సూర్యాస్తమయం, రోజువారీ వివరాలు చూడండి.',
+            cta: null,
+        },
+        {
+            id: 'eclipses',
+            badge: 'గ్రహణాలు',
+            title: 'సూర్య & చంద్ర గ్రహణాలు చూడండి',
+            body: 'మీరు ఎంచుకున్న స్థానం మరియు సమయం ఆధారంగా పాక్షిక లేదా సంపూర్ణ సూర్య/చంద్ర గ్రహణాలను స్వయంచాలకంగా చూపిస్తాము. 3D దృశ్యం పైన అలర్ట్ పిల్ కనిపిస్తుంది మరియు వివరాల కార్డ్‌లో తీవ్రత, ఆవరణ, స్థానిక సమయాలు తెలుస్తాయి.',
             cta: null,
         },
         {
@@ -82,7 +96,7 @@ const STORY_SLIDES = {
     ],
 };
 
-function SlideArt({ id }) {
+function SlideArt({ id, lang }) {
     switch (id) {
         case 'welcome':
             return (
@@ -125,24 +139,111 @@ function SlideArt({ id }) {
                     <text x="130" y="25" textAnchor="middle" fill="#fde047" fontSize="8" fontWeight="700" letterSpacing="1.2">EARTH</text>
                 </svg>
             );
-        case 'time':
+        case 'time': {
+            const isTe = lang === 'te';
             return (
-                <svg viewBox="0 0 260 150" className="w-full h-36 sm:h-40" aria-hidden="true">
-                    <rect x="34" y="42" width="192" height="66" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" />
-                    <line x1="56" y1="74" x2="148" y2="74" stroke="rgba(255,255,255,0.15)" strokeWidth="4" strokeLinecap="round" />
-                    <line x1="56" y1="74" x2="108" y2="74" stroke="#facc15" strokeWidth="4" strokeLinecap="round" />
-                    <circle cx="108" cy="74" r="7" fill="#0e1118" stroke="#facc15" strokeWidth="2.5" />
-                    <rect x="164" y="61" width="22" height="26" rx="6" fill="rgba(250,204,21,0.15)" stroke="rgba(250,204,21,0.45)" />
-                    <rect x="168" y="69" width="14" height="2" rx="1" fill="#fde047" />
-                    <circle cx="172" cy="78" r="1.5" fill="#fde047" />
-                    <circle cx="178" cy="78" r="1.5" fill="#fde047" />
-                    <rect x="194" y="61" width="22" height="26" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
-                    <path d="M205 68 C201 68 199 71 199 74 C199 79 205 83 205 83 C205 83 211 79 211 74 C211 71 209 68 205 68 Z" fill="none" stroke="#fde047" strokeWidth="1.5" />
-                    <circle cx="205" cy="74" r="1.8" fill="#fde047" />
-                    <text x="56" y="58" fill="rgba(255,255,255,0.5)" fontSize="8" fontWeight="600" letterSpacing="1.2">SPEED</text>
-                    <text x="56" y="95" fill="#facc15" fontSize="9" fontWeight="600">1900 — 2100 • ANY CITY</text>
-                </svg>
+                <div className="w-full px-3 py-2" aria-hidden="true">
+                    <div className="rounded-2xl border border-border/80 bg-card/80 p-3.5 space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                            <div className="flex-1 space-y-2 min-w-0">
+                                <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                                    {isTe ? 'వేగం' : 'Speed'}
+                                </div>
+                                <div className="relative h-1.5 rounded-full bg-secondary">
+                                    <div className="h-full w-[58%] rounded-full bg-primary" />
+                                    <div className="absolute top-1/2 left-[58%] -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-background border-2 border-primary shadow-[0_0_8px_rgba(245,184,30,0.45)]" />
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                                <div className="w-8 h-8 rounded-xl bg-accent/60 border border-primary/40 flex items-center justify-center">
+                                    <svg className="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="3" />
+                                        <path strokeLinecap="round" d="M16 2v4M8 2v4M3 10h18" />
+                                    </svg>
+                                </div>
+                                <div className="w-8 h-8 rounded-xl bg-secondary/70 border border-border/80 flex items-center justify-center">
+                                    <svg className="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+                                        <circle cx="12" cy="11" r="2" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-border/70 flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-semibold text-primary tabular-nums tracking-wide">
+                                1800 – 2399 CE
+                            </span>
+                            <span className="text-muted-foreground font-medium">
+                                {isTe ? 'ఏ నగరమైనా' : 'Any city worldwide'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
             );
+        }
+        case 'eclipses': {
+            const isTe = lang === 'te';
+            return (
+                <div className="w-full px-3 py-2 space-y-3" aria-hidden="true">
+                    {/* Alignment Diagram: Sun — Earth — Blood Moon */}
+                    <svg viewBox="0 0 260 66" className="w-full h-16">
+                        <defs>
+                            <radialGradient id="st-ecl-sun" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stopColor="#fde047" />
+                                <stop offset="60%" stopColor="#f59e0b" />
+                                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+                            </radialGradient>
+                            <radialGradient id="st-ecl-moon" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stopColor="#f87171" />
+                                <stop offset="65%" stopColor="#991b1b" />
+                                <stop offset="100%" stopColor="#991b1b" stopOpacity="0" />
+                            </radialGradient>
+                        </defs>
+                        {/* Shadow cone behind Earth */}
+                        <polygon points="130,22 232,12 232,54 130,44" fill="rgba(239,68,68,0.12)" />
+                        <line x1="60" y1="33" x2="216" y2="33" stroke="rgba(255,255,255,0.22)" strokeWidth="1" strokeDasharray="3 4" />
+                        <circle cx="46" cy="33" r="22" fill="url(#st-ecl-sun)" opacity="0.45" />
+                        <circle cx="46" cy="33" r="11" fill="#fbbf24" />
+                        <circle cx="130" cy="33" r="11" fill="#38bdf8" />
+                        <circle cx="130" cy="33" r="11" fill="none" stroke="rgba(56,189,248,0.45)" strokeWidth="1.5" />
+                        <circle cx="206" cy="33" r="14" fill="url(#st-ecl-moon)" opacity="0.65" />
+                        <circle cx="206" cy="33" r="7" fill="#dc2626" stroke="rgba(252,165,165,0.6)" strokeWidth="1" />
+                    </svg>
+
+                    {/* Preview of HUD Pill */}
+                    <div className="flex justify-center">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#140709]/90 border border-red-500/45 text-red-200 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
+                            <span className="text-[10px] font-bold uppercase tracking-[0.12em]">
+                                {isTe ? 'చంద్ర గ్రహణం' : 'Lunar Eclipse'}
+                            </span>
+                            <span className="w-px h-2.5 bg-red-400/30" />
+                            <span className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-red-300/90">
+                                {isTe ? 'పాక్షిక' : 'Partial'}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Preview of Metrics */}
+                    <div className="grid grid-cols-2 gap-2">
+                        <div className="rounded-xl border border-red-500/25 bg-red-950/25 py-1.5 px-2.5 text-center">
+                            <div className="text-[8.5px] uppercase tracking-[0.12em] text-white/45">
+                                {isTe ? 'తీవ్రత' : 'Magnitude'}
+                            </div>
+                            <div className="text-xs font-bold text-white tabular-nums">0.3387</div>
+                        </div>
+                        <div className="rounded-xl border border-red-500/25 bg-red-950/25 py-1.5 px-2.5 text-center">
+                            <div className="text-[8.5px] uppercase tracking-[0.12em] text-white/45">
+                                {isTe ? 'ఆవరణ' : 'Obscuration'}
+                            </div>
+                            <div className="text-xs font-bold text-white tabular-nums">33.9%</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
         case 'split':
             return (
                 <svg viewBox="0 0 260 150" className="w-full h-36 sm:h-40" aria-hidden="true">
@@ -162,22 +263,45 @@ function SlideArt({ id }) {
                 </svg>
             );
         case 'learn':
-        default:
+        default: {
+            const isTe = lang === 'te';
             return (
-                <svg viewBox="0 0 260 150" className="w-full h-36 sm:h-40" aria-hidden="true">
-                    <rect x="30" y="34" width="200" height="24" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" />
-                    <rect x="33" y="37" width="62" height="18" rx="6" fill="rgba(250,204,21,0.18)" stroke="rgba(250,204,21,0.4)" />
-                    <text x="64" y="49" textAnchor="middle" fill="#fde047" fontSize="6.5" fontWeight="700" letterSpacing="0.8">DETAILS</text>
-                    <text x="130" y="49" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="6.5" fontWeight="600" letterSpacing="0.8">AT A GLANCE</text>
-                    <text x="196" y="49" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="6.5" fontWeight="600" letterSpacing="0.8">FUN FACTS</text>
-                    <rect x="30" y="70" width="94" height="48" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" />
-                    <text x="42" y="88" fill="#facc15" fontSize="9" fontWeight="700">Calendar Guide</text>
-                    <text x="42" y="103" fill="rgba(255,255,255,0.5)" fontSize="7.5">Understand the cosmos</text>
-                    <rect x="136" y="70" width="94" height="48" rx="10" fill="rgba(250,204,21,0.08)" stroke="rgba(250,204,21,0.28)" />
-                    <text x="148" y="88" fill="#fde047" fontSize="9" fontWeight="700">EN / తె</text>
-                    <text x="148" y="103" fill="rgba(255,255,255,0.6)" fontSize="7.5">Instant bilingual switch</text>
-                </svg>
+                <div className="w-full px-3 py-2 space-y-2.5" aria-hidden="true">
+                    {/* Tab Preview */}
+                    <div className="grid grid-cols-3 gap-1 rounded-xl bg-secondary/50 p-1 border border-border/80 text-center">
+                        <div className="rounded-lg bg-accent border border-primary/40 px-1 py-1.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-primary flex items-center justify-center leading-tight">
+                            {isTe ? 'పంచాంగం' : 'Panchaangam'}
+                        </div>
+                        <div className="rounded-lg px-1 py-1.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-muted-foreground flex items-center justify-center leading-tight">
+                            {isTe ? 'ఒక్క చూపులో' : 'At a Glance'}
+                        </div>
+                        <div className="rounded-lg px-1 py-1.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-muted-foreground flex items-center justify-center leading-tight">
+                            {isTe ? 'ఆసక్తికర విషయాలు' : 'Fun Facts'}
+                        </div>
+                    </div>
+
+                    {/* Feature Cards Preview */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                        <div className="rounded-xl border border-border/80 bg-card/80 p-3 space-y-1 min-w-0">
+                            <div className="text-xs font-semibold text-primary leading-snug">
+                                {isTe ? 'మార్గదర్శిని' : 'Calendar Guide'}
+                            </div>
+                            <div className="text-[11px] text-muted-foreground leading-snug">
+                                {isTe ? 'విశ్వాన్ని సులభంగా అర్థం చేసుకోండి' : 'Understand the cosmos'}
+                            </div>
+                        </div>
+                        <div className="rounded-xl border border-primary/30 bg-accent/55 p-3 space-y-1 min-w-0">
+                            <div className="text-xs font-semibold text-primary leading-snug">
+                                EN / తె
+                            </div>
+                            <div className="text-[11px] text-foreground/70 leading-snug">
+                                {isTe ? 'తక్షణ భాషా మార్పిడి' : 'Instant bilingual switch'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
             );
+        }
     }
 }
 
@@ -353,9 +477,9 @@ export default function StoryTutorial({ open, onClose, lang, onLangChange }) {
                 </div>
 
                 {/* Slide Illustration */}
-                <div className="px-5 pt-6 pb-2 flex items-center justify-center">
-                    <div className="w-full rounded-2xl bg-black/35 border border-white/[0.07] py-4 px-2 flex items-center justify-center">
-                        <SlideArt id={current.id} />
+                <div className="px-5 pt-3 pb-1 flex items-center justify-center">
+                    <div className="w-full min-h-[168px] rounded-2xl bg-black/35 border border-border/70 py-3 px-2 flex items-center justify-center">
+                        <SlideArt id={current.id} lang={lang} />
                     </div>
                 </div>
 

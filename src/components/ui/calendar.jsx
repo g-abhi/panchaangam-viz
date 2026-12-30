@@ -16,9 +16,9 @@ function CustomCaption({ displayMonth }) {
         label: format(new Date(0, i), "MMMM").toUpperCase(),
     }));
 
-    const years = Array.from({ length: 201 }, (_, i) => ({
-        value: 1900 + i,
-        label: (1900 + i).toString(),
+    const years = Array.from({ length: 600 }, (_, i) => ({
+        value: 1800 + i,
+        label: (1800 + i).toString(),
     }));
 
     return (
