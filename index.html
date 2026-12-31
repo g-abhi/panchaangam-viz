@@ -8,75 +8,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Serif+Telugu:wght@400..700&display=swap"
     rel="stylesheet">
-  <title>Panchaangam — Astronomical Sandbox</title>
-  <meta name="description" content="An interactive 3D astronomical visualization of the Vedic Panchaangam calendar system, featuring real-time planetary positions using Swiss Ephemeris." />
-  <meta name="theme-color" content="#0a0a0a" />
+  <title>Panchaangam · The Vedic calendar, seen in the sky</title>
+  <meta name="description" content="Explore the Vedic calendar (Panchaangam) in 3D. See how Tithi, Nakshatra, Yoga and Karana follow from the positions of the Sun and Moon, for any date from 1800 to 2399, in English and Telugu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Panchaangam · The Vedic calendar, seen in the sky" />
+  <meta property="og:description" content="An interactive 3D view of the astronomy behind the Vedic calendar. English and Telugu." />
+  <meta property="og:url" content="https://g-abhi.github.io/panchaangam-viz/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#f5f1e6" />
+  <script>
+    // Apply a saved dark-mode choice before the first paint (see src/hooks/useTheme.js).
+    try {
+      if (localStorage.getItem('panchaangam_theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch { /* storage unavailable */ }
+  </script>
   <style>
-    /* Loading screen — shown until React mounts and removes it */
+    /* Shown until React has the application ready and removes it */
     #loading-screen {
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: #0a0a0a;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: #fafafa;
-      transition: opacity 0.6s ease;
+      gap: 0.5rem;
+      background: #f5f1e6;
+      color: #3d3229;
+      font-family: Lora, Georgia, serif;
     }
-    #loading-screen.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .loader-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: #eab308;
-      margin-bottom: 0.5rem;
-    }
-    .loader-sub {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 2rem;
-    }
-    .loader-ring {
-      width: 48px;
-      height: 48px;
-      border: 3px solid rgba(234,179,8,0.15);
-      border-top-color: #eab308;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    .loader-status {
-      margin-top: 1.5rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.3);
-      font-family: 'Inter', system-ui, sans-serif;
-      text-transform: uppercase;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    #loading-screen strong { font: 700 1.5rem 'Libre Baskerville', Georgia, serif; }
+    .dark #loading-screen { background: #110e0b; color: #ece4d6; }
   </style>
 </head>
 
 <body>
   <!-- Loading screen visible immediately while JS/WASM downloads -->
-  <div id="loading-screen">
-    <div class="loader-title">Panchaangam</div>
-    <div class="loader-sub">Astronomical Sandbox</div>
-    <div class="loader-ring"></div>
-    <div class="loader-status">Loading ephemeris data…</div>
+  <div id="loading-screen" role="status">
+    <strong>Panchaangam</strong>
+    <span>Loading the ephemeris…</span>
   </div>
+  <noscript>This application needs JavaScript and WebGL.</noscript>
 
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>

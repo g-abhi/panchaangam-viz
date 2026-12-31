@@ -1,0 +1,165 @@
+import { useCallback, useEffect, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { DEFAULT_FOCUS } from '../../lib/viewState.js';
+
+// How close the camera may get to each kind of target, in scene units.
+const MIN_DISTANCE = { SUN: 40, EARTH: 28, MOON: 12, RAHU: 8, KETU: 8, TITHI: 24, PLANET: 18 };
+
+// How close the camera comes by itself when a far-away body is selected.
+const APPROACH_DISTANCE = { SUN: 420, EARTH: 150, MOON: 80, RAHU: 80, KETU: 80, TITHI: 150, PLANET: 170 };
+
+/** Moves the camera to the selected body, sign or ready-made view, and keeps following it. */
+export default function CameraFollower({ target, targetsRef, viewPreset }) {
+    const { controls, camera, size } = useThree();
+    const targetPosRef = useRef(new THREE.Vector3());
+    const radialRef = useRef(new THREE.Vector3());
+    const presetActiveRef = useRef(false);
+    const presetGoalPosRef = useRef(new THREE.Vector3());
+    const presetGoalTargetRef = useRef(new THREE.Vector3());
+    const lastPresetStampRef = useRef(0);
+    const lastFramedTargetRef = useRef(null);
+    const zodiacReleasedRef = useRef(false);
+    const approachRef = useRef(null);
+
+    const frameZodiacTarget = useCallback((tKey, tight = false) => {
+        const obj = targetsRef.current?.[tKey.toLowerCase()];
+        if (!obj) return false;
+        obj.updateWorldMatrix(true, false);
+        const pos = targetPosRef.current;
+        obj.getWorldPosition(pos);
+        const radial = radialRef.current.set(pos.x, 0, pos.z);
+        if (radial.lengthSq() > 0.001) {
+            radial.normalize();
+        } else {
+            radial.set(1, 0, 0);
+        }
+
+        const isPada = tKey.startsWith('PADA_');
+        const isNak = tKey.startsWith('NAK_');
+        const aspect = Math.max(0.4, size.width / Math.max(1, size.height));
+        const halfVFovRad = THREE.MathUtils.degToRad((camera.fov || 45) / 2);
+        const desiredWidth = isPada
+            ? (tight ? 180 : 250)
+            : isNak
+                ? (tight ? 260 : 360)
+                : (tight ? 470 : 760);
+        const idealDist = desiredWidth / (2 * aspect * Math.tan(halfVFovRad));
+        const dist = THREE.MathUtils.clamp(idealDist, 180, 900);
+
+        // Elevated ~70° pitch slightly inward toward the Sun so the arc sits upright
+        const camY = dist * 0.935;
+        const inward = dist * 0.355;
+
+        presetGoalTargetRef.current.copy(pos);
+        presetGoalPosRef.current.set(
+            pos.x - radial.x * inward,
+            pos.y + camY,
+            pos.z - radial.z * inward
+        );
+        presetActiveRef.current = true;
+        zodiacReleasedRef.current = false;
+        return true;
+    }, [targetsRef, camera, size.width, size.height]);
+
+    useEffect(() => {
+        if (!controls) return;
+        const cancelPreset = () => {
+            presetActiveRef.current = false;
+            zodiacReleasedRef.current = true;
+            approachRef.current = null;
+        };
+        controls.addEventListener('start', cancelPreset);
+        return () => controls.removeEventListener('start', cancelPreset);
+    }, [controls]);
+
+    // Starts the glide to a requested view. Returns false while its target is still loading.
+    const startPreset = () => {
+        if (viewPreset.zodiacTarget) {
+            if (!frameZodiacTarget(viewPreset.zodiacTarget, true)) return false;
+        } else {
+            const goal = presetGoalTargetRef.current.set(...(viewPreset.target ?? [0, 0, 0]));
+            if (viewPreset.followTarget) {
+                const followed = targetsRef.current[viewPreset.followTarget.toLowerCase()];
+                if (!followed) return false;
+                followed.getWorldPosition(goal);
+            }
+            presetGoalPosRef.current.set(...viewPreset.position);
+            if (viewPreset.followTarget) presetGoalPosRef.current.add(goal);
+            presetActiveRef.current = true;
+            zodiacReleasedRef.current = false;
+        }
+        lastFramedTargetRef.current = target;
+        approachRef.current = null;
+        return true;
+    };
+
+    useFrame(() => {
+        if (!controls || !targetsRef.current) return;
+
+        if (viewPreset && viewPreset.stamp !== lastPresetStampRef.current && startPreset()) {
+            lastPresetStampRef.current = viewPreset.stamp;
+        }
+
+        const isZodiacTarget =
+            target?.startsWith('RASI_') ||
+            target?.startsWith('NAK_') ||
+            target?.startsWith('PADA_');
+
+        // One-shot smooth camera glide whenever a new Rasi/Nakshatra/Pada is selected
+        if (isZodiacTarget && lastFramedTargetRef.current !== target) {
+            if (frameZodiacTarget(target)) {
+                lastFramedTargetRef.current = target;
+            }
+        } else if (!isZodiacTarget && lastFramedTargetRef.current !== target) {
+            // The opening view stays wide unless a link asked for something in particular.
+            if (lastFramedTargetRef.current || target !== DEFAULT_FOCUS) approachRef.current = APPROACH_DISTANCE[target.split('_')[0]];
+            lastFramedTargetRef.current = target;
+            zodiacReleasedRef.current = false;
+        }
+
+        if (presetActiveRef.current) {
+            camera.position.lerp(presetGoalPosRef.current, 0.12);
+            controls.target.lerp(presetGoalTargetRef.current, 0.12);
+            controls.minDistance = isZodiacTarget ? 110 : 12;
+            controls.maxDistance = 4200;
+            controls.update();
+            if (
+                camera.position.distanceTo(presetGoalPosRef.current) < 2.0 &&
+                controls.target.distanceTo(presetGoalTargetRef.current) < 2.0
+            ) {
+                presetActiveRef.current = false;
+                if (isZodiacTarget) zodiacReleasedRef.current = true;
+            }
+            return;
+        }
+
+        // Let user freely pan/pinch-zoom around a stationary Rasi/Nakshatra once framed
+        if (isZodiacTarget && zodiacReleasedRef.current) {
+            controls.minDistance = target.startsWith('PADA_') ? 80 : 110;
+            controls.maxDistance = 4200;
+            controls.update();
+            return;
+        }
+
+        const targetPos = targetPosRef.current.set(0, 0, 0); // the Sun
+        targetsRef.current[target?.toLowerCase()]?.getWorldPosition(targetPos);
+        const kind = target?.split('_')[0];
+
+        controls.target.lerp(targetPos, 0.1);
+        if (approachRef.current && (target === 'SUN' || targetsRef.current[target.toLowerCase()])) {
+            const offset = radialRef.current.copy(camera.position).sub(controls.target);
+            const distance = offset.length();
+            if (distance > approachRef.current * 1.03) {
+                offset.setLength(THREE.MathUtils.lerp(distance, approachRef.current, 0.08));
+                camera.position.copy(controls.target).add(offset);
+            } else if (controls.target.distanceTo(targetPos) < 2) {
+                approachRef.current = null;
+            }
+        }
+        controls.minDistance = MIN_DISTANCE[kind] ?? MIN_DISTANCE.SUN;
+        controls.maxDistance = 3600;
+        controls.update();
+    });
+    return null;
+}

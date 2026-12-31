@@ -1,0 +1,42 @@
+import HelpTip from './HelpTip';
+
+/**
+ * One calendar value. When `onShow` is given, the value is a button that points to it in the
+ * 3D view, and hovering highlights the matching part of the scene.
+ */
+export default function Field({ label, value, until, help, ui, pada, isActive = false, onHover, onLeave, onShow }) {
+    return (
+        <div
+            onMouseEnter={onHover}
+            onMouseLeave={onLeave}
+            className={`-m-1.5 min-w-0 rounded p-1.5 transition-colors ${isActive ? 'bg-accent' : ''}`}
+        >
+            <div className="flex items-center gap-1.5">
+                <span className="field-label truncate">{label}</span>
+                {help && <HelpTip label={`${label}: ${ui.explain}`}>{help}</HelpTip>}
+            </div>
+            {onShow ? (
+                <button type="button" onClick={onShow} title={ui.showInSky} className="link text-[15px] font-semibold leading-snug">
+                    {value}
+                </button>
+            ) : (
+                <div className="text-[15px] font-semibold leading-snug">{value}</div>
+            )}
+            {pada && (
+                <div className="mt-1 flex items-center gap-2">
+                    <div className="flex max-w-[88px] flex-1 gap-1" aria-hidden="true">
+                        {[1, 2, 3, 4].map((p) => (
+                            <div key={p} className={`h-1 flex-1 rounded-full ${p === pada ? 'bg-primary' : 'bg-secondary'}`} />
+                        ))}
+                    </div>
+                    <span className="field-label tabular-nums">{ui.pada} {pada}</span>
+                </div>
+            )}
+            {until && (
+                <div className="field-label mt-0.5 tabular-nums">
+                    {ui.untilPre} {until}{ui.untilPost}
+                </div>
+            )}
+        </div>
+    );
+}

@@ -1,0 +1,82 @@
+import { Component, useCallback, useEffect, useRef, useState } from 'react';
+import { OrbitControls, Stars } from '@react-three/drei';
+import { Canvas } from '@react-three/fiber';
+import CameraFollower from './CameraFollower.jsx';
+import ResponsiveCameraRig from './ResponsiveCameraRig.jsx';
+import SolarSystem from './SolarSystem.jsx';
+
+const CONTEXT_RESTORE_TIMEOUT_MS = 1500;
+
+const Notice = ({ message, action, onAction }) => (
+    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/80 p-6 text-center text-sm">
+        <p role="alert" className="max-w-sm">{message}</p>
+        <button type="button" onClick={onAction} className="rounded border border-input bg-card px-3 py-1.5 font-semibold hover:bg-accent">
+            {action}
+        </button>
+    </div>
+);
+
+/** Keeps the panel usable when WebGL is unavailable. */
+class SceneErrorBoundary extends Component {
+    state = { failed: false };
+
+    static getDerivedStateFromError() {
+        return { failed: true };
+    }
+
+    render() {
+        if (!this.state.failed) return this.props.children;
+        const { ui } = this.props;
+        return <Notice message={ui.sceneFailed} action={ui.retry} onAction={() => this.setState({ failed: false })} />;
+    }
+}
+
+/** The 3D canvas: stars, model, camera, and recovery from a lost graphics context. */
+export default function SceneView({ ui, focusTarget, viewPreset, ...sceneProps }) {
+    const [canvasKey, setCanvasKey] = useState(0);
+    const [contextLost, setContextLost] = useState(false);
+    const restoreTimerRef = useRef(null);
+    const targetsRef = useRef({});
+
+    const remount = useCallback(() => {
+        clearTimeout(restoreTimerRef.current);
+        setContextLost(false);
+        setCanvasKey((key) => key + 1);
+    }, []);
+    useEffect(() => () => clearTimeout(restoreTimerRef.current), []);
+
+    const handleCreated = ({ gl }) => {
+        // The listeners go away with the canvas element when it is remounted.
+        gl.domElement.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            if (!gl.domElement.isConnected) return; // expected while unmounting
+            setContextLost(true);
+            clearTimeout(restoreTimerRef.current);
+            restoreTimerRef.current = setTimeout(remount, CONTEXT_RESTORE_TIMEOUT_MS);
+        });
+        gl.domElement.addEventListener('webglcontextrestored', () => {
+            clearTimeout(restoreTimerRef.current);
+            setContextLost(false);
+        });
+    };
+
+    return (
+        <SceneErrorBoundary ui={ui}>
+            <Canvas
+                key={canvasKey}
+                camera={{ position: [0, 420, 670], fov: 45, far: 10000 }}
+                dpr={[1, 2]}
+                gl={{ antialias: true }}
+                resize={{ scroll: true, debounce: 50 }}
+                onCreated={handleCreated}
+            >
+                <Stars radius={700} depth={150} count={6000} factor={7} saturation={0} fade speed={0} />
+                <SolarSystem targetsRef={targetsRef} focusTarget={focusTarget} {...sceneProps} />
+                <ResponsiveCameraRig />
+                <CameraFollower target={focusTarget} targetsRef={targetsRef} viewPreset={viewPreset} />
+                <OrbitControls makeDefault enableDamping dampingFactor={0.07} screenSpacePanning={false} rotateSpeed={0.75} panSpeed={0.85} />
+            </Canvas>
+            {contextLost && <Notice message={ui.restoring} action={ui.retry} onAction={remount} />}
+        </SceneErrorBoundary>
+    );
+}
