@@ -1,0 +1,59 @@
+# Changes before the public release
+
+## Calculation fixes
+
+1. **Wrong lunar month near a new moon.** For about 12 hours either side of every new moon, the month (and its Adhika status) could come from the wrong new moon. The search now starts from the actual Sun–Moon angle.
+2. **No year name before 1927.** The Samvatsaram was blank for earlier dates, although the calendar offers dates from 1800.
+3. **Eclipses on the wrong day.** An eclipse was shown for any time within a day of its maximum, using the UTC date. It now appears only on the observer's local day.
+4. **Eclipse shadow drawn all day.** The 3D shadow now appears only while the eclipse is happening. "Go to the maximum" jumps to it.
+5. **Lunar "obscuration" was wrong.** It repeated the magnitude as a percentage of area. It is now shown for solar eclipses only, and capped at 100%.
+6. **Date picker in UTC+0 zones** could land on the previous day. It also marked today and the selected day in the browser's time zone, not the chosen city's.
+7. **Live time fell behind** after the tab was hidden or the computer slept.
+8. **Picking the same date twice** did not go back to it.
+9. **Events two or more days away** were marked "(+1)". The number of days is now counted.
+10. **No sunrise in polar regions** now shows "—".
+11. **Degree labels** could show 13°19′ instead of 13°20′.
+
+## Interface fixes
+
+12. A failed start-up left a spinner forever. There is now a message and a retry button. The panel also keeps working if WebGL fails.
+13. `?view=earth-moon` links opened near the Sun.
+14. Selecting a distant body only turned the camera. It now travels there.
+15. Labels were huge up close and unreadable from afar. They keep one size, and crowded ones hide.
+16. Many texts stayed in English in Telugu mode, including dates, status, errors and button labels for screen readers.
+17. Dialogs now keep keyboard focus, close one at a time with Escape, and respect reduced-motion settings.
+18. The feedback setting in `.env.example` had a different name from the one the code reads.
+19. The linter could not start. Fixed, and it passes with no warnings.
+
+## Factual corrections
+
+20. Removed statements that suggested NASA or ISRO involvement or data.
+21. Navagraha shrines: no longer called heliocentric, or universal.
+22. The Jupiter–Saturn, Chinese calendar and "round Earth" articles no longer claim more than the evidence supports. The Chinese New Year rule now mentions its exceptions.
+23. 27 and 28 Nakshatras: both counts are Vedic. The article said 27 replaced 28.
+24. Saturn's rotation updated to the Cassini value (about 10 h 33 m 38 s).
+25. Venus's backward spin: the cause is still debated.
+26. Pushkaralu: Sagittarius is now Pushkaravahini (Tapti), with a note that lists vary.
+27. Drift against the seasons: one day in about 71 years, not 72.
+28. σ Sagittarii is in the Teapot's handle, not its lid.
+29. Moon phase table: Shukla and Krishna Ashtami now sit at the quarter phases correctly.
+30. Removed "combined planetary energy" from the Yoga description. Explained that Uttarayanam here is sidereal and that Varam changes at midnight.
+31. "Janma Rasi" renamed "Moon Rasi": it is a birth sign only for someone born at that moment.
+
+## Language corrections
+
+32. **Telugu:** మన్మథ, హేవిళంబి, మీన. కోణీయ దూరం for elongation (was "length"). ఉపచ్ఛాయ for penumbral. గ్రహణ పరిమాణం for magnitude (was "intensity"). చాంద్రమాసం for synodic month. రాశి for a single sign (was "zodiac"). సౌర కుటుంబం for solar system. Moon phases have Telugu names.
+33. **English:** consistent Dhanishta, Sarvajittu, Shobhana, Naga, Amanta, Purnimanta, Samvatsaram, Rasi, Ayanamsa and Makara Sankranti. Old `focus=dhanista` links still work.
+
+## Design
+
+34. New light theme based on tweakcn's Vintage Paper, a matching dark theme, and a black sky in both. The choice is remembered.
+35. Removed neon glows, pulsing tags, wide capitals and phrases such as "Astronomical Sandbox" and "Cosmic Engine Stats". Small text is larger and darker.
+36. The beams and rings now match the colours named in the legend.
+37. New six-page tour covering the 3D controls, how to read the scene, time and place, the five limbs, eclipses and animations. It waits when you point at it and stops advancing once you navigate.
+
+## Code
+
+38. Split the 5,156-line `Panchaangam.jsx` into `lib`, `data`, `hooks` and `components`. Removed the unused 5,651-line `backup.jsx`, other dead code and unused packages.
+39. Added tests for the calendar, time zones, links and both languages.
+40. Added a README, contribution guide, accuracy notes and licence.

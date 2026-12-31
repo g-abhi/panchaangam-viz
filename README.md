@@ -1,16 +1,70 @@
-# React + Vite
+# Panchaangam
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive 3D view of the astronomy behind the Vedic calendar, in English and Telugu.
 
-Currently, two official plugins are available:
+A Panchaangam describes where the Sun and Moon are. This app shows the calendar and the sky side by side, so you can see why today is a particular Tithi, Nakshatra or month.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Calendar values** for any date from 1800 to 2399 and any city: Tithi, Varam, Nakshatra and Pada, Yoga, Karana, lunar month (Amanta and Purnimanta, with Adhika months), solar month, Samvatsaram, Ayanam, Lagnam, sunrise, sunset, moonrise and moonset.
+- **3D sky** with the Sun, Earth, Moon, five planets, Rahu and Ketu, the 12 Rasis and the 27 Nakshatras. Click anything for details.
+- **Eclipses** visible from the chosen place, with local timings and the shadow drawn in 3D.
+- **Two animations** that explain the sidereal and solar day, and the length of the lunar month.
+- **A six-page tour**, short articles, light and dark modes, and links that open a given view.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+You need Node.js 20 or later.
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev       # development server
+npm test          # calendar, time and content tests
+npm run lint
+npm run build     # production build in dist/
+npm run deploy    # publish dist/ to GitHub Pages
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The app is served from `/panchaangam-viz/`. Change `base` in `vite.config.js` to host it elsewhere. `.env.example` lists the one optional setting.
+
+## How the code is organised
+
+```
+src/
+  App.jsx            loads the ephemeris, then the application
+  Panchaangam.jsx    application state and layout
+  lib/               calculations; no React (panchanga.js is the place to start)
+  data/              names, interface text and articles in both languages
+  hooks/             theme, URL, split pane, city search, animation playback
+  components/
+    panel/           calendar panel and time controls
+    scene/           three.js scene
+    facts/           articles
+    modals/          explainer animations and feedback
+    tour/            quick tour
+    ui/              basic controls
+tests/               run in plain Node, against the real ephemeris
+docs/ACCURACY.md     methods, conventions and known limits
+```
+
+`computePanchanga(jd, location, lang)` in `src/lib/panchanga.js` returns everything the panel shows and works without the interface.
+
+## Links
+
+| Parameter | Example values |
+| --- | --- |
+| `focus` | `sun`, `moon`, `jupiter`, `rahu`, `leo`, `rohini`, `pada-2`, `tithi` |
+| `view` | `chakra`, `solar`, `earth-moon` |
+| `tab` | `at-a-glance`, `fun-facts` |
+| `lang` | `te` |
+| `tutorial` | `1` |
+
+## Accuracy
+
+Positions come from the Swiss Ephemeris with the Lahiri ayanamsa. Body sizes and distances in the 3D view are not to scale; directions and angles are. Read [docs/ACCURACY.md](docs/ACCURACY.md) before relying on the output, especially for choosing the date of a festival or ritual.
+
+This is an independent project. It is not affiliated with or endorsed by any space agency or government.
+
+## Licence and credits
+
+The code is under [GPL-3.0-or-later](LICENSE), because it bundles `swisseph-wasm` and `country-state-city`, which are GPL-3.0. The Swiss Ephemeris itself is by Astrodienst AG and has its own licence terms.
+
+The theme is adapted from [Vintage Paper by tweakcn](https://tweakcn.com/). See [CONTRIBUTING.md](CONTRIBUTING.md) to help, and [CHANGES.md](CHANGES.md) for what changed before the public release.
