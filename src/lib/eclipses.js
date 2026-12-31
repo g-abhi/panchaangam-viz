@@ -1,5 +1,5 @@
 /**
- * Eclipse Helper Module for Panchaangam
+ * Eclipses, rise/set times and the ascendant
  * 
  * Provides correct WASM-level wrappers for Swiss Ephemeris eclipse functions.
  * The swisseph-wasm npm wrapper has incorrect parameter signatures for eclipse
@@ -8,8 +8,6 @@
  * 
  * This module bypasses the broken wrappers by directly calling the C functions
  * via Emscripten's ccall with correct pointer-based signatures.
- * 
- * Prepared for NASA–ISRO Joint Collaboration: Panchaangam Astronomical Sandbox
  * 
  * Eclipse type bitflags (from Swiss Ephemeris):
  *   SE_ECL_CENTRAL        = 1
@@ -52,8 +50,6 @@
  */
 
 // Eclipse type bitflag constants
-const SE_ECL_CENTRAL = 1;
-const SE_ECL_NONCENTRAL = 2;
 const SE_ECL_TOTAL = 4;
 const SE_ECL_ANNULAR = 8;
 const SE_ECL_PARTIAL = 16;
@@ -245,9 +241,9 @@ export function riseTransFixed(swe, jd, planet, epheflag, rsmi, geopos, pressure
             ['number', 'number', 'pointer', 'number', 'number', 'pointer', 'number', 'number', 'pointer', 'pointer'],
             [jd, planet, starPtr, epheflag, rsmi, geo.ptr, pressure, temperature, tret.ptr, serr]
         );
+        // -2 = the body never rises/sets (polar day or night)
         if (retFlag < 0) return null;
-        const result = tret.read();
-        return result[0]; // JD of the event
+        return tret.read()[0] || null;
     } catch (e) {
         console.error('riseTransFixed error:', e);
         return null;
@@ -260,165 +256,102 @@ export function riseTransFixed(swe, jd, planet, epheflag, rsmi, geopos, pressure
 }
 
 /**
- * Classify an eclipse from the retFlag bitfield and attr data.
- * 
- * @param {number} retFlag - Return flag from eclipse function
- * @param {number[]} attr - Attributes array from eclipse_how
- * @param {boolean} isSolar - true for solar, false for lunar
- * @returns {{ classification: string, magnitude: number, obscuration: number }}
+ * Classify an eclipse from the return flags and attributes of the `*_how` functions.
+ * Magnitude is a fraction of the diameter; obscuration (solar only) is a % of the disc's area.
  */
 export function classifyEclipse(retFlag, attr, isSolar) {
-    let classification = 'Unknown';
-
     if (isSolar) {
-        if (retFlag & SE_ECL_TOTAL) {
-            classification = 'Total';
-        } else if (retFlag & SE_ECL_ANNULAR_TOTAL) {
-            classification = 'Hybrid';
-        } else if (retFlag & SE_ECL_ANNULAR) {
-            classification = 'Annular';
-        } else if (retFlag & SE_ECL_PARTIAL) {
-            classification = 'Partial';
-        }
-
-        return {
-            classification,
-            magnitude: attr ? attr[0] : 0,
-            obscuration: attr ? attr[2] : 0,
-            sunAltitude: attr ? attr[6] : 0,
-        };
-    } else {
-        // Lunar eclipse
-        if (retFlag & SE_ECL_TOTAL) {
-            classification = 'Total';
-        } else if (retFlag & SE_ECL_PARTIAL) {
-            classification = 'Partial';
-        } else if (retFlag & SE_ECL_PENUMBRAL) {
-            classification = 'Penumbral';
-        }
-
-        return {
-            classification,
-            magnitude: attr ? attr[0] : 0,         // umbral magnitude
-            penumbralMag: attr ? attr[1] : 0,       // penumbral magnitude
-            obscuration: attr ? attr[0] : 0,        // use umbral mag as proxy
-            moonAltitude: attr ? attr[6] : 0,
-        };
+        let classification = 'Unknown';
+        if (retFlag & SE_ECL_TOTAL) classification = 'Total';
+        else if (retFlag & SE_ECL_ANNULAR_TOTAL) classification = 'Hybrid';
+        else if (retFlag & SE_ECL_ANNULAR) classification = 'Annular';
+        else if (retFlag & SE_ECL_PARTIAL) classification = 'Partial';
+        // Swiss Ephemeris can report slightly over 1 during totality; no more than 100% is covered.
+        return { classification, magnitude: attr[0], obscuration: Math.min(attr[2], 1) * 100 };
     }
+    let classification = 'Unknown';
+    if (retFlag & SE_ECL_TOTAL) classification = 'Total';
+    else if (retFlag & SE_ECL_PARTIAL) classification = 'Partial';
+    else if (retFlag & SE_ECL_PENUMBRAL) classification = 'Penumbral';
+    // A penumbral eclipse has a zero or negative umbral magnitude; report the penumbral one.
+    return {
+        classification,
+        magnitude: classification === 'Penumbral' ? attr[1] : attr[0],
+        obscuration: null,
+    };
 }
 
 /**
- * Master function: Detect eclipses for the current simulation day and location.
- * 
+ * Find an eclipse visible from `location` during the observer's local civil day.
+ *
  * @param {object} swe - SwissEph instance
- * @param {number} simJD - Current simulation Julian Day
- * @param {number} flags - Ephemeris flags
- * @param {object} location - { lon, lat, alt, timezone }
- * @param {object} ui - UI strings for current language
- * @param {function} formatTime - Function to format JD to local time string
- * @returns {object|null} - Comprehensive eclipse data or null
+ * @param {number} dayStartJD - Local midnight that starts the day (Julian Day, UT)
+ * @param {object} location - { lon, lat, alt }
+ * @param {function} formatTime - Formats a Julian Day as local clock time
+ * @returns {object|null}
+ *   type, classification, magnitude, obscuration (solar only, % of disc area), contacts
+ *   (formatted times), totalityDuration / overallDuration (seconds), and
+ *   shadowStartJD / shadowEndJD: when the 3D view should draw the shadow.
  */
-export function detectEclipse(swe, simJD, flags, location, ui, formatTime) {
+export function detectEclipse(swe, dayStartJD, location, formatTime) {
+    const flags = swe.SEFLG_SWIEPH;
     const geopos = [location.lon, location.lat, location.alt || 0];
-    const searchJD = Math.floor(simJD);
+    const dayEndJD = dayStartJD + 1;
+    // The search returns the next *maximum*, so start early enough to catch an eclipse that
+    // peaked before midnight but is still in progress.
+    const searchJD = dayStartJD - 0.2;
+    const overlapsDay = (begin, end) => end >= dayStartJD && begin < dayEndJD;
+    const formatContacts = (entries) =>
+        Object.fromEntries(entries.filter(([, jd]) => jd > 0).map(([key, jd]) => [key, formatTime(jd)]));
+    const secondsBetween = (a, b) => (a > 0 && b > 0 ? (b - a) * 86400 : null);
 
-    // ── 1. Solar Eclipse Search ──────────────────────────────────────
-    const solar = solarEclipseWhenLoc(swe, searchJD - 0.5, flags, geopos, 0);
+    const solar = solarEclipseWhenLoc(swe, searchJD, flags, geopos);
     if (solar) {
-        const maxJD = solar.tret[0];
-        // Check if the eclipse is within ±1 day of current sim time
-        if (Math.abs(maxJD - simJD) < 1.0) {
-            const howRes = solarEclipseHow(swe, maxJD, flags, geopos);
-            if (howRes && howRes.attr[0] > 0) {
-                const info = classifyEclipse(howRes.retFlag, howRes.attr, true);
-
-                // Build contact times
-                const contacts = {};
-                if (solar.tret[1] > 0) contacts.firstContact = formatTime(solar.tret[1]);
-                if (solar.tret[2] > 0) contacts.secondContact = formatTime(solar.tret[2]);
-                if (solar.tret[0] > 0) contacts.maximum = formatTime(solar.tret[0]);
-                if (solar.tret[3] > 0) contacts.thirdContact = formatTime(solar.tret[3]);
-                if (solar.tret[4] > 0) contacts.fourthContact = formatTime(solar.tret[4]);
-
-                // Duration of totality/annularity (if applicable)
-                let totalityDuration = null;
-                if (solar.tret[2] > 0 && solar.tret[3] > 0) {
-                    totalityDuration = (solar.tret[3] - solar.tret[2]) * 24 * 3600; // seconds
-                }
-
-                // Overall duration
-                let overallDuration = null;
-                if (solar.tret[1] > 0 && solar.tret[4] > 0) {
-                    overallDuration = (solar.tret[4] - solar.tret[1]) * 24 * 60; // minutes
-                }
-
-                // Simple time range for backward compat
-                const startTime = contacts.firstContact || '';
-                const endTime = contacts.fourthContact || '';
-
-                return {
-                    type: 'SOLAR',
-                    name: ui.solarEclipse,
-                    classification: info.classification,
-                    times: startTime && endTime ? `${startTime} – ${endTime}` : '',
-                    contacts,
-                    magnitude: Math.round(info.magnitude * 10000) / 10000,
-                    obscuration: Math.round((info.obscuration || 0) * 10000) / 100, // to percentage
-                    totalityDuration, // seconds, or null
-                    overallDuration, // minutes, or null
-                    partial: info.classification === 'Partial',
-                    maxJD,
-                };
-            }
+        const [maxJD, c1, c2, c3, c4] = solar.tret;
+        const begin = c1 || maxJD;
+        const end = c4 || maxJD;
+        const how = overlapsDay(begin, end) ? solarEclipseHow(swe, maxJD, flags, geopos) : null;
+        if (how && how.attr[0] > 0) {
+            return {
+                type: 'SOLAR',
+                ...classifyEclipse(how.retFlag, how.attr, true),
+                contacts: formatContacts([
+                    ['firstContact', c1], ['secondContact', c2], ['maximum', maxJD],
+                    ['thirdContact', c3], ['fourthContact', c4],
+                ]),
+                totalityDuration: secondsBetween(c2, c3),
+                overallDuration: secondsBetween(c1, c4),
+                shadowStartJD: begin,
+                shadowEndJD: end,
+                maxJD,
+            };
         }
     }
 
-    // ── 2. Lunar Eclipse Search ──────────────────────────────────────
-    const lunar = lunarEclipseWhenLoc(swe, searchJD - 0.5, flags, geopos, 0);
+    const lunar = lunarEclipseWhenLoc(swe, searchJD, flags, geopos);
     if (lunar) {
-        const maxJD = lunar.tret[0];
-        if (Math.abs(maxJD - simJD) < 1.0) {
-            const howRes = lunarEclipseHow(swe, maxJD, flags, geopos);
-            if (howRes && (howRes.attr[0] > 0 || howRes.attr[1] > 0)) {
-                const info = classifyEclipse(howRes.retFlag, howRes.attr, false);
-
-                const contacts = {};
-                if (lunar.tret[6] > 0) contacts.penumbralBegin = formatTime(lunar.tret[6]);
-                if (lunar.tret[2] > 0) contacts.partialBegin = formatTime(lunar.tret[2]);
-                if (lunar.tret[4] > 0) contacts.totalityBegin = formatTime(lunar.tret[4]);
-                if (lunar.tret[0] > 0) contacts.maximum = formatTime(lunar.tret[0]);
-                if (lunar.tret[5] > 0) contacts.totalityEnd = formatTime(lunar.tret[5]);
-                if (lunar.tret[3] > 0) contacts.partialEnd = formatTime(lunar.tret[3]);
-                if (lunar.tret[7] > 0) contacts.penumbralEnd = formatTime(lunar.tret[7]);
-
-                let totalityDuration = null;
-                if (lunar.tret[4] > 0 && lunar.tret[5] > 0) {
-                    totalityDuration = (lunar.tret[5] - lunar.tret[4]) * 24 * 3600;
-                }
-
-                let overallDuration = null;
-                if (lunar.tret[6] > 0 && lunar.tret[7] > 0) {
-                    overallDuration = (lunar.tret[7] - lunar.tret[6]) * 24 * 60;
-                }
-
-                const startTime = contacts.penumbralBegin || contacts.partialBegin || '';
-                const endTime = contacts.penumbralEnd || contacts.partialEnd || '';
-
-                return {
-                    type: 'LUNAR',
-                    name: ui.lunarEclipse,
-                    classification: info.classification,
-                    times: startTime && endTime ? `${startTime} – ${endTime}` : '',
-                    contacts,
-                    magnitude: Math.round(info.magnitude * 10000) / 10000,
-                    penumbralMag: Math.round((info.penumbralMag || 0) * 10000) / 10000,
-                    obscuration: Math.round((info.obscuration || 0) * 10000) / 100,
-                    totalityDuration,
-                    overallDuration,
-                    partial: info.classification === 'Partial' || info.classification === 'Penumbral',
-                    maxJD,
-                };
-            }
+        const [maxJD, , partialBegin, partialEnd, totalBegin, totalEnd, penumbralBegin, penumbralEnd] = lunar.tret;
+        const begin = penumbralBegin || partialBegin || maxJD;
+        const end = penumbralEnd || partialEnd || maxJD;
+        const how = overlapsDay(begin, end) ? lunarEclipseHow(swe, maxJD, flags, geopos) : null;
+        if (how && (how.attr[0] > 0 || how.attr[1] > 0)) {
+            const info = classifyEclipse(how.retFlag, how.attr, false);
+            const isPenumbral = info.classification === 'Penumbral';
+            return {
+                type: 'LUNAR',
+                ...info,
+                contacts: formatContacts([
+                    ['penumbralBegin', penumbralBegin], ['partialBegin', partialBegin],
+                    ['totalityBegin', totalBegin], ['maximum', maxJD], ['totalityEnd', totalEnd],
+                    ['partialEnd', partialEnd], ['penumbralEnd', penumbralEnd],
+                ]),
+                totalityDuration: secondsBetween(totalBegin, totalEnd),
+                overallDuration: secondsBetween(penumbralBegin, penumbralEnd),
+                // A penumbral eclipse has no umbral phase, so there is no red shadow to draw.
+                shadowStartJD: isPenumbral ? null : partialBegin || begin,
+                shadowEndJD: isPenumbral ? null : partialEnd || end,
+                maxJD,
+            };
         }
     }
 

@@ -1,16 +1,9 @@
 // Bilingual (English & Telugu) astronomical and Vedic reference data
 // for interactive Graha/Rasi/Nakshatra inspection, Fun Facts, and Sidereal vs Solar Day simulation.
 
-export const RASI_NAMES = {
-    en: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
-    sanskrit: ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrishchika", "Dhanus", "Makara", "Kumbha", "Meena"],
-    te: ["మేష", "వృషభ", "మిథున", "కర్కాటక", "సింహ", "కన్య", "తుల", "వృశ్చిక", "ధనుస్సు", "మకర", "కుంభ", "మీనం"]
-};
+import { RASIS, NAKSHATRAS } from './calendarNames.js';
 
-export const NAKSHATRA_NAMES = {
-    en: ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Arudra", "Punarvasu", "Pushyami", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purvashadha", "Uttarashadha", "Shravana", "Dhanista", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"],
-    te: ["అశ్విని", "భరణి", "కృత్తిక", "రోహిణి", "మృగశిర", "ఆరుద్ర", "పునర్వసు", "పుష్యమి", "ఆశ్లేష", "మఖ", "పూర్వ ఫల్గుణి", "ఉత్తర ఫల్గుణి", "హస్త", "చిత్త", "స్వాతి", "విశాఖ", "అనూరాధ", "జ్యేష్ఠ", "మూల", "పూర్వాషాఢ", "ఉత్తరాషాఢ", "శ్రవణం", "ధనిష్ఠ", "శతభిషం", "పూర్వాభాద్ర", "ఉత్తరాభాద్ర", "రేవతి"]
-};
+export { RASIS as RASI_NAMES, NAKSHATRAS as NAKSHATRA_NAMES };
 
 // Parashari Rasi Lordship: index 0 (Aries) .. 11 (Pisces) -> graha key
 export const RASI_LORDS = [
@@ -47,14 +40,12 @@ export const GRAHA_TEAMS = {
         head: 'PLANET_5', // Jupiter (Devaguru / Brihaspati)
         headTitle: { en: "Devaguru", te: "దేవగురు" },
         members: ['SUN', 'MOON', 'PLANET_4', 'PLANET_5'],
-        badgeClass: "bg-amber-500/15 text-amber-200 border-amber-400/35"
     },
     asura: {
         label: { en: "Asura", te: "అసుర వర్గం" },
         head: 'PLANET_3', // Venus (Asuraguru / Shukracharya)
         headTitle: { en: "Asuraguru", te: "అసురగురు" },
         members: ['PLANET_3', 'PLANET_6', 'PLANET_2', 'RAHU', 'KETU'],
-        badgeClass: "bg-sky-500/15 text-sky-200 border-sky-400/35"
     }
 };
 
@@ -75,7 +66,7 @@ export const GRAHA_INFO = {
             tilt: { en: "7.25° (to ecliptic)", te: "7.25° (క్రాంతివృత్తానికి)" },
             fact: {
                 en: "Contains 99.86% of the solar system's mass. Differential rotation means its equator spins faster than its poles.",
-                te: "సౌర వ్యవస్థ ద్రవ్యరాశిలో 99.86% సూర్యునిలోనే ఉంటుంది. వాయు గోళం కావడంతో ధ్రువాల కంటే భూమధ్యరేఖ వేగంగా తిరుగుతుంది."
+                te: "సౌర కుటుంబ ద్రవ్యరాశిలో 99.86% సూర్యునిలోనే ఉంటుంది. ఘనపదార్థం కాకపోవడంతో ధ్రువాల కంటే భూమధ్యరేఖ వేగంగా తిరుగుతుంది."
             }
         }
     },
@@ -91,7 +82,7 @@ export const GRAHA_INFO = {
         science: {
             rotation: { en: "27.32 d (sidereal, tidally locked) • 29.53 d (solar day)", te: "27.32 రో. (నక్షత్ర, టైడల్ లాక్) • 29.53 రో. (సౌర దినం)" },
             rotationDir: { en: "CCW (Prograde)", te: "అపసవ్య దిశ (CCW)" },
-            revolution: { en: "27.32 d (sidereal) • 29.53 d (synodic)", te: "27.32 రో. (నక్షత్ర) • 29.53 రో. (తిథి)" },
+            revolution: { en: "27.32 d (sidereal) • 29.53 d (synodic)", te: "27.32 రో. (నక్షత్ర) • 29.53 రో. (చాంద్రమాసం)" },
             tilt: { en: "5.14° orbit tilt (1.54° axial)", te: "5.14° కక్ష్య (1.54° అక్షం)" },
             fact: {
                 en: "Moves ~13.2° eastward per day against the stars, causing moonrise to shift ~50 minutes later on average each day.",
@@ -111,7 +102,7 @@ export const GRAHA_INFO = {
         science: {
             rotation: { en: "23h 56m 04s (sidereal) • 24h 00m 00s (solar day)", te: "23 గం. 56 ని. 04 సె. (నక్షత్ర) • 24 గం. 00 ని. 00 సె. (సౌర దినం)" },
             rotationDir: { en: "CCW (Prograde)", te: "అపసవ్య దిశ (CCW)" },
-            revolution: { en: "365.256 d (sidereal) • 365.242 d (tropical)", te: "365.256 రో. (నక్షత్ర) • 365.242 రో. (ఋతు)" },
+            revolution: { en: "365.256 d (sidereal) • 365.242 d (tropical)", te: "365.256 రో. (నక్షత్ర) • 365.242 రో. (సాయన)" },
             tilt: { en: "23.44° (causes seasons)", te: "23.44° (ఋతువులకు కారణం)" },
             fact: {
                 en: "Earth is the vantage point for Vedic Panchaangam rather than one of the 9 Navagrahas. Its ~1° daily orbital advance adds ~4 minutes to make a 24-hour solar day.",
@@ -194,8 +185,8 @@ export const GRAHA_INFO = {
             revolution: { en: "11.86 Earth years (4,333 d)", te: "11.86 భూమి సం. (4,333 రో.)" },
             tilt: { en: "3.13°", te: "3.13°" },
             fact: {
-                en: "Fastest-spinning planet in the solar system. Its ~11.86-year orbit sets the 12-year Pushkaralu river festival cycle across India.",
-                te: "సౌర వ్యవస్థలో అత్యంత వేగంగా తిరిగే గ్రహం. దీని ~11.86 ఏళ్ల కక్ష్య 12 ఏళ్ల పుష్కరాల చక్రాన్ని నిర్ణయిస్తుంది."
+                en: "Fastest-spinning planet in the solar system. Its ~11.86-year orbit sets the 12-year Pushkaralu river festival cycle.",
+                te: "సౌర కుటుంబంలో అత్యంత వేగంగా తిరిగే గ్రహం. దీని ~11.86 ఏళ్ల కక్ష్య 12 ఏళ్ల పుష్కరాల చక్రాన్ని నిర్ణయిస్తుంది."
             }
         }
     },
@@ -209,13 +200,13 @@ export const GRAHA_INFO = {
         team: 'asura',
         simPlanetId: 'saturn',
         science: {
-            rotation: { en: "10h 39m 22s (sidereal) • 10h 39m 24s (solar day)", te: "10 గం. 39 ని. 22 సె. (నక్షత్ర) • 10 గం. 39 ని. 24 సె. (సౌర దినం)" },
+            rotation: { en: "~10h 33m 38s (sidereal, Cassini 2019) • ~10h 33m 40s (solar day)", te: "~10 గం. 33 ని. 38 సె. (నక్షత్ర, Cassini 2019) • ~10 గం. 33 ని. 40 సె. (సౌర దినం)" },
             rotationDir: { en: "CCW (Prograde)", te: "అపసవ్య దిశ (CCW)" },
             revolution: { en: "29.46 Earth years (10,759 d)", te: "29.46 భూమి సం. (10,759 రో.)" },
             tilt: { en: "26.73°", te: "26.73°" },
             fact: {
-                en: "Every ~59–60 years, Saturn (~2 orbits) and Jupiter (~5 orbits) align again in the sky — inspiring the 60-year Samvatsaram cycle.",
-                te: "ప్రతి ~59–60 ఏళ్లకు శని (~2 ప్రదక్షిణలు), గురుడు (~5 ప్రదక్షిణలు) ఒకే చోటకు చేరతాయి — అదే 60 సంవత్సరాల చక్రానికి ఆధారం."
+                en: "Saturn and Jupiter meet about every 20 years; every third meeting (~60 years: ~2 Saturn and ~5 Jupiter orbits) falls in nearly the same part of the sky, a pattern often linked to the 60-year Samvatsaram cycle.",
+                te: "శని, గురుడు ~20 ఏళ్లకు ఒకసారి కలుస్తాయి; ప్రతి మూడవ కలయిక (~60 ఏళ్లు: శని ~2, గురుడు ~5 ప్రదక్షిణలు) దాదాపు ఒకే చోట జరుగుతుంది — 60 సంవత్సరాల చక్రానికి దీనితో సంబంధం ఉందని తరచూ చెబుతారు."
             }
         }
     },
@@ -264,8 +255,8 @@ export const GRAHA_INFO = {
             revolution: { en: "18.61 yrs (always 180° from Rahu)", te: "18.61 సం. (రాహువుకు ఎప్పుడూ 180°)" },
             tilt: { en: "5.14° (Moon–ecliptic intersection)", te: "5.14° (చంద్ర–సూర్య మార్గ ఖండన)" },
             fact: {
-                en: "Descending point where the Moon crosses south of the ecliptic. Together, Rahu and Ketu drive the 18.6-year Lunar Standstill cycle.",
-                te: "చంద్రుడు క్రాంతివృత్తాన్ని ఉత్తరం నుండి దక్షిణానికి దాటే బిందువు. రాహు–కేతువుల కదలికే 18.6 ఏళ్ల చంద్ర స్థిర బిందువు (Lunar Standstill) చక్రానికి కారణం."
+                en: "Descending point where the Moon crosses south of the ecliptic. The slow turning of the Rahu–Ketu line produces the 18.6-year Lunar Standstill cycle.",
+                te: "చంద్రుడు క్రాంతివృత్తాన్ని ఉత్తరం నుండి దక్షిణానికి దాటే బిందువు. రాహు–కేతువుల కదలికే 18.6 ఏళ్ల చంద్ర స్తంభన (Lunar Standstill) చక్రానికి కారణం."
             }
         }
     }
@@ -344,7 +335,7 @@ export const SIDEREAL_SOLAR_PLANETS = [
     {
         id: 'venus',
         name: { en: "Venus", te: "శుక్రుడు" },
-        label: { en: "Venus (Retrograde / CW)", te: "శుక్రుడు (వక్ర / CW)" },
+        label: { en: "Venus (Retrograde / CW)", te: "శుక్రుడు (విలోమ / CW)" },
         siderealDays: -243.025,
         orbitalDays: 224.701,
         axialTilt: 177.4,
@@ -355,7 +346,7 @@ export const SIDEREAL_SOLAR_PLANETS = [
         orbitVisualFactor: 1,
         note: {
             en: "True scale! Because Venus spins clockwise (retrograde), it meets the Sun again in just 116.75 d — less than half its 243.03 d sidereal spin.",
-            te: "నిజమైన నిష్పత్తి! శుక్రుడు సవ్య దిశలో (వక్రంగా) తిరగడం వల్ల తన 243.03 రో. నక్షత్ర భ్రమణం పూర్తికాకముందే కేవలం 116.75 రోజుల్లోనే మళ్లీ సూర్యుడిని చేరతాడు."
+            te: "నిజమైన నిష్పత్తి! శుక్రుడు సవ్య దిశలో (విలోమంగా) తిరగడం వల్ల తన 243.03 రో. నక్షత్ర భ్రమణం పూర్తికాకముందే కేవలం 116.75 రోజుల్లోనే మళ్లీ సూర్యుడిని చేరతాడు."
         }
     },
     {
@@ -413,7 +404,7 @@ export const SIDEREAL_SOLAR_PLANETS = [
         id: 'saturn',
         name: { en: "Saturn", te: "శని" },
         label: { en: "Saturn (Prograde / CCW)", te: "శని (అపసవ్య / CCW)" },
-        siderealDays: 0.44401,
+        siderealDays: 0.44002,
         orbitalDays: 10759.22,
         axialTilt: 26.73,
         color: "#eab308",
@@ -442,7 +433,7 @@ export function formatDayDuration(days) {
     return `${h}h ${m.toString().padStart(2, '0')}m ${s.toString().padStart(2, '0')}s`;
 }
 
-// Fact-checked planetary rotation & revolution directions table (Earth & classical Navagraha planets)
+// Planetary rotation & revolution directions table (Earth & classical Navagraha planets)
 // Viewed from above the solar system's north pole
 export const PLANETARY_DIRECTION_TABLE = [
     {
@@ -457,7 +448,7 @@ export const PLANETARY_DIRECTION_TABLE = [
     {
         id: 'venus',
         planet: { en: "Venus", te: "శుక్రుడు" },
-        spin: { en: "CW (Retrograde)", te: "సవ్య (CW / వక్ర)" },
+        spin: { en: "CW (Retrograde)", te: "సవ్య (CW / విలోమ)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
         tilt: "177.4°",
         note: { en: "243.03 d sidereal • 116.75 d solar • 224.70 d orbit; Sun rises west", te: "243.03 రో. నక్షత్ర • 116.75 రో. సౌర • 224.70 రో. కక్ష్య; పడమర ఉదయం" },
@@ -497,7 +488,7 @@ export const PLANETARY_DIRECTION_TABLE = [
         spin: { en: "CCW", te: "అపసవ్య (CCW)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
         tilt: "26.73°",
-        note: { en: "10h 39m 22s sidereal • 10h 39m 24s solar • 29.46 yr orbit; tilt shows rings", te: "10 గం. 39 ని. 22 సె. నక్షత్ర • 10 గం. 39 ని. 24 సె. సౌర • 29.46 సం. కక్ష్య" },
+        note: { en: "~10h 33m 38s sidereal • ~10h 33m 40s solar • 29.46 yr orbit; tilt shows rings", te: "~10 గం. 33 ని. 38 సె. నక్షత్ర • ~10 గం. 33 ని. 40 సె. సౌర • 29.46 సం. కక్ష్య" },
         retrograde: false
     }
 ];
