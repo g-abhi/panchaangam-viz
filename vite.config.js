@@ -46,7 +46,6 @@ export default defineConfig({
           'ui': [
             '@radix-ui/react-popover',
             '@radix-ui/react-slider',
-            '@radix-ui/react-tooltip',
             'lucide-react',
             'date-fns',
           ],
