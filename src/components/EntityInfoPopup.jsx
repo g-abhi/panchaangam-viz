@@ -7,6 +7,7 @@ import {
 } from '@/data/astrologyData';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
 import { GRAHA_ORIGINS, NAKSHATRA_ORIGINS, RASI_ORIGINS } from '@/data/nameOrigins';
+import { starNote } from '@/data/starNotes';
 import { SYMBOLS } from '@/data/symbols';
 import { nakshatrasInRasi } from '@/lib/padas';
 
@@ -174,6 +175,7 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
 
 function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onClose, onZoom }) {
     const info = getNakshatraPadas(index);
+    const note = starNote(index, lang);
     return (
         <>
             <Header title={NAKSHATRAS[lang][index]} tag={`${ui.nakshatra} ${index + 1}/27`} detail={`${info.absStart} – ${info.absEnd}`} ui={ui} onClose={onClose} />
@@ -205,6 +207,12 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
                 </tbody>
             </table>
             <p className="text-xs leading-relaxed text-muted-foreground">{ui.padaNote}</p>
+            {note && (
+                <div className="border-t pt-3">
+                    <h3 className="section-title">{ui.starsAndRasi}</h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-foreground/85">{note}</p>
+                </div>
+            )}
             <Button variant="outline" onClick={() => onZoom(`NAK_${index}`)} className="w-full gap-2">
                 <Crosshair className="h-4 w-4" />{ui.zoomHere}
             </Button>
