@@ -10,7 +10,7 @@ import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constel
 import { norm } from '../src/lib/angles.js';
 import { initEphemeris, swe } from '../src/lib/ephemeris.js';
 
-const CATALOGUE = new URL('../node_modules/swisseph-wasm/wsam/swisseph.data', import.meta.url);
+const CATALOGUE = new URL('../node_modules/swisseph-wasm/wasm/swisseph.data', import.meta.url);
 const BRIGHT_STARS = new URL('./catalogue/bsc5.dat.gz', import.meta.url);
 const OUTPUT = new URL('../src/data/stars.js', import.meta.url);
 const J2000 = 2451545;

@@ -11,7 +11,7 @@ export function getPhaseInfo(elongDeg, lang) {
     const tithiNum = Math.floor(e / 12) + 1; // 1..30
     const isShukla = tithiNum <= 15;
     const pakshaTithi = isShukla ? tithiNum : tithiNum - 15;
-    let name = isTe ? 'అమావాస్య' : 'New Moon';
+    let name;
     if (e < 12 || e >= 348) {
         name = isTe ? 'అమావాస్య' : 'New Moon';
     } else if (e < 78) {

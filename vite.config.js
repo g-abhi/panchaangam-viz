@@ -1,56 +1,32 @@
-import { defineConfig } from 'vite'
+import path from 'node:path'
 import react from '@vitejs/plugin-react'
-import path from 'path'
-import fs from 'fs'
+import { defineConfig } from 'vite'
 
-// swisseph-wasm fetches unhashed assets/swisseph.wasm and assets/swisseph.data at runtime,
-// whereas Vite hashes them in dist/assets/. Copy the unhashed copies on every build.
-function copySwissephAssets() {
-  return {
-    name: 'copy-swisseph-assets',
-    closeBundle() {
-      const srcDir = path.resolve(__dirname, 'node_modules/swisseph-wasm/wsam')
-      const outDir = path.resolve(__dirname, 'dist/assets')
-      fs.mkdirSync(outDir, { recursive: true })
-      for (const file of ['swisseph.wasm', 'swisseph.data']) {
-        const src = path.join(srcDir, file)
-        const dest = path.join(outDir, file)
-        if (fs.existsSync(src)) {
-          fs.copyFileSync(src, dest)
-        }
-      }
-    }
-  }
-}
+// Large libraries get files of their own, which load in parallel and stay cached between releases.
+const packages = (...names) => new RegExp(`[\\\\/]node_modules[\\\\/](${names.join('|')})[\\\\/]`)
 
-// https://vite.dev/config/
 export default defineConfig({
   base: '/panchaangam-viz/',
-  plugins: [react(), copySwissephAssets()],
+  plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   optimizeDeps: {
-    exclude: ['swisseph-wasm']
+    exclude: ['swisseph-wasm'], // it finds its .wasm and .data files relative to itself
   },
   build: {
     chunkSizeWarningLimit: 1000,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          // Split heavy deps into separate parallel-loaded chunks
-          'three': ['three', '@react-three/fiber', '@react-three/drei'],
-          'react-vendor': ['react', 'react-dom'],
-          'ui': [
-            '@radix-ui/react-popover',
-            '@radix-ui/react-slider',
-            'lucide-react',
-            'date-fns',
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: packages('react', 'react-dom', 'scheduler'), priority: 2 },
+            { name: 'three', test: packages('three', '@react-three'), priority: 1 },
           ],
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 })

@@ -10,7 +10,7 @@ import { norm } from './angles.js';
 import {
     swe, siderealFlags, sunLongitude, findNewMoon, findTransit, findUgadi,
 } from './ephemeris.js';
-import { calcLagnamFixed, detectEclipse, riseTransFixed } from './eclipses.js';
+import { detectEclipse, nextRiseOrSet, siderealAscendant } from './eclipses.js';
 import { formatDateTime, formatTime, fromJD, getLocalDate, getLocalMidnightJD } from './time.js';
 
 const NAKSHATRA_SPAN = 360 / 27;
@@ -53,16 +53,14 @@ const norm60 = (n) => ((n % 60) + 60) % 60;
 const riseAndSet = (dayStartJD, location, lang) => {
     const geopos = [location.lon, location.lat, location.alt || 0];
     const event = (body, kind) => {
-        const jd = riseTransFixed(swe, dayStartJD, body, swe.SEFLG_SWIEPH, kind, geopos);
+        const jd = nextRiseOrSet(swe, dayStartJD, body, kind, geopos);
         return jd ? formatTime(jd, location.timezone, { lang, refJD: dayStartJD + 0.5 }) : '—';
     };
-    const RISE = 1;
-    const SET = 2;
     return {
-        sunrise: event(swe.SE_SUN, RISE),
-        sunset: event(swe.SE_SUN, SET),
-        moonrise: event(swe.SE_MOON, RISE),
-        moonset: event(swe.SE_MOON, SET),
+        sunrise: event(swe.SE_SUN, swe.SE_CALC_RISE),
+        sunset: event(swe.SE_SUN, swe.SE_CALC_SET),
+        moonrise: event(swe.SE_MOON, swe.SE_CALC_RISE),
+        moonset: event(swe.SE_MOON, swe.SE_CALC_SET),
     };
 };
 
@@ -116,7 +114,7 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
     }
 
     const ayanamsa = swe.get_ayanamsa_ut(jd);
-    const lagnamLong = calcLagnamFixed(swe, jd, location.lat, location.lon, ayanamsa);
+    const lagnamLong = siderealAscendant(swe, jd, location.lat, location.lon, ayanamsa);
 
     return {
         simJD: jd,
