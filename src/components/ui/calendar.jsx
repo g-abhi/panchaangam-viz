@@ -1,10 +1,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Select } from "@/components/ui/select"
 import { setMonth, setYear } from "date-fns"
 import { DayPicker, useNavigation } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
 
-const selectClass = "h-8 cursor-pointer rounded border border-input bg-card px-1.5 text-sm font-semibold"
 
 /** Month and year menus with previous/next buttons. */
 function Caption({ displayMonth, locale, fromYear, toYear }) {
@@ -16,16 +16,16 @@ function Caption({ displayMonth, locale, fromYear, toYear }) {
                 <ChevronLeft className="h-4 w-4" />
             </button>
             <div className="flex gap-1.5">
-                <select aria-label="Month" className={selectClass} value={displayMonth.getMonth()} onChange={(e) => goToMonth(setMonth(displayMonth, Number(e.target.value)))}>
+                <Select aria-label="Month" value={displayMonth.getMonth()} onChange={(e) => goToMonth(setMonth(displayMonth, Number(e.target.value)))}>
                     {Array.from({ length: 12 }, (_, i) => (
                         <option key={i} value={i}>{monthName.format(new Date(2000, i, 1))}</option>
                     ))}
-                </select>
-                <select aria-label="Year" className={selectClass} value={displayMonth.getFullYear()} onChange={(e) => goToMonth(setYear(displayMonth, Number(e.target.value)))}>
+                </Select>
+                <Select aria-label="Year" value={displayMonth.getFullYear()} onChange={(e) => goToMonth(setYear(displayMonth, Number(e.target.value)))}>
                     {Array.from({ length: toYear - fromYear + 1 }, (_, i) => (
                         <option key={i} value={fromYear + i}>{fromYear + i}</option>
                     ))}
-                </select>
+                </Select>
             </div>
             <button type="button" className="icon-button h-8 w-8 disabled:opacity-40" disabled={!nextMonth} onClick={() => goToMonth(nextMonth)} aria-label="Next month">
                 <ChevronRight className="h-4 w-4" />

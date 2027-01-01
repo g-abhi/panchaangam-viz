@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CalendarDays, ChevronDown, MapPin, Pause, Play, RotateCcw } from 'lucide-react';
+import { Select } from '@/components/ui/select';
+import { CalendarDays, MapPin, Pause, Play, RotateCcw } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Slider } from '@/components/ui/slider';
@@ -39,19 +40,16 @@ function SpeedControl({ ui, speed, onSpeedChange }) {
                         onChange={(e) => handleText(e.target.value)}
                         className="h-7 w-14 rounded border border-input bg-card text-center font-semibold tabular-nums"
                     />
-                    <span className="relative flex items-center">
-                        <select
-                            aria-label={ui.speed}
-                            value={unit}
-                            onChange={(e) => onSpeedChange(clampSpeed(value * unitDays(e.target.value)))}
-                            className="h-7 cursor-pointer appearance-none rounded border border-input bg-card pl-2 pr-6 font-medium"
-                        >
-                            {[...SPEED_UNITS].reverse().map((u) => (
-                                <option key={u.id} value={u.id}>{ui[u.label]}</option>
-                            ))}
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute right-1.5 h-3.5 w-3.5 text-muted-foreground" />
-                    </span>
+                    <Select
+                        aria-label={ui.speed}
+                        value={unit}
+                        onChange={(e) => onSpeedChange(clampSpeed(value * unitDays(e.target.value)))}
+                        className="h-7 pl-2 pr-7 text-[length:inherit] font-medium"
+                    >
+                        {[...SPEED_UNITS].reverse().map((u) => (
+                            <option key={u.id} value={u.id}>{ui[u.label]}</option>
+                        ))}
+                    </Select>
                     <span className="text-muted-foreground">/ {ui.sec}</span>
                 </div>
             </div>

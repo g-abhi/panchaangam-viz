@@ -67,4 +67,6 @@ This is an independent project. It is not affiliated with or endorsed by any spa
 
 The code is under [GPL-3.0-or-later](LICENSE), because it bundles `swisseph-wasm` and `country-state-city`, which are GPL-3.0. The Swiss Ephemeris itself is by Astrodienst AG and has its own licence terms.
 
+The planet textures in `public/assets` are AI-generated illustrations, not spacecraft imagery.
+
 The theme is adapted from [Vintage Paper by tweakcn](https://tweakcn.com/). See [CONTRIBUTING.md](CONTRIBUTING.md) to help, and [CHANGES.md](CHANGES.md) for what changed before the public release.

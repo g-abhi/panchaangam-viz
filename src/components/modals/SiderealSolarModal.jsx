@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Select } from '@/components/ui/select';
 import { SIDEREAL_SOLAR_PLANETS, computeSolarDayDays, formatDayDuration } from '@/data/astrologyData';
 import usePlayback from '@/hooks/usePlayback';
 import { Segmented, SpeedRange, Stage, Stats } from './AnimationUi';
@@ -104,14 +105,15 @@ export default function SiderealSolarModal({ ui, lang, initialPlanetId, onClose 
                 <div className="grid items-end gap-4 sm:grid-cols-2">
                     <div>
                         <label htmlFor="day-planet" className="field-label">{t.planet}</label>
-                        <select
+                        <Select
                             id="day-planet"
                             value={planetId}
                             onChange={(e) => { setPlanetId(e.target.value); restart(); }}
-                            className="mt-1.5 h-9 w-full cursor-pointer rounded border border-input bg-background px-2 text-sm font-semibold"
+                            wrapperClassName="mt-1.5 flex"
+                            className="h-9 bg-background"
                         >
                             {SIDEREAL_SOLAR_PLANETS.map((p) => <option key={p.id} value={p.id}>{p.label[lang]}</option>)}
-                        </select>
+                        </Select>
                     </div>
                     <SpeedRange id="day-speed" label={t.speed} value={speed} onChange={setSpeed} />
                 </div>
