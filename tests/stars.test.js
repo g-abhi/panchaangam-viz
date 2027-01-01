@@ -4,8 +4,9 @@ import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constel
 import { SYMBOLS } from '../src/data/symbols.js';
 import { FACT_TABLES, NAKSHATRAS_OFF_ZODIAC } from '../src/data/factTables.js';
 import { OTHER_STARS, OTHER_STARS_OF, STARS } from '../src/data/stars.js';
+import { starName } from '../src/lib/starNames.js';
 import { insideOfLines } from '../src/lib/symbolFill.js';
-import { figureSegments, nextTarget, skyPosition, starPosition, starsOfTarget, starsOnSymbol, symbolLines, symbolStrokes, targetsOfStar } from '../src/lib/sky.js';
+import { belongsToTarget, bodyOfTarget, figureSegments, nextTarget, skyPosition, starPosition, starsOfTarget, starsOnSymbol, symbolLines, symbolStrokes, targetsOfStar } from '../src/lib/sky.js';
 
 test('every star used in a figure has a position', () => {
     for (const figure of [...Object.values(NAKSHATRA_FIGURES), ...SKY_FIGURES]) {
@@ -120,4 +121,23 @@ test('the circle of Shatabhisha holds its hundred stars', () => {
     const apart = (p) => Math.acos(p[0] * center[0] + p[1] * center[1] + p[2] * center[2]);
     const radius = Math.min(...symbolLines('NAK_23', 1).flat().map(apart));
     for (const i of OTHER_STARS_OF.NAK_23) assert.ok(apart(skyPosition(OTHER_STARS[i], 1)) < radius);
+});
+
+test('every star has a readable name', () => {
+    assert.equal(starName('alLeo'), 'Regulus (α Leonis)');
+    assert.equal(starName('thHya'), 'θ Hydrae');
+    assert.equal(starName('35Ari'), '35 Arietis');
+    assert.equal(starName('ta-2Hya'), 'τ² Hydrae');
+    for (const id of Object.keys(STARS)) assert.doesNotMatch(starName(id), /undefined|^[a-z]{2,3} /, id);
+});
+
+test('the serpent follows the stars of Hydra beyond the five of Ashlesha', () => {
+    assert.equal(starsOfTarget('NAK_8').length, 5);
+    assert.ok(belongsToTarget('epHya') && !belongsToTarget('alHya'));
+    const points = symbolLines('NAK_8', 1).flat();
+    for (const id of bodyOfTarget('NAK_8')) {
+        const star = starPosition(id, 1);
+        // The body is up to 1.5° wide on each side of its middle.
+        assert.ok(Math.min(...points.map((p) => Math.hypot(...p.map((v, i) => v - star[i])))) < 0.03, id);
+    }
 });

@@ -8,6 +8,7 @@
  * some of them. Shatabhisha ("a hundred") and Revati (32) are large groups of faint stars that the texts do not
  * list one by one: `around` takes the nearest ones to the principal star, which is the brightest of Shatabhisha
  * and the southernmost of Revati (Surya Siddhanta 8).
+ * `body` is a chain of other stars that the symbol follows, which are not part of the Nakshatra.
  */
 export const NAKSHATRA_FIGURES = {
     'Ashwini': { label: { en: 'Aries', te: 'మేష రాశి' }, stars: ['alAri', 'beAri', 'gaAri'], lines: [['alAri', 'beAri', 'gaAri']] },
@@ -18,7 +19,7 @@ export const NAKSHATRA_FIGURES = {
     'Arudra': { label: { en: 'Betelgeuse, in Orion', te: 'బీటెల్‌జూస్ (Betelgeuse)' }, stars: ['alOri'], lines: [] },
     'Punarvasu': { label: { en: 'Castor and Pollux, in Gemini', te: 'కాస్టర్, పోలక్స్ (Castor, Pollux)' }, stars: ['alGem', 'beGem'], lines: [['alGem', 'beGem']] },
     'Pushyami': { label: { en: 'Cancer', te: 'కర్కాటక రాశి' }, stars: ['gaCnc', 'deCnc', 'thCnc'], lines: [['gaCnc', 'deCnc', 'thCnc']] },
-    'Ashlesha': { label: { en: 'head of Hydra', te: 'హైడ్రా తల (Hydra)' }, stars: ['deHya', 'epHya', 'etHya', 'rhHya', 'siHya'], lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya']] },
+    'Ashlesha': { label: { en: 'head of Hydra', te: 'హైడ్రా తల (Hydra)' }, stars: ['deHya', 'epHya', 'etHya', 'rhHya', 'siHya'], lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya']], body: ['epHya', 'zeHya', 'thHya', 'ioHya', 'ta-2Hya', 'ta-1Hya', 'alHya', 'up-1Hya', 'up-2Hya', 'laHya'] },
     'Magha': { label: { en: 'Leo', te: 'సింహ రాశి' }, stars: ['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo'], lines: [['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo']] },
     'Purva Phalguni': { label: { en: 'Leo', te: 'సింహ రాశి' }, stars: ['deLeo', 'thLeo'], lines: [['deLeo', 'thLeo']] },
     'Uttara Phalguni': { label: { en: 'Leo', te: 'సింహ రాశి' }, stars: ['beLeo', '93Leo'], lines: [['beLeo', '93Leo']] },
@@ -57,7 +58,7 @@ export const SKY_FIGURES = [
     { name: 'Aquarius', rasi: 10, lines: [['epAqr', 'beAqr', 'alAqr', 'gaAqr', 'ze-1Aqr', 'etAqr'], ['alAqr', 'thAqr', 'laAqr', 'phAqr', 'ps-1Aqr'], ['laAqr', 'ta-2Aqr', 'deAqr']], more: [['beAqr', 'xiAqr', 'thAqr'], ['etAqr', 'kaAqr', 'laAqr']] },
     { name: 'Pisces', rasi: 11, lines: [['gaPsc', 'kaPsc', 'laPsc'], ['thPsc', 'ioPsc', 'omePsc', 'dePsc', 'epPsc', 'zePsc', 'nuPsc', 'alPsc', 'omiPsc', 'etPsc', 'phPsc', 'upPsc', 'taPsc']], more: [['laPsc', '19Psc', 'ioPsc'], ['thPsc', '7Psc', 'gaPsc']] },
     { name: 'Orion', lines: [['laOri', 'alOri', 'gaOri', 'laOri'], ['alOri', 'zeOri', 'epOri', 'deOri', 'gaOri'], ['zeOri', 'kaOri', 'beOri', 'deOri']] },
-    { name: 'Hydra, head', lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya', 'zeHya', 'thHya', 'ioHya', 'alHya']] },
+    { name: 'Hydra', lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya', 'zeHya', 'thHya', 'ioHya', 'ta-2Hya', 'ta-1Hya', 'alHya', 'up-1Hya', 'up-2Hya', 'laHya', 'muHya', 'nuHya', 'xiHya', 'beHya', 'gaHya', 'piHya']] },
     { name: 'Corvus', lines: [['alCrv', 'epCrv', 'gaCrv', 'deCrv', 'beCrv', 'epCrv']] },
     { name: 'Boötes', lines: [['alBoo', 'epBoo', 'deBoo', 'beBoo', 'gaBoo', 'rhBoo', 'alBoo', 'etBoo'], ['alBoo', 'zeBoo']] },
     { name: 'Aquila', lines: [['gaAql', 'alAql', 'beAql'], ['alAql', 'deAql', 'laAql'], ['gaAql', 'zeAql', 'deAql'], ['deAql', 'etAql', 'thAql']] },

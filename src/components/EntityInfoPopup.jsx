@@ -27,7 +27,9 @@ const Header = ({ title, tag, detail, color, ui, onClose }) => (
     </div>
 );
 
-const SymbolNote = ({ ui }) => <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{ui.symbolNote}</span>;
+const SymbolNote = ({ target, ui, lang }) => (
+    <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{ui.symbolNote} {SYMBOLS[target].note?.[lang]}</span>
+);
 
 const Row = ({ label, children }) => (
     <div>
@@ -69,6 +71,7 @@ function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDay
                 <div className="space-y-3">
                     <Row label={ui.currentRasi}>
                         <Links items={[{ target: `RASI_${rasiIdx}`, label: rasiLabel(rasiIdx, lang), note: formatDegInRasi(longitude) }]} onSelect={onSelect} />
+                        {graha.key.startsWith('PLANET_') && <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{ui.sightNote}</span>}
                     </Row>
                     <Row label={ui.lordOf}>
                         {graha.lordOf.length > 0
@@ -143,7 +146,7 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
                 onClose={onClose}
             />
             <NameOrigin origin={RASI_ORIGINS[index]} ui={ui} lang={lang} />
-            <Row label={ui.symbol}>{SYMBOLS[`RASI_${index}`].name[lang]}<SymbolNote ui={ui} /></Row>
+            <Row label={ui.symbol}>{SYMBOLS[`RASI_${index}`].name[lang]}<SymbolNote target={`RASI_${index}`} ui={ui} lang={lang} /></Row>
             <Row label={ui.rasiLord}>
                 <Links items={[{ target: lord, label: GRAHA_INFO[lord].name[lang] }]} onSelect={onSelect} />
             </Row>
@@ -173,7 +176,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
         <>
             <Header title={NAKSHATRAS[lang][index]} tag={`${ui.nakshatra} ${index + 1}/27`} detail={`${info.absStart} – ${info.absEnd}`} ui={ui} onClose={onClose} />
             <NameOrigin origin={NAKSHATRA_ORIGINS[index]} ui={ui} lang={lang} />
-            <Row label={ui.symbol}>{SYMBOLS[`NAK_${index}`].name[lang]}<SymbolNote ui={ui} /></Row>
+            <Row label={ui.symbol}>{SYMBOLS[`NAK_${index}`].name[lang]}<SymbolNote target={`NAK_${index}`} ui={ui} lang={lang} /></Row>
             <table className="w-full border-collapse text-left text-[13px] tabular-nums">
                 <thead>
                     <tr className="border-b">

@@ -10,6 +10,7 @@ import { computePanchanga } from '../../lib/panchanga.js';
 import { REAL_TIME_SPEED } from '../../lib/speed.js';
 import BodyLabel from './BodyLabel.jsx';
 import EclipseShadowCone from './EclipseShadowCone.jsx';
+import GrahaSightLine from './GrahaSightLine.jsx';
 import HighlightBeam from './HighlightBeam.jsx';
 import LunarNodes from './LunarNodes.jsx';
 import OrbitalTrail from './OrbitalTrail.jsx';
@@ -454,7 +455,11 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
             <ambientLight intensity={0.25} />
 
-            <StarHitAreas focusTarget={focusTarget} onFocus={onFocus} onHover={setHoverTarget} />
+            {/^(SUN|MOON|RAHU|KETU|PLANET_)/.test(focusTarget ?? '') && (
+                <GrahaSightLine key={focusTarget} grahaKey={focusTarget} lang={lang} simJDRef={simJDRef} targetsRef={targetsRef} onFocus={onFocus} />
+            )}
+
+            <StarHitAreas ui={ui} lang={lang} focusTarget={focusTarget} onFocus={onFocus} onHover={setHoverTarget} />
             <StarSky ui={ui} lang={lang} activeNak={activeNak} targets={[focusTarget, hoverTarget, panelTarget]} />
         </group>
     );

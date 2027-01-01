@@ -44,6 +44,12 @@ export const starsOfTarget = (target) => {
     return [];
 };
 
+/** Stars that the symbol of a Nakshatra follows although they are not part of it, as a chain. */
+export const bodyOfTarget = (target) => {
+    const [kind, index] = (target ?? '').split('_');
+    return (kind === 'NAK' && NAKSHATRA_FIGURES[NAKSHATRAS.en[index]].body) || [];
+};
+
 /**
  * The plane a symbol is drawn on: it touches the sky at the middle of the main stars (without the `more` ones),
  * and its units are degrees to the right and up.
@@ -120,6 +126,9 @@ export const targetsOfStar = (id) => {
     const nearest = neighbours.reduce((best, other) => (gap(id, other) < gap(id, best) ? other : best));
     return [`NAK_${nakshatraWith(nearest)}`];
 };
+
+/** Whether a star is one of the stars of its own first target, rather than a neighbour in the same constellation. */
+export const belongsToTarget = (id) => starsOfTarget(targetsOfStar(id)[0]).includes(id);
 
 /** Every line between two stars, with what it stands for. Lines of Nakshatras come first. */
 export const figureSegments = () => {

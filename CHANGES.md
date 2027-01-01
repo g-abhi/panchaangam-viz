@@ -70,3 +70,10 @@
 
 43. `swisseph-wasm` 0.0.2 to 1.1.0. Its eclipse, rise and set, and ascendant functions now work, so our replacements for them are gone. Its ephemeris data is 2 MB instead of 12 MB. Values from 1800 to 2399 stay within 3 arcseconds of the old version; events move by about 4 seconds around 2027, because of a newer correction for Earth's rotation.
 44. Vite 8, which clears the two known security warnings, ESLint 10, Lucide 1 and smaller updates. React 18, three.js and Tailwind 3 stay on their current versions, because moving them means changing the 3D view and every style together.
+
+## Stars and grahas
+
+45. Pointing at a star in a figure shows its name and what it belongs to. Before, stars outside the 27 Nakshatras, such as Alphard, could be clicked with no visible result.
+46. Ashlesha's serpent follows the real stars of Hydra. Its five own stars, in the head, are marked apart from the rest. The Hydra figure now runs to the tail.
+47. Selecting a graha draws a line from Earth to its place on the Rasi ring, with the exact position, and lights up that Rasi. The Sun and Moon keep their beams.
+48. Pada tags move aside for the names on the ring.

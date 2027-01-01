@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
 import { OTHER_STARS, OTHER_STARS_OF, STARS } from '../../data/stars.js';
-import { sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
+import { bodyOfTarget, sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import BodyLabel from './BodyLabel.jsx';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 import SymbolBody from './SymbolBody.jsx';
@@ -17,10 +17,12 @@ const STAR_COLORS = {
     lit: new THREE.Color('#ffe9a8'),
 };
 const SKY_FIGURE_CHAINS = SKY_FIGURES.map((figure) => ({ ...figure, chains: figureLines(figure) }));
+const BODY_CHAINS = Object.fromEntries(NAKSHATRAS.en.map((_, i) => [`NAK_${i}`, [bodyOfTarget(`NAK_${i}`)]]));
 const NO_RAYCAST = () => null;
 const LABEL_GAP = 45;
 const BELOW_RING = -120; // figures centred lower than this are named underneath
 const LABEL_MAX_DISTANCE = 1900;
+const CHOSEN_LABEL_MAX_DISTANCE = 3200; // the camera stands back for large figures
 
 /** Lines along chains of stars. `lit` ones are thicker. */
 const Lines = ({ chains, color, opacity, lit }) => {
@@ -88,7 +90,7 @@ const SymbolOutline = ({ target }) => {
 };
 
 /** Name on the side of a figure away from the zodiac ring. */
-const FigureLabel = ({ target, tone, children }) => {
+const FigureLabel = ({ target, tone, maxDistance, children }) => {
     const position = useMemo(() => {
         const box = new THREE.Box3().setFromPoints([
             ...starsOfTarget(target).map((id) => starPosition(id, R_VIS_CONSTELLATION)),
@@ -98,7 +100,7 @@ const FigureLabel = ({ target, tone, children }) => {
         return [center.x, center.y > BELOW_RING ? box.max.y + LABEL_GAP : box.min.y - LABEL_GAP, center.z];
     }, [target]);
     return (
-        <BodyLabel position={position} maxDistance={LABEL_MAX_DISTANCE} className={`pointer-events-none whitespace-nowrap text-[12px] ${tone}`}>
+        <BodyLabel position={position} maxDistance={maxDistance} className={`pointer-events-none whitespace-nowrap text-[12px] ${tone}`}>
             {children}
         </BodyLabel>
     );
@@ -118,12 +120,13 @@ function StarSky({ ui, lang, activeNak, targets }) {
 
     useLayoutEffect(() => {
         const lit = new Set(shownKey.split(',').flatMap(starsOfTarget));
+        const body = new Set(shownKey.split(',').flatMap(bodyOfTarget));
         const matrix = new THREE.Matrix4();
         STAR_IDS.forEach((id, i) => {
-            const size = starSize(id) * (lit.has(id) ? 1.35 : 1);
+            const size = starSize(id) * (lit.has(id) || body.has(id) ? 1.35 : 1);
             matrix.makeScale(size, size, size).setPosition(...starPosition(id, R_VIS_CONSTELLATION));
             starsRef.current.setMatrixAt(i, matrix);
-            starsRef.current.setColorAt(i, lit.has(id) ? STAR_COLORS.lit : NAKSHATRA_STARS.has(id) ? STAR_COLORS.nakshatra : STAR_COLORS.plain);
+            starsRef.current.setColorAt(i, lit.has(id) ? STAR_COLORS.lit : NAKSHATRA_STARS.has(id) || body.has(id) ? STAR_COLORS.nakshatra : STAR_COLORS.plain);
         });
         starsRef.current.instanceMatrix.needsUpdate = true;
         starsRef.current.instanceColor.needsUpdate = true;
@@ -146,6 +149,9 @@ function StarSky({ ui, lang, activeNak, targets }) {
                 return <Lines key={name} chains={NAKSHATRA_FIGURES[name].lines} color={isShown ? '#a5dcff' : '#86b9d6'} opacity={isShown ? 1 : 0.6} lit={isShown} />;
             })}
 
+            {shown.filter((target) => bodyOfTarget(target).length > 0).map((target) => (
+                <Lines key={target} chains={BODY_CHAINS[target]} color="#86b9d6" opacity={0.8} />
+            ))}
             {chosen.map((target) => <MemberStars key={target} target={target} />)}
             {chosen.map((target) => <SymbolBody key={target} target={target} />)}
             {chosen.map((target) => <SymbolOutline key={target} target={target} />)}
@@ -153,7 +159,7 @@ function StarSky({ ui, lang, activeNak, targets }) {
                 const [kind, index] = target.split('_');
                 const isNakshatra = kind === 'NAK';
                 return (
-                    <FigureLabel key={target} target={target} tone={isNakshatra ? 'text-lunar' : 'text-solar'}>
+                    <FigureLabel key={target} target={target} maxDistance={chosen.length > 0 ? CHOSEN_LABEL_MAX_DISTANCE : LABEL_MAX_DISTANCE} tone={isNakshatra ? 'text-lunar' : 'text-solar'}>
                         {isNakshatra
                             ? `${NAKSHATRAS[lang][index]} · ${NAKSHATRA_FIGURES[NAKSHATRAS.en[index]].label[lang]}`
                             : ui.starsOf.replace('{name}', RASIS[lang][index])}

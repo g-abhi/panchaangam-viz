@@ -13,6 +13,10 @@ const APPROACH_DISTANCE = { SUN: 420, EARTH: 150, MOON: 80, RAHU: 80, KETU: 80, 
 
 // Selecting a sign or Nakshatra shows it with its stars behind, from inside the ring and a little above.
 const SKY_VIEW_PITCH = THREE.MathUtils.degToRad(24);
+// A graha with a line to its Rasi is seen from Earth's side, a little above, with the Rasi to its left, clear of the card.
+const SIGHT_VIEW_PITCH = THREE.MathUtils.degToRad(16);
+const SIGHT_VIEW_TURN = THREE.MathUtils.degToRad(-14);
+const UP = new THREE.Vector3(0, 1, 0);
 const CARD_BESIDE_FIGURE_PX = 700;
 
 /** Moves the camera to the selected body, sign or ready-made view, and keeps following it. */
@@ -27,6 +31,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
     const lastFramedTargetRef = useRef(null);
     const zodiacReleasedRef = useRef(false);
     const approachRef = useRef(null);
+    const sightRef = useRef(new THREE.Vector3());
 
     const frameZodiacTarget = useCallback((tKey, tight = false) => {
         const obj = targetsRef.current?.[tKey.toLowerCase()];
@@ -176,7 +181,16 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         if (approachRef.current && (target === 'SUN' || targetsRef.current[target.toLowerCase()])) {
             const offset = radialRef.current.copy(camera.position).sub(controls.target);
             const distance = offset.length();
-            if (distance > approachRef.current * 1.03) {
+            const marker = /^(PLANET|RAHU|KETU)/.test(target) && targetsRef.current.sight;
+            if (marker) {
+                const wanted = sightRef.current.copy(targetPos).sub(marker.position).setY(0).normalize()
+                    .applyAxisAngle(UP, SIGHT_VIEW_TURN).multiplyScalar(Math.cos(SIGHT_VIEW_PITCH)).setY(Math.sin(SIGHT_VIEW_PITCH));
+                const direction = offset.divideScalar(distance);
+                const isThere = direction.distanceTo(wanted) < 0.02 && Math.abs(distance / approachRef.current - 1) < 0.03;
+                direction.lerp(wanted, 0.08).normalize();
+                camera.position.copy(controls.target).addScaledVector(direction, THREE.MathUtils.lerp(distance, approachRef.current, 0.08));
+                if (isThere && controls.target.distanceTo(targetPos) < 2) approachRef.current = null;
+            } else if (distance > approachRef.current * 1.03) {
                 offset.setLength(THREE.MathUtils.lerp(distance, approachRef.current, 0.08));
                 camera.position.copy(controls.target).add(offset);
             } else if (controls.target.distanceTo(targetPos) < 2) {
