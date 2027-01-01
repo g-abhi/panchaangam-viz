@@ -89,12 +89,12 @@ export const TOUR_STEPS = [
     {
         id: 'limbs',
         en: {
-            title: 'Follow the five limbs',
-            body: 'Tithi, Varam, Nakshatra, Yoga and Karana are the five limbs (pancha anga). The panel shows each one now, and when it ends.',
+            title: 'Follow the five parts',
+            body: 'Tithi, Varam, Nakshatra, Yoga and Karana are the five parts (pancha anga). The panel shows each one now, and when it ends.',
             points: [
                 ['Point at a value', 'Tithi, Nakshatra and Rasi light up in the 3D view.'],
                 ['Click an underlined value', 'The camera takes you to it.'],
-                ['Press the small ?', 'It explains the term. The Five limbs tab lists every name in order.'],
+                ['Press the small ?', 'It explains the term. The Five parts tab lists every name in order.'],
             ],
         },
         te: {

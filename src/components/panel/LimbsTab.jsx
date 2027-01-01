@@ -56,7 +56,11 @@ export default function LimbsTab({ ui, lang, data }) {
                             {isOpen && (
                                 <>
                                     {limb.note && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{limb.note}</p>}
-                                    <ol className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[13px]">
+                                    {/* Two columns, each read from top to bottom. */}
+                                    <ol
+                                        className="mt-2 grid grid-flow-col grid-cols-2 gap-x-3 gap-y-0.5 text-[13px]"
+                                        style={{ gridTemplateRows: `repeat(${Math.ceil(limb.values.length / 2)}, auto)` }}
+                                    >
                                         {limb.values.map((value, idx) => (
                                             <li key={value} className={`rounded px-1.5 py-0.5 ${idx === limb.current ? 'bg-accent font-semibold' : 'text-muted-foreground'}`}>
                                                 {idx + 1}. {value}{limb.rulers ? ` (${limb.rulers[idx]})` : ''}

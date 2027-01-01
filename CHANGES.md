@@ -48,9 +48,9 @@
 ## Design
 
 34. New light theme based on tweakcn's Vintage Paper, a matching dark theme, and a black sky in both. The choice is remembered.
-35. Removed neon glows, pulsing tags, wide capitals and phrases such as "Astronomical Sandbox" and "Cosmic Engine Stats". Small text is larger and darker. All dropdowns share one style, with even space around the arrow.
+35. Removed neon glows, pulsing tags, wide capitals and phrases such as "Astronomical Sandbox" and "Cosmic Engine Stats". Small text is larger and darker. All dropdowns share one style, with even space around the arrow. Numbered lists read down each column, so the Tithi list has Shukla on the left and Krishna on the right.
 36. The beams and rings now match the colours named in the legend.
-37. New six-page tour covering the 3D controls, how to read the scene, time and place, the five limbs, eclipses and animations. It waits when you point at it and stops advancing once you navigate.
+37. New six-page tour covering the 3D controls, how to read the scene, time and place, the five parts, eclipses and animations. It waits when you point at it and stops advancing once you navigate.
 
 ## Code
 
