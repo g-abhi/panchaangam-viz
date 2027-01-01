@@ -4,7 +4,9 @@ import { PLANETARY_DIRECTION_TABLE } from '@/data/astrologyData';
 import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, RASIS } from '@/data/calendarNames';
 import { FACT_TABLES } from '@/data/factTables';
 import { PUSHKARALU_RIVERS } from '@/data/pushkaram';
+import { ECLIPSE_VERSES } from '@/data/verses';
 import FactTable from './FactTable';
+import VerseQuote from './VerseQuote';
 
 const DIRECTION_COLUMNS = [
     { en: 'Planet', te: 'గ్రహం' }, { en: 'Spin', te: 'భ్రమణం' }, { en: 'Orbit', te: 'కక్ష్య' },
@@ -38,6 +40,13 @@ export default function FactDetails({ id, lang, ui, data, onOpenDayAnimation, on
             return <PairList activeIndex={data.jupiterRasiIdx} pairs={PUSHKARALU_RIVERS.map((river, i) => [RASIS[lang][i], river[lang]])} />;
         case 'maasam_names':
             return <PairList activeIndex={data.amantaIdx} pairs={MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => [MAASAMS[lang][i], origin[lang]])} />;
+        case 'rahu_ketu_eclipses':
+            return (
+                <>
+                    <FactTable {...FACT_TABLES[id]} lang={lang} />
+                    <VerseQuote {...ECLIPSE_VERSES} lang={lang} />
+                </>
+            );
         case 'spin_orbit_directions':
             return (
                 <>

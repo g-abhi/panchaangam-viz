@@ -97,6 +97,7 @@ function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDay
                 <div className="border-t pt-3">
                     <h3 className="section-title">{ui.eclipseUse}</h3>
                     <p className="mt-2 text-[13px] leading-relaxed text-foreground/85">{graha.eclipseUse[lang]}</p>
+                    <p className="field-label mt-2">{ui.eclipseSource}</p>
                 </div>
             )}
 
