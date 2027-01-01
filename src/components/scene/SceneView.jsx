@@ -1,9 +1,10 @@
-import { Component, useCallback, useEffect, useRef, useState } from 'react';
+import { Component, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { OrbitControls, Stars } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import CameraFollower from './CameraFollower.jsx';
 import ResponsiveCameraRig from './ResponsiveCameraRig.jsx';
 import SolarSystem from './SolarSystem.jsx';
+import { resetBodyTextures } from './textures.js';
 
 const CONTEXT_RESTORE_TIMEOUT_MS = 1500;
 
@@ -24,16 +25,28 @@ class SceneErrorBoundary extends Component {
         return { failed: true };
     }
 
+    retry = () => {
+        resetBodyTextures();
+        this.setState({ failed: false });
+    };
+
     render() {
         if (!this.state.failed) return this.props.children;
         const { ui } = this.props;
-        return <Notice message={ui.sceneFailed} action={ui.retry} onAction={() => this.setState({ failed: false })} />;
+        return <Notice message={ui.sceneFailed} action={ui.retry} onAction={this.retry} />;
     }
 }
+
+/** Rendered beside the model inside Suspense, so it mounts once the model can be drawn. */
+const ReportReady = ({ onReady }) => {
+    useEffect(onReady, [onReady]);
+    return null;
+};
 
 /** The 3D canvas: stars, model, camera, and recovery from a lost graphics context. */
 export default function SceneView({ ui, focusTarget, viewPreset, ...sceneProps }) {
     const [canvasKey, setCanvasKey] = useState(0);
+    const [ready, setReady] = useState(false);
     const [contextLost, setContextLost] = useState(false);
     const restoreTimerRef = useRef(null);
     const targetsRef = useRef({});
@@ -43,6 +56,7 @@ export default function SceneView({ ui, focusTarget, viewPreset, ...sceneProps }
         setContextLost(false);
         setCanvasKey((key) => key + 1);
     }, []);
+    const handleReady = useCallback(() => setReady(true), []);
     useEffect(() => () => clearTimeout(restoreTimerRef.current), []);
 
     const handleCreated = ({ gl }) => {
@@ -71,11 +85,19 @@ export default function SceneView({ ui, focusTarget, viewPreset, ...sceneProps }
                 onCreated={handleCreated}
             >
                 <Stars radius={700} depth={150} count={6000} factor={7} saturation={0} fade speed={0} />
-                <SolarSystem targetsRef={targetsRef} focusTarget={focusTarget} {...sceneProps} />
+                <Suspense fallback={null}>
+                    <SolarSystem targetsRef={targetsRef} focusTarget={focusTarget} {...sceneProps} />
+                    <ReportReady onReady={handleReady} />
+                </Suspense>
                 <ResponsiveCameraRig />
                 <CameraFollower target={focusTarget} targetsRef={targetsRef} viewPreset={viewPreset} />
                 <OrbitControls makeDefault enableDamping dampingFactor={0.07} screenSpacePanning={false} rotateSpeed={0.75} panSpeed={0.85} />
             </Canvas>
+            {!ready && (
+                <p role="status" className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+                    {ui.loadingSky}
+                </p>
+            )}
             {contextLost && <Notice message={ui.restoring} action={ui.retry} onAction={remount} />}
         </SceneErrorBoundary>
     );

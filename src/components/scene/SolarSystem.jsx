@@ -1,6 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
 import { NAKSHATRA_CONSTELLATIONS } from '../../data/constellations.js';
@@ -18,6 +17,7 @@ import LunarNodes from './LunarNodes.jsx';
 import OrbitalTrail from './OrbitalTrail.jsx';
 import PlanetOrbit from './PlanetOrbit.jsx';
 import SunCorona from './SunCorona.jsx';
+import { useBodyTextures } from './textures.js';
 import TithiElongationArc from './TithiElongationArc.jsx';
 import ZodiacWheel from './ZodiacWheel.jsx';
 import {
@@ -69,16 +69,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
     const planetPosRef = useRef({});
     const nodePosRef = useRef({ rahu: 0, ketu: 0 });
 
-    // Load compressed JPEG textures
-    const base = import.meta.env.BASE_URL;
-    const earthMap = useTexture(`${base}assets/earth_vibrant.jpg`);
-    const sunMap = useTexture(`${base}assets/sun_texture.jpg`);
-    const moonMap = useTexture(`${base}assets/moon_texture.jpg`);
-    const mercuryMap = useTexture(`${base}assets/mercury.jpg`);
-    const venusMap = useTexture(`${base}assets/venus.jpg`);
-    const marsMap = useTexture(`${base}assets/mars.jpg`);
-    const jupiterMap = useTexture(`${base}assets/jupiter.jpg`);
-    const saturnMap = useTexture(`${base}assets/saturn.jpg`);
+    const [earthMap, sunMap, moonMap, mercuryMap, venusMap, marsMap, jupiterMap, saturnMap] = useBodyTextures();
 
     const planetTextures = {
         2: mercuryMap,

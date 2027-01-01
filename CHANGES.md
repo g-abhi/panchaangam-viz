@@ -16,7 +16,7 @@
 
 ## Interface fixes
 
-12. A failed start-up left a spinner forever. There is now a message and a retry button. The panel also keeps working if WebGL fails.
+12. A failed start-up left a spinner forever. There is now a message and a retry button. The panel also keeps working if WebGL fails. Planet images now load together instead of one by one, with a "Loading the sky" message, so the 3D view no longer stays black for several seconds on a first visit.
 13. `?view=earth-moon` links opened near the Sun.
 14. Selecting a distant body only turned the camera. It now travels there.
 15. Labels were huge up close and unreadable from afar. They keep one size. Where labels would pile up around Earth, the less important ones hide until you zoom in.
