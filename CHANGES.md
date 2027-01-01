@@ -105,5 +105,5 @@
 74. The button that hides the panel is an X, like the other close buttons.
 75. In English, a term with an English name shows it first, with the Sanskrit name in parentheses: Jupiter (Guru), Leo (Siṃha), Day (Vāra).
 76. Sanskrit is spelled in IAST throughout: Pañcāṅga, Nakṣatra, Rāśi. Noto Serif supplies the letters that Lora lacks. Telugu-style forms were replaced by the Sanskrit ones, such as Pūrṇimā for Pournami. Links with the old spellings still work.
-77. A Glossary tab explains 39 key terms. The first mention of a term in a text, with a dotted underline, opens its entry, and a button leads back to the same place.
+77. A Glossary tab explains 40 key terms. The first mention of a term in a text, with a dotted underline, opens its entry, and a button leads back to the same place.
 78. The README shows the quick tour as an animation. `node scripts/record-tour.mjs` records it again.

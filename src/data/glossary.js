@@ -36,6 +36,13 @@ export const GLOSSARY = [
                 },
             },
             {
+                id: 'star', en: 'Star (Tārā) and Nakṣatra', te: 'తార, నక్షత్రం: తేడా',
+                def: {
+                    en: 'A star is a single sun, far away. A Nakṣatra in the calendar is a part of the sky, named after one or more stars near it. Rohiṇī, for example, is a 13°20′ part, and Aldebaran is its main star. So “the Moon is in Rohiṇī” means that it is in that part, not that it touches the star. Some stars even lie outside the part named after them: Arcturus, the star of Svātī, is about 6° before it. In older and everyday use, nakṣatra can also simply mean “star”.',
+                    te: 'తార అంటే చాలా దూరంలో ఉన్న ఒక సూర్యుని వంటి గోళం. పంచాంగంలో నక్షత్రం అంటే ఆకాశంలోని ఒక భాగం; దాని దగ్గర ఉన్న ఒకటి లేదా కొన్ని తారల పేరు దానికి ఉంటుంది. ఉదాహరణకు రోహిణి 13°20′ భాగం; అందులో ముఖ్యమైన తార ఆల్డెబరాన్ (Aldebaran). “చంద్రుడు రోహిణిలో ఉన్నాడు” అంటే ఆ భాగంలో ఉన్నాడని అర్థం, ఆ తారను తాకుతున్నాడని కాదు. కొన్ని తారలు తమ పేరున్న భాగానికి బయట కూడా ఉంటాయి: స్వాతి తార ఆర్క్‌టురస్ ఆ భాగానికి సుమారు 6° ముందు ఉంది. వాడుకలో “నక్షత్రం” అంటే తార అని కూడా అర్థం.',
+                },
+            },
+            {
                 id: 'yoga', en: 'Yoga', te: 'యోగం', match: ['Yogas?', `యోగ(?:ం|ా)${T}`],
                 def: {
                     en: 'In the calendar, one of 27 equal steps of 13°20′ in the sum of the Sun’s and Moon’s longitudes. It is not the practice of postures, though the word, “joining”, is the same.',
