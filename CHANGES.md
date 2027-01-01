@@ -2,6 +2,7 @@
 
 ## Calculation fixes
 
+0. **Planets in the wrong place.** `swisseph-wasm` 0.0.2 reserves room for 4 numbers in `calc_ut`, but Swiss Ephemeris writes 6, and the extra 2 damaged its cached planet data. After the first few calculations, Mercury, Venus, Mars, Jupiter and Saturn were wrong, Saturn by up to 27° on 1 January 2027, in the table and in the 3D view. Jupiter's Rasi, which times Pushkaralu, was affected too. The Sun could be damaged the same way: it was off by up to 3.75° in a stress test, though the Sun and Tithi were right on all 300 dates tried through the app's own calculation. The Moon, Rahu and Ketu were right in both. `src/lib/ephemeris.js` now replaces that function, and a test compares the Sun, Moon and planets with a separate calculation over 30 years.
 1. **Wrong lunar month near a new moon.** For about 12 hours either side of every new moon, the month (and its Adhika status) could come from the wrong new moon. The search now starts from the actual Sun–Moon angle.
 2. **No year name before 1927.** The Samvatsaram was blank for earlier dates, although the calendar offers dates from 1800.
 3. **Eclipses on the wrong day.** An eclipse was shown for any time within a day of its maximum, using the UTC date. It now appears only on the observer's local day.
@@ -59,3 +60,8 @@
 38. Split the 5,156-line `Panchaangam.jsx` into `lib`, `data`, `hooks` and `components`. Removed the unused 5,651-line `backup.jsx`, other dead code and unused packages.
 39. Added tests for the calendar, time zones, links and both languages.
 40. Added a README, contribution guide, accuracy notes and licence.
+
+## Phones and tour
+
+41. On an upright phone the details card is a sheet under the 3D view instead of covering it. Phones held sideways show the panel and the sky side by side. Links, help buttons and stars are easier to tap, and fields no longer make iOS zoom in.
+42. Every page of the quick tour has an animated drawing. Readers who ask their device for less motion see a still one.

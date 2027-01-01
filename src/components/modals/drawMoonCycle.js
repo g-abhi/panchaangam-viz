@@ -336,7 +336,7 @@ export function drawMoonCycle(canvas, { progressDays, tidallyLocked, lang }) {
     const elongDeg = ((moonStarAngle - sunDirFromEarth) * 180) / Math.PI;
     const phase = getPhaseInfo(elongDeg, lang);
 
-    const cardW = Math.min(138, W * 0.25);
+    const cardW = Math.min(138, Math.max(90, W * 0.25));
     const cardH = 148;
     const cardX = W - cardW - 14;
     const cardY = H - cardH - 14;
@@ -354,7 +354,7 @@ export function drawMoonCycle(canvas, { progressDays, tidallyLocked, lang }) {
     ctx.fillStyle = 'rgba(226, 232, 240, 0.6)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillText(isTe ? 'భూమి నుండి దృశ్యం' : 'VIEW FROM EARTH', cardX + cardW / 2, cardY + 9);
+    ctx.fillText(isTe ? 'భూమి నుండి' : 'From Earth', cardX + cardW / 2, cardY + 9);
 
     // Draw realistic 2D lunar phase disc
     const pR = 26;

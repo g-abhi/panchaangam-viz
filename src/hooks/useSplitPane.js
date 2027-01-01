@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-const DESKTOP_MIN_WIDTH = 1024;
+// Computers, and phones held sideways. Keep in step with the `wide` variant in tailwind.config.js.
+const SIDE_BY_SIDE = '(min-width: 1024px), (min-width: 560px) and (max-height: 500px) and (orientation: landscape)';
+const isSideBySide = () => window.matchMedia(SIDE_BY_SIDE).matches;
 const DIVIDER_PX = 8;
 const DEFAULT_PANEL_WIDTH_PX = 410;
 const DEFAULT_SHEET_HEIGHT_VH = 52;
@@ -28,16 +30,16 @@ const clampSheetHeight = (vh, containerHeight = window.innerHeight) => {
  * smaller screens. Supports pointer, keyboard (arrows, Home, End) and double-click to reset.
  */
 export default function useSplitPane() {
-    const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= DESKTOP_MIN_WIDTH);
+    const [isDesktop, setIsDesktop] = useState(() => isSideBySide());
     const splitContainerRef = useRef(null);
     const activeDragCleanupRef = useRef(null);
-    const [panelWidthPx, setPanelWidthPx] = useState(DEFAULT_PANEL_WIDTH_PX);
+    const [panelWidthPx, setPanelWidthPx] = useState(() => clampPanelWidth(DEFAULT_PANEL_WIDTH_PX));
     const [sheetHeightVh, setSheetHeightVh] = useState(DEFAULT_SHEET_HEIGHT_VH);
     const [isDraggingPanel, setIsDraggingPanel] = useState(false);
 
     useEffect(() => {
         const onResize = () => {
-            const desktop = window.innerWidth >= DESKTOP_MIN_WIDTH;
+            const desktop = isSideBySide();
             setIsDesktop(desktop);
             const rect = splitContainerRef.current?.getBoundingClientRect();
             if (desktop) {
@@ -71,7 +73,7 @@ export default function useSplitPane() {
             width: window.innerWidth,
             height: window.innerHeight,
         };
-        const desktop = window.innerWidth >= DESKTOP_MIN_WIDTH;
+        const desktop = isSideBySide();
         const grabOffset = desktop
             ? e.clientX - (rect.left + panelWidthPx)
             : e.clientY - (rect.bottom - (sheetHeightVh / 100) * rect.height);
@@ -156,7 +158,7 @@ export default function useSplitPane() {
 
     const handlePanelResizeReset = () => {
         const rect = splitContainerRef.current?.getBoundingClientRect();
-        if (window.innerWidth >= DESKTOP_MIN_WIDTH) {
+        if (isSideBySide()) {
             setPanelWidthPx(clampPanelWidth(DEFAULT_PANEL_WIDTH_PX, rect?.width || window.innerWidth));
         } else {
             setSheetHeightVh(clampSheetHeight(DEFAULT_SHEET_HEIGHT_VH, rect?.height || window.innerHeight));

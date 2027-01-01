@@ -13,7 +13,7 @@ const rasiLabel = (idx, lang) =>
     lang === 'te' ? RASIS.te[idx] : `${RASIS.en[idx]} (${RASIS.sanskrit[idx]})`;
 
 const Header = ({ title, tag, detail, color, ui, onClose }) => (
-    <div className="flex items-start justify-between gap-3 border-b pb-3">
+    <div className="phone:sticky phone:top-0 phone:z-10 phone:bg-popover phone:pt-4 flex items-start justify-between gap-3 border-b pb-3">
         <div className="flex min-w-0 items-start gap-2.5">
             {color && <span className="mt-1.5 h-3 w-3 shrink-0 rounded-full border" style={{ backgroundColor: color }} />}
             <div className="min-w-0">
@@ -236,7 +236,8 @@ export default function EntityInfoPopup({ target, ui, lang, data, isPanelOpen, o
         <div
             role="dialog"
             aria-label={ui.detailsLabel}
-            className={`panel-scroll absolute right-4 z-[300] w-[min(330px,calc(100%-2rem))] animate-panel-enter space-y-3.5 overflow-y-auto rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg ${isPanelOpen ? 'top-4 max-h-[calc(100%-6rem)]' : 'top-16 max-h-[calc(100%-9rem)]'}`}
+            // On an upright phone it is a sheet over the lower half, so what was tapped stays in sight above it.
+            className={`panel-scroll absolute right-4 z-[300] w-[min(330px,calc(100%-2rem))] phone:fixed phone:inset-x-0 phone:bottom-0 phone:top-auto phone:h-[46dvh] phone:max-h-none phone:w-full phone:rounded-b-none phone:pt-0 animate-panel-enter space-y-3.5 overflow-y-auto rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg ${isPanelOpen ? 'top-4 max-h-[calc(100%-6rem)]' : 'top-16 max-h-[calc(100%-9rem)]'}`}
         >
             {body}
         </div>

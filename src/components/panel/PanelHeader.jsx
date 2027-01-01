@@ -10,10 +10,10 @@ const TABS = [
 export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleTheme, onOpenTour, onHide, activeTab, onTabChange }) {
     const themeLabel = theme === 'dark' ? ui.lightMode : ui.darkMode;
     return (
-        <header className="shrink-0 border-b px-4 pt-4 sm:px-5 lg:pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
-                <h1 className="text-xl font-bold leading-tight">{ui.title}</h1>
-                <div className="flex items-center gap-1.5">
+        <header className="shrink-0 border-b px-4 pt-4 sm:px-5 wide:pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
+                <h1 className="text-xl font-bold leading-tight phone:text-base">{ui.title}</h1>
+                <div className="flex items-center gap-1.5 phone:gap-1">
                     <LanguageToggle lang={lang} onChange={onLangChange} />
                     <button type="button" className="icon-button" onClick={onOpenTour} aria-label={ui.quickTour} title={ui.quickTour}>
                         <BookOpen className="h-4 w-4" />
@@ -22,7 +22,7 @@ export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleThe
                         {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                     </button>
                     <button type="button" className="icon-button" onClick={onHide} aria-label={ui.hidePanel} title={ui.hidePanel}>
-                        <PanelLeftClose className="h-4 w-4 -rotate-90 lg:rotate-0" />
+                        <PanelLeftClose className="h-4 w-4 -rotate-90 wide:rotate-0" />
                     </button>
                 </div>
             </div>

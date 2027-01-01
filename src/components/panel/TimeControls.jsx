@@ -67,7 +67,7 @@ function SpeedControl({ ui, speed, onSpeedChange }) {
                 <button
                     type="button"
                     onClick={() => onSpeedChange(REAL_TIME_SPEED)}
-                    className={isRealTime(speed) ? 'font-semibold text-foreground' : 'hover:text-foreground hover:underline'}
+                    className={`tap-area ${isRealTime(speed) ? 'font-semibold text-foreground' : 'hover:text-foreground hover:underline'}`}
                 >
                     {ui.realTime}
                 </button>

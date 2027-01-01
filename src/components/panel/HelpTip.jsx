@@ -11,7 +11,7 @@ export default function HelpTip({ label, children }) {
                     aria-label={label}
                     title={label}
                     onClick={(e) => e.stopPropagation()}
-                    className="-m-1 shrink-0 rounded p-1 text-muted-foreground transition-colors hover:text-primary"
+                    className="tap-area -m-1 shrink-0 rounded p-1 text-muted-foreground transition-colors hover:text-primary"
                 >
                     <CircleHelp className="h-3.5 w-3.5" />
                 </button>

@@ -1,3 +1,4 @@
+import plugin from 'tailwindcss/plugin';
 import animate from "tailwindcss-animate"
 
 /** @type {import('tailwindcss').Config} */
@@ -71,5 +72,12 @@ export default {
             },
         },
     },
-    plugins: [animate],
+    plugins: [
+        animate,
+        // Side by side: computers, and phones held sideways. Keep in step with SIDE_BY_SIDE in useSplitPane.js.
+        plugin(({ addVariant }) => {
+            addVariant('wide', '@media (min-width: 1024px), (min-width: 560px) and (max-height: 500px) and (orientation: landscape)');
+            addVariant('phone', '@media (max-width: 639px) and (orientation: portrait)');
+        }),
+    ],
 }

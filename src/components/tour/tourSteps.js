@@ -30,8 +30,8 @@ export const TOUR_STEPS = [
             body: 'Look from any angle, or let the app take you to a body and follow it.',
             points: [
                 ['Drag to turn, scroll or pinch to zoom', 'Drag with the right button or two fingers to slide.'],
-                ['Click any body, Rasi or Nakshatra', 'The camera goes there and a card opens with its details.'],
-                ['Click a star', 'The shape of its Nakshatra appears. Click the star again for its Rasi: here Magha, a throne, then Leo, a lion.'],
+                ['Click or tap any body, Rasi or Nakshatra', 'The camera goes there and a card opens with its details.'],
+                ['Click or tap a star', 'The shape of its Nakshatra appears. Choose the star again for its Rasi: here Magha, a throne, then Leo, a lion.'],
                 ['Use the bar at the bottom', 'Zodiac, Solar System and Earth & Moon are ready-made views. Solar System brings you back to the full view.'],
             ],
         },
@@ -94,8 +94,8 @@ export const TOUR_STEPS = [
             title: 'Follow the five parts',
             body: 'Tithi, Varam, Nakshatra, Yoga and Karana are the five parts (pancha anga). The panel shows each one now, and when it ends.',
             points: [
-                ['Point at a value', 'Tithi, Nakshatra and Rasi light up in the 3D view.'],
-                ['Click an underlined value', 'The camera takes you to it.'],
+                ['Point at a value with the mouse', 'Tithi, Nakshatra and Rasi light up in the 3D view.'],
+                ['Click or tap an underlined value', 'The camera takes you to it.'],
                 ['Press the small ?', 'It explains the term. The Five Parts tab lists every name in order.'],
             ],
         },
@@ -116,7 +116,7 @@ export const TOUR_STEPS = [
             body: 'When an eclipse is visible from your place that day, a card appears with its local timings and the shadow is drawn in 3D.',
             points: [
                 ['Try an eclipse', 'Pick 7 September 2025 in Hyderabad, then “Go to the maximum”.'],
-                ['Open an animation', 'Click the Moon or a planet to see why the lunar month and the solar day differ from one full turn.'],
+                ['Open an animation', 'Click or tap the Moon or a planet to see why the lunar month and the solar day differ from one full turn.'],
                 ['Make it yours', 'Read Fun facts, switch to తెలుగు or dark mode, and drag the divider. The book button reopens this tour.'],
             ],
         },

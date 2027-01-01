@@ -27,6 +27,7 @@ const REPOSITORY_URL = 'https://github.com/g-abhi/panchaangam-viz';
 const TOUR_SEEN_KEY = 'tutorial_seen_v2';
 const LIVE_TOLERANCE_DAYS = 5 / 1440;
 const SMALL_SCREEN_PX = 640;
+const LARGE_SCREEN_PX = 1024; // smaller screens open on the sky, with the panel hidden
 
 const DEFAULT_LOCATION = {
     name: 'Hyderabad, Telangana, India',
@@ -52,7 +53,7 @@ export default function Panchaangam() {
     const ui = UI_STRINGS[lang];
     const [activeTab, setActiveTab] = useState(initial.tab);
     const splitPane = useSplitPane();
-    const [isPanelOpen, setIsPanelOpen] = useState(splitPane.isDesktop);
+    const [isPanelOpen, setIsPanelOpen] = useState(() => window.innerWidth >= LARGE_SCREEN_PX);
     const [showTour, setShowTour] = useState(() => initial.tutorial || !readSetting(TOUR_SEEN_KEY));
     const [modal, setModal] = useState(null); // { type: 'feedback' | 'moon' | 'day', planetId? }
 
@@ -153,7 +154,7 @@ export default function Panchaangam() {
 
     return (
         <>
-            <div ref={splitPane.containerRef} className="flex h-[100dvh] w-full flex-col-reverse overflow-hidden lg:flex-row">
+            <div ref={splitPane.containerRef} className="flex h-[100dvh] w-full flex-col-reverse overflow-hidden wide:flex-row">
                 {isPanelOpen && (
                     <>
                         <aside aria-label={ui.title} className="flex min-h-0 min-w-0 shrink-0 flex-col bg-background" style={splitPane.panelStyle}>
@@ -214,14 +215,15 @@ export default function Panchaangam() {
                             {...splitPane.dividerProps}
                             aria-label={ui.resizeLabel}
                             title={ui.resizeHint}
-                            className="group relative z-50 flex h-2.5 w-full shrink-0 cursor-row-resize touch-none select-none items-center justify-center border-y bg-secondary outline-none focus-visible:bg-primary/40 lg:h-full lg:w-2 lg:cursor-col-resize lg:border-x lg:border-y-0"
+                            className="tap-area group relative z-50 flex h-2.5 w-full shrink-0 cursor-row-resize touch-none select-none items-center justify-center border-y bg-secondary outline-none focus-visible:bg-primary/40 wide:h-full wide:w-2 wide:cursor-col-resize wide:border-x wide:border-y-0"
                         >
-                            <div className={`h-1 w-12 rounded-full lg:h-12 lg:w-0.5 ${splitPane.isDragging ? 'bg-primary' : 'bg-muted-foreground/50 group-hover:bg-primary'}`} />
+                            <div className={`h-1 w-12 rounded-full wide:h-12 wide:w-0.5 ${splitPane.isDragging ? 'bg-primary' : 'bg-muted-foreground/50 group-hover:bg-primary'}`} />
                         </div>
                     </>
                 )}
 
-                <main className="relative isolate min-h-0 min-w-0 flex-1 overflow-hidden bg-black">
+                {/* On an upright phone the details card covers the lower 46%, so the sky moves above it. */}
+                <main className={`relative isolate min-h-0 min-w-0 flex-1 overflow-hidden bg-black ${detailsTarget && !isPanelOpen ? 'phone:mb-[46dvh]' : ''}`}>
                     <div className={`scene absolute inset-0 isolate ${splitPane.isDragging ? 'pointer-events-none' : ''}`}>
                         <SceneView
                             ui={ui}
@@ -262,7 +264,7 @@ export default function Panchaangam() {
                         {!isPanelOpen && (
                             <div className="absolute inset-x-4 top-4 z-40 flex items-center justify-between gap-3">
                                 <button type="button" onClick={() => setIsPanelOpen(true)} aria-label={ui.showPanel} className="h-9 rounded border border-input bg-card px-3 font-display text-sm font-bold hover:bg-accent">
-                                    {ui.title} →
+                                    {ui.title} <span aria-hidden="true" className="inline-block -rotate-90 wide:rotate-0">→</span>
                                 </button>
                                 <LanguageToggle lang={lang} onChange={changeLang} />
                             </div>

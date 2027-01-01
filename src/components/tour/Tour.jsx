@@ -88,7 +88,7 @@ export default function Tour({ ui, lang, onLangChange, onClose }) {
                     </div>
                 </div>
 
-                <div className="h-[150px] shrink-0 border-y bg-black sm:h-[190px]" aria-hidden="true">
+                <div className="h-[150px] shrink-0 border-y bg-black sm:h-[190px] [@media(max-height:500px)]:h-[120px]" aria-hidden="true">
                     <TourArt id={step.id} ui={ui} lang={lang} />
                 </div>
 

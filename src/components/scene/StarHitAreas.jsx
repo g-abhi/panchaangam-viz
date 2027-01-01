@@ -5,9 +5,11 @@ import { STARS } from '../../data/stars.js';
 import { figureSegments, nextTarget, starPosition, targetsOfStar } from '../../lib/sky.js';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 
-const STAR_RADIUS = 20;
-const LINE_RADIUS = 9;
+const isTouch = window.matchMedia('(pointer: coarse)').matches;
+const STAR_RADIUS = isTouch ? 36 : 20;
+const LINE_RADIUS = isTouch ? 18 : 9;
 const MAX_CLICK_MOVE_PX = 6; // more than this is a drag that turns the view
+const MAX_TAP_MOVE_PX = 14; // a finger is less steady than a mouse
 
 const STAR_AREAS = Object.keys(STARS).map((id) => ({
     position: new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION)),
@@ -71,7 +73,7 @@ export default function StarHitAreas({ focusTarget, onFocus, onHover }) {
         onHover(target);
     };
     const click = (event) => {
-        if (event.delta > MAX_CLICK_MOVE_PX) return;
+        if (event.delta > (event.pointerType === 'mouse' ? MAX_CLICK_MOVE_PX : MAX_TAP_MOVE_PX)) return;
         const target = targetAt(event);
         if (!target) return;
         event.stopPropagation();

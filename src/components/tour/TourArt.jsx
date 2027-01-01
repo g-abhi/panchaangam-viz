@@ -1,4 +1,5 @@
-// Line drawings for the quick tour. They use the same colours as the 3D view.
+// Animated drawings for the quick tour. They use the same colours as the 3D view.
+import { useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Pause, RotateCcw } from 'lucide-react';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '@/data/constellations';
@@ -9,6 +10,30 @@ const BLUE = '#86b9d6';
 const WEDGE = '#facc15';
 const INK = '#ece4d6';
 const FAINT = 'rgba(236,228,214,0.28)';
+
+/** Seconds since the page opened, or always `still` for readers who prefer less motion. */
+const useSeconds = (still) => {
+    const [seconds, setSeconds] = useState(still);
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+        const start = performance.now();
+        let frame;
+        const tick = (now) => {
+            setSeconds(Math.max(0, now - start) / 1000);
+            frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(frame);
+    }, []);
+    return seconds;
+};
+
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+/** 0 before `from`, 1 after `to`, smooth in between. */
+const ease = (x, from, to) => {
+    const t = clamp01((x - from) / (to - from));
+    return t * t * (3 - 2 * t);
+};
 
 const polar = (cx, cy, r, deg) => {
     const a = (deg * Math.PI) / 180;
@@ -22,24 +47,39 @@ const Sky = ({ children }) => (
 );
 
 const Label = ({ x, y, color = INK, anchor = 'middle', children }) => (
-    <text x={x} y={y} fill={color} fontSize="11" textAnchor={anchor}>{children}</text>
+    <text x={x} y={y} fill={color} fontSize="12" textAnchor={anchor} stroke="#000" strokeWidth="3" paintOrder="stroke">{children}</text>
 );
 
-const Welcome = ({ ui }) => (
-    <Sky>
-        <ellipse cx="180" cy="86" rx="128" ry="52" fill="none" stroke={FAINT} />
-        <ellipse cx="180" cy="86" rx="78" ry="31" fill="none" stroke={FAINT} />
-        <circle cx="180" cy="86" r="15" fill={GOLD} />
-        <Label x={180} y={119} color={GOLD}>{ui.sun}</Label>
-        <circle cx="282" cy="56" r="8" fill="#5b8fc0" />
-        <circle cx="282" cy="56" r="18" fill="none" stroke={FAINT} />
-        <circle cx="297" cy="46" r="3.2" fill={INK} />
-        <Label x={282} y={90}>{ui.earth}</Label>
-        <Label x={306} y={38} anchor="start" color={BLUE}>{ui.moon}</Label>
-        <circle cx="112" cy="101" r="4.5" fill="#c9b08a" />
-        <circle cx="60" cy="68" r="6.5" fill="#b98a5e" />
-    </Sky>
+const Pointer = ({ x, y }) => (
+    <path d="M0 0 L0 15 L4 11.5 L6.8 17.5 L9.4 16.3 L6.7 10.6 L11.5 10.3 Z" transform={`translate(${x} ${y})`} fill={INK} stroke="#000" strokeWidth="0.8" />
 );
+
+/** Orbits seen from the north, so everything turns anticlockwise. The periods keep their real ratios. */
+const YEAR_SECONDS = 48;
+const Welcome = ({ ui }) => {
+    const years = useSeconds(4) / YEAR_SECONDS;
+    const onOrbit = (rx, period, startDeg) => {
+        const a = (startDeg * Math.PI) / 180 + (years / period) * 2 * Math.PI;
+        return [180 + rx * Math.cos(a), 84 - rx * 0.42 * Math.sin(a)];
+    };
+    const [venusX, venusY] = onOrbit(66, 0.615, 200);
+    const [earthX, earthY] = onOrbit(112, 1, 15);
+    const [marsX, marsY] = onOrbit(160, 1.881, 165);
+    const [moonX, moonY] = polar(earthX, earthY, 18, 40 + (years / 0.0748) * 360);
+    return (
+        <Sky>
+            {[66, 112, 160].map((rx) => <ellipse key={rx} cx="180" cy="84" rx={rx} ry={rx * 0.42} fill="none" stroke={FAINT} />)}
+            <circle cx="180" cy="84" r="15" fill={GOLD} />
+            <Label x={180} y={64} color={GOLD}>{ui.sun}</Label>
+            <circle cx={venusX} cy={venusY} r="5" fill="#c9b08a" />
+            <circle cx={marsX} cy={marsY} r="4.5" fill="#b9694a" />
+            <circle cx={earthX} cy={earthY} r="18" fill="none" stroke={FAINT} />
+            <circle cx={earthX} cy={earthY} r="8" fill="#5b8fc0" />
+            <circle cx={moonX} cy={moonY} r="3.2" fill={INK} />
+            <Label x={earthX} y={earthY + (earthY < 84 ? -23 : 31)}>{ui.earth}</Label>
+        </Sky>
+    );
+};
 
 // Magha and Leo from the real star data, laid flat: longitude grows to the left, latitude upwards.
 const LEO = 'RASI_4';
@@ -66,21 +106,27 @@ const drawing = (() => {
     };
 })();
 
-/** A star is clicked twice: first its Nakshatra's shape appears, then its Rasi's. Timing is in index.css. */
+/** A star is clicked twice: first its Nakshatra's shape appears, then its Rasi's. */
+const CLICKS = [1, 4.5];
 const Move = ({ lang }) => {
+    const t = useSeconds(8) % 9.5;
+    const end = 1 - ease(t, 9, 9.5);
+    const first = ease(t, 1.2, 1.7) * (1 - ease(t, 4.5, 4.9));
+    const second = ease(t, 4.7, 5.2) * end;
+    const sinceClick = Math.min(...CLICKS.map((at) => (t < at ? Infinity : (t - at) / 0.65)));
     const [x, y] = drawing.regulus;
-    const cardTitle = (text, color, className) => (
-        <text x="268" y="56" fontSize="12" fontWeight="700" fill={color} className={className}>{text}</text>
+    const cardTitle = (text, color, opacity) => (
+        <text x="268" y="56" fontSize="12" fontWeight="700" fill={color} opacity={opacity}>{text}</text>
     );
     return (
         <Sky>
             <path d={drawing.leoLines} fill="none" stroke={FAINT} />
             <g fill="none" strokeLinejoin="round" strokeLinecap="round">
-                <g className="tour-first">
+                <g opacity={first}>
                     <path d={drawing.magha} stroke="#d9eefc" strokeWidth="1.2" />
                     <path d={drawing.maghaLines} stroke={BLUE} strokeWidth="1.8" />
                 </g>
-                <g className="tour-second">
+                <g opacity={second}>
                     <path d={drawing.leo} stroke="#f6dfb0" strokeWidth="1.2" />
                     <path d={drawing.leoLines} stroke={GOLD} strokeWidth="1.8" />
                 </g>
@@ -88,66 +134,77 @@ const Move = ({ lang }) => {
             {drawing.stars.map(({ id, at, r }) => <circle key={id} cx={at[0]} cy={at[1]} r={r} fill="#ffe9a8" />)}
 
             <rect x="258" y="34" width="86" height="100" rx="4" fill="#211c17" stroke={FAINT} />
-            {cardTitle(NAKSHATRAS[lang][9], BLUE, 'tour-first')}
-            {cardTitle(RASIS[lang][4], GOLD, 'tour-second')}
+            {cardTitle(NAKSHATRAS[lang][9], BLUE, first)}
+            {cardTitle(RASIS[lang][4], GOLD, second)}
             {[68, 80, 92, 104].map((top, i) => <rect key={top} x="268" y={top} width={[62, 52, 58, 38][i]} height="3.5" rx="1.5" fill={FAINT} />)}
             <rect x="268" y="116" width="66" height="9" rx="2" fill={GOLD} opacity="0.8" />
 
-            <circle cx={x} cy={y} r="11" fill="none" stroke={INK} strokeWidth="1.6" className="tour-tap" />
-            <path d="M0 0 L0 15 L4 11.5 L6.8 17.5 L9.4 16.3 L6.7 10.6 L11.5 10.3 Z" transform={`translate(${x + 1} ${y + 1})`} fill={INK} stroke="#000" strokeWidth="0.8" />
+            {sinceClick < 1 && <circle cx={x} cy={y} r={3 + 14 * sinceClick} fill="none" stroke={INK} strokeWidth="1.6" opacity={1 - sinceClick} />}
+            <Pointer x={x + 1} y={y + 1} />
         </Sky>
     );
 };
 
+/** One day passes per second: the Moon moves about 13° a day, the Sun about 1°. */
 const Read = ({ ui }) => {
-    // Schematic: Earth at the centre, Sun beam at 25°, Moon beam at 85° (60° apart = 5 Tithis).
-    const [cx, cy] = [180, 172];
-    const SUN = 25;
-    const MOON = 85;
+    const days = 1 + Math.min(useSeconds(4) % 11.5, 10.5);
+    const sun = 18 + days * 0.986;
+    const moon = sun + days * 12.19;
+    const [cx, cy] = [180, 168];
     const arc = (r, a, b) => {
         const [x1, y1] = polar(cx, cy, r, a);
         const [x2, y2] = polar(cx, cy, r, b);
         return `M${x1} ${y1} A${r} ${r} 0 0 0 ${x2} ${y2}`;
     };
-    const [wx, wy] = polar(cx, cy, 52, SUN);
-    const [vx, vy] = polar(cx, cy, 52, MOON);
-    const [sx, sy] = polar(cx, cy, 96, SUN);
-    const [mx, my] = polar(cx, cy, 64, MOON);
-    const beamEnd = (deg, r) => polar(cx, cy, r, deg);
-    const [bx, by] = beamEnd(SUN, 156);
-    const [nx, ny] = beamEnd(MOON, 132);
+    const division = (deg, span, start) => {
+        const from = start + Math.floor((deg - start) / span) * span;
+        return [from + 0.6, from + span - 0.6];
+    };
+    const at = (r, deg) => polar(cx, cy, r, deg);
+    const [[wx, wy], [vx, vy]] = [at(52, sun), at(52, moon)];
+    const [[sx, sy], [mx, my]] = [at(96, sun), at(64, moon)];
+    const [[bx, by], [nx, ny]] = [at(152, sun), at(128, moon)];
+    const [lx, ly] = at(86, moon);
     return (
         <Sky>
-            <path d={arc(156, 4, 176)} fill="none" stroke={GOLD} strokeWidth="9" opacity="0.28" />
-            <path d={arc(156, 14, 44)} fill="none" stroke={GOLD} strokeWidth="9" />
-            <path d={arc(132, 4, 176)} fill="none" stroke={BLUE} strokeWidth="9" opacity="0.28" />
-            <path d={arc(132, 80, 93.3)} fill="none" stroke={BLUE} strokeWidth="9" />
+            <path d={arc(152, 4, 176)} fill="none" stroke={GOLD} strokeWidth="9" opacity="0.28" />
+            <path d={arc(152, ...division(sun, 30, 14))} fill="none" stroke={GOLD} strokeWidth="9" />
+            <path d={arc(128, 4, 176)} fill="none" stroke={BLUE} strokeWidth="9" opacity="0.28" />
+            <path d={arc(128, ...division(moon, 360 / 27, 0))} fill="none" stroke={BLUE} strokeWidth="9" />
             <path d={`M${cx} ${cy} L${wx} ${wy} A52 52 0 0 0 ${vx} ${vy} Z`} fill={WEDGE} opacity="0.4" />
             <line x1={cx} y1={cy} x2={bx} y2={by} stroke={GOLD} strokeWidth="1.8" />
             <line x1={cx} y1={cy} x2={nx} y2={ny} stroke={BLUE} strokeWidth="1.8" />
             <circle cx={sx} cy={sy} r="9" fill={GOLD} />
             <circle cx={mx} cy={my} r="5" fill={INK} />
             <circle cx={cx} cy={cy} r="11" fill="#5b8fc0" />
-            <Label x={sx + 2} y={sy + 22} color={GOLD}>{ui.sun}</Label>
-            <Label x={mx - 12} y={my + 4} anchor="end" color={BLUE}>{ui.moon}</Label>
-            <Label x={232} y={118} color={WEDGE}>{ui.tithi}</Label>
+            <Label x={sx + 2} y={sy + 21} color={GOLD}>{ui.sun}</Label>
+            <Label x={lx} y={ly + 4} color={BLUE}>{ui.moon}</Label>
+            <Label x={14} y={24} color={WEDGE} anchor="start">{ui.tithi} {Math.floor((days * 12.19) / 12) + 1}</Label>
         </Sky>
     );
 };
 
-const Eclipse = ({ ui }) => (
-    <Sky>
-        <path d="M62 56 L62 114 L190 98 L190 72 Z" fill={GOLD} opacity="0.12" />
-        <path d="M190 70 L310 78 L310 92 L190 100 Z" fill="#ef4444" opacity="0.28" />
-        <circle cx="62" cy="85" r="30" fill={GOLD} />
-        <circle cx="190" cy="85" r="15" fill="#5b8fc0" />
-        <circle cx="290" cy="85" r="7" fill="#b4533c" />
-        <Label x={62} y={133} color={GOLD}>{ui.sun}</Label>
-        <Label x={190} y={133}>{ui.earth}</Label>
-        <Label x={290} y={133} color="#e08a70">{ui.moon}</Label>
-        <Label x={180} y={28}>{ui.lunarEclipse}</Label>
-    </Sky>
-);
+/** The Moon crosses Earth's shadow and turns red inside it. */
+const Eclipse = ({ ui }) => {
+    const angle = -32 + 64 * ((useSeconds(4) % 8) / 8);
+    const [moonX, moonY] = polar(190, 85, 100, angle);
+    const inShadow = clamp01((14 - Math.abs(moonY - 85)) / 14);
+    return (
+        <Sky>
+            <path d="M62 56 L62 114 L190 98 L190 72 Z" fill={GOLD} opacity="0.12" />
+            <path d="M190 70 L310 76 L310 94 L190 100 Z" fill="#ef4444" opacity="0.28" />
+            <path d={`M${polar(190, 85, 100, -36).join(' ')} A100 100 0 0 0 ${polar(190, 85, 100, 36).join(' ')}`} fill="none" stroke={FAINT} />
+            <circle cx="62" cy="85" r="30" fill={GOLD} />
+            <circle cx="190" cy="85" r="15" fill="#5b8fc0" />
+            <circle cx={moonX} cy={moonY} r="7" fill={INK} />
+            <circle cx={moonX} cy={moonY} r="7" fill="#b4533c" opacity={inShadow} />
+            <Label x={62} y={133} color={GOLD}>{ui.sun}</Label>
+            <Label x={190} y={133}>{ui.earth}</Label>
+            <Label x={moonX + 13} y={moonY + 4} anchor="start" color={inShadow > 0.5 ? '#e08a70' : INK}>{ui.moon}</Label>
+            <Label x={180} y={24}>{ui.lunarEclipse}</Label>
+        </Sky>
+    );
+};
 
 // Small copies of the real controls, drawn on paper like the panel.
 const Paper = ({ children }) => (
@@ -156,41 +213,65 @@ const Paper = ({ children }) => (
     </div>
 );
 
-const Time = ({ ui }) => (
-    <Paper>
-        <div className="flex gap-1.5">
-            <span className="flex h-9 flex-1 items-center justify-center gap-2 rounded bg-primary text-sm font-semibold text-primary-foreground">
-                <Pause className="h-4 w-4 fill-current" />{ui.pauseLabel}
-            </span>
-            {[CalendarDays, MapPin, RotateCcw].map((Icon, i) => <span key={i} className="icon-button"><Icon className="h-4 w-4" /></span>)}
-        </div>
-        <div className="relative mt-6 h-1.5 rounded-full bg-secondary">
-            <div className="absolute left-1/2 top-1/2 h-3 w-px -translate-y-1/2 bg-muted-foreground" />
-            <div className="absolute left-[68%] top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-card" />
-        </div>
-        <div className="field-label mt-3 flex justify-between">
-            <span>← {ui.reverse}</span><span>{ui.realTime}</span><span>{ui.forward} →</span>
-        </div>
-    </Paper>
-);
-
-const Limbs = ({ ui, lang }) => {
-    const sample = lang === 'te'
-        ? { tithi: 'శుక్ల పంచమి', nakshatra: 'రోహిణి', time: '06:42 PM' }
-        : { tithi: 'Shukla Panchami', nakshatra: 'Rohini', time: '06:42 PM' };
+/** The slider swings both ways and the date follows it. */
+const Time = ({ ui, lang }) => {
+    const phase = (useSeconds(1.5) * 2 * Math.PI) / 9;
+    const date = new Date(Date.UTC(2027, 0, 14 + Math.round(45 * (1 - Math.cos(phase)))));
     return (
         <Paper>
-            <div className="grid grid-cols-2 gap-4">
-                {['tithi', 'nakshatra'].map((key, i) => (
-                    <div key={key} className={`rounded p-2 ${i === 0 ? 'bg-accent' : ''}`}>
-                        <div className="field-label flex items-center gap-1.5">
-                            {ui[key]}
-                            <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-current text-[9px]">?</span>
+            <div className="text-center text-[15px] font-semibold tabular-nums">
+                {date.toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
+            </div>
+            <div className="mt-2 flex gap-1.5">
+                <span className="flex h-9 flex-1 items-center justify-center gap-2 rounded bg-primary text-sm font-semibold text-primary-foreground">
+                    <Pause className="h-4 w-4 fill-current" />{ui.pauseLabel}
+                </span>
+                {[CalendarDays, MapPin, RotateCcw].map((Icon, i) => <span key={i} className="icon-button"><Icon className="h-4 w-4" /></span>)}
+            </div>
+            <div className="relative mt-5 h-1.5 rounded-full bg-secondary">
+                <div className="absolute left-1/2 top-1/2 h-3 w-px -translate-y-1/2 bg-muted-foreground" />
+                <div className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-card" style={{ left: `${50 + 34 * Math.sin(phase)}%` }} />
+            </div>
+            <div className="field-label mt-3 flex justify-between">
+                <span>← {ui.reverse}</span><span>{ui.realTime}</span><span>{ui.forward} →</span>
+            </div>
+        </Paper>
+    );
+};
+
+/** Pointing at a value lights up the matching part of the sky. */
+const Limbs = ({ ui, lang }) => {
+    const t = useSeconds(1) % 6;
+    const toNakshatra = ease(t, 2.5, 3) * (1 - ease(t, 5.5, 6));
+    const active = toNakshatra > 0.5 ? 'nakshatra' : 'tithi';
+    const sample = lang === 'te'
+        ? { tithi: 'శుక్ల పంచమి', nakshatra: 'రోహిణి' }
+        : { tithi: 'Shukla Panchami', nakshatra: 'Rohini' };
+    const [cx, cy] = [20, 104];
+    const at = (r, deg) => polar(cx, cy, r, deg).join(' ');
+    return (
+        <Paper>
+            <div className="flex items-center gap-4">
+                <div className="relative flex-1 space-y-1.5">
+                    {['tithi', 'nakshatra'].map((key) => (
+                        <div key={key} className={`h-[52px] rounded px-2 py-1 transition-colors ${active === key ? 'bg-accent' : ''}`}>
+                            <div className="field-label flex items-center gap-1.5">
+                                {ui[key]}
+                                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-current text-[9px]">?</span>
+                            </div>
+                            <div className="text-[15px] font-semibold underline decoration-primary/40 underline-offset-2">{sample[key]}</div>
                         </div>
-                        <div className="text-[15px] font-semibold underline decoration-primary/40 underline-offset-2">{sample[key]}</div>
-                        {i === 0 && <div className="field-label mt-0.5">{ui.untilPre} {sample.time}{ui.untilPost}</div>}
-                    </div>
-                ))}
+                    ))}
+                    <svg viewBox="0 0 14 20" className="absolute right-3 h-5 w-3.5" style={{ top: `${28 + 58 * toNakshatra}px` }}><Pointer x={1} y={1} /></svg>
+                </div>
+                <svg viewBox="0 0 124 124" className="h-[116px] w-[116px] shrink-0 rounded bg-black">
+                    <path d={`M${cx} ${cy} L${at(46, 8)} A46 46 0 0 0 ${at(46, 62)} Z`} fill={WEDGE} opacity={active === 'tithi' ? 0.75 : 0.2} />
+                    <path d={`M${at(86, 2)} A86 86 0 0 0 ${at(86, 88)}`} fill="none" stroke={BLUE} strokeWidth="9" opacity="0.28" />
+                    <path d={`M${at(86, 54)} A86 86 0 0 0 ${at(86, 70)}`} fill="none" stroke={BLUE} strokeWidth="9" opacity={active === 'nakshatra' ? 1 : 0.3} />
+                    <path d={`M${cx} ${cy} L${at(88, 8)}`} stroke={GOLD} strokeWidth="1.8" />
+                    <path d={`M${cx} ${cy} L${at(88, 62)}`} stroke={BLUE} strokeWidth="1.8" />
+                    <circle cx={cx} cy={cy} r="8" fill="#5b8fc0" />
+                </svg>
             </div>
         </Paper>
     );
