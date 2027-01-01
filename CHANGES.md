@@ -81,3 +81,4 @@
 50. Dropdowns no longer show a second arrow in browsers that draw their own.
 51. Mercury no longer has black patches at its poles. Its picture had strips of empty space above and below the map.
 52. Mercury has a new surface picture, made by `scripts/make-mercury-texture.py`. It has no seam and no stretched poles. The craters are invented, not a map of the real ones.
+53. The cards of the Sun, Moon, Earth and planets show the distance at that moment in AU, kilometres and yojanas, with the Surya Siddhanta verses that give the size of each orbit.

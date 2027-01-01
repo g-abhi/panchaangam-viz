@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Crosshair, Crown, Orbit, X } from 'lucide-react';
+import DistanceFacts from '@/components/DistanceFacts';
 import { Button } from '@/components/ui/button';
 import {
     GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, RASI_LORDS, formatArcminDMS, formatDegInRasi, getNakshatraPadas,
@@ -54,7 +55,7 @@ const Links = ({ items, onSelect }) => items.map(({ target, label, note }, i) =>
     </span>
 ));
 
-function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDayAnimation, onOpenMoonAnimation }) {
+function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose, onOpenDayAnimation, onOpenMoonAnimation }) {
     const { science, isNode, isGraha } = graha;
     const team = graha.team && GRAHA_TEAMS[graha.team];
     const rasiIdx = Math.floor((longitude ?? 0) / 30);
@@ -107,6 +108,8 @@ function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDay
                 </div>
                 <p className="mt-3 text-[13px] leading-relaxed text-foreground/85">{science.fact[lang]}</p>
             </div>
+
+            {distance && <DistanceFacts bodyKey={graha.key} au={distance} ui={ui} lang={lang} />}
 
             {graha.eclipseUse && (
                 <div className="border-t pt-3">
@@ -230,7 +233,7 @@ export default function EntityInfoPopup({ target, ui, lang, data, isPanelOpen, o
     } else if (kind === 'NAK') {
         body = <NakshatraDetails index={Number(number)} moonNakIdx={data.nakIdx} moonPada={data.pada} onZoom={onZoom} {...shared} />;
     } else if (GRAHA_INFO[target]) {
-        body = <GrahaDetails graha={GRAHA_INFO[target]} longitude={data.grahaLongs[target]} onOpenDayAnimation={onOpenDayAnimation} onOpenMoonAnimation={onOpenMoonAnimation} {...shared} />;
+        body = <GrahaDetails graha={GRAHA_INFO[target]} longitude={data.grahaLongs[target]} distance={data.distances[target]} onOpenDayAnimation={onOpenDayAnimation} onOpenMoonAnimation={onOpenMoonAnimation} {...shared} />;
     }
     if (!body) return null;
 

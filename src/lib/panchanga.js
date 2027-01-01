@@ -88,6 +88,14 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
         grahaLongs[`PLANET_${id}`] = norm(swe.calc_ut(jd, id, flags)[0]);
     }
 
+    // In AU: the Sun and Moon from Earth, the planets from the Sun.
+    const distances = {
+        SUN: swe.calc_ut(jd, swe.SE_SUN, flags)[2],
+        MOON: swe.calc_ut(jd, swe.SE_MOON, flags)[2],
+    };
+    distances.EARTH = distances.SUN;
+    for (const { id } of PLANET_DATA) distances[`PLANET_${id}`] = swe.calc_ut(jd, id, flags | swe.SEFLG_HELCTR)[2];
+
     const sun = grahaLongs.SUN;
     const moon = grahaLongs.MOON;
     const elong = norm(moon - sun);
@@ -124,6 +132,7 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
         elong,
         ayanamsa,
         grahaLongs,
+        distances,
         samvatsaram: SAMVATSARAMS[lang][samvatsaramIndex(jd)],
         ayanam: sun >= 270 || sun < 90 ? ui.uttarayanam : ui.dakshinayanam,
         amanta: monthName(month.amanta),

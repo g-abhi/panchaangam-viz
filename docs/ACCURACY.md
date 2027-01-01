@@ -38,6 +38,8 @@ Ending times are solved from the ephemeris.
 
 ## Content that varies by tradition
 
+- **Yojanas.** The cards turn modern distances into yojanas with the Surya Siddhanta's figure for Earth's diameter, 1,600 yojanas (1.59), and the real 12,742 km. That makes a yojana about 7.96 km. Other texts imply other lengths. The orbits in verses 12.85 to 12.89 are circumferences around Earth, not distances from the Sun. The distances beside them follow the rule in 12.84. The Sanskrit is from GRETIL, and its numbers were compared with Burgess's translation. We joined GRETIL's split words and read `pañcabāṇa` where it has `pañcavāṇa`.
+
 - **Pushkaralu rivers.** Lists differ, notably for Scorpio and Sagittarius.
 - **Deva and Asura groups of the grahas.** Sources differ, notably on Ketu. The app shows one grouping and says so.
 - **The 60-year cycle and Jupiter–Saturn conjunctions.** The periods are close (about 59.6 years), but the app does not claim that one was derived from the other.
