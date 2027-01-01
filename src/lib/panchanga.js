@@ -156,7 +156,6 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
         karana: KARANAS[lang][karanaIdx],
         karanaIdx,
         karanaUntil: until((Math.floor(elong / 6) + 1) * 6, 'KARANA'),
-        jupiterRasiIdx: Math.floor(grahaLongs.PLANET_5 / 30),
         lagnam: lagnamLong === null ? '—' : RASIS[lang][Math.floor(lagnamLong / 30)],
         ...dayCache.events,
         eclipse: dayCache.eclipse,

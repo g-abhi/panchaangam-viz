@@ -6,7 +6,6 @@ export default function FunFactsTab({ ui, lang, ...detailProps }) {
         <div>
             <h2 className="text-base font-bold">{ui.funFactsTitle}</h2>
             <p className="mt-1 text-[13px] text-muted-foreground">{ui.funFactsSubtitle}</p>
-            <p className="mt-1 text-[13px] text-muted-foreground">{ui.highlightedValuesNote}</p>
             <div className="mt-4 divide-y border-t">
                 {FUN_FACTS[lang].map((fact) => (
                     <article key={fact.id} className="space-y-2 py-5">

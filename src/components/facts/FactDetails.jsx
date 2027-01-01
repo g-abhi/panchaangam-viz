@@ -37,9 +37,14 @@ const PairList = ({ pairs, activeIndex }) => (
 export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAnimation, onOpenMoonAnimation }) {
     switch (id) {
         case 'pushkaralu':
-            return <PairList activeIndex={data.jupiterRasiIdx} pairs={PUSHKARALU_RIVERS.map((river, i) => [RASIS[lang][i], river[lang]])} />;
+            return <PairList pairs={PUSHKARALU_RIVERS.map((river, i) => [RASIS[lang][i], river[lang]])} />;
         case 'maasam_names':
-            return <PairList activeIndex={data.amantaIdx} pairs={MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => [MAASAMS[lang][i], origin[lang]])} />;
+            return (
+                <>
+                    <PairList activeIndex={data.amantaIdx} pairs={MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => [MAASAMS[lang][i], origin[lang]])} />
+                    <p className="field-label">{ui.highlightedMonthNote}</p>
+                </>
+            );
         case 'rahu_ketu_eclipses':
             return (
                 <>

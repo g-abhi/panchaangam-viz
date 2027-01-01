@@ -83,3 +83,4 @@
 52. Mercury has a new surface picture, made by `scripts/make-mercury-texture.py`. It has no seam and no stretched poles. The craters are invented, not a map of the real ones.
 53. The cards of the Sun, Moon, Earth and planets show the distance at that moment in AU, kilometres and yojanas, with the Surya Siddhanta verses that give the size of each orbit.
 54. Fun Facts has the Navagraha Stotram, with the meaning of each verse and a link from each graha to the 3D view.
+55. The Pushkaralu list no longer highlights Jupiter's current Rasi, which could be read as the festival being on now. The note about highlighting moved to the lunar months list, the only one that still follows the selected time.

@@ -203,7 +203,7 @@ export const UI_STRINGS = {
         hideList: "Hide list",
         funFactsTitle: "The astronomy behind the calendar",
         funFactsSubtitle: "Short explanations, with traditional belief and measured fact kept apart",
-        highlightedValuesNote: "Highlighted entries apply at the selected time.",
+        highlightedMonthNote: "The highlighted month is the one at the selected time (Amanta).",
         scaleNote: "Distances from the Sun are to scale. Body sizes and the Moon's distance are exaggerated. Directions and angles come from the ephemeris."
     },
     te: {
@@ -407,7 +407,7 @@ export const UI_STRINGS = {
         hideList: "జాబితా దాచండి",
         funFactsTitle: "ఖగోళ విజ్ఞాన విశేషాలు",
         funFactsSubtitle: "సంప్రదాయ నమ్మకాలను, కొలిచిన వాస్తవాలను వేర్వేరుగా చూపే చిన్న వివరణలు",
-        highlightedValuesNote: "హైలైట్ చేసిన విలువలు ప్రస్తుతం వర్తించే విలువలను సూచిస్తాయి.",
+        highlightedMonthNote: "హైలైట్ చేసినది ఎంచుకున్న సమయంలోని మాసం (అమాంత).",
         scaleNote: "సూర్యుని నుండి దూరాలు నిజమైన నిష్పత్తిలో ఉన్నాయి. గ్రహాల పరిమాణాలు, చంద్రుని దూరం పెద్దవిగా చూపబడ్డాయి. దిశలు, కోణాలు ఖగోళ గణన నుండి వచ్చినవే."
     }
 };
