@@ -1,10 +1,14 @@
+import { useCallback, useState } from 'react';
 import { CircleHelp } from 'lucide-react';
+import SkyText, { SkyLinksLayer } from '@/components/SkyText';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
-/** A small "?" that explains a term. Opens on click or tap, so it also works without a mouse. */
+/** A small "?" that explains a term, given as a string. Opens on click or tap, so it also works without a mouse. */
 export default function HelpTip({ label, children }) {
+    const [open, setOpen] = useState(false);
+    const close = useCallback(() => setOpen(false), []);
     return (
-        <Popover>
+        <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
                 <button
                     type="button"
@@ -17,7 +21,7 @@ export default function HelpTip({ label, children }) {
                 </button>
             </PopoverTrigger>
             <PopoverContent side="bottom" align="start" className="w-72 text-[13px] leading-relaxed" onClick={(e) => e.stopPropagation()}>
-                {children}
+                <SkyLinksLayer onLeave={close}><SkyText>{children}</SkyText></SkyLinksLayer>
             </PopoverContent>
         </Popover>
     );

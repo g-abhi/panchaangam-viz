@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import SkyText from '@/components/SkyText';
 
 const VIEWS = [
     { id: 'chakra', key: 'viewZodiac' },
@@ -35,7 +36,7 @@ export default function ViewBar({ ui, activeView, onView }) {
                         {LEGEND.map(({ key, swatch }) => (
                             <li key={key} className="flex items-start gap-2.5 leading-snug">
                                 <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-sm ${swatch}`} />
-                                {ui[key]}
+                                <span><SkyText>{ui[key]}</SkyText></span>
                             </li>
                         ))}
                     </ul>

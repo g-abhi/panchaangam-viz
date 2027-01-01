@@ -68,3 +68,14 @@ export const SKY_FIGURES = [
 
 /** Every line of a constellation. */
 export const figureLines = ({ lines, more = [] }) => [...lines, ...more];
+
+/** Names of the constellations outside the zodiac. */
+export const CONSTELLATION_NAMES = {
+    Orion: { en: 'Orion', te: 'ఓరియన్' },
+    Hydra: { en: 'Hydra', te: 'హైడ్రా' },
+    Corvus: { en: 'Corvus', te: 'కార్వస్' },
+    Boötes: { en: 'Boötes', te: 'బొయోటీస్' },
+    Aquila: { en: 'Aquila', te: 'అక్విలా' },
+    Delphinus: { en: 'Delphinus', te: 'డెల్ఫినస్' },
+    Pegasus: { en: 'Pegasus', te: 'పెగాసస్' },
+};

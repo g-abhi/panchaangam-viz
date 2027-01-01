@@ -1,32 +1,27 @@
 import { Fragment } from 'react';
+import SkyText from '@/components/SkyText';
 
-const text = (value, lang) => (typeof value === 'string' ? value : value[lang]);
+const Cell = ({ value, lang }) => <SkyText home={value.home}>{typeof value === 'string' ? value : value[lang]}</SkyText>;
 
 /** `rowNotes` are optional lines under each row, across its full width. */
 export default function FactTable({ columns, rows, rowNotes = [], highlightRow = -1, lang }) {
     return (
         <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs leading-snug">
+            <table className="data-table text-xs">
                 <thead>
-                    <tr className="border-b">
-                        {columns.map((column, i) => (
-                            <th key={i} className="py-1.5 pr-3 align-bottom font-semibold">{text(column, lang)}</th>
-                        ))}
-                    </tr>
+                    <tr>{columns.map((column, i) => <th key={i}><Cell value={column} lang={lang} /></th>)}</tr>
                 </thead>
-                <tbody className="divide-y text-muted-foreground">
+                <tbody>
                     {rows.map((row, r) => (
                         <Fragment key={r}>
-                            <tr className={r === highlightRow ? 'bg-accent text-foreground' : ''}>
+                            <tr className={r === highlightRow ? 'bg-accent' : ''}>
                                 {row.map((value, c) => (
-                                    <td key={c} className={`py-1.5 pr-3 align-top tabular-nums ${c === 0 ? 'whitespace-pre-line font-semibold text-foreground' : ''}`}>
-                                        {text(value, lang)}
-                                    </td>
+                                    <td key={c} className={c === 0 ? 'whitespace-pre-line' : ''}><Cell value={value} lang={lang} /></td>
                                 ))}
                             </tr>
                             {rowNotes[r] && (
-                                <tr className="!border-t-0">
-                                    <td colSpan={row.length} className="pb-2 pr-3">{text(rowNotes[r], lang)}</td>
+                                <tr className="table-note">
+                                    <td colSpan={row.length}><Cell value={rowNotes[r]} lang={lang} /></td>
                                 </tr>
                             )}
                         </Fragment>

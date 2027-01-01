@@ -136,6 +136,37 @@ select::picker-icon {
     @apply text-xs text-muted-foreground;
   }
 
+  /* Quiet column names, then rows in one weight: the first column names the row in full ink, the rest are softer. */
+  .data-table {
+    @apply w-full border-collapse text-left leading-snug tabular-nums;
+  }
+
+  .data-table th {
+    @apply border-b py-1.5 pr-3 align-bottom text-xs font-normal text-muted-foreground;
+  }
+
+  .data-table td {
+    @apply border-b border-border/60 py-2 pr-3 align-top text-muted-foreground;
+  }
+
+  .data-table th:first-child,
+  .data-table td:first-child {
+    @apply pl-1.5;
+  }
+
+  .data-table tr:not(.table-note) > td:first-child {
+    @apply text-foreground;
+  }
+
+  .data-table tbody tr:last-child > td,
+  .data-table tr:has(+ .table-note) > td {
+    @apply border-b-0;
+  }
+
+  .data-table .table-note > td {
+    @apply pt-0;
+  }
+
   .section-title {
     @apply font-display text-[13px] font-bold text-foreground;
   }

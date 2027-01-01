@@ -1,3 +1,4 @@
+import SkyText from '@/components/SkyText';
 import GrahaLink from './GrahaLink';
 
 /** Sanskrit verses in the reader's script, with their meaning and source. A verse with a `target` is headed by that graha's picture and name, which open it in the 3D view. */
@@ -16,7 +17,7 @@ export default function VerseQuote({ source, url, linkText = 'GRETIL', verses, l
                     {lang !== 'te' && (
                         <p lang="sa-Latn" className="whitespace-pre-line text-xs italic leading-relaxed text-muted-foreground">{verse.roman}</p>
                     )}
-                    <p className="text-[13px] leading-relaxed text-foreground/85">{verse.meaning[lang]}{verse.number && <span className="text-muted-foreground"> ({verse.number})</span>}</p>
+                    <p className="text-[13px] leading-relaxed text-foreground/85"><SkyText self={verse.target}>{verse.meaning[lang]}</SkyText>{verse.number && <span className="text-muted-foreground"> ({verse.number})</span>}</p>
                 </blockquote>
             ))}
             <figcaption className="field-label">

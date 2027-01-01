@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { starPosition, starsOfTarget, symbolLines } from '../../lib/sky.js';
+import { starPosition, starsOfFigure, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import { DEFAULT_FOCUS } from '../../lib/viewState.js';
 import { R_SUN_VIS, R_VIS_CONSTELLATION, SKY_SCALE } from './sceneScale.js';
 
@@ -28,8 +28,9 @@ const MAX_DISTANCE = 9000;
 const CARD_BESIDE_FIGURE_PX = 700;
 
 /** Moves the camera to the selected body, sign or ready-made view, and keeps following it. */
-export default function CameraFollower({ target, targetsRef, viewPreset }) {
+export default function CameraFollower({ target, sky, targetsRef, viewPreset }) {
     const { controls, camera, size } = useThree();
+    const framing = sky?.startsWith('FIGURE_') ? `${target} ${sky}` : target; // a whole constellation needs more room
     const targetPosRef = useRef(new THREE.Vector3());
     const radialRef = useRef(new THREE.Vector3());
     const presetActiveRef = useRef(false);
@@ -67,7 +68,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         if (!tight && !isPada) {
             const box = new THREE.Box3().setFromPoints([
                 pos,
-                ...starsOfTarget(tKey).map((id) => new THREE.Vector3(...starPosition(id, R_STARS)).add(earth)),
+                ...[...starsOfTarget(tKey), ...starsOfFigure(sky)].map((id) => new THREE.Vector3(...starPosition(id, R_STARS)).add(earth)),
                 ...symbolLines(tKey, R_STARS).flat().map((point) => new THREE.Vector3(...point).add(earth)),
             ]);
             const sphere = box.getBoundingSphere(new THREE.Sphere());
@@ -104,7 +105,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         presetActiveRef.current = true;
         zodiacReleasedRef.current = false;
         return true;
-    }, [targetsRef, camera, size.width, size.height]);
+    }, [targetsRef, camera, size.width, size.height, sky]);
 
     useEffect(() => {
         if (!controls) return;
@@ -133,7 +134,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
             presetActiveRef.current = true;
             zodiacReleasedRef.current = false;
         }
-        lastFramedTargetRef.current = target;
+        lastFramedTargetRef.current = framing;
         approachRef.current = null;
         return true;
     };
@@ -155,20 +156,20 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         if (earth) {
             const moved = earthMoveRef.current.copy(earthPosRef.current).negate();
             moved.add(earth.getWorldPosition(earthPosRef.current));
-            if (isZodiacTarget && lastFramedTargetRef.current === target) {
+            if (isZodiacTarget && lastFramedTargetRef.current === framing) {
                 for (const point of [camera.position, controls.target, presetGoalPosRef.current, presetGoalTargetRef.current]) point.add(moved);
             }
         }
 
         // One-shot smooth camera glide whenever a new Rasi/Nakshatra/Pada is selected
-        if (isZodiacTarget && lastFramedTargetRef.current !== target) {
+        if (isZodiacTarget && lastFramedTargetRef.current !== framing) {
             if (frameZodiacTarget(target)) {
-                lastFramedTargetRef.current = target;
+                lastFramedTargetRef.current = framing;
             }
-        } else if (!isZodiacTarget && lastFramedTargetRef.current !== target) {
+        } else if (!isZodiacTarget && lastFramedTargetRef.current !== framing) {
             // The opening view stays wide unless a link asked for something in particular.
             if (lastFramedTargetRef.current || target !== DEFAULT_FOCUS) approachRef.current = APPROACH_DISTANCE[target.split('_')[0]];
-            lastFramedTargetRef.current = target;
+            lastFramedTargetRef.current = framing;
             zodiacReleasedRef.current = false;
         }
 

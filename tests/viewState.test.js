@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SKY_FIGURES } from '../src/data/constellations.js';
+import { STARS } from '../src/data/stars.js';
+import { targetsOfSky } from '../src/lib/sky.js';
 import { buildUrl, readUrlState, slugFromTarget, targetFromSlug } from '../src/lib/viewState.js';
 import { sliderToSpeed, speedToSlider, splitSpeed, REAL_TIME_SPEED } from '../src/lib/speed.js';
 
 const loc = (search = '', hash = '') => ({ pathname: '/p/', search, hash });
-const defaults = { focus: 'EARTH', view: null, tab: 'panchaangam', tutorial: false, lang: 'en' };
+const defaults = { focus: 'EARTH', sky: null, view: null, tab: 'panchaangam', tutorial: false, lang: 'en' };
 
 test('defaults give a clean URL', () => {
     assert.equal(buildUrl(loc(), defaults), '/p/');
@@ -12,9 +15,26 @@ test('defaults give a clean URL', () => {
 });
 
 test('state survives a round trip through the URL', () => {
-    const state = { focus: 'PLANET_5', view: null, tab: 'funfacts', tutorial: true, lang: 'te' };
+    const state = { focus: 'PLANET_5', sky: null, view: null, tab: 'funfacts', tutorial: true, lang: 'te' };
     const url = new URL(buildUrl(loc(), state), 'http://x');
     assert.deepEqual(readUrlState(url), state);
+});
+
+test('a star or constellation is in the URL with its Nakshatra or Rasi', () => {
+    const urlOf = (focus, sky) => buildUrl(loc(), { ...defaults, focus, sky });
+    assert.equal(urlOf('NAK_5', 'STAR_alOri'), '/p/?focus=arudra&star=betelgeuse');
+    assert.equal(urlOf('RASI_4', 'STAR_alLeo'), '/p/?focus=leo&star=regulus');
+    assert.equal(urlOf('NAK_14', 'FIGURE_Boötes'), '/p/?focus=swati&constellation=bootes');
+    const items = [...Object.keys(STARS).map((id) => `STAR_${id}`), ...SKY_FIGURES.map(({ name }) => `FIGURE_${name}`)];
+    for (const sky of items) {
+        for (const focus of targetsOfSky(sky)) {
+            const state = readUrlState(new URL(urlOf(focus, sky), 'http://x'));
+            assert.deepEqual([state.focus, state.sky], [focus, sky]);
+        }
+    }
+    assert.equal(readUrlState(loc('?star=betelgeuse')).focus, 'NAK_5');
+    assert.equal(readUrlState(loc('?focus=leo&star=betelgeuse')).sky, null);
+    assert.equal(readUrlState(loc('?star=nonsense')).focus, 'EARTH');
 });
 
 test('older links still work', () => {

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Orbit } from 'lucide-react';
+import SkyText from '@/components/SkyText';
 import { Button } from '@/components/ui/button';
 import { PLANETARY_DIRECTION_TABLE } from '@/data/astrologyData';
 import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, NAKSHATRAS, RASIS, SAMVATSARAMS } from '@/data/calendarNames';
@@ -28,7 +29,7 @@ const RiverList = ({ lang }) => (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-3">
         {PUSHKARALU_RIVERS.map((river, i) => (
             <li key={river.en} className="px-1.5 py-1">
-                <div className="font-semibold">{RASIS[lang][i]}</div>
+                <div className="font-semibold"><SkyText>{RASIS[lang][i]}</SkyText></div>
                 <div className="text-muted-foreground">{river[lang]}</div>
             </li>
         ))}
@@ -98,10 +99,10 @@ export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAni
                 <>
                     <h4 className="section-title pt-1">{ui.eclipseLimits}</h4>
                     <FactTable {...FACT_TABLES.eclipse_limits} lang={lang} />
-                    <p className="field-label pb-2">{ui.eclipseLimitsNote}</p>
+                    <p className="field-label pb-2"><SkyText>{ui.eclipseLimitsNote}</SkyText></p>
                     <h4 className="section-title">{ui.eclipseExamples}</h4>
                     <FactTable {...FACT_TABLES[id]} lang={lang} />
-                    <p className="field-label">{ui.eclipseExamplesNote}</p>
+                    <p className="field-label"><SkyText>{ui.eclipseExamplesNote}</SkyText></p>
                     <VerseQuote {...ECLIPSE_VERSES} lang={lang} />
                 </>
             );

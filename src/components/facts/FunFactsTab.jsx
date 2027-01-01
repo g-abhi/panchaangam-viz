@@ -1,3 +1,4 @@
+import SkyText from '@/components/SkyText';
 import { FUN_FACTS } from '@/data/funFacts';
 import FactDetails from './FactDetails';
 
@@ -11,7 +12,7 @@ export default function FunFactsTab({ ui, lang, ...detailProps }) {
                     <article key={fact.id} className="space-y-2 py-5">
                         <p className="field-label">{fact.badge}</p>
                         <h3 className="text-[15px] font-bold leading-snug">{fact.title}</h3>
-                        <p className="whitespace-pre-line pb-1 text-sm leading-relaxed text-foreground/85">{fact.body}</p>
+                        <p className="whitespace-pre-line pb-1 text-sm leading-relaxed text-foreground/85"><SkyText>{fact.body}</SkyText></p>
                         <FactDetails id={fact.id} lang={lang} ui={ui} {...detailProps} />
                     </article>
                 ))}

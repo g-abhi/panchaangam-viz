@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { NAKSHATRAS, RASIS } from '../src/data/calendarNames.js';
+import { linkNames } from '../src/lib/skyNames.js';
+
+const links = (text, options) => linkNames(text, options).filter((piece) => piece.target).map(({ text: name, target, sky }) => [name, target, ...(sky ? [sky] : [])]);
+
+test('names in running text become links, and the text stays the same', () => {
+    const text = "Jupiter's orbit, seen from Earth: Hasta is in Virgo.";
+    assert.deepEqual(links(text), [['Jupiter', 'PLANET_5'], ['Earth', 'EARTH'], ['Hasta', 'NAK_12'], ['Virgo', 'RASI_5']]);
+    assert.equal(linkNames(text).map((piece) => piece.text ?? piece).join(''), text);
+});
+
+test('every Rasi and Nakshatra is recognised in both languages', () => {
+    for (const lang of ['en', 'te']) {
+        RASIS[lang].forEach((name, i) => assert.deepEqual(links(name), [[name, `RASI_${i}`]]));
+        NAKSHATRAS[lang].forEach((name, i) => assert.deepEqual(links(name), [[name, `NAK_${i}`]]));
+    }
+});
+
+test('Telugu names are found with their endings', () => {
+    assert.deepEqual(links('చంద్రునికి, సూర్యుని, రాహువుకు'), [['చంద్రునికి', 'MOON'], ['సూర్యుని', 'SUN'], ['రాహువుకు', 'RAHU']]);
+    assert.deepEqual(links('సూర్యచంద్రుల'), [['సూర్య', 'SUN'], ['చంద్రుల', 'MOON']]);
+    assert.deepEqual(links('శనివారం గురువు చెప్పిన సూర్య గ్రహణం'), []); // Saturday, teacher, solar eclipse
+});
+
+test('phrases that only contain a name are left alone', () => {
+    assert.deepEqual(links('Full Moon, New Moon, Makara Sankranti, the Surya Siddhanta, Sunday and Moonrise'), []);
+});
+
+test('a name is linked once in each paragraph, and never to itself', () => {
+    assert.equal(links('The Moon and the Moon.').length, 1);
+    assert.equal(links('The Moon.\n\nThe Moon.').length, 2);
+    assert.deepEqual(links('The Moon orbits Earth.', { self: 'MOON' }), [['Earth', 'EARTH']]);
+});
+
+test('a constellation opens with the Nakshatra the text is about', () => {
+    assert.deepEqual(links('Betelgeuse, in Orion', { home: 'NAK_5' }), [['Betelgeuse', 'NAK_5', 'STAR_alOri'], ['Orion', 'NAK_5', 'FIGURE_Orion']]);
+    assert.deepEqual(links('Orion'), [['Orion', 'NAK_4', 'FIGURE_Orion']]);
+});

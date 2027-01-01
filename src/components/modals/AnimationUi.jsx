@@ -35,8 +35,8 @@ export function Stage({ canvasRef, badges, playing, onTogglePlay, onRestart, onC
 
 export const Stats = ({ items }) => (
     <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {items.map(({ label, value, tone = '' }) => (
-            <div key={label}>
+        {items.map(({ label, value, tone = '' }, i) => (
+            <div key={i}>
                 <dt className="field-label">{label}</dt>
                 <dd className={`mt-0.5 text-sm font-semibold tabular-nums ${tone}`}>{value}</dd>
             </div>

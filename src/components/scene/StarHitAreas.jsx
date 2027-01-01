@@ -33,11 +33,12 @@ const describe = (id, ui, lang) => {
     return (kind === 'NAK' ? ui.starInNakshatra : ui.starInRasi).replace('{name}', name);
 };
 
-/** Invisible shapes, larger than the stars and lines, that make the constellations easy to point at and click. The star under the pointer, or last tapped, is named. */
-export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }) {
+/** Invisible shapes, larger than the stars and lines, that make the constellations easy to point at and click. The star under the pointer, or else the chosen one, is named. */
+export default function StarHitAreas({ ui, lang, focusTarget, sky, onFocus, onHover }) {
     const starsRef = useRef();
     const linesRef = useRef();
-    const [named, setNamed] = useState(null);
+    const [pointedAt, setPointedAt] = useState(null);
+    const named = pointedAt ?? STAR_AREAS.find(({ id }) => sky === `STAR_${id}`);
     const canvas = useThree(({ gl }) => gl.domElement);
 
     useLayoutEffect(() => {
@@ -62,9 +63,6 @@ export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }
 
     useEffect(() => () => { canvas.style.cursor = ''; }, [canvas]);
 
-    // A tapped star keeps its name until something else is selected elsewhere.
-    useEffect(() => { setNamed((area) => (area?.targets.includes(focusTarget) ? area : null)); }, [focusTarget]);
-
     /** What the pointer is on: the star closest to it, or else a line. Planets and other bodies go first. */
     const areaAt = ({ intersections, ray }) => {
         const own = [starsRef.current, linesRef.current];
@@ -76,9 +74,9 @@ export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }
         return stars.length > 0 ? STAR_AREAS[stars[0]] : LINE_AREAS[Math.min(...indices(linesRef.current))];
     };
 
-    const leave = (event) => {
+    const leave = () => {
         canvas.style.cursor = '';
-        if (event?.pointerType !== 'touch') setNamed(null);
+        setPointedAt(null);
         onHover(null);
     };
     const move = (event) => {
@@ -87,8 +85,8 @@ export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }
         if (!area) return leave();
         event.stopPropagation();
         const target = nextTarget(area.targets, focusTarget);
-        canvas.style.cursor = target === focusTarget ? '' : 'pointer';
-        setNamed(area.id ? area : null);
+        canvas.style.cursor = target === focusTarget && !area.id ? '' : 'pointer';
+        setPointedAt(area.id ? area : null);
         onHover(target);
     };
     const click = (event) => {
@@ -97,8 +95,7 @@ export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }
         if (!area) return;
         event.stopPropagation();
         leave();
-        setNamed(area.id ? area : null);
-        onFocus(nextTarget(area.targets, focusTarget));
+        onFocus(nextTarget(area.targets, focusTarget), area.id && `STAR_${area.id}`);
     };
     const handlers = { onClick: click, onPointerMove: move, onPointerOut: leave };
 

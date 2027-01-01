@@ -11,7 +11,7 @@ const GENITIVE = {
     Peg: 'Pegasi', Psc: 'Piscium', Sco: 'Scorpii', Sgr: 'Sagittarii', Tau: 'Tauri', Vir: 'Virginis',
 };
 // The better-known names approved by the International Astronomical Union.
-const PROPER = {
+export const PROPER = {
     alAnd: 'Alpheratz', alAql: 'Altair', gaAql: 'Tarazed', alAqr: 'Sadalmelik', beAqr: 'Sadalsuud', alAri: 'Hamal', beAri: 'Sheratan',
     alBoo: 'Arcturus', epBoo: 'Izar', deCap: 'Deneb Algedi', gaCrv: 'Gienah', alGem: 'Castor', beGem: 'Pollux', gaGem: 'Alhena',
     alHya: 'Alphard', alLeo: 'Regulus', beLeo: 'Denebola', 'ga-1Leo': 'Algieba', deLeo: 'Zosma', 'al-2Lib': 'Zubenelgenubi',
@@ -22,9 +22,24 @@ const PROPER = {
     alVir: 'Spica', gaVir: 'Porrima', epVir: 'Vindemiatrix',
 };
 
+const LETTER_NAMES = {
+    al: 'alpha', be: 'beta', ga: 'gamma', de: 'delta', ep: 'epsilon', ze: 'zeta', et: 'eta', th: 'theta', io: 'iota', ka: 'kappa', la: 'lambda', mu: 'mu',
+    nu: 'nu', xi: 'xi', omi: 'omicron', pi: 'pi', rh: 'rho', si: 'sigma', ta: 'tau', up: 'upsilon', ph: 'phi', ch: 'chi', ps: 'psi', ome: 'omega',
+};
+const parts = (id) => /^(\d+|[a-z]+)-?(\d)?([A-Z][a-z]{2})$/.exec(id).slice(1);
+
+/** A name in plain letters, for links: 'Boötes' is 'bootes'. */
+export const plainSlug = (name) => name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, '-');
+
+/** 'regulus', or 'theta-hydrae' for a star without a well-known name. */
+export const starSlug = (id) => {
+    const [letter, number, constellation] = parts(id);
+    return plainSlug(PROPER[id] ?? [LETTER_NAMES[letter] ?? letter, number, GENITIVE[constellation]].filter(Boolean).join(' '));
+};
+
 /** "Regulus (α Leonis)", or "θ Hydrae" for a star without a well-known name. */
 export const starName = (id) => {
-    const [, letter, number, constellation] = /^(\d+|[a-z]+)-?(\d)?([A-Z][a-z]{2})$/.exec(id);
+    const [letter, number, constellation] = parts(id);
     const designation = `${GREEK[letter] ?? letter}${SUPERSCRIPT[number] ?? ''} ${GENITIVE[constellation]}`;
     return PROPER[id] ? `${PROPER[id]} (${designation})` : designation;
 };

@@ -2,9 +2,9 @@ import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
-import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
+import { CONSTELLATION_NAMES, figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
 import { OTHER_STARS, OTHER_STARS_OF, STARS } from '../../data/stars.js';
-import { bodyOfTarget, sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
+import { bodyOfTarget, sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfFigure, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import BodyLabel from './BodyLabel.jsx';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 import SymbolBody from './SymbolBody.jsx';
@@ -89,16 +89,21 @@ const SymbolOutline = ({ target }) => {
     return <Line segments points={points} color={target.startsWith('NAK') ? '#d9eefc' : '#f6dfb0'} transparent opacity={0.75} depthWrite={false} lineWidth={1.5} raycast={NO_RAYCAST} />;
 };
 
-/** Name on the side of a figure away from the zodiac ring. */
-const FigureLabel = ({ target, tone, maxDistance, children }) => {
+/** Name on the side of a figure away from the zodiac ring, or for a whole constellation (`sky`) on the other side. */
+const FigureLabel = ({ target, sky, tone, maxDistance, children }) => {
     const position = useMemo(() => {
         const box = new THREE.Box3().setFromPoints([
             ...starsOfTarget(target).map((id) => starPosition(id, R_VIS_CONSTELLATION)),
             ...symbolLines(target, R_VIS_CONSTELLATION).flat(),
         ].map((point) => new THREE.Vector3(...point)));
+        let isAbove = box.getCenter(new THREE.Vector3()).y > BELOW_RING;
+        if (sky) {
+            isAbove = !isAbove;
+            for (const id of starsOfFigure(sky)) box.expandByPoint(new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION)));
+        }
         const center = box.getCenter(new THREE.Vector3());
-        return [center.x, center.y > BELOW_RING ? box.max.y + LABEL_GAP : box.min.y - LABEL_GAP, center.z];
-    }, [target]);
+        return [center.x, isAbove ? box.max.y + LABEL_GAP : box.min.y - LABEL_GAP, center.z];
+    }, [target, sky]);
     return (
         <BodyLabel position={position} maxDistance={maxDistance} className={`pointer-events-none whitespace-nowrap text-[12px] ${tone}`}>
             {children}
@@ -110,9 +115,11 @@ const FigureLabel = ({ target, tone, maxDistance, children }) => {
  * The real stars behind the zodiac ring, in their true directions and drawn by true brightness.
  * The stars of each Nakshatra stand out; those of the Moon's Nakshatra and of every Nakshatra or
  * Rasi in `targets` are lit. The ones in `targets` also show
- * their symbol and name; without any, the Moon's Nakshatra is named.
+ * their symbol and name; without any, the Moon's Nakshatra is named. A constellation in `sky` is lit
+ * and named too.
  */
-function StarSky({ ui, lang, activeNak, targets }) {
+function StarSky({ ui, lang, activeNak, sky, targets }) {
+    const figureName = sky?.startsWith('FIGURE_') ? sky.slice(7) : null;
     const starsRef = useRef();
     const chosen = [...new Set(targets.filter((t) => /^(NAK|RASI)_/.test(t ?? '')))];
     const shown = [...new Set([`NAK_${activeNak}`, ...chosen])];
@@ -120,7 +127,7 @@ function StarSky({ ui, lang, activeNak, targets }) {
 
     useLayoutEffect(() => {
         const lit = new Set(shownKey.split(',').flatMap(starsOfTarget));
-        const body = new Set(shownKey.split(',').flatMap(bodyOfTarget));
+        const body = new Set([...shownKey.split(',').flatMap(bodyOfTarget), ...starsOfFigure(sky)]);
         const matrix = new THREE.Matrix4();
         STAR_IDS.forEach((id, i) => {
             const size = starSize(id) * (lit.has(id) || body.has(id) ? 1.35 : 1);
@@ -130,7 +137,7 @@ function StarSky({ ui, lang, activeNak, targets }) {
         });
         starsRef.current.instanceMatrix.needsUpdate = true;
         starsRef.current.instanceColor.needsUpdate = true;
-    }, [shownKey]);
+    }, [shownKey, sky]);
 
     return (
         <group>
@@ -142,7 +149,8 @@ function StarSky({ ui, lang, activeNak, targets }) {
 
             {SKY_FIGURE_CHAINS.map(({ name, rasi, chains }) => {
                 const isShown = rasi !== undefined && shown.includes(`RASI_${rasi}`);
-                return <Lines key={name} chains={chains} color={isShown ? '#e3a857' : '#8494aa'} opacity={isShown ? 0.9 : 0.35} lit={isShown} />;
+                const isPicked = name === figureName;
+                return <Lines key={name} chains={chains} color={isShown ? '#e3a857' : isPicked ? '#d5dfec' : '#8494aa'} opacity={isShown || isPicked ? 0.9 : 0.35} lit={isShown || isPicked} />;
             })}
             {NAKSHATRAS.en.map((name, i) => {
                 const isShown = shown.includes(`NAK_${i}`);
@@ -155,6 +163,11 @@ function StarSky({ ui, lang, activeNak, targets }) {
             {chosen.map((target) => <MemberStars key={target} target={target} />)}
             {chosen.map((target) => <SymbolBody key={target} target={target} />)}
             {chosen.map((target) => <SymbolOutline key={target} target={target} />)}
+            {figureName && (
+                <FigureLabel target={targets[0]} sky={sky} maxDistance={CHOSEN_LABEL_MAX_DISTANCE} tone="text-foreground">
+                    {ui.constellationOf.replace('{name}', CONSTELLATION_NAMES[figureName]?.[lang] ?? figureName)}
+                </FigureLabel>
+            )}
             {(chosen.length > 0 ? chosen : shown).map((target) => {
                 const [kind, index] = target.split('_');
                 const isNakshatra = kind === 'NAK';
@@ -170,4 +183,4 @@ function StarSky({ ui, lang, activeNak, targets }) {
     );
 }
 
-export default memo(StarSky, (a, b) => a.lang === b.lang && a.activeNak === b.activeNak && a.targets.join() === b.targets.join());
+export default memo(StarSky, (a, b) => a.lang === b.lang && a.activeNak === b.activeNak && a.sky === b.sky && a.targets.join() === b.targets.join());

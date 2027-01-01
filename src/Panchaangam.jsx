@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye } from 'lucide-react';
 import EntityInfoPopup from '@/components/EntityInfoPopup';
 import FunFactsTab from '@/components/facts/FunFactsTab';
@@ -14,6 +14,7 @@ import SceneView from '@/components/scene/SceneView';
 import ViewBar from '@/components/scene/ViewBar';
 import Tour from '@/components/tour/Tour';
 import { UI_STRINGS } from '@/data/uiStrings';
+import { SkyLinksContext } from '@/hooks/useSkyLinks';
 import useSplitPane from '@/hooks/useSplitPane';
 import useTheme from '@/hooks/useTheme';
 import useUrlSync from '@/hooks/useUrlSync';
@@ -68,6 +69,7 @@ export default function Panchaangam() {
 
     // Selection in the 3D view
     const [focusTarget, setFocusTarget] = useState(initial.focus);
+    const [sky, setSky] = useState(initial.sky); // a star or constellation picked out with it
     const [viewPreset, setViewPreset] = useState(() =>
         initial.view && { id: initial.view, ...VIEW_PRESETS[initial.view], stamp: 1 });
     const [detailsTarget, setDetailsTarget] = useState(null);
@@ -85,9 +87,10 @@ export default function Panchaangam() {
     };
 
     useUrlSync(
-        { focus: focusTarget, view: VIEW_PRESETS[viewPreset?.id] ? viewPreset.id : null, tab: activeTab, tutorial: showTour, lang },
+        { focus: focusTarget, sky, view: VIEW_PRESETS[viewPreset?.id] ? viewPreset.id : null, tab: activeTab, tutorial: showTour, lang },
         (next) => {
             setFocusTarget(next.focus);
+            setSky(next.sky);
             setActiveTab(next.tab);
             setShowTour(next.tutorial);
             setLang(next.lang ?? 'en');
@@ -104,22 +107,27 @@ export default function Panchaangam() {
         setPaused(false);
     };
 
-    const select = useCallback((target) => {
+    const select = useCallback((target, skyItem = null) => {
         setFocusTarget(target);
+        setSky(skyItem);
         setViewPreset(null);
         if (hasDetails(target)) setDetailsTarget(target);
     }, []);
+
+    const skyLinks = useMemo(() => ({ select }), [select]);
 
     const showView = (id) => {
         stampRef.current += 1;
         setDetailsTarget(null);
         setFocusTarget(VIEW_PRESETS[id].focus);
+        setSky(null);
         setViewPreset({ id, ...VIEW_PRESETS[id], stamp: stampRef.current });
     };
 
     const zoomTo = (target) => {
         stampRef.current += 1;
         setFocusTarget(target);
+        setSky(null);
         setViewPreset({ id: 'zoom', zodiacTarget: target, stamp: stampRef.current });
         // Keep only the matching card, and not on a phone, where it would cover the zoomed area.
         setDetailsTarget((open) => (open === target && window.innerWidth >= SMALL_SCREEN_PX ? open : null));
@@ -154,7 +162,7 @@ export default function Panchaangam() {
     const isLive = !paused && isRealTime(speed) && Math.abs(data.simJD - nowJD()) < LIVE_TOLERANCE_DAYS;
 
     return (
-        <>
+        <SkyLinksContext.Provider value={skyLinks}>
             <div ref={splitPane.containerRef} className="flex h-[100dvh] w-full flex-col-reverse overflow-hidden wide:flex-row">
                 {isPanelOpen && (
                     <>
@@ -236,6 +244,7 @@ export default function Panchaangam() {
                             onUpdate={setData}
                             onFocus={select}
                             focusTarget={focusTarget}
+                            sky={sky}
                             viewPreset={viewPreset}
                             eclipseType={isShadowFalling ? eclipse.type : null}
                             highlightedLimb={highlight}
@@ -278,6 +287,6 @@ export default function Panchaangam() {
             {modal?.type === 'feedback' && <FeedbackModal ui={ui} onClose={closeModal} />}
             {modal?.type === 'day' && <SiderealSolarModal ui={ui} lang={lang} initialPlanetId={modal.planetId} onClose={closeModal} />}
             {modal?.type === 'moon' && <MoonCycleModal ui={ui} lang={lang} onClose={closeModal} />}
-        </>
+        </SkyLinksContext.Provider>
     );
 }

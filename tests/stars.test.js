@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { linkNames } from '../src/lib/skyNames.js';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
 import { SYMBOLS } from '../src/data/symbols.js';
 import { FACT_TABLES, NAKSHATRAS_OFF_ZODIAC } from '../src/data/factTables.js';
@@ -56,6 +57,11 @@ test('the article on Nakshatra stars matches the star data', () => {
     assert.deepEqual(FACT_TABLES.nakshatra_stars.rows.map((row) => row[2].en), [
         'Taurus / Gemini', 'Gemini', 'Cancer', 'Virgo', 'Libra', 'Capricorn', 'Capricorn / Aquarius', 'Aquarius / Pisces', 'Pisces',
     ]);
+    for (const row of FACT_TABLES.nakshatra_stars.rows) {
+        for (const cell of row) {
+            for (const lang of ['en', 'te']) assert.ok(linkNames(cell[lang], cell).some(({ target }) => target), cell[lang]);
+        }
+    }
     const before = (index, id) => (index * 40) / 3 - STARS[id][0];
     assert.equal(Math.round(before(17, 'alSco')), 1);
     assert.equal(Math.round(before(14, 'alBoo')), 6);

@@ -44,7 +44,7 @@ const PANEL_UPDATE_SECONDS = 0.15;
  *
  * `eclipseType` is 'SOLAR' or 'LUNAR' only while the shadow is actually falling.
  */
-function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsRef, onFocus, focusTarget, eclipseType, highlightedLimb }) {
+function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsRef, onFocus, focusTarget, sky, eclipseType, highlightedLimb }) {
     const sunMesh = useRef();
     const earthOrbit = useRef();
     const earthTiltRef = useRef();
@@ -373,8 +373,8 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                         focusTarget={focusTarget}
                     />
 
-                    <StarHitAreas ui={ui} lang={lang} focusTarget={focusTarget} onFocus={onFocus} onHover={setHoverTarget} />
-                    <StarSky ui={ui} lang={lang} activeNak={activeNak} targets={[focusTarget, hoverTarget, panelTarget]} />
+                    <StarHitAreas ui={ui} lang={lang} focusTarget={focusTarget} sky={sky} onFocus={onFocus} onHover={setHoverTarget} />
+                    <StarSky ui={ui} lang={lang} activeNak={activeNak} sky={sky} targets={[focusTarget, hoverTarget, panelTarget]} />
                 </group>
 
                 {/* From Earth to the Sun's Rasi */}

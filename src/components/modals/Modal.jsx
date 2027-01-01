@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { SkyLinksLayer } from '@/components/SkyText';
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input, select, iframe, [tabindex]:not([tabindex="-1"])';
 
@@ -47,7 +48,7 @@ export default function Modal({ label, onClose, className = '', children }) {
                 aria-label={label}
                 className={`flex max-h-[94dvh] w-full animate-panel-enter flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-xl outline-none ${className}`}
             >
-                {children}
+                <SkyLinksLayer onLeave={onClose}>{children}</SkyLinksLayer>
             </div>
         </div>
     );

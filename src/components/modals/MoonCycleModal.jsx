@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SkyText from '@/components/SkyText';
 import usePlayback from '@/hooks/usePlayback';
 import { Segmented, SpeedRange, Stage, Stats } from './AnimationUi';
 import Modal from './Modal';
@@ -102,7 +103,7 @@ export default function MoonCycleModal({ ui, lang, onClose }) {
                         options={Object.keys(MARKERS).map((id) => ({ id, label: t.markers[id] }))}
                     />
                 </div>
-                <p className="border-t pt-3 text-[13px] leading-relaxed text-foreground/85">{tidallyLocked ? t.lockedNote : t.unlockedNote}</p>
+                <p className="border-t pt-3 text-[13px] leading-relaxed text-foreground/85"><SkyText>{tidallyLocked ? t.lockedNote : t.unlockedNote}</SkyText></p>
             </div>
         </Modal>
     );

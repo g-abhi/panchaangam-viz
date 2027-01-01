@@ -52,6 +52,8 @@ docs/ACCURACY.md     methods, conventions and known limits
 | Parameter | Example values |
 | --- | --- |
 | `focus` | `sun`, `moon`, `jupiter`, `rahu`, `leo`, `rohini`, `pada-2`, `tithi` |
+| `star` | `betelgeuse`, `regulus`, `theta-hydrae`; with `focus`, its Nakshatra or Rasi: `?focus=arudra&star=betelgeuse` |
+| `constellation` | `orion`, `hydra`, `corvus`; used in the same way: `?focus=mrigashira&constellation=orion` |
 | `view` | `chakra`, `solar`, `earth-moon` |
 | `tab` | `at-a-glance`, `fun-facts` |
 | `lang` | `te` |

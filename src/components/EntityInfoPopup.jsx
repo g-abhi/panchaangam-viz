@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Crosshair, Crown, Orbit, X } from 'lucide-react';
 import DistanceFacts from '@/components/DistanceFacts';
+import SkyText from '@/components/SkyText';
 import { Button } from '@/components/ui/button';
 import {
     GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, RASI_LORDS, formatArcminDMS, formatDegInRasi, getNakshatraPadas,
@@ -30,7 +31,7 @@ const Header = ({ title, tag, detail, color, ui, onClose }) => (
 );
 
 const SymbolNote = ({ target, ui, lang }) => (
-    <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{ui.symbolNote} {SYMBOLS[target].note?.[lang]}</span>
+    <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{ui.symbolNote} <SkyText self={target}>{SYMBOLS[target].note?.[lang] ?? ''}</SkyText></span>
 );
 
 const Row = ({ label, children }) => (
@@ -40,10 +41,10 @@ const Row = ({ label, children }) => (
     </div>
 );
 
-const NameOrigin = ({ origin, ui, lang }) => (
+const NameOrigin = ({ origin, self, ui, lang }) => (
     <div>
         <div className="field-label">{ui.nameOrigin}</div>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-foreground/85">{origin[lang]}</p>
+        <p className="mt-0.5 text-[13px] leading-relaxed text-foreground/85"><SkyText self={self}>{origin[lang]}</SkyText></p>
     </div>
 );
 
@@ -58,6 +59,7 @@ const Links = ({ items, onSelect }) => items.map(({ target, label, note }, i) =>
 
 function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose, onOpenDayAnimation, onOpenMoonAnimation }) {
     const { science, isNode, isGraha } = graha;
+    const text = (value) => <SkyText self={graha.key}>{value}</SkyText>;
     const team = graha.team && GRAHA_TEAMS[graha.team];
     const rasiIdx = Math.floor((longitude ?? 0) / 30);
     const isMoon = graha.key === 'MOON';
@@ -68,7 +70,7 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
     return (
         <>
             <Header title={graha.name[lang]} tag={kind} detail={graha.sanskrit[lang]} color={graha.color} ui={ui} onClose={onClose} />
-            <NameOrigin origin={GRAHA_ORIGINS[graha.key]} ui={ui} lang={lang} />
+            <NameOrigin origin={GRAHA_ORIGINS[graha.key]} self={graha.key} ui={ui} lang={lang} />
             {isGraha && (
                 <div className="space-y-3">
                     <Row label={ui.currentRasi}>
@@ -77,7 +79,7 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
                     <Row label={ui.lordOf}>
                         {graha.lordOf.length > 0
                             ? <Links items={graha.lordOf.map((i) => ({ target: `RASI_${i}`, label: rasiLabel(i, lang) }))} onSelect={onSelect} />
-                            : <span className="font-normal text-muted-foreground">{graha.lordNote?.[lang]}</span>}
+                            : <span className="font-normal text-muted-foreground">{text(graha.lordNote?.[lang] ?? '')}</span>}
                     </Row>
                     <Row label={ui.traditionalGroup}>
                         <span className="flex items-center gap-1.5">
@@ -99,15 +101,15 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
                 <h3 className="section-title">{ui.measuredFacts}</h3>
                 <div className="mt-2 grid grid-cols-2 gap-3">
                     <Row label={ui.rotation}>
-                        {science.rotation[lang].split(' • ').map((part) => <div key={part}>{part}</div>)}
-                        <div className="mt-0.5 text-xs font-normal text-muted-foreground">{science.rotationDir[lang]}</div>
+                        {science.rotation[lang].split(' • ').map((part) => <div key={part}>{text(part)}</div>)}
+                        <div className="mt-0.5 text-xs font-normal text-muted-foreground">{text(science.rotationDir[lang])}</div>
                     </Row>
-                    <Row label={revolutionLabel}>
-                        {science.revolution[lang]}
-                        <div className="mt-0.5 text-xs font-normal text-muted-foreground">{tiltLabel}: {science.tilt[lang]}</div>
+                    <Row label={text(revolutionLabel)}>
+                        {text(science.revolution[lang])}
+                        <div className="mt-0.5 text-xs font-normal text-muted-foreground">{tiltLabel}: {text(science.tilt[lang])}</div>
                     </Row>
                 </div>
-                <p className="mt-3 text-[13px] leading-relaxed text-foreground/85">{science.fact[lang]}</p>
+                <p className="mt-3 text-[13px] leading-relaxed text-foreground/85">{text(science.fact[lang])}</p>
             </div>
 
             {distance && <DistanceFacts bodyKey={graha.key} au={distance} ui={ui} lang={lang} />}
@@ -115,7 +117,7 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
             {graha.eclipseUse && (
                 <div className="border-t pt-3">
                     <h3 className="section-title">{ui.eclipseUse}</h3>
-                    <p className="mt-2 whitespace-pre-line text-[13px] leading-relaxed text-foreground/85">{graha.eclipseUse[lang]}</p>
+                    <p className="mt-2 whitespace-pre-line text-[13px] leading-relaxed text-foreground/85">{text(graha.eclipseUse[lang])}</p>
                     <p className="field-label mt-2">{ui.eclipseSource}</p>
                 </div>
             )}
@@ -148,7 +150,7 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
                 ui={ui}
                 onClose={onClose}
             />
-            <NameOrigin origin={RASI_ORIGINS[index]} ui={ui} lang={lang} />
+            <NameOrigin origin={RASI_ORIGINS[index]} self={`RASI_${index}`} ui={ui} lang={lang} />
             <Row label={ui.symbol}>{SYMBOLS[`RASI_${index}`].name[lang]}<SymbolNote target={`RASI_${index}`} ui={ui} lang={lang} /></Row>
             <Row label={ui.rasiLord}>
                 <Links items={[{ target: lord, label: GRAHA_INFO[lord].name[lang] }]} onSelect={onSelect} />
@@ -179,28 +181,28 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
     return (
         <>
             <Header title={NAKSHATRAS[lang][index]} tag={`${ui.nakshatra} ${index + 1}/27`} detail={`${info.absStart} – ${info.absEnd}`} ui={ui} onClose={onClose} />
-            <NameOrigin origin={NAKSHATRA_ORIGINS[index]} ui={ui} lang={lang} />
+            <NameOrigin origin={NAKSHATRA_ORIGINS[index]} self={`NAK_${index}`} ui={ui} lang={lang} />
             <Row label={ui.symbol}>{SYMBOLS[`NAK_${index}`].name[lang]}<SymbolNote target={`NAK_${index}`} ui={ui} lang={lang} /></Row>
-            <table className="w-full border-collapse text-left text-[13px] tabular-nums">
+            <table className="data-table text-[13px]">
                 <thead>
-                    <tr className="border-b">
-                        <th className="field-label py-1 pr-2 font-normal">{ui.pada}</th>
-                        <th className="field-label py-1 pr-2 font-normal">{ui.rasiKind}</th>
-                        <th className="field-label py-1 font-normal">{ui.degreesInRasi}</th>
+                    <tr>
+                        <th>{ui.pada}</th>
+                        <th>{ui.rasiKind}</th>
+                        <th>{ui.degreesInRasi}</th>
                     </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody>
                     {info.padas.map((p) => {
                         const isMoonHere = moonNakIdx === index && moonPada === p.pada;
                         return (
                             <tr key={p.pada} className={isMoonHere ? 'bg-accent' : ''}>
-                                <td className="py-1.5 pl-1 pr-2 font-semibold">
-                                    {p.pada}{isMoonHere && <span className="ml-1.5 text-xs font-normal text-lunar">{ui.moon}</span>}
+                                <td>
+                                    {p.pada}{isMoonHere && <span className="ml-1.5 text-xs text-lunar"><SkyText>{ui.moon}</SkyText></span>}
                                 </td>
-                                <td className="py-1.5 pr-2">
+                                <td>
                                     <button type="button" onClick={() => onSelect(`RASI_${p.rasiIdx}`)} className="link">{RASIS[lang][p.rasiIdx]}</button>
                                 </td>
-                                <td className="whitespace-nowrap py-1.5">{p.rasiStart} – {p.rasiEnd}</td>
+                                <td className="whitespace-nowrap">{p.rasiStart} – {p.rasiEnd}</td>
                             </tr>
                         );
                     })}
@@ -210,7 +212,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
             {note && (
                 <div className="border-t pt-3">
                     <h3 className="section-title">{ui.starsAndRasi}</h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-foreground/85">{note}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-foreground/85"><SkyText self={`NAK_${index}`}>{note}</SkyText></p>
                 </div>
             )}
             <Button variant="outline" onClick={() => onZoom(`NAK_${index}`)} className="w-full gap-2">

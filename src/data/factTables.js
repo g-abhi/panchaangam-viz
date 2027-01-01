@@ -1,4 +1,5 @@
-// Tables shown under some articles in the "Fun facts" tab. Cells are { en, te } or plain strings.
+// Tables shown under some articles in the "Fun facts" tab. Cells are { en, te } or plain strings. A `home` is the Nakshatra
+// to open with the stars and constellations named in the cell.
 
 import { NAKSHATRAS, RASIS } from './calendarNames.js';
 import { NAKSHATRA_FIGURES } from './constellations.js';
@@ -53,7 +54,7 @@ export const FACT_TABLES = {
         columns: [cell('Nakshatra', 'నక్షత్రం'), cell('Its stars', 'దాని తారలు'), cell('Its Rasi', 'దాని రాశి')],
         rows: NAKSHATRAS_OFF_ZODIAC.map((i) => [
             cell(NAKSHATRAS.en[i], NAKSHATRAS.te[i]),
-            NAKSHATRA_FIGURES[NAKSHATRAS.en[i]].label,
+            { ...NAKSHATRA_FIGURES[NAKSHATRAS.en[i]].label, home: `NAK_${i}` },
             cell(rasisOfNakshatra(i, 'en'), rasisOfNakshatra(i, 'te')),
         ]),
     },

@@ -1,4 +1,5 @@
 import { Sunrise, Sunset } from 'lucide-react';
+import SkyText from '@/components/SkyText';
 import { Moonrise, Moonset } from '@/components/ui/moon-icons';
 import { GRAHA_INFO } from '@/data/astrologyData';
 import { VARAM_GRAHAS, VARAM_SUFFIX } from '@/data/calendarNames';
@@ -67,7 +68,7 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
                     </div>
                 </div>
                 <Field label={ui.solarMonth} value={data.soura} help={ui.rasiDesc} ui={ui} {...linked('rasi')} />
-                <Field label={ui.lagnam} value={data.lagnam} help={ui.lagnamDesc} ui={ui} />
+                <Field label={ui.lagnam} value={<SkyText>{data.lagnam}</SkyText>} help={ui.lagnamDesc} ui={ui} />
             </section>
 
             <section className="grid grid-cols-2 gap-x-5 gap-y-3.5 border-t pt-4">
@@ -91,12 +92,12 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
                         [ui.sun, data.sun], [ui.moon, data.moon], [ui.elongation, data.elong], [ui.ayanamsa, data.ayanamsa],
                     ].map(([label, degrees]) => (
                         <div key={label} className="flex justify-between gap-2">
-                            <dt className="text-muted-foreground">{label}</dt>
+                            <dt className="text-muted-foreground"><SkyText>{label}</SkyText></dt>
                             <dd>{degrees.toFixed(4)}°</dd>
                         </div>
                     ))}
                 </dl>
-                <p className="field-label mt-3 leading-relaxed">{ui.scaleNote}</p>
+                <p className="field-label mt-3 leading-relaxed"><SkyText>{ui.scaleNote}</SkyText></p>
             </section>
         </div>
     );

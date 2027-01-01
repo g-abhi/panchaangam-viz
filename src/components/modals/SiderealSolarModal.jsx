@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SkyText from '@/components/SkyText';
 import { Select } from '@/components/ui/select';
 import { SIDEREAL_SOLAR_PLANETS, computeSolarDayDays, formatDayDuration } from '@/data/astrologyData';
 import usePlayback from '@/hooks/usePlayback';
@@ -99,7 +100,7 @@ export default function SiderealSolarModal({ ui, lang, initialPlanetId, onClose 
                         { label: t.spinAngle, value: `${Math.round((days / siderealDays) * 360)}° · ${getLocalPhaseLabel(hourAngle, lang)}` },
                         { label: t.sidereal, value: formatDayDuration(siderealDays), tone: 'text-lunar' },
                         { label: t.solar, value: formatDayDuration(solarDays), tone: 'text-solar' },
-                        { label: t.revolution, value: orbitLength },
+                        { label: <SkyText key="orbit">{t.revolution}</SkyText>, value: orbitLength },
                     ]}
                 />
                 <div className="grid items-end gap-4 sm:grid-cols-2">
@@ -133,9 +134,11 @@ export default function SiderealSolarModal({ ui, lang, initialPlanetId, onClose 
                     />
                 </div>
                 <p className="border-t pt-3 text-[13px] leading-relaxed text-foreground/85">
-                    {canExaggerate && !exaggerate
-                        ? t.trueScaleNote(planet.name[lang], ((360 * siderealDays) / planet.orbitalDays).toFixed(2))
-                        : planet.note[lang]}
+                    <SkyText>
+                        {canExaggerate && !exaggerate
+                            ? t.trueScaleNote(planet.name[lang], ((360 * siderealDays) / planet.orbitalDays).toFixed(2))
+                            : planet.note[lang]}
+                    </SkyText>
                 </p>
             </div>
         </Modal>

@@ -1,8 +1,12 @@
 // What the camera is looking at, and how that maps to shareable URLs such as
-// ?focus=jupiter, ?view=chakra, ?tab=fun-facts, ?lang=te and ?tutorial=1.
+// ?focus=jupiter, ?focus=arudra&star=betelgeuse, ?view=chakra, ?tab=fun-facts, ?lang=te and ?tutorial=1.
 
 import { NAKSHATRAS, RASIS } from '../data/calendarNames.js';
+import { SKY_FIGURES } from '../data/constellations.js';
 import { PLANET_DATA } from '../data/planets.js';
+import { STARS } from '../data/stars.js';
+import { targetsOfSky } from './sky.js';
+import { plainSlug, starSlug } from './starNames.js';
 
 export const DEFAULT_FOCUS = 'EARTH';
 export const TABS = ['panchaangam', 'glance', 'funfacts'];
@@ -26,6 +30,11 @@ const TARGET_TO_SLUG = new Map([...SLUG_TO_TARGET].map(([slug, target]) => [targ
 
 // Spellings used by links shared before they were corrected.
 SLUG_TO_TARGET.set('dhanista', SLUG_TO_TARGET.get('dhanishta'));
+
+const SLUG_TO_STAR = new Map(Object.keys(STARS).map((id) => [starSlug(id), `STAR_${id}`]));
+const SLUG_TO_FIGURE = new Map(SKY_FIGURES.map(({ name }) => [plainSlug(name), `FIGURE_${name}`]));
+const readSky = (params) => SLUG_TO_STAR.get(plainSlug(params.get('star') ?? ''))
+    ?? SLUG_TO_FIGURE.get(plainSlug(params.get('constellation') ?? '')) ?? null;
 
 const TAB_SLUGS = { glance: 'at-a-glance', funfacts: 'fun-facts' };
 const SLUG_TO_TAB = {
@@ -59,8 +68,13 @@ export const readUrlState = (location) => {
     const tour = (params.get('tutorial') ?? params.get('tour') ?? '').toLowerCase();
     const lang = params.get('lang');
     const preset = Object.hasOwn(VIEW_PRESETS, view) ? VIEW_PRESETS[view] : null;
+    const sky = readSky(params);
+    let focus = preset && !params.has('focus') ? preset.focus : targetFromSlug(params.get('focus'));
+    if (sky && !params.has('focus')) [focus] = targetsOfSky(sky);
     return {
-        focus: params.has('focus') || !preset ? targetFromSlug(params.get('focus')) : preset.focus,
+        focus,
+        // A star or constellation only goes with its own Nakshatra or Rasi.
+        sky: sky && targetsOfSky(sky).includes(focus) ? sky : null,
         view: preset ? view : null,
         tab: SLUG_TO_TAB[slugify(params.get('tab') ?? '')] ?? 'panchaangam',
         tutorial: ['1', 'true', 'open', 'yes'].includes(tour),
@@ -69,11 +83,13 @@ export const readUrlState = (location) => {
 };
 
 /** The URL for a state; defaults are left out, unrelated query parameters are kept. */
-export const buildUrl = (location, { focus, view, tab, tutorial, lang }) => {
+export const buildUrl = (location, { focus, sky, view, tab, tutorial, lang }) => {
     const params = readParams(location);
     params.delete('tour');
     const set = (key, value) => (value ? params.set(key, value) : params.delete(key));
     set('focus', focus === DEFAULT_FOCUS ? '' : slugFromTarget(focus));
+    set('star', sky?.startsWith('STAR_') && starSlug(sky.slice(5)));
+    set('constellation', sky?.startsWith('FIGURE_') && plainSlug(sky.slice(7)));
     set('view', view);
     set('tab', TAB_SLUGS[tab]);
     set('tutorial', tutorial ? '1' : '');

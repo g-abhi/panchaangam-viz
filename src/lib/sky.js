@@ -127,6 +127,23 @@ export const targetsOfStar = (id) => {
     return [`NAK_${nakshatraWith(nearest)}`];
 };
 
+/**
+ * Something picked out in the sky along with a Nakshatra or Rasi: 'STAR_alOri' or 'FIGURE_Orion'.
+ * These are the stars of such a constellation (none for a single star or nothing).
+ */
+export const starsOfFigure = (sky) => {
+    const figure = sky?.startsWith('FIGURE_') && SKY_FIGURES.find(({ name }) => name === sky.slice(7));
+    return figure ? [...new Set(figureLines(figure).flat())] : [];
+};
+
+/** The Nakshatras and Rasis that a star or constellation goes with. */
+export const targetsOfSky = (sky) => {
+    if (sky.startsWith('STAR_')) return targetsOfStar(sky.slice(5));
+    const nakshatras = starsOfFigure(sky).map(nakshatraWith).filter((i) => i >= 0).sort((a, b) => a - b).map((i) => `NAK_${i}`);
+    const { rasi } = SKY_FIGURES.find(({ name }) => name === sky.slice(7));
+    return [...new Set(rasi === undefined ? nakshatras : [`RASI_${rasi}`, ...nakshatras])];
+};
+
 /** Whether a star is one of the stars of its own first target, rather than a neighbour in the same constellation. */
 export const belongsToTarget = (id) => starsOfTarget(targetsOfStar(id)[0]).includes(id);
 

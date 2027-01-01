@@ -97,3 +97,6 @@
 66. The Navagraha article explains Rahu Kalam and Yamagandam.
 67. The Bhugol article has a picture of Earth, showing India, that opens Earth in the 3D view.
 68. Each month in the lunar months list opens its Nakshatra in the 3D view; months named after a pair have a link for each.
+69. In the table of Nakshatras whose stars lie outside their Rasi, every name is a link, including the stars and constellations. A chosen star or constellation is named in the 3D view and is part of the address, with its Nakshatra or Rasi: `?focus=arudra&star=betelgeuse`.
+70. Every mention of a graha, Earth, Rasi, Nakshatra, star or drawn constellation in articles, cards, tables, help, the legend and the animation windows is a link to it in the 3D view (the first mention in each paragraph). `src/lib/skyNames.js` finds the names.
+71. All tables share one style: small grey column names, no bold first column, more space between rows.
