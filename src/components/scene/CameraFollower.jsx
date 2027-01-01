@@ -74,7 +74,7 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
             const sphere = box.getBoundingSphere(new THREE.Sphere());
             const halfFov = Math.atan(Math.tan(halfVFovRad) * Math.min(1, aspect));
             const viewDistance = Math.max(isNak ? 1520 : 1800, (sphere.radius * 1.15) / Math.sin(halfFov));
-            // On wide screens the figure sits left of centre, clear of the details card.
+            // On wide screens the figure sits left of center, clear of the details card.
             const shift = size.width > CARD_BESIDE_FIGURE_PX ? 0.26 * viewDistance * Math.tan(halfVFovRad) * aspect : 0;
             sphere.center.add(new THREE.Vector3(-radial.z, 0, radial.x).multiplyScalar(shift));
             presetGoalTargetRef.current.copy(sphere.center);

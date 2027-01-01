@@ -85,7 +85,7 @@ const decodePng = (png) => {
 
 const channel = (color, c) => (color >> (16 - 8 * c)) & 255;
 
-/** 255 colours that suit the counted ones, by median cut. */
+/** 255 colors that suit the counted ones, by median cut. */
 const makePalette = (counts) => {
     const describe = (colors) => {
         const ranges = [0, 1, 2].map((c) => {
@@ -107,7 +107,7 @@ const makePalette = (counts) => {
         cut = Math.max(1, cut);
         boxes.splice(index, 1, describe(colors.slice(0, cut)), describe(colors.slice(cut)));
     }
-    // The commonest colour of each box, so that the flat areas stay exact.
+    // The commonest color of each box, so that the flat areas stay exact.
     return boxes.map(({ colors }) => colors.reduce((best, item) => (item[1] > best[1] ? item : best))[0]);
 };
 

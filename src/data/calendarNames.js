@@ -1,4 +1,4 @@
-// Names used by the calendar, in English (romanised) and Telugu.
+// Names used by the calendar, in English (romanized) and Telugu.
 // Array order is astronomical: index 0 always starts at 0° (or at the first item of the cycle).
 // Every `en` / `te` pair must have the same length (enforced by tests/content.test.js).
 

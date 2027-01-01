@@ -5,7 +5,7 @@ import { initEphemeris, siderealFlags, swe } from '../src/lib/ephemeris.js';
 import { distanceAt, fromSun, orbitAround } from '../src/lib/orbits.js';
 import { auToVisual, R_MOON_ORBIT, R_SUN_VIS, R_VIS_NAK, SKY_SCALE } from '../src/components/scene/sceneScale.js';
 
-const START = 2461041.5; // 1 January 2026
+const START = 2461041.5; // January 1, 2026
 const RAD = Math.PI / 180;
 const place = ({ long, dist }) => [auToVisual(dist) * Math.cos(long * RAD), auToVisual(dist) * Math.sin(long * RAD)];
 

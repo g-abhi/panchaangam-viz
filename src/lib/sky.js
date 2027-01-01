@@ -1,4 +1,4 @@
-// Where the real stars stand in the scene, seen from the Sun at its centre.
+// Where the real stars stand in the scene, seen from the Sun at its center.
 
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../data/constellations.js';
 import { NAKSHATRAS } from '../data/calendarNames.js';
@@ -122,8 +122,8 @@ export const targetsOfStar = (id) => {
     const nakshatra = nakshatraWith(id);
     if (nakshatra >= 0) return [`NAK_${nakshatra}`, ...targets];
     if (targets.length > 0) return targets;
-    const neighbours = figures.flatMap((figure) => figureLines(figure).flat()).filter((other) => nakshatraWith(other) >= 0);
-    const nearest = neighbours.reduce((best, other) => (gap(id, other) < gap(id, best) ? other : best));
+    const neighbors = figures.flatMap((figure) => figureLines(figure).flat()).filter((other) => nakshatraWith(other) >= 0);
+    const nearest = neighbors.reduce((best, other) => (gap(id, other) < gap(id, best) ? other : best));
     return [`NAK_${nakshatraWith(nearest)}`];
 };
 
@@ -144,7 +144,7 @@ export const targetsOfSky = (sky) => {
     return [...new Set(rasi === undefined ? nakshatras : [`RASI_${rasi}`, ...nakshatras])];
 };
 
-/** Whether a star is one of the stars of its own first target, rather than a neighbour in the same constellation. */
+/** Whether a star is one of the stars of its own first target, rather than a neighbor in the same constellation. */
 export const belongsToTarget = (id) => starsOfTarget(targetsOfStar(id)[0]).includes(id);
 
 /** Every line between two stars, with what it stands for. Lines of Nakshatras come first. */

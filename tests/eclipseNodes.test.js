@@ -64,7 +64,7 @@ const DEG = Math.PI / 180;
 const AU_KM = 149597870.7;
 const wrap = (angle) => ((((angle % 360) + 540) % 360) - 180);
 
-/** Moon against the Sun (New Moon) or against the centre of Earth's shadow (Full Moon), in degrees. */
+/** Moon against the Sun (New Moon) or against the center of Earth's shadow (Full Moon), in degrees. */
 const compare = (jd, full) => {
     const sun = swe.calc_ut(jd, swe.SE_SUN, siderealFlags());
     const moon = swe.calc_ut(jd, swe.SE_MOON, siderealFlags());
@@ -104,7 +104,7 @@ test('the distance limits hold for every New and Full Moon from 2001 to 2100', (
             if (eclipse) limits[kind].count++;
         });
     }
-    // Published catalogues list 224 solar and 143 partial or total lunar eclipses for the century.
+    // Published catalogs list 224 solar and 143 partial or total lunar eclipses for the century.
     assert.ok(Math.abs(limits[0].count - 224) <= 1, `${limits[0].count} solar`);
     assert.ok(Math.abs(limits[1].count - 143) <= 1, `${limits[1].count} lunar`);
 });

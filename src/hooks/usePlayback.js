@@ -48,7 +48,7 @@ export default function usePlayback(maxDays) {
 
     useEffect(() => {
         const onKeyDown = (e) => {
-            // Focused controls keep their own Space behaviour.
+            // Focused controls keep their own Space behavior.
             if (e.code !== 'Space' || /^(BUTTON|SELECT|INPUT)$/.test(e.target.tagName)) return;
             e.preventDefault();
             toggle();

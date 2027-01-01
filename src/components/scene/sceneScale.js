@@ -9,7 +9,7 @@ export const R_MOON_ORBIT = 31.0;
 export const R_NODE_ORBIT = R_MOON_ORBIT * 1.24; // Rahu and Ketu, just outside the Moon's orbit
 export const R_SUN_VIS = 28.0;
 
-// The rings and stars are centred on Earth, because Rashis and Nakshatras are directions seen from Earth. They must
+// The rings and stars are centered on Earth, because Rashis and Nakshatras are directions seen from Earth. They must
 // enclose Saturn at its farthest from Earth (11.1 AU). They are laid out in their own units, and the group that
 // holds them is enlarged by SKY_SCALE.
 export const SKY_SCALE = 2;

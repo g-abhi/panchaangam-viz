@@ -58,7 +58,7 @@ export const TOUR_STEPS = [
             points: [
                 ['Gold ring, 12 Rāśis', 'The gold beam shows the Rāśi the Sun is in. This sets the solar month.'],
                 ['Blue ring, 27 Nakṣatras', 'The blue beam shows the Nakṣatra the Moon is in.'],
-                ['Yellow wedge at Earth', 'The angle between the beams. Every 12° is one Tithi. Legend lists all the colours.'],
+                ['Yellow wedge at Earth', 'The angle between the beams. Every 12° is one Tithi. Legend lists all the colors.'],
             ],
         },
         te: {
@@ -119,7 +119,7 @@ export const TOUR_STEPS = [
             title: 'Eclipses, animations and stories',
             body: 'When an eclipse is visible from your place that day, a card appears with its local timings and the shadow is drawn in 3D.',
             points: [
-                ['Try an eclipse', 'Pick 7 September 2025 in Hyderabad, then “Go to the maximum”.'],
+                ['Try an eclipse', 'Pick September 7, 2025, in Hyderabad, then “Go to the maximum”.'],
                 ['Open an animation', 'Click or tap the Moon or a planet to see why the lunar month and the solar day differ from one full turn.'],
                 ['Make it yours', 'Read Fun facts, switch to తెలుగు or dark mode, and drag the divider. The book button reopens this tour.'],
             ],

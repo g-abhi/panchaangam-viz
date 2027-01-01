@@ -216,7 +216,7 @@ export const GLOSSARY = [
             {
                 id: 'solstice', en: 'Solstice', te: 'అయనాంతం', match: ['(?:[Ww]inter |[Ss]ummer )?[Ss]olstices?', `అయనాంత${T}`],
                 def: {
-                    en: 'The two moments in a year when the Sun is farthest north or south, about 21 June and 21 December. The day is then longest or shortest.',
+                    en: 'The two moments in a year when the Sun is farthest north or south, about June 21 and December 21. The day is then longest or shortest.',
                     te: 'ఏడాదిలో సూర్యుడు అత్యంత ఉత్తరాన లేదా దక్షిణాన ఉండే రెండు క్షణాలు, సుమారు జూన్ 21, డిసెంబర్ 21. అప్పుడు పగలు అతి పొడవుగా లేదా అతి చిన్నగా ఉంటుంది.',
                 },
             },

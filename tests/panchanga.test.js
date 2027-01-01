@@ -30,7 +30,7 @@ test('month name does not change before the new moon', () => {
     assert.equal(at('2025-03-29T12:00:00Z').amanta, 'Caitra');
 });
 
-test('Ugadi 2025: published date is 30 March, Viśvāvasu begins', () => {
+test('Ugadi 2025: published date is March 30, Viśvāvasu begins', () => {
     const sunrise = at('2025-03-30T00:45:00Z');
     assert.equal(sunrise.tithi, 'Śukla Pratipad');
     assert.equal(sunrise.amanta, 'Caitra');
@@ -56,7 +56,7 @@ test('every year in the supported range has a Samvatsaram name', () => {
     assert.equal(SAMVATSARAS.en[samvatsaraIndex(toJD(Date.UTC(1867, 6, 1)))], 'Prabhava');
 });
 
-test('Makara Saṅkrānti 2025 falls on 14 January', () => {
+test('Makara Saṅkrānti 2025 falls on January 14', () => {
     assert.equal(at('2025-01-13T12:00:00Z').soura, 'Sagittarius (Dhanus)');
     assert.equal(at('2025-01-14T12:00:00Z').soura, 'Capricorn (Makara)');
 });
@@ -69,7 +69,7 @@ test('karana cycle covers all 60 half-tithis', () => {
 });
 
 test('sunrise in Hyderabad is close to published times', () => {
-    // timeanddate-style sunrise for 1 Jan is about 06:46 IST
+    // timeanddate-style sunrise for Jan 1 is about 06:46 IST
     assert.match(at('2025-01-01T06:00:00Z').sunrise, /^06:4[4-8] AM$/);
 });
 

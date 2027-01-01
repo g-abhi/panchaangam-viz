@@ -12,7 +12,7 @@
  * Values are OKLCH components so Tailwind can apply opacity (see tailwind.config.js).
  * Differences from the published theme: `primary` and `muted-foreground` are slightly darker in
  * light mode so small text meets WCAG AA, and dark backgrounds are nearer black to sit beside
- * the 3D view. `solar`, `lunar`, `live` and `eclipse` are additions: they are text-safe colours
+ * the 3D view. `solar`, `lunar`, `live` and `eclipse` are additions: they are text-safe colors
  * that carry the same meaning in the panel as in the scene.
  */
 @layer base {

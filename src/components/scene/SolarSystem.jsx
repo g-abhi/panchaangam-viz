@@ -137,7 +137,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
         const pIdx = Math.floor((moon % (360 / 27)) / (360 / 108));
         if (pIdx !== activePada) setActivePada(pIdx);
 
-        // The rings, stars and beams are centred on Earth and keep their directions.
+        // The rings, stars and beams are centered on Earth and keep their directions.
         const earthRad = THREE.MathUtils.degToRad(sun + 180);
         const earthDistance = auToVisual(sunPos[2]);
         aroundEarthRef.current?.position.set(earthDistance * Math.cos(earthRad), 0, -earthDistance * Math.sin(earthRad));
@@ -188,7 +188,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
         // 4. Moon Axial Rotation (Synchronous)
         if (moonMesh.current) {
-            // Face always towards Earth - with 180 flip to align with position logic
+            // Face always toward Earth - with 180 flip to align with position logic
             moonMesh.current.rotation.y = Math.PI;
         }
 

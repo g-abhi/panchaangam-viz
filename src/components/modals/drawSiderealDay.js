@@ -352,18 +352,18 @@ export function drawSiderealDay(canvas, { planet, progressDays, effectiveOrbital
     const arcR = planetR + 9;
     const arcStart = spinDir === 1 ? -0.35 : -1.05;
     const arcEnd = spinDir === 1 ? -1.25 : -0.1;
-    const anticlockwise = spinDir === 1;
+    const counterclockwise = spinDir === 1;
     ctx.save();
     ctx.strokeStyle = '#e3a857';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(px, py, arcR, arcStart, arcEnd, anticlockwise);
+    ctx.arc(px, py, arcR, arcStart, arcEnd, counterclockwise);
     ctx.stroke();
 
     // Arrowhead at arcEnd
     const tipX = px + arcR * Math.cos(arcEnd);
     const tipY = py + arcR * Math.sin(arcEnd);
-    const tangentAngle = arcEnd + (anticlockwise ? -Math.PI / 2 : Math.PI / 2);
+    const tangentAngle = arcEnd + (counterclockwise ? -Math.PI / 2 : Math.PI / 2);
     ctx.fillStyle = '#e3a857';
     ctx.beginPath();
     ctx.moveTo(tipX, tipY);

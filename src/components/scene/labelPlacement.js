@@ -17,7 +17,7 @@ const overlap = (a, b, padding) => {
 const totalOverlap = (box, others, padding) => others.reduce((sum, other) => sum + overlap(box, other, padding), 0);
 
 /**
- * Centre of a tag beside a body.
+ * Center of a tag beside a body.
  * @param body     { x, y, radius } on screen
  * @param size     { width, height } of the tag
  * @param angle    preferred direction from the body

@@ -1,4 +1,4 @@
-// Simulation speed is measured in simulated days per real second; negative runs backwards.
+// Simulation speed is measured in simulated days per real second; negative runs backward.
 
 export const REAL_TIME_SPEED = 1 / 86400;
 export const MAX_SPEED = 365;
@@ -19,7 +19,7 @@ export const clampSpeed = (speed) => Math.max(-MAX_SPEED, Math.min(MAX_SPEED, sp
 const LOG_MIN = Math.log(REAL_TIME_SPEED);
 const LOG_RANGE = Math.log(MAX_SPEED) - LOG_MIN;
 
-/** Slider position (-100…100, logarithmic) to speed. The centre is real time. */
+/** Slider position (-100…100, logarithmic) to speed. The center is real time. */
 export const sliderToSpeed = (value) => {
     if (Math.abs(value) < 0.05) return REAL_TIME_SPEED;
     const magnitude = Math.min(100, Math.abs(value)) / 100;

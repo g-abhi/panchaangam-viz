@@ -91,16 +91,19 @@ export const formatTime = (jd, timezone, { lang = 'en', refJD = null } = {}) => 
 };
 
 /** Full date and time with the zone abbreviation. */
-export const formatDateTime = (jd, timezone, lang = 'en') =>
-    // Only the Indian locales abbreviate the zone as "IST" instead of "GMT+5:30".
-    getFormatter(lang === 'en' && timezone === 'Asia/Kolkata' ? 'en-IN' : LOCALES[lang], {
+export const formatDateTime = (jd, timezone, lang = 'en') => {
+    // American dates would name this zone "GMT+5:30".
+    const isIndianTime = lang === 'en' && timezone === 'Asia/Kolkata';
+    const text = getFormatter(LOCALES[lang], {
         timeZone: timezone,
         weekday: 'short',
-        day: '2-digit',
+        day: lang === 'en' ? 'numeric' : '2-digit',
         month: 'short',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
         hour12: true,
-        timeZoneName: 'short',
+        ...(!isIndianTime && { timeZoneName: 'short' }),
     }).format(fromJD(jd));
+    return isIndianTime ? `${text} IST` : text;
+};

@@ -19,7 +19,7 @@ const LEGEND = [
 const buttonClass = (active) =>
     `whitespace-nowrap rounded px-2 py-1.5 sm:px-2.5 text-xs font-medium transition-colors ${active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground'}`;
 
-/** Ready-made camera views and the colour legend, at the bottom of the 3D view. */
+/** Ready-made camera views and the color legend, at the bottom of the 3D view. */
 export default function ViewBar({ ui, activeView, onView }) {
     const [showLegend, setShowLegend] = useState(false);
     return (

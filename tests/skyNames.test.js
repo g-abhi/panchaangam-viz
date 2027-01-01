@@ -12,7 +12,7 @@ test('names in running text become links, and the text stays the same', () => {
     assert.equal(linkNames(text).map((piece) => piece.text ?? piece).join(''), text);
 });
 
-test('every Rāśi and Nakṣatra is recognised in both languages', () => {
+test('every Rāśi and Nakṣatra is recognized in both languages', () => {
     for (const lang of ['en', 'te']) {
         RASIS[lang].forEach((name, i) => assert.deepEqual(links(name), [[name, `RASI_${i}`]]));
         NAKSHATRAS[lang].forEach((name, i) => assert.deepEqual(links(name), [[name, `NAK_${i}`]]));

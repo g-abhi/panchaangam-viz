@@ -22,9 +22,9 @@ const toScreen = (vector, camera, size) => {
 /**
  * Name tag that keeps a constant, readable size on screen. Past `maxDistance` it is hidden.
  *
- * With `bodyRadius` the tag is movable: `position` is the centre of the body, and the tag goes to
+ * With `bodyRadius` the tag is movable: `position` is the center of the body, and the tag goes to
  * a free place around it. It prefers the top, or with `outwardFrom` (a ref to the group the body
- * circles) the side facing away from that centre.
+ * circles) the side facing away from that center.
  */
 export default function BodyLabel({ position, bodyRadius = null, outwardFrom = null, maxDistance = Infinity, selected = false, onClick, className = 'text-[13px]', children }) {
     const anchorRef = useRef();

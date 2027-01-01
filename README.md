@@ -30,7 +30,7 @@ npm run deploy    # publish dist/ to GitHub Pages
 
 The app is served from `/panchaangam-viz/`. Change `base` in `vite.config.js` to host it elsewhere. `.env.example` lists the one optional setting.
 
-## How the code is organised
+## How the code is organized
 
 ```
 src/
@@ -71,7 +71,7 @@ Positions come from the Swiss Ephemeris with the Lahiri ayanamsa. In the 3D view
 
 This is an independent project. It is not affiliated with or endorsed by any space agency or government.
 
-## Licence and credits
+## License and credits
 
 The code is under [GPL-3.0-or-later](LICENSE). It bundles `country-state-city`, which is GPL-3.0, and `swisseph-wasm` and the Swiss Ephemeris by Astrodienst AG, which are under AGPL-3.0: anyone who runs a changed copy on a website must offer its source code to the visitors. The background stars come from the Yale Bright Star Catalogue, 5th edition (Hoffleit and Warren, 1991).
 

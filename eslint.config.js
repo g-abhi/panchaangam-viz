@@ -18,7 +18,7 @@ export default [
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true, allowExportNames: ['buttonVariants'] }],
-      // ESLint does not count JSX as a use of a capitalised import without eslint-plugin-react.
+      // ESLint does not count JSX as a use of a capitalized import without eslint-plugin-react.
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]', argsIgnorePattern: '^_|^[A-Z]' }],
     },
   },

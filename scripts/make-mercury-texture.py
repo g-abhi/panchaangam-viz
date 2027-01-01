@@ -1,4 +1,4 @@
-"""Draws public/assets/mercury.jpg: a cratered grey surface in the style of Mercury. It is not a map of real craters.
+"""Draws public/assets/mercury.jpg: a cratered gray surface in the style of Mercury. It is not a map of real craters.
 
 Everything is calculated on a sphere, so the picture has no seam at its sides and no stretching at the poles.
 Run with: python3 scripts/make-mercury-texture.py   (needs numpy and Pillow)

@@ -2,7 +2,7 @@
 
 ## Calculation fixes
 
-0. **Planets in the wrong place.** `swisseph-wasm` 0.0.2 reserves room for 4 numbers in `calc_ut`, but Swiss Ephemeris writes 6, and the extra 2 damaged its cached planet data. After the first few calculations, Mercury, Venus, Mars, Jupiter and Saturn were wrong, Saturn by up to 27° on 1 January 2027, in the table and in the 3D view. Jupiter's Rasi, which times Pushkaralu, was affected too. The Sun could be damaged the same way: it was off by up to 3.75° in a stress test, though the Sun and Tithi were right on all 300 dates tried through the app's own calculation. The Moon, Rahu and Ketu were right in both. The library fixed this in 0.0.4; the app now uses 1.1.0, and a test compares the Sun, Moon and planets with a separate calculation over 30 years.
+0. **Planets in the wrong place.** `swisseph-wasm` 0.0.2 reserves room for 4 numbers in `calc_ut`, but Swiss Ephemeris writes 6, and the extra 2 damaged its cached planet data. After the first few calculations, Mercury, Venus, Mars, Jupiter and Saturn were wrong, Saturn by up to 27° on January 1, 2027, in the table and in the 3D view. Jupiter's Rasi, which times Pushkaralu, was affected too. The Sun could be damaged the same way: it was off by up to 3.75° in a stress test, though the Sun and Tithi were right on all 300 dates tried through the app's own calculation. The Moon, Rahu and Ketu were right in both. The library fixed this in 0.0.4; the app now uses 1.1.0, and a test compares the Sun, Moon and planets with a separate calculation over 30 years.
 1. **Wrong lunar month near a new moon.** For about 12 hours either side of every new moon, the month (and its Adhika status) could come from the wrong new moon. The search now starts from the actual Sun–Moon angle.
 2. **No year name before 1927.** The Samvatsaram was blank for earlier dates, although the calendar offers dates from 1800.
 3. **Eclipses on the wrong day.** An eclipse was shown for any time within a day of its maximum, using the UTC date. It now appears only on the observer's local day.
@@ -50,7 +50,7 @@
 
 34. New light theme based on tweakcn's Vintage Paper, a matching dark theme, and a black sky in both. The choice is remembered.
 35. Removed neon glows, pulsing tags, wide capitals and phrases such as "Astronomical Sandbox" and "Cosmic Engine Stats". Small text is larger and darker. All dropdowns share one style, with even space around the arrow. Numbered lists read down each column, so the Tithi list has Shukla on the left and Krishna on the right.
-36. The beams and rings now match the colours named in the legend. The Moon and Mercury are lighter, to stand out from the black sky. Selecting or pointing at a Nakshatra shows its four Padas, and a Rasi shows the nine Padas in it. A "?" explains the degrees and arcminutes in the graha table. The Rahu and Ketu cards and a new article explain how the two nodes are used to calculate solar and lunar eclipses, quoting Surya Siddhanta 4.6 and 4.9, and how close the Moon must be to a node for an eclipse, by modern measurement and by the Surya Siddhanta's own values.
+36. The beams and rings now match the colors named in the legend. The Moon and Mercury are lighter, to stand out from the black sky. Selecting or pointing at a Nakshatra shows its four Padas, and a Rasi shows the nine Padas in it. A "?" explains the degrees and arcminutes in the graha table. The Rahu and Ketu cards and a new article explain how the two nodes are used to calculate solar and lunar eclipses, quoting Surya Siddhanta 4.6 and 4.9, and how close the Moon must be to a node for an eclipse, by modern measurement and by the Surya Siddhanta's own values.
 37. New six-page tour covering the 3D controls, how to read the scene, time and place, the five parts, eclipses and animations. It waits when you point at it and stops advancing once you navigate.
 
     The constellations are now the real stars, at their true positions and brightness, in place of small invented drawings. Selecting a Nakshatra or Rasi shows it with its stars and an outline of its symbol, such as a lion for Simha. Stars and constellation lines can be clicked: a star selects its Nakshatra, and a second click its Rasi. Every star in the app is now real: about 5,000, practically all that the eye can see, from the Yale Bright Star Catalogue (the decorative dots in the tour and animations are gone). A selected Rasi lights its whole constellation, Shatabhisha and Revati show their 100 and 32 stars, and every Nakshatra's outline passes through its stars. More real stars are joined up in ten Rasis, and the inside of a selected shape is tinted. The tour shows this with the real stars of Magha and Leo. The name of a selected Rasi or Nakshatra is bold on its ring. A new article explains why a Nakshatra's stars can lie outside its Rasi. Every card explains the origin of the name. The weekday links to its graha, and Moonrise and Moonset have up and down arrows like Sunrise and Sunset.
@@ -59,7 +59,7 @@
 
 38. Split the 5,156-line `Panchaangam.jsx` into `lib`, `data`, `hooks` and `components`. Removed the unused 5,651-line `backup.jsx`, other dead code and unused packages.
 39. Added tests for the calendar, time zones, links and both languages.
-40. Added a README, contribution guide, accuracy notes and licence.
+40. Added a README, contribution guide, accuracy notes and license.
 
 ## Phones and tour
 
@@ -77,17 +77,17 @@
 46. Ashlesha's serpent follows the real stars of Hydra. Its five own stars, in the head, are marked apart from the rest. The Hydra figure now runs to the tail.
 47. Selecting a graha draws a straight line from Earth through it to its place on the Rasi ring, with the exact position, and lights up that Rasi. The Sun and Moon keep their beams.
 48. Pada tags move aside for the names on the ring.
-49. Distances from the Sun are now to scale, with the real oval orbits, and the rings and stars are centred on Earth. Before, distances were compressed and the rings were centred on the Sun, so a planet could appear in front of the wrong Rasi.
+49. Distances from the Sun are now to scale, with the real oval orbits, and the rings and stars are centered on Earth. Before, distances were compressed and the rings were centered on the Sun, so a planet could appear in front of the wrong Rasi.
 50. Dropdowns no longer show a second arrow in browsers that draw their own.
 51. Mercury no longer has black patches at its poles. Its picture had strips of empty space above and below the map.
 52. Mercury has a new surface picture, made by `scripts/make-mercury-texture.py`. It has no seam and no stretched poles. The craters are invented, not a map of the real ones.
-53. The cards of the Sun, Moon, Earth and planets show the distance at that moment in AU, kilometres and yojanas, with the Surya Siddhanta verses that give the size of each orbit.
+53. The cards of the Sun, Moon, Earth and planets show the distance at that moment in AU, kilometers and yojanas, with the Surya Siddhanta verses that give the size of each orbit.
 54. Fun Facts has the Navagraha Stotram, with the meaning of each verse and a link from each graha to the 3D view.
 55. The Pushkaralu list no longer highlights Jupiter's current Rasi, which could be read as the festival being on now. The note about highlighting moved to the lunar months list, the only one that still follows the selected time.
 56. The Pushkaralu article says that the main celebration lasts about 12 days from Jupiter's entry into the Rasi.
 57. The Shashtipurthi article has the 60 year names in a list that opens, numbered down four columns, and the lunar months are numbered down the columns from Chaitra.
 58. English text gives the Sanskrit words for month and year in brackets, as Maasa and Samvatsara, instead of Maasams and Samvatsarams.
-59. The cards show distances in AU, kilometres and yojanas only. The Surya Siddhanta's Earth-centred orbits and the eclipse limits we had worked out from its numbers are gone; its eclipse steps and verses 4.6 and 4.9 stay in Fun Facts.
+59. The cards show distances in AU, kilometers and yojanas only. The Surya Siddhanta's Earth-centered orbits and the eclipse limits we had worked out from its numbers are gone; its eclipse steps and verses 4.6 and 4.9 stay in Fun Facts.
 60. The card of a Nakshatra explains when its stars are not in the constellation of its Rasi: Mula (stars in Scorpius, counted in Sagittarius), the nine with stars outside the zodiac, and the six cut by a Rasi boundary.
 61. Page 2 of the tutorial stays for exactly one run of its drawing (12 seconds), and the button that opens the panel has a right arrow on every screen size.
 62. The four example eclipses say where each one is seen, and English names them as solar (Surya Grahana) and lunar (Chandra Grahana).
@@ -99,7 +99,7 @@
 68. Each month in the lunar months list opens its Nakshatra in the 3D view; months named after a pair have a link for each.
 69. In the table of Nakshatras whose stars lie outside their Rasi, every name is a link, including the stars and constellations. A chosen star or constellation is named in the 3D view and is part of the address, with its Nakshatra or Rasi: `?focus=arudra&star=betelgeuse`.
 70. Every mention of a graha, Earth, Rasi, Nakshatra, star or drawn constellation in articles, cards, tables, help, the legend and the animation windows is a link to it in the 3D view (the first mention in each paragraph). `src/lib/skyNames.js` finds the names.
-71. All tables share one style: small grey column names, no bold first column, more space between rows.
+71. All tables share one style: small gray column names, no bold first column, more space between rows.
 72. The Pushkaralu article explains why Jupiter seems to move backward, and which of its two entries into a Rasi has set recent festivals.
 73. An animation shows why Jupiter seems to move backward and how it enters Leo twice before the Godavari Pushkaralu of 2027. It opens from the Pushkaralu article and Jupiter's card.
 74. The button that hides the panel is an X, like the other close buttons.
@@ -107,3 +107,4 @@
 76. Sanskrit is spelled in IAST throughout: Pañcāṅga, Nakṣatra, Rāśi. Noto Serif supplies the letters that Lora lacks. Telugu-style forms were replaced by the Sanskrit ones, such as Pūrṇimā for Pournami. Links with the old spellings still work.
 77. A Glossary tab explains 40 key terms. The first mention of a term in a text, with a dotted underline, opens its entry, and a button leads back to the same place.
 78. The README shows the quick tour as an animation. `node scripts/record-tour.mjs` records it again.
+79. English text uses American spelling and dates: color, center, September 7, 2025.

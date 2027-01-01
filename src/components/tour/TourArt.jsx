@@ -1,4 +1,4 @@
-// Animated drawings for the quick tour. They use the same colours as the 3D view.
+// Animated drawings for the quick tour. They use the same colors as the 3D view.
 import { useEffect, useState } from 'react';
 import { CalendarDays, MapPin, Pause, RotateCcw } from 'lucide-react';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
@@ -55,7 +55,7 @@ const Pointer = ({ x, y }) => (
     <path d="M0 0 L0 15 L4 11.5 L6.8 17.5 L9.4 16.3 L6.7 10.6 L11.5 10.3 Z" transform={`translate(${x} ${y})`} fill={INK} stroke="#000" strokeWidth="0.8" />
 );
 
-/** Orbits seen from the north, so everything turns anticlockwise. The periods keep their real ratios. */
+/** Orbits seen from the north, so everything turns counterclockwise. The periods keep their real ratios. */
 const YEAR_SECONDS = 48;
 const Welcome = ({ ui }) => {
     const years = useSeconds(4) / YEAR_SECONDS;
@@ -82,7 +82,7 @@ const Welcome = ({ ui }) => {
     );
 };
 
-// Magha and Leo from the real star data, laid flat: longitude grows to the left, latitude upwards.
+// Magha and Leo from the real star data, laid flat: longitude grows to the left, latitude upward.
 const LEO = 'RASI_4';
 const MAGHA = 'NAK_9';
 const REGULUS = 'alLeo';
@@ -221,7 +221,7 @@ const Time = ({ ui, lang }) => {
     return (
         <Paper>
             <div className="text-center text-[15px] font-semibold tabular-nums">
-                {date.toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
+                {date.toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
             </div>
             <div className="mt-2 flex gap-1.5">
                 <span className="flex h-9 flex-1 items-center justify-center gap-2 rounded bg-primary text-sm font-semibold text-primary-foreground">

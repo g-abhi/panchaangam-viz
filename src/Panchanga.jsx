@@ -47,7 +47,7 @@ const DEFAULT_LOCATION = {
 
 const nowJD = () => toJD(Date.now());
 
-/** The whole application. Expects the ephemeris to be initialised (see App.jsx). */
+/** The whole application. Expects the ephemeris to be initialized (see App.jsx). */
 export default function Panchanga() {
     const [initial] = useState(() => readUrlState(window.location));
 

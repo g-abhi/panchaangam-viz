@@ -59,11 +59,11 @@ test('older links still work', () => {
     assert.equal(readUrlState(loc('?focus=nonsense')).focus, 'EARTH');
 });
 
-test('a view link without a focus uses the centre of that view', () => {
+test('a view link without a focus uses the center of that view', () => {
     assert.equal(readUrlState(loc('?view=chakra')).focus, 'EARTH');
 });
 
-test('speed slider is reversible and centred on real time', () => {
+test('speed slider is reversible and centered on real time', () => {
     assert.equal(sliderToSpeed(0), REAL_TIME_SPEED);
     for (const v of [-80, -10, 25, 100]) assert.ok(Math.abs(speedToSlider(sliderToSpeed(v)) - v) < 1e-6);
     assert.deepEqual(splitSpeed(-1 / 24), { value: -1, unitId: 'hr' });

@@ -1,5 +1,5 @@
 // Star figures for the sky behind the zodiac ring.
-// Stars are named by catalogue designation ("alLeo" is α Leonis); their real positions and
+// Stars are named by catalog designation ("alLeo" is α Leonis); their real positions and
 // magnitudes are in stars.js, which `npm run build:stars` regenerates from these lists.
 // Each entry of `lines` is a chain of stars joined in order.
 

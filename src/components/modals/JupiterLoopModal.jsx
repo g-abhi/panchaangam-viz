@@ -66,7 +66,7 @@ export default function JupiterLoopModal({ ui, lang, onClose }) {
     const { days, playing, speed, setSpeed, toggle, restart, jumpTo } = usePlayback(DAYS);
 
     const format = useMemo(() => {
-        const locale = lang === 'te' ? 'te-IN' : 'en-GB';
+        const locale = lang === 'te' ? 'te-IN' : 'en-US';
         const date = new Intl.DateTimeFormat(locale, { timeZone: ZONE, day: 'numeric', month: 'long', year: 'numeric' });
         const month = new Intl.DateTimeFormat(locale, { timeZone: ZONE, month: 'short' });
         return { date: (day) => date.format(fromJD(path[0].jd + day)), month: (day) => month.format(fromJD(path[0].jd + day)) };

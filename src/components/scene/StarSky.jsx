@@ -21,7 +21,7 @@ const SKY_FIGURE_CHAINS = SKY_FIGURES.map((figure) => ({ ...figure, chains: figu
 const BODY_CHAINS = Object.fromEntries(NAKSHATRAS.en.map((_, i) => [`NAK_${i}`, [bodyOfTarget(`NAK_${i}`)]]));
 const NO_RAYCAST = () => null;
 const LABEL_GAP = 45;
-const BELOW_RING = -120; // figures centred lower than this are named underneath
+const BELOW_RING = -120; // figures centered lower than this are named underneath
 const LABEL_MAX_DISTANCE = 3800;
 const CHOSEN_LABEL_MAX_DISTANCE = 6400; // the camera stands back for large figures
 

@@ -1,7 +1,7 @@
 // Sanskrit verses quoted in the articles. The translations are our own.
 //
 // Text: GRETIL (input by Michio Yano). In 4.6 the closing "vā" is missing there but is needed by the
-// metre, and is present where the Vachaspatyam quotes the verse.
+// meter, and is present where the Vachaspatyam quotes the verse.
 export const ECLIPSE_VERSES = {
     source: {
         en: 'Sūrya Siddhānta, chapter 4 (Candragrahaṇa Adhikāra, on lunar eclipses)',
@@ -100,7 +100,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'దేవానాం చ ఋషీణాం చ గురుం కాంచనసన్నిభమ్ ।\nబుద్ధిమంతం త్రిలోకేశం తం నమామి బృహస్పతిమ్ ॥',
             roman: 'devānāṃ ca ṛṣīṇāṃ ca guruṃ kāñcanasannibham |\nbuddhimantaṃ trilokeśaṃ taṃ namāmi bṛhaspatim ||',
             meaning: {
-                en: 'I bow to Bṛhaspati, teacher of the gods and the sages, golden in colour, wise, lord of the three worlds.',
+                en: 'I bow to Bṛhaspati, teacher of the gods and the sages, golden in color, wise, lord of the three worlds.',
                 te: 'దేవతలకు, ఋషులకు గురువు, బంగారు రంగు కలవాడు, బుద్ధిమంతుడు, మూడు లోకాలకు ప్రభువు అయిన బృహస్పతికి నమస్కరిస్తున్నాను.',
             },
         },
@@ -111,7 +111,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'హిమకుందమృణాళాభం దైత్యానాం పరమం గురుమ్ ।\nసర్వశాస్త్రప్రవక్తారం భార్గవం ప్రణమామ్యహమ్ ॥',
             roman: 'himakundamṛṇālābhaṃ daityānāṃ paramaṃ gurum |\nsarvaśāstrapravaktāraṃ bhārgavaṃ praṇamāmy aham ||',
             meaning: {
-                en: 'I bow to the descendant of Bhṛgu (Śukra), white as snow, jasmine and lotus fibre, the supreme teacher of the Daityas, who expounds all the sciences.',
+                en: 'I bow to the descendant of Bhṛgu (Śukra), white as snow, jasmine and lotus fiber, the supreme teacher of the Daityas, who expounds all the sciences.',
                 te: 'మంచు, మల్లె, తామర తూడులా తెల్లనివాడు, దైత్యులకు పరమ గురువు, అన్ని శాస్త్రాలను బోధించేవాడు అయిన భార్గవునికి (భృగు వంశజుడైన శుక్రునికి) నమస్కరిస్తున్నాను.',
             },
         },

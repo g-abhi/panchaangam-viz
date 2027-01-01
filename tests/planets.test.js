@@ -19,10 +19,10 @@ test('the Sun, Moon and planets match the separate Moshier calculation, however 
         for (const body of [swe.SE_SUN, swe.SE_MOON]) {
             assert.ok(gap(swe.calc_ut(jd, body, data)[0], swe.calc_ut(jd, body, moshier)[0]) < 0.02, `body ${body} on JD ${jd}`);
         }
-        for (const centre of [0, swe.SEFLG_HELCTR, 0]) {
+        for (const center of [0, swe.SEFLG_HELCTR, 0]) {
             for (const { id, name } of PLANET_DATA) {
-                const got = swe.calc_ut(jd, id, data | centre);
-                const want = swe.calc_ut(jd, id, moshier | centre);
+                const got = swe.calc_ut(jd, id, data | center);
+                const want = swe.calc_ut(jd, id, moshier | center);
                 assert.ok(gap(got[0], want[0]) < 0.02, `${name.en} on JD ${jd}: ${got[0]} against ${want[0]}`);
                 assert.ok(Math.abs(got[2] / want[2] - 1) < 0.001, `${name.en} distance on JD ${jd}`);
             }
@@ -30,7 +30,7 @@ test('the Sun, Moon and planets match the separate Moshier calculation, however 
     }
 });
 
-test('Saturn is in Mīna, not Meṣa, on 1 January 2027', () => {
+test('Saturn is in Mīna, not Meṣa, on January 1, 2027', () => {
     const jd = toJD(Date.UTC(2027, 0, 1, 6, 47));
     for (let i = 0; i < 3; i++) {
         const { PLANET_6: saturn } = computePanchanga(jd, TIRUPATI).grahaLongs;

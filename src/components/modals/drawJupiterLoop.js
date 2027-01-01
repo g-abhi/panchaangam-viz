@@ -68,7 +68,7 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     };
     const earth = place(now.earth);
     const jupiter = place(now.jupiter);
-    const towards = (longitude, length = W) => {
+    const toward = (longitude, length = W) => {
         const angle = (longitude - boundary - 3) * RAD;
         return [earth[0] + length * Math.cos(angle), earth[1] - length * Math.sin(angle)];
     };
@@ -81,13 +81,13 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     for (const [from, color] of [[boundary - 30, 'rgba(134, 185, 214, 0.13)'], [boundary, 'rgba(227, 168, 87, 0.17)']]) {
         ctx.beginPath();
         ctx.moveTo(...earth);
-        ctx.lineTo(...towards(from));
-        ctx.lineTo(...towards(from + 30));
+        ctx.lineTo(...toward(from));
+        ctx.lineTo(...toward(from + 30));
         ctx.closePath();
         ctx.fillStyle = color;
         ctx.fill();
     }
-    line([earth, towards(boundary)], 'rgba(240, 211, 160, 0.75)');
+    line([earth, toward(boundary)], 'rgba(240, 211, 160, 0.75)');
     for (const radius of [1, 5.3]) {
         ctx.beginPath();
         ctx.arc(...sun, radius * unit, 0, Math.PI * 2);
@@ -95,7 +95,7 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
         ctx.lineWidth = 1;
         ctx.stroke();
     }
-    line([earth, towards(now.seen)], tone, 1.8, [5, 4]);
+    line([earth, toward(now.seen)], tone, 1.8, [5, 4]);
     disc(sun, Math.max(6, unit * 0.2), '#f5b041');
     text(labels.sun, sun[0], sun[1] + Math.max(6, unit * 0.2) + 9, '#f0d3a0');
     disc(earth, 5, '#60a5fa');

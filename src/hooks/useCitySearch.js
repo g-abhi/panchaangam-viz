@@ -36,11 +36,11 @@ export default function useCitySearch(rawQuery) {
             setState({ results: [], status: 'idle' });
             return;
         }
-        let cancelled = false;
+        let canceled = false;
         setState((prev) => ({ ...prev, status: 'loading' }));
         loadGeoModule()
             .then(({ City, State, Country }) => {
-                if (cancelled) return;
+                if (canceled) return;
                 const results = rankCities(City.getAllCities(), query).map((city) => {
                     const lat = parseFloat(city.latitude);
                     const lon = parseFloat(city.longitude);
@@ -62,9 +62,9 @@ export default function useCitySearch(rawQuery) {
             })
             .catch((error) => {
                 console.error('City search failed:', error);
-                if (!cancelled) setState({ results: [], status: 'error' });
+                if (!canceled) setState({ results: [], status: 'error' });
             });
-        return () => { cancelled = true; };
+        return () => { canceled = true; };
     }, [query]);
 
     return state;

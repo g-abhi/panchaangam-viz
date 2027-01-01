@@ -38,10 +38,10 @@ export const FACT_TABLES = {
             { en: "Node nearest the Moon", te: 'చంద్రునికి దగ్గరి పాతం' },
         ],
         rows: [
-            [{ en: 'Solar (Sūrya Grahaṇa)\n8 Apr 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces (Mīna) 25°', te: 'మీన 25°' }, { en: 'Pisces (Mīna) 25°', te: 'మీన 25°' }, { en: 'Rāhu, 4° away', te: 'రాహువు, 4° దూరం' }],
-            [{ en: 'Lunar (Candra Grahaṇa)\n7 Sep 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo (Siṃha) 21°', te: 'సింహ 21°' }, { en: 'Aquarius (Kumbha) 21°', te: 'కుంభ 21°' }, { en: 'Rāhu, 3° away', te: 'రాహువు, 3° దూరం' }],
-            [{ en: 'Lunar (Candra Grahaṇa)\n3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius (Kumbha) 18°', te: 'కుంభ 18°' }, { en: 'Leo (Siṃha) 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
-            [{ en: 'Solar (Sūrya Grahaṇa)\n2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer (Karka) 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer (Karka) 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
+            [{ en: 'Solar (Sūrya Grahaṇa)\nApr 8, 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces (Mīna) 25°', te: 'మీన 25°' }, { en: 'Pisces (Mīna) 25°', te: 'మీన 25°' }, { en: 'Rāhu, 4° away', te: 'రాహువు, 4° దూరం' }],
+            [{ en: 'Lunar (Candra Grahaṇa)\nSep 7, 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo (Siṃha) 21°', te: 'సింహ 21°' }, { en: 'Aquarius (Kumbha) 21°', te: 'కుంభ 21°' }, { en: 'Rāhu, 3° away', te: 'రాహువు, 3° దూరం' }],
+            [{ en: 'Lunar (Candra Grahaṇa)\nMar 3, 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius (Kumbha) 18°', te: 'కుంభ 18°' }, { en: 'Leo (Siṃha) 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
+            [{ en: 'Solar (Sūrya Grahaṇa)\nAug 2, 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer (Karka) 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer (Karka) 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
         ],
         // Where each one is seen, in the order of the rows.
         rowNotes: [

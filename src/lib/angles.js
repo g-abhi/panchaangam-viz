@@ -1,4 +1,4 @@
-/** Normalise any angle in degrees to [0, 360). */
+/** Normalize any angle in degrees to [0, 360). */
 export const norm = (deg) => ((deg % 360) + 360) % 360;
 
 /** Format decimal degrees as D° MM' (truncated, never rounded up into the next degree). */
