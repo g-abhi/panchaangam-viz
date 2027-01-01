@@ -8,6 +8,10 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
     const innerR = radius - bandWidth / 2;
     const outerR = radius + bandWidth / 2;
     const dimFactor = dimmed ? 0.35 : 1.0;
+    // A selected Nakshatra that the Moon is not in shows its Padas too, until something else is selected.
+    const inspectedIndex = showPadas
+        ? labels.findIndex((_, i) => i !== activeIndex && focusTarget === `${targetPrefix.toUpperCase()}_${i}`)
+        : -1;
 
     return (
         <group>
@@ -54,7 +58,7 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
 
             {/* Pada sub-dividers (only for Nakshatras) */}
             {showPadas && labels.map((_, i) => {
-                const isActiveNak = i === activeIndex;
+                const isActiveNak = i === activeIndex || i === inspectedIndex;
                 return [1, 2, 3].map(p => {
                     const subAngle = (i * angleStep) + (p * (angleStep / 4));
                     const globalPadaIdx = i * 4 + p;
@@ -124,6 +128,18 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                     </group>
                 );
             })}
+
+            {inspectedIndex >= 0 && [0, 1, 2, 3].map((pIdx) => (
+                <group key={`inspected-pada-${pIdx}`} rotation={[0, (inspectedIndex + (pIdx + 0.5) / 4) * angleStep, 0]}>
+                    <BodyLabel
+                        position={[innerR - bandWidth * 0.25, 1.8, 0]}
+                        maxDistance={1100}
+                        className="pointer-events-none !px-1.5 text-[11px] tabular-nums"
+                    >
+                        P{pIdx + 1}
+                    </BodyLabel>
+                </group>
+            ))}
 
             {/* Labels and Highlights (Centered in segments) */}
             {labels.map((label, i) => {
