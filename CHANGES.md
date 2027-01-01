@@ -28,7 +28,7 @@
 ## Factual corrections
 
 20. Removed statements that suggested NASA or ISRO involvement or data.
-21. Navagraha shrines: no longer called heliocentric, or universal.
+21. Removed the article on Navagraha shrines, which described them as heliocentric.
 22. The Jupiter–Saturn, Chinese calendar and "round Earth" articles no longer claim more than the evidence supports. The Chinese New Year rule now mentions its exceptions.
 23. 27 and 28 Nakshatras: both counts are Vedic. The article said 27 replaced 28.
 24. Saturn's rotation updated to the Cassini value (about 10 h 33 m 38 s).

@@ -7,12 +7,6 @@ export const FUN_FACTS = {
             body: "Pushkaralu are river festivals held for twelve major rivers in turn, so each river's festival returns about every 12 years. The river is chosen by the sidereal zodiac sign (Rasi) that Jupiter (Guru) enters, because Jupiter takes about 11.86 years to go around the zodiac. River assignments for some signs vary by region."
         },
         {
-            id: "navagraha",
-            badge: "Temple Architecture",
-            title: "Many Navagraha Shrines Place the Sun at the Center",
-            body: "In most temples with a Navagraha mandapa, Surya (the Sun) stands at the center with the other eight grahas around him, though some temples set all nine in a single row. This is a ritual arrangement, not a heliocentric model: the nine grahas include the Sun, the Moon and the two lunar nodes (Rahu and Ketu), as seen from Earth."
-        },
-        {
             id: "rahu_ketu_eclipses",
             badge: "Surya & Chandra Grahana",
             title: "How Rahu and Ketu Are Used to Calculate Eclipses",
@@ -97,12 +91,6 @@ export const FUN_FACTS = {
             badge: "గ్రహ సంచారం",
             title: "పుష్కరాలను నిర్ణయించేది గురుడు ఉన్న రాశి",
             body: "ప్రతి 12 సంవత్సరాలకు ఒకసారి భారతదేశంలోని 12 ప్రధాన నదులకు పుష్కరాలు జరుపుకుంటారు. ఏ నదికి పుష్కరాలు జరుగుతాయో గురుడు సూర్యుని చుట్టూ తన ~11.86 సంవత్సరాల కక్ష్యలో ప్రస్తుతం ఏ రాశిలో సంచరిస్తున్నాడో దాని ఆధారంగా నిర్ణయిస్తారు. కొన్ని రాశులకు కేటాయించే నది ప్రాంతాన్ని బట్టి మారుతుంది."
-        },
-        {
-            id: "navagraha",
-            badge: "ఆలయ వాస్తుశిల్పం",
-            title: "చాలా నవగ్రహ మండపాలలో సూర్యుడు మధ్యలో ఉంటాడు",
-            body: "చాలా ఆలయాల నవగ్రహ మండపాలలో సూర్యుడు మధ్యలో, మిగిలిన ఎనిమిది గ్రహాలు చుట్టూ ఉంటాయి; కొన్ని ఆలయాలలో తొమ్మిది గ్రహాలూ ఒకే వరుసలో ఉంటాయి. ఇది పూజా సంప్రదాయానికి చెందిన అమరిక, సూర్యకేంద్రక సిద్ధాంతం కాదు: భూమి నుండి చూసినట్లుగా సూర్యుడు, చంద్రుడు, రాహు–కేతువులు కూడా నవగ్రహాలలో భాగమే."
         },
         {
             id: "rahu_ketu_eclipses",
