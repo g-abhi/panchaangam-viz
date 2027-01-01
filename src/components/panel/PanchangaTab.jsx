@@ -1,4 +1,6 @@
 import { MoonStar, Sunrise, Sunset } from 'lucide-react';
+import { GRAHA_INFO } from '@/data/astrologyData';
+import { VARAM_GRAHAS, VARAM_SUFFIX } from '@/data/calendarNames';
 import EclipseCard from './EclipseCard';
 import Field from './Field';
 import HelpTip from './HelpTip';
@@ -23,13 +25,23 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
         onShow: () => onShow(limb),
     });
 
+    const dayLord = VARAM_GRAHAS[data.varamIdx];
+
     return (
         <div className="space-y-5">
             {data.eclipse && <EclipseCard eclipse={data.eclipse} ui={ui} onGoTo={onGoToEclipse} />}
 
             <section className="grid grid-cols-2 gap-x-5 gap-y-4">
                 <Field label={ui.tithi} value={data.tithi} until={data.tithiUntil} help={ui.tithiDesc} ui={ui} {...linked('tithi')} />
-                <Field label={ui.varam} value={data.varam} help={ui.varamDesc} ui={ui} />
+                <Field
+                    label={ui.varam}
+                    value={data.varam.slice(0, -VARAM_SUFFIX[lang].length)}
+                    suffix={VARAM_SUFFIX[lang]}
+                    linkTitle={GRAHA_INFO[dayLord].name[lang]}
+                    onShow={() => onSelect(dayLord)}
+                    help={ui.varamDesc}
+                    ui={ui}
+                />
                 <Field label={ui.nakshatra} value={data.nakshatra} until={data.nakshatraUntil} pada={data.pada} help={ui.nakshatraDesc} ui={ui} {...linked('nakshatra')} />
                 <Field label={ui.moonRasi} value={data.moonRasi} help={ui.moonRasiDesc} ui={ui} {...linked('moonRasi')} />
                 <Field label={ui.yoga} value={data.yoga} until={data.yogaUntil} help={ui.yogaDesc} ui={ui} />

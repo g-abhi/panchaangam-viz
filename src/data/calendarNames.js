@@ -41,6 +41,10 @@ export const VARAMS = {
     te: ["ఆదివారం", "సోమవారం", "మంగళవారం", "బుధవారం", "గురువారం", "శుక్రవారం", "శనివారం"]
 };
 
+/** The graha each weekday is named after, and the word for "day" that follows its name. */
+export const VARAM_GRAHAS = ['SUN', 'MOON', 'PLANET_4', 'PLANET_2', 'PLANET_5', 'PLANET_3', 'PLANET_6'];
+export const VARAM_SUFFIX = { en: "day", te: "వారం" };
+
 /** 12 lunar months. Index = the Rasi the Sun enters during that month. */
 export const MAASAMS = {
     en: ["Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada", "Ashwayuja", "Karthika", "Margashira", "Pushya", "Magha", "Phalguna"],

@@ -26,6 +26,13 @@ test('interface strings and articles exist in both languages', () => {
     assert.deepEqual(FUN_FACTS.en.map((f) => f.id), FUN_FACTS.te.map((f) => f.id));
 });
 
+test('every weekday ends in the word for day, so that the graha part can be linked', () => {
+    for (const lang of ['en', 'te']) {
+        for (const day of names.VARAMS[lang]) assert.ok(day.endsWith(names.VARAM_SUFFIX[lang]), day);
+    }
+    assert.equal(new Set(names.VARAM_GRAHAS).size, 7);
+});
+
 test('every Nakshatra has a figure', () => {
     assert.deepEqual(Object.keys(NAKSHATRA_CONSTELLATIONS), names.NAKSHATRAS.en);
 });

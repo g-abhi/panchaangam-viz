@@ -3,8 +3,9 @@ import HelpTip from './HelpTip';
 /**
  * One calendar value. When `onShow` is given, the value is a button that points to it in the
  * 3D view, and hovering highlights the matching part of the scene.
+ * `linkTitle` replaces the button's tooltip, and `suffix` is the end of the value, left out of the link.
  */
-export default function Field({ label, value, until, help, ui, pada, isActive = false, onHover, onLeave, onShow }) {
+export default function Field({ label, value, until, help, ui, pada, suffix = '', linkTitle = ui.showInSky, isActive = false, onHover, onLeave, onShow }) {
     return (
         <div
             onMouseEnter={onHover}
@@ -16,9 +17,12 @@ export default function Field({ label, value, until, help, ui, pada, isActive = 
                 {help && <HelpTip label={`${label}: ${ui.explain}`}>{help}</HelpTip>}
             </div>
             {onShow ? (
-                <button type="button" onClick={onShow} title={ui.showInSky} className="link text-[15px] font-semibold leading-snug">
-                    {value}
-                </button>
+                <div className="text-[15px] font-semibold leading-snug">
+                    <button type="button" onClick={onShow} title={linkTitle} aria-label={suffix ? `${value}${suffix}: ${linkTitle}` : undefined} className="link">
+                        {value}
+                    </button>
+                    {suffix}
+                </div>
             ) : (
                 <div className="text-[15px] font-semibold leading-snug">{value}</div>
             )}
