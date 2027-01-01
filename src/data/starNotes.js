@@ -1,7 +1,8 @@
 import { RASIS } from './calendarNames.js';
+import { rashiName } from '../lib/names.js';
 import { starPlacement } from '../lib/starPlacement.js';
 
-// The constellations of the zodiac have the names of the Rasis, but for the Latin spelling of these two.
+// The constellations of the zodiac have the names of the Rashis, but for the Latin spelling of these two.
 const zodiacName = (rasi) => ({ Scorpio: 'Scorpius', Capricorn: 'Capricornus' })[RASIS.en[rasi]] ?? RASIS.en[rasi];
 
 const OTHERS = {
@@ -19,12 +20,12 @@ const NOTES = {
     en: {
         outside: ({ single, constellations, rasis }) => {
             const names = constellations.map((id) => OTHERS[id].en).join(' and ');
-            return `${single ? 'Its star is' : 'Its stars are'} in ${names}, ${OTHERS[constellations[0]].side} of the Sun's yearly path and outside the 12 zodiac constellations. Rasis and Nakshatras are both equal parts of that path, so it is counted in ${rasis.map((i) => RASIS.en[i]).join(' and ')} by its place along the path.`;
+            return `${single ? 'Its star is' : 'Its stars are'} in ${names}, ${OTHERS[constellations[0]].side} of the Sun's yearly path and outside the 12 zodiac constellations. Rāśis and Nakṣatras are both equal parts of that path, so it is counted in ${rasis.map((i) => rashiName(i, 'en')).join(' and ')} by its place along the path.`;
         },
         other: ({ starRasi, rasis }) =>
-            `Its stars are in the constellation ${zodiacName(starRasi)}, yet it is counted in ${RASIS.en[rasis[0]]}. A Rasi is an equal 30° part of the Sun's yearly path, not the constellation it is named after. Real constellations differ in size, and this one reaches past its own 30°.`,
+            `Its stars are in the constellation ${zodiacName(starRasi)}, yet it is counted in ${rashiName(rasis[0], 'en')}. A Rāśi is an equal 30° part of the Sun's yearly path, not the constellation it is named after. Real constellations differ in size, and this one reaches past its own 30°.`,
         shared: ({ single, starRasi, rasis, padas }) =>
-            `${single ? 'Its star is' : 'Its stars are'} in the constellation ${zodiacName(starRasi)}, but ${padas.length > 1 ? `Padas ${padas[0]}–${padas.at(-1)} are` : `Pada ${padas[0]} is`} counted in ${RASIS.en[rasis[0]]}. Rasis are equal 30° parts of the Sun's yearly path, so a boundary between two of them can cut through a Nakshatra.`,
+            `${single ? 'Its star is' : 'Its stars are'} in the constellation ${zodiacName(starRasi)}, but ${padas.length > 1 ? `Pādas ${padas[0]}–${padas.at(-1)} are` : `Pāda ${padas[0]} is`} counted in ${rashiName(rasis[0], 'en')}. Rāśis are equal 30° parts of the Sun's yearly path, so a boundary between two of them can cut through a Nakṣatra.`,
     },
     te: {
         outside: ({ single, constellations, rasis }) => {
@@ -39,7 +40,7 @@ const NOTES = {
     },
 };
 
-/** Why a Nakshatra's stars are not all in the constellation of its Rasi, or null if they are. */
+/** Why a Nakshatra's stars are not all in the constellation of its Rashi, or null if they are. */
 export const starNote = (index, lang) => {
     const placement = starPlacement(index);
     return placement && NOTES[lang][placement.kind](placement);

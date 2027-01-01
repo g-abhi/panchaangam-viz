@@ -2,7 +2,7 @@
 
 Bug reports, corrections to the Telugu or English text, and code are all welcome.
 
-**Reporting a wrong calendar value.** Please include the date, time, city, the value shown, the value you expected, and the printed or online Panchaangam you compared with. Check [docs/ACCURACY.md](docs/ACCURACY.md) first: some differences come from convention.
+**Reporting a wrong calendar value.** Please include the date, time, city, the value shown, the value you expected, and the printed or online Pañcāṅga you compared with. Check [docs/ACCURACY.md](docs/ACCURACY.md) first: some differences come from convention.
 
 **Correcting content.** Give a source for factual changes. Keep traditional belief and measured fact clearly apart. English and Telugu text live next to each other in `src/data/`, and both must be updated together; the tests check that neither has gaps.
 

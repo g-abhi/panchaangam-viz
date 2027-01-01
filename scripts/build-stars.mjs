@@ -88,7 +88,7 @@ for (const { star, constellation } of brightStars) {
 }
 const otherRows = others.map(({ at, magnitude }) => `[${at[0].toFixed(2)},${at[1].toFixed(2)},${magnitude.toFixed(1)}]`);
 
-// Which of them light up with a Rasi or Nakshatra.
+// Which of them light up with a Rashi or Nakshatra.
 const groups = {};
 for (const { rasi, lines } of SKY_FIGURES) {
     if (rasi === undefined) continue;
@@ -121,7 +121,7 @@ export const OTHER_STARS = [
 ${otherRows.join(',\n')},
 ];
 
-// Positions in OTHER_STARS of the stars that light up with a Rasi or Nakshatra, besides those of its figure.
+// Positions in OTHER_STARS of the stars that light up with a Rashi or Nakshatra, besides those of its figure.
 export const OTHER_STARS_OF = {
 ${groupRows.join('\n')}
 };

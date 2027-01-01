@@ -1,8 +1,8 @@
 import { Sunrise, Sunset } from 'lucide-react';
 import SkyText from '@/components/SkyText';
 import { Moonrise, Moonset } from '@/components/ui/moon-icons';
-import { GRAHA_INFO } from '@/data/astrologyData';
-import { VARAM_GRAHAS, VARAM_SUFFIX } from '@/data/calendarNames';
+import { VARAS, VARA_GRAHAS, VARA_SUFFIX } from '@/data/calendarNames';
+import { grahaName } from '@/lib/names';
 import EclipseCard from './EclipseCard';
 import Field from './Field';
 import HelpTip from './HelpTip';
@@ -27,7 +27,7 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
         onShow: () => onShow(limb),
     });
 
-    const dayLord = VARAM_GRAHAS[data.varamIdx];
+    const dayLord = VARA_GRAHAS[data.varaIdx];
 
     return (
         <div className="space-y-5">
@@ -36,12 +36,12 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
             <section className="grid grid-cols-2 gap-x-5 gap-y-4">
                 <Field label={ui.tithi} value={data.tithi} until={data.tithiUntil} help={ui.tithiDesc} ui={ui} {...linked('tithi')} />
                 <Field
-                    label={ui.varam}
-                    value={data.varam.slice(0, -VARAM_SUFFIX[lang].length)}
-                    suffix={VARAM_SUFFIX[lang]}
-                    linkTitle={GRAHA_INFO[dayLord].name[lang]}
+                    label={ui.vara}
+                    value={data.vara.slice(0, -VARA_SUFFIX[lang].length)}
+                    suffix={VARA_SUFFIX[lang] + (lang === 'te' ? '' : ` (${VARAS.sanskrit[data.varaIdx]})`)}
+                    linkTitle={grahaName(dayLord, lang)}
                     onShow={() => onSelect(dayLord)}
-                    help={ui.varamDesc}
+                    help={ui.varaDesc}
                     ui={ui}
                 />
                 <Field label={ui.nakshatra} value={data.nakshatra} until={data.nakshatraUntil} pada={data.pada} help={ui.nakshatraDesc} ui={ui} {...linked('nakshatra')} />
@@ -51,8 +51,8 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
             </section>
 
             <section className="grid grid-cols-2 gap-x-5 gap-y-4 border-t pt-4">
-                <Field label={ui.samvatsaram} value={data.samvatsaram} help={ui.samvatsaramDesc} ui={ui} />
-                <Field label={ui.ayanam} value={data.ayanam} help={ui.ayanamDesc} ui={ui} />
+                <Field label={ui.samvatsara} value={data.samvatsara} help={ui.samvatsaraDesc} ui={ui} />
+                <Field label={ui.ayana} value={data.ayana} help={ui.ayanaDesc} ui={ui} />
                 <div className="col-span-2">
                     <div className="flex items-center gap-1.5">
                         <span className="field-label">{ui.lunarMonth}</span>
@@ -68,7 +68,7 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
                     </div>
                 </div>
                 <Field label={ui.solarMonth} value={data.soura} help={ui.rasiDesc} ui={ui} {...linked('rasi')} />
-                <Field label={ui.lagnam} value={<SkyText>{data.lagnam}</SkyText>} help={ui.lagnamDesc} ui={ui} />
+                <Field label={ui.lagna} value={<SkyText>{data.lagna}</SkyText>} help={ui.lagnaDesc} ui={ui} />
             </section>
 
             <section className="grid grid-cols-2 gap-x-5 gap-y-3.5 border-t pt-4">
@@ -89,7 +89,7 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
                 </div>
                 <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-[13px] tabular-nums">
                     {[
-                        [ui.sun, data.sun], [ui.moon, data.moon], [ui.elongation, data.elong], [ui.ayanamsa, data.ayanamsa],
+                        [grahaName('SUN', lang), data.sun], [grahaName('MOON', lang), data.moon], [ui.elongation, data.elong], [ui.ayanamsa, data.ayanamsa],
                     ].map(([label, degrees]) => (
                         <div key={label} className="flex justify-between gap-2">
                             <dt className="text-muted-foreground"><SkyText>{label}</SkyText></dt>

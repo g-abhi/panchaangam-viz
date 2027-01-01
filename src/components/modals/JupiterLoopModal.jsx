@@ -4,6 +4,7 @@ import { RASIS } from '@/data/calendarNames';
 import { GRAHA_INFO, formatDegInRasi } from '@/data/astrologyData';
 import usePlayback from '@/hooks/usePlayback';
 import { jupiterPath, overtakings, pathAt, rasiCrossings } from '@/lib/jupiterPath';
+import { rashiName } from '@/lib/names';
 import { fromJD, localMidnightToJD } from '@/lib/time';
 import { Segmented, SpeedRange, Stage, Stats } from './AnimationUi';
 import { drawJupiterLoop } from './drawJupiterLoop';
@@ -14,7 +15,7 @@ const LEO = 4;
 const DAYS = 365;
 const TICK_DAYS = [15, 106, 196, 288];
 const MARKER_TOLERANCE = 4;
-const JUST_AFTER = 0.02; // days, so that a jump to a crossing lands in the new Rasi
+const JUST_AFTER = 0.02; // days, so that a jump to a crossing lands in the new Rashi
 
 const COPY = {
     en: {
@@ -31,7 +32,7 @@ const COPY = {
         speed: 'Animation speed',
         jump: 'Jump to',
         markers: { enters: '1. Enters Leo', leaves: '2. Back to Cancer', overtakes: 'Earth overtakes', returns: '3. Leo again' },
-        note: (first, back, last) => `The line from Earth shows where Jupiter appears among the Rasis. Jupiter always moves forward around the Sun, but while Earth overtakes it, the line swings back. So Jupiter crosses the start of Leo three times: forward on ${first}, backward on ${back}, and forward again on ${last}, this time to stay. The Godavari Pushkaralu of 2027 are announced to begin on the day of the third crossing.`,
+        note: (first, back, last) => `The line from Earth shows where Jupiter appears among the Rāśis. Jupiter always moves forward around the Sun, but while Earth overtakes it, the line swings back. So Jupiter crosses the start of Leo three times: forward on ${first}, backward on ${back}, and forward again on ${last}, this time to stay. The Godavari Pushkaralu of 2027 are announced to begin on the day of the third crossing.`,
     },
     te: {
         title: 'గురుడు వెనుకకు కదులుతున్నట్లు ఎందుకు కనిపిస్తాడు?',
@@ -96,7 +97,7 @@ export default function JupiterLoopModal({ ui, lang, onClose }) {
                 <Stats
                     items={[
                         { label: t.date, value: format.date(days) },
-                        { label: t.place, value: `${RASIS[lang][Math.floor(now.seen / 30)]} ${formatDegInRasi(now.seen)}` },
+                        { label: t.place, value: `${rashiName(Math.floor(now.seen / 30), lang)} ${formatDegInRasi(now.seen)}` },
                         { label: t.seen, value: formatSpeed(now.seenSpeed, t), tone: now.seenSpeed < 0 ? 'text-eclipse' : 'text-solar' },
                         { label: t.orbit, value: formatSpeed(now.orbitSpeed, t) },
                     ]}

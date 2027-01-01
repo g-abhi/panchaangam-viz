@@ -1,4 +1,4 @@
-// Index = Jupiter's sidereal Rasi. Assignments for some signs (notably Scorpio and
+// Index = Jupiter's sidereal Rashi. Assignments for some signs (notably Scorpio and
 // Sagittarius) differ between regions; see docs/ACCURACY.md.
 export const PUSHKARALU_RIVERS = [
     { en: "Ganga", te: "గంగ" },

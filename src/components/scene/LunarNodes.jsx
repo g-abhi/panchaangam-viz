@@ -7,7 +7,7 @@ import { R_NODE_ORBIT } from './sceneScale.js';
 export default function LunarNodes({ nodePos, nodePosRef, lang, onFocus, focusTarget, targetsRef }) {
     const rahuGroupRef = useRef();
     const ketuGroupRef = useRef();
-    const rahuLabel = lang === 'te' ? "రాహువు" : "Rahu";
+    const rahuLabel = lang === 'te' ? "రాహువు" : "Rāhu";
     const ketuLabel = lang === 'te' ? "కేతువు" : "Ketu";
 
     useFrame(() => {

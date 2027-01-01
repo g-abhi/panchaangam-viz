@@ -13,7 +13,7 @@ export default function Field({ label, value, until, help, ui, pada, suffix = ''
             className={`-m-1.5 min-w-0 rounded p-1.5 transition-colors ${isActive ? 'bg-accent' : ''}`}
         >
             <div className="flex items-center gap-1.5">
-                <span className="field-label truncate">{label}</span>
+                <span className="field-label">{label}</span>
                 {help && <HelpTip label={`${label}: ${ui.explain}`}>{help}</HelpTip>}
             </div>
             {onShow ? (

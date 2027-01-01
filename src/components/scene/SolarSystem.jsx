@@ -9,6 +9,7 @@ import { siderealFlags, swe } from '../../lib/ephemeris.js';
 import { fromSun } from '../../lib/orbits.js';
 import { computePanchanga } from '../../lib/panchanga.js';
 import { REAL_TIME_SPEED } from '../../lib/speed.js';
+import { grahaName, rashiName } from '../../lib/names.js';
 import BodyLabel from './BodyLabel.jsx';
 import EclipseShadowCone from './EclipseShadowCone.jsx';
 import GrahaSightLine from './GrahaSightLine.jsx';
@@ -27,6 +28,7 @@ import {
     auToVisual, R_EARTH, R_MOON, R_MOON_ORBIT, R_SUN_VIS, R_VIS_CONSTELLATION, R_VIS_NAK, R_VIS_RASI, SKY_SCALE,
 } from './sceneScale.js';
 
+const RASHI_NAMES = { en: RASIS.en.map((_, i) => rashiName(i, 'en')), te: RASIS.te };
 const SOLAR_COLOR = '#e3a857';
 const LUNAR_COLOR = '#86b9d6';
 // Brightens the dark texture so the Moon stands out from the black sky; the night side stays darker.
@@ -202,7 +204,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
     });
 
-    // Pointing at a value in the panel shows the Padas of the Nakshatra or Rasi it names.
+    // Pointing at a value in the panel shows the Padas of the Nakshatra or Rashi it names.
     const panelTarget = { nakshatra: `NAK_${activeNak}`, rasi: `RASI_${activeRasi}`, moonRasi: `RASI_${Math.floor(liveSky.moon / 30)}` }[highlightedLimb] ?? null;
 
     return (
@@ -219,7 +221,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                         emissiveIntensity={1}
                         toneMapped={true}
                     />
-                    <BodyLabel position={[0, 0, 0]} bodyRadius={R_SUN_VIS} selected={focusTarget === 'SUN'} onClick={() => onFocus('SUN')}>{ui.sun}</BodyLabel>
+                    <BodyLabel position={[0, 0, 0]} bodyRadius={R_SUN_VIS} selected={focusTarget === 'SUN'} onClick={() => onFocus('SUN')}>{grahaName('SUN', lang)}</BodyLabel>
                 </mesh>
             </group>
             <pointLight intensity={0.8} distance={0} decay={0} color="#fffaed" />
@@ -255,7 +257,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                                     clearcoat={0.3}
                                     clearcoatRoughness={0.1}
                                 />
-                                <BodyLabel position={[0, 0, 0]} bodyRadius={R_EARTH} selected={focusTarget === 'EARTH'} onClick={() => onFocus('EARTH')}>{ui.earth}</BodyLabel>
+                                <BodyLabel position={[0, 0, 0]} bodyRadius={R_EARTH} selected={focusTarget === 'EARTH'} onClick={() => onFocus('EARTH')}>{grahaName('EARTH', lang)}</BodyLabel>
                             </mesh>
                         </group>
                     </group>
@@ -297,7 +299,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                                 emissive={eclipseType === 'LUNAR' ? '#991b1b' : '#ffffff'}
                                 emissiveIntensity={eclipseType === 'LUNAR' ? 0.5 : 0.12}
                             />
-                            <BodyLabel position={[0, 0, 0]} bodyRadius={R_MOON} outwardFrom={moonOrbit} selected={focusTarget === 'MOON'} onClick={() => onFocus('MOON')}>{ui.moon}</BodyLabel>
+                            <BodyLabel position={[0, 0, 0]} bodyRadius={R_MOON} outwardFrom={moonOrbit} selected={focusTarget === 'MOON'} onClick={() => onFocus('MOON')}>{grahaName('MOON', lang)}</BodyLabel>
                         </mesh>
                         {eclipseType === 'SOLAR' && (
                             <group position={[R_MOON_ORBIT, 0, 0]}>
@@ -328,11 +330,12 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
             {/* Everything that is a direction seen from Earth */}
             <group ref={aroundEarthRef}>
                 <group scale={SKY_SCALE}>
-                    {/* Rasi Wheel - Outer Ring */}
+                    {/* Rashi Wheel - Outer Ring */}
                     <ZodiacWheel
                         radius={R_VIS_RASI}
+                        labelRadius={R_VIS_RASI + 16} // clear of the longer Nakshatra names
                         segments={12}
-                        labels={RASIS[lang]}
+                        labels={RASHI_NAMES[lang]}
                         dataKeys={RASIS.en}
                         color={SOLAR_COLOR}
                         occupantLabel={ui.sun}
@@ -377,7 +380,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                     <StarSky ui={ui} lang={lang} activeNak={activeNak} sky={sky} targets={[focusTarget, hoverTarget, panelTarget]} />
                 </group>
 
-                {/* From Earth to the Sun's Rasi */}
+                {/* From Earth to the Sun's Rashi */}
                 <group ref={sunBeamRef}>
                     <HighlightBeam
                         angle={0}

@@ -4,7 +4,7 @@
 // metre, and is present where the Vachaspatyam quotes the verse.
 export const ECLIPSE_VERSES = {
     source: {
-        en: 'Surya Siddhanta, chapter 4 (Chandragrahana Adhikara, on lunar eclipses)',
+        en: 'Sūrya Siddhānta, chapter 4 (Candragrahaṇa Adhikāra, on lunar eclipses)',
         te: 'సూర్య సిద్ధాంతం, 4వ అధ్యాయం (చంద్రగ్రహణాధికారం)',
     },
     url: 'http://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/surysidu.htm',
@@ -35,7 +35,7 @@ export const ECLIPSE_VERSES = {
 // The hymn to the nine grahas, as given by Vignanam, in the spelling used for the other verses. Where Vignanam notes
 // a second reading, this is its first one.
 export const NAVAGRAHA_STOTRAM = {
-    source: { en: 'Navagraha Stotram', te: 'నవగ్రహ స్తోత్రం' },
+    source: { en: 'Navagraha Stotra', te: 'నవగ్రహ స్తోత్రం' },
     url: 'https://vignanam.org/english/nava-graha-stotram.html',
     linkText: 'vignanam.org',
     verses: [
@@ -45,7 +45,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'ఆదిత్యాయ చ సోమాయ మంగళాయ బుధాయ చ ।\nగురుశుక్రశనిభ్యశ్చ రాహవే కేతవే నమః ॥',
             roman: 'ādityāya ca somāya maṅgalāya budhāya ca |\nguruśukraśanibhyaś ca rāhave ketave namaḥ ||',
             meaning: {
-                en: 'Salutations to the Sun, the Moon, Mars and Mercury, to Jupiter, Venus and Saturn, to Rahu and to Ketu.',
+                en: 'Salutations to the Sun, the Moon, Mars and Mercury, to Jupiter, Venus and Saturn, to Rāhu and to Ketu.',
                 te: 'సూర్యునికి, చంద్రునికి, మంగళునికి, బుధునికి, గురు, శుక్ర, శనులకు, రాహువుకు, కేతువుకు నమస్కారం.',
             },
         },
@@ -56,7 +56,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'జపాకుసుమసంకాశం కాశ్యపేయం మహాద్యుతిమ్ ।\nతమోఽరిం సర్వపాపఘ్నం ప్రణతోఽస్మి దివాకరమ్ ॥',
             roman: 'japākusumasaṅkāśaṃ kāśyapeyaṃ mahādyutim |\ntamo \'riṃ sarvapāpaghnaṃ praṇato \'smi divākaram ||',
             meaning: {
-                en: 'I bow to the maker of day, red as a hibiscus flower, son of Kashyapa, of great brilliance, the enemy of darkness, who destroys all sins.',
+                en: 'I bow to the maker of day, red as a hibiscus flower, son of Kaśyapa, of great brilliance, the enemy of darkness, who destroys all sins.',
                 te: 'మందార పువ్వులా ఎర్రనివాడు, కశ్యపుని కుమారుడు, గొప్ప కాంతి కలవాడు, చీకటికి శత్రువు, అన్ని పాపాలను పోగొట్టేవాడు అయిన దివాకరునికి (పగటిని కలిగించేవానికి) నమస్కరిస్తున్నాను.',
             },
         },
@@ -67,7 +67,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'దధిశంఖతుషారాభం క్షీరార్ణవసముద్భవమ్ ।\nనమామి శశినం సోమం శంభోర్మకుటభూషణమ్ ॥',
             roman: 'dadhiśaṅkhatuṣārābhaṃ kṣīrārṇavasamudbhavam |\nnamāmi śaśinaṃ somaṃ śambhor makuṭabhūṣaṇam ||',
             meaning: {
-                en: 'I bow to Soma, white as curd, conch and frost, born from the ocean of milk, marked with a hare, the ornament on Shiva\'s crown.',
+                en: 'I bow to Soma, white as curd, conch and frost, born from the ocean of milk, marked with a hare, the ornament on Śiva\'s crown.',
                 te: 'పెరుగు, శంఖం, మంచులా తెల్లనివాడు, పాలసముద్రం నుండి పుట్టినవాడు, కుందేలు గుర్తు కలవాడు, శివుని కిరీటానికి అలంకారం అయిన సోమునికి నమస్కరిస్తున్నాను.',
             },
         },
@@ -89,7 +89,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'ప్రియంగుకలికాశ్యామం రూపేణాప్రతిమం బుధమ్ ।\nసౌమ్యం సౌమ్యగుణోపేతం తం బుధం ప్రణమామ్యహమ్ ॥',
             roman: 'priyaṅgukalikāśyāmaṃ rūpeṇāpratimaṃ budham |\nsaumyaṃ saumyaguṇopetaṃ taṃ budhaṃ praṇamāmy aham ||',
             meaning: {
-                en: 'I bow to Budha, dark as a priyangu bud, unequalled in beauty, wise, gentle and with gentle qualities. Saumya, “gentle”, also means “son of Soma”, the Moon.',
+                en: 'I bow to Budha, dark as a priyaṅgu bud, unequalled in beauty, wise, gentle and with gentle qualities. Saumya, “gentle”, also means “son of Soma”, the Moon.',
                 te: 'ప్రియంగు మొగ్గలా శ్యామ వర్ణం కలవాడు, సాటిలేని రూపం కలవాడు, జ్ఞాని, సౌమ్యుడు, సౌమ్య గుణాలు కలవాడు అయిన బుధునికి నమస్కరిస్తున్నాను. “సౌమ్య” అంటే “సోముని (చంద్రుని) కుమారుడు” అని కూడా అర్థం.',
             },
         },
@@ -100,7 +100,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'దేవానాం చ ఋషీణాం చ గురుం కాంచనసన్నిభమ్ ।\nబుద్ధిమంతం త్రిలోకేశం తం నమామి బృహస్పతిమ్ ॥',
             roman: 'devānāṃ ca ṛṣīṇāṃ ca guruṃ kāñcanasannibham |\nbuddhimantaṃ trilokeśaṃ taṃ namāmi bṛhaspatim ||',
             meaning: {
-                en: 'I bow to Brihaspati, teacher of the gods and the sages, golden in colour, wise, lord of the three worlds.',
+                en: 'I bow to Bṛhaspati, teacher of the gods and the sages, golden in colour, wise, lord of the three worlds.',
                 te: 'దేవతలకు, ఋషులకు గురువు, బంగారు రంగు కలవాడు, బుద్ధిమంతుడు, మూడు లోకాలకు ప్రభువు అయిన బృహస్పతికి నమస్కరిస్తున్నాను.',
             },
         },
@@ -111,7 +111,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'హిమకుందమృణాళాభం దైత్యానాం పరమం గురుమ్ ।\nసర్వశాస్త్రప్రవక్తారం భార్గవం ప్రణమామ్యహమ్ ॥',
             roman: 'himakundamṛṇālābhaṃ daityānāṃ paramaṃ gurum |\nsarvaśāstrapravaktāraṃ bhārgavaṃ praṇamāmy aham ||',
             meaning: {
-                en: 'I bow to the descendant of Bhrigu (Shukra), white as snow, jasmine and lotus fibre, the supreme teacher of the Daityas, who expounds all the sciences.',
+                en: 'I bow to the descendant of Bhṛgu (Śukra), white as snow, jasmine and lotus fibre, the supreme teacher of the Daityas, who expounds all the sciences.',
                 te: 'మంచు, మల్లె, తామర తూడులా తెల్లనివాడు, దైత్యులకు పరమ గురువు, అన్ని శాస్త్రాలను బోధించేవాడు అయిన భార్గవునికి (భృగు వంశజుడైన శుక్రునికి) నమస్కరిస్తున్నాను.',
             },
         },
@@ -122,7 +122,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'నీలాంజనసమాభాసం రవిపుత్రం యమాగ్రజమ్ ।\nఛాయామార్తాండసంభూతం తం నమామి శనైశ్చరమ్ ॥',
             roman: 'nīlāñjanasamābhāsaṃ raviputraṃ yamāgrajam |\nchāyāmārtaṇḍasambhūtaṃ taṃ namāmi śanaiścaram ||',
             meaning: {
-                en: 'I bow to Shanaishchara, the slow mover, dark blue as collyrium, son of the Sun, elder brother of Yama, born of Chhaya (Shadow) and the Sun.',
+                en: 'I bow to Śanaiścara, the slow mover, dark blue as collyrium, son of the Sun, elder brother of Yama, born of Chāyā (Shadow) and the Sun.',
                 te: 'నల్లని కాటుకలాంటి కాంతి కలవాడు, సూర్యుని కుమారుడు, యముని అన్న, ఛాయకు, సూర్యునికి పుట్టినవాడు అయిన శనైశ్చరునికి (నెమ్మదిగా కదిలేవానికి) నమస్కరిస్తున్నాను.',
             },
         },
@@ -133,7 +133,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'అర్ధకాయం మహావీరం చంద్రాదిత్యవిమర్దనమ్ ।\nసింహికాగర్భసంభూతం తం రాహుం ప్రణమామ్యహమ్ ॥',
             roman: 'ardhakāyaṃ mahāvīraṃ candrādityavimardanam |\nsiṃhikāgarbhasambhūtaṃ taṃ rāhuṃ praṇamāmy aham ||',
             meaning: {
-                en: 'I bow to Rahu, half-bodied, the great hero who torments the Moon and the Sun, born from the womb of Simhika. This refers to eclipses.',
+                en: 'I bow to Rāhu, half-bodied, the great hero who torments the Moon and the Sun, born from the womb of Siṃhikā. This refers to eclipses.',
                 te: 'సగం శరీరం కలవాడు, మహావీరుడు, చంద్రుని, సూర్యుని పీడించేవాడు, సింహిక గర్భం నుండి పుట్టినవాడు అయిన రాహువుకు నమస్కరిస్తున్నాను. ఇది గ్రహణాలను సూచిస్తుంది.',
             },
         },
@@ -144,7 +144,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'పలాశపుష్పసంకాశం తారకాగ్రహమస్తకమ్ ।\nరౌద్రం రౌద్రాత్మకం ఘోరం తం కేతుం ప్రణమామ్యహమ్ ॥',
             roman: 'palāśapuṣpasaṅkāśaṃ tārakāgrahamastakam |\nraudraṃ raudrātmakaṃ ghoraṃ taṃ ketuṃ praṇamāmy aham ||',
             meaning: {
-                en: 'I bow to Ketu, red as a palasha flower, at the head of the stars and grahas, fierce, of fierce nature and terrible.',
+                en: 'I bow to Ketu, red as a palāśa flower, at the head of the stars and grahas, fierce, of fierce nature and terrible.',
                 te: 'మోదుగ పువ్వులా ఎర్రనివాడు, తారలకు, గ్రహాలకు శిరస్సు వంటివాడు, రౌద్రుడు, రౌద్ర స్వభావం కలవాడు, భయంకరుడు అయిన కేతువుకు నమస్కరిస్తున్నాను.',
             },
         },
@@ -155,7 +155,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'ఇతి వ్యాసముఖోద్గీతం యః పఠేత్సుసమాహితః ।\nదివా వా యది వా రాత్రౌ విఘ్నశాంతిర్భవిష్యతి ॥',
             roman: 'iti vyāsamukhodgītaṃ yaḥ paṭhet susamāhitaḥ |\ndivā vā yadi vā rātrau vighnaśāntir bhaviṣyati ||',
             meaning: {
-                en: 'For one who recites with a calm mind this hymn, sung from the mouth of Vyasa, by day or by night, obstacles will be quieted.',
+                en: 'For one who recites with a calm mind this hymn, sung from the mouth of Vyāsa, by day or by night, obstacles will be quieted.',
                 te: 'వ్యాసుని నోట వెలువడిన ఈ స్తోత్రాన్ని పగలు గానీ రాత్రి గానీ ఏకాగ్రతతో చదివేవారికి విఘ్నాలు శాంతిస్తాయి.',
             },
         },
@@ -175,7 +175,7 @@ export const NAVAGRAHA_STOTRAM = {
             telugu: 'గ్రహనక్షత్రజాః పీడాస్తస్కరాగ్నిసముద్భవాః ।\nతాః సర్వాః ప్రశమం యాంతి వ్యాసో బ్రూతే న సంశయః ॥',
             roman: 'grahanakṣatrajāḥ pīḍās taskarāgnisamudbhavāḥ |\ntāḥ sarvāḥ praśamaṃ yānti vyāso brūte na saṃśayaḥ ||',
             meaning: {
-                en: 'Troubles that come from grahas and nakshatras, from thieves and from fire are all calmed. Vyasa says so; there is no doubt.',
+                en: 'Troubles that come from grahas and nakṣatras, from thieves and from fire are all calmed. Vyāsa says so; there is no doubt.',
                 te: 'గ్రహాలు, నక్షత్రాల వల్ల, దొంగల వల్ల, అగ్ని వల్ల కలిగే బాధలన్నీ శాంతిస్తాయి. ఇది వ్యాసుని మాట; సందేహం లేదు.',
             },
         },

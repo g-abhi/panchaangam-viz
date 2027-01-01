@@ -30,7 +30,7 @@ test('the Sun, Moon and planets match the separate Moshier calculation, however 
     }
 });
 
-test('Saturn is in Meena, not Mesha, on 1 January 2027', () => {
+test('Saturn is in Mīna, not Meṣa, on 1 January 2027', () => {
     const jd = toJD(Date.UTC(2027, 0, 1, 6, 47));
     for (let i = 0; i < 3; i++) {
         const { PLANET_6: saturn } = computePanchanga(jd, TIRUPATI).grahaLongs;

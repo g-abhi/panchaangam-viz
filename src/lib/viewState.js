@@ -1,18 +1,20 @@
 // What the camera is looking at, and how that maps to shareable URLs such as
-// ?focus=jupiter, ?focus=arudra&star=betelgeuse, ?view=chakra, ?tab=fun-facts, ?lang=te and ?tutorial=1.
+// ?focus=jupiter, ?focus=ardra&star=betelgeuse, ?view=chakra, ?tab=fun-facts, ?tab=glossary&term=tithi, ?lang=te and ?tutorial=1.
 
 import { NAKSHATRAS, RASIS } from '../data/calendarNames.js';
 import { SKY_FIGURES } from '../data/constellations.js';
+import { GLOSSARY_TERMS } from '../data/glossary.js';
 import { PLANET_DATA } from '../data/planets.js';
 import { STARS } from '../data/stars.js';
+import { withoutMarks } from './names.js';
 import { targetsOfSky } from './sky.js';
 import { plainSlug, starSlug } from './starNames.js';
 
 export const DEFAULT_FOCUS = 'EARTH';
-export const TABS = ['panchaangam', 'glance', 'funfacts'];
+export const TABS = ['panchaangam', 'glance', 'funfacts', 'glossary'];
 
 export const VIEW_PRESETS = {
-    chakra: { position: [0, 6100, 460], followTarget: 'EARTH', focus: 'EARTH' },
+    chakra: { position: [0, 6450, 485], followTarget: 'EARTH', focus: 'EARTH' },
     solar: { position: [0, 360, 575], target: [0, 0, 0], focus: 'SUN' },
     'earth-moon': { position: [0, 72, 112], followTarget: 'EARTH', focus: 'EARTH' },
 };
@@ -24,21 +26,24 @@ const SLUG_TO_TARGET = new Map([
     ...[1, 2, 3, 4].map((p) => [`pada-${p}`, `PADA_${p}`]),
     ...PLANET_DATA.map((p) => [slugify(p.name.en), `PLANET_${p.id}`]),
     ...RASIS.en.map((name, i) => [slugify(name), `RASI_${i}`]),
-    ...NAKSHATRAS.en.map((name, i) => [slugify(name), `NAK_${i}`]),
+    ...NAKSHATRAS.en.map((name, i) => [slugify(withoutMarks(name)), `NAK_${i}`]),
 ]);
 const TARGET_TO_SLUG = new Map([...SLUG_TO_TARGET].map(([slug, target]) => [target, slug]));
 
 // Spellings used by links shared before they were corrected.
-SLUG_TO_TARGET.set('dhanista', SLUG_TO_TARGET.get('dhanishta'));
+for (const [old, slug] of Object.entries({
+    ashwini: 'ashvini', arudra: 'ardra', pushyami: 'pushya', swati: 'svati',
+    dhanishta: 'dhanishtha', dhanista: 'dhanishtha',
+})) SLUG_TO_TARGET.set(old, SLUG_TO_TARGET.get(slug));
 
 const SLUG_TO_STAR = new Map(Object.keys(STARS).map((id) => [starSlug(id), `STAR_${id}`]));
 const SLUG_TO_FIGURE = new Map(SKY_FIGURES.map(({ name }) => [plainSlug(name), `FIGURE_${name}`]));
 const readSky = (params) => SLUG_TO_STAR.get(plainSlug(params.get('star') ?? ''))
     ?? SLUG_TO_FIGURE.get(plainSlug(params.get('constellation') ?? '')) ?? null;
 
-const TAB_SLUGS = { glance: 'at-a-glance', funfacts: 'fun-facts' };
+const TAB_SLUGS = { glance: 'at-a-glance', funfacts: 'fun-facts', glossary: 'glossary' };
 const SLUG_TO_TAB = {
-    glance: 'glance', 'at-a-glance': 'glance', funfacts: 'funfacts', 'fun-facts': 'funfacts',
+    glance: 'glance', 'at-a-glance': 'glance', funfacts: 'funfacts', 'fun-facts': 'funfacts', glossary: 'glossary',
 };
 
 export const targetFromSlug = (slug) => {
@@ -71,19 +76,22 @@ export const readUrlState = (location) => {
     const sky = readSky(params);
     let focus = preset && !params.has('focus') ? preset.focus : targetFromSlug(params.get('focus'));
     if (sky && !params.has('focus')) [focus] = targetsOfSky(sky);
+    const tab = SLUG_TO_TAB[slugify(params.get('tab') ?? '')] ?? 'panchaangam';
+    const term = tab === 'glossary' && GLOSSARY_TERMS.find(({ id }) => id === params.get('term'))?.id;
     return {
         focus,
-        // A star or constellation only goes with its own Nakshatra or Rasi.
+        // A star or constellation only goes with its own Nakshatra or Rashi.
         sky: sky && targetsOfSky(sky).includes(focus) ? sky : null,
         view: preset ? view : null,
-        tab: SLUG_TO_TAB[slugify(params.get('tab') ?? '')] ?? 'panchaangam',
+        tab,
+        term: term || null,
         tutorial: ['1', 'true', 'open', 'yes'].includes(tour),
         lang: lang === 'te' || lang === 'en' ? lang : null,
     };
 };
 
 /** The URL for a state; defaults are left out, unrelated query parameters are kept. */
-export const buildUrl = (location, { focus, sky, view, tab, tutorial, lang }) => {
+export const buildUrl = (location, { focus, sky, view, tab, term, tutorial, lang }) => {
     const params = readParams(location);
     params.delete('tour');
     const set = (key, value) => (value ? params.set(key, value) : params.delete(key));
@@ -92,6 +100,7 @@ export const buildUrl = (location, { focus, sky, view, tab, tutorial, lang }) =>
     set('constellation', sky?.startsWith('FIGURE_') && plainSlug(sky.slice(7)));
     set('view', view);
     set('tab', TAB_SLUGS[tab]);
+    set('term', tab === 'glossary' && term);
     set('tutorial', tutorial ? '1' : '');
     set('lang', lang === 'en' ? '' : lang);
     const query = params.toString();

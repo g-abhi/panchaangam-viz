@@ -31,12 +31,12 @@ export function getPhaseInfo(elongDeg, lang) {
     }
 
     let pakshaLabel = isShukla
-        ? (isTe ? `శుక్ల ${pakshaTithi}` : `Shukla ${pakshaTithi}`)
-        : (isTe ? `కృష్ణ ${pakshaTithi}` : `Krishna ${pakshaTithi}`);
+        ? (isTe ? `శుక్ల ${pakshaTithi}` : `Śukla ${pakshaTithi}`)
+        : (isTe ? `కృష్ణ ${pakshaTithi}` : `Kṛṣṇa ${pakshaTithi}`);
     if (e < 1 || e >= 359) {
-        pakshaLabel = isTe ? 'అమావాస్య' : 'Amavasya';
+        pakshaLabel = isTe ? 'అమావాస్య' : 'Amāvāsyā';
     } else if (Math.abs(e - 180) < 1) {
-        pakshaLabel = isTe ? 'పూర్ణిమ' : 'Pournami';
+        pakshaLabel = isTe ? 'పూర్ణిమ' : 'Pūrṇimā';
     }
 
     return { e, illum, name, tithiNum, pakshaLabel, isShukla };

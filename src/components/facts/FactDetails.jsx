@@ -3,10 +3,11 @@ import { Orbit } from 'lucide-react';
 import SkyText from '@/components/SkyText';
 import { Button } from '@/components/ui/button';
 import { PLANETARY_DIRECTION_TABLE } from '@/data/astrologyData';
-import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, NAKSHATRAS, RASIS, SAMVATSARAMS } from '@/data/calendarNames';
+import { MASAS, MASA_NAKSHATRA_ORIGINS, NAKSHATRAS, SAMVATSARAS } from '@/data/calendarNames';
 import { FACT_TABLES } from '@/data/factTables';
 import { PUSHKARALU_RIVERS } from '@/data/pushkaram';
 import { ECLIPSE_VERSES, NAVAGRAHA_STOTRAM } from '@/data/verses';
+import { grahaName, rashiName } from '@/lib/names';
 import FactTable from './FactTable';
 import GrahaLink from './GrahaLink';
 import VerseQuote from './VerseQuote';
@@ -15,7 +16,7 @@ const DIRECTION_COLUMNS = [
     { en: 'Planet', te: 'గ్రహం' }, { en: 'Spin', te: 'భ్రమణం' }, { en: 'Orbit', te: 'కక్ష్య' },
     { en: 'Tilt', te: 'వంపు' }, { en: 'Notes', te: 'వివరాలు' },
 ];
-const DIRECTION_ROWS = PLANETARY_DIRECTION_TABLE.map((p) => [p.planet, p.spin, p.orbit, p.tilt, p.note]);
+const DIRECTION_ROWS = PLANETARY_DIRECTION_TABLE.map((p) => [{ en: grahaName(p.target, 'en'), te: p.planet.te }, p.spin, p.orbit, p.tilt, p.note]);
 
 const AnimationButton = ({ onClick, children }) => (
     <Button variant="outline" onClick={onClick} className="mt-3 w-full gap-2">
@@ -24,12 +25,12 @@ const AnimationButton = ({ onClick, children }) => (
     </Button>
 );
 
-/** The twelve Rasis and their rivers. */
+/** The twelve Rashis and their rivers. */
 const RiverList = ({ lang }) => (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-3">
         {PUSHKARALU_RIVERS.map((river, i) => (
             <li key={river.en} className="px-1.5 py-1">
-                <div className="font-semibold"><SkyText>{RASIS[lang][i]}</SkyText></div>
+                <div className="font-semibold"><SkyText>{rashiName(i, lang)}</SkyText></div>
                 <div className="text-muted-foreground">{river[lang]}</div>
             </li>
         ))}
@@ -39,16 +40,16 @@ const RiverList = ({ lang }) => (
 /** The twelve months, numbered down each column from Chaitra, with the current one marked. Each opens its Nakshatra. */
 const MonthList = ({ lang, activeIndex, onSelect }) => (
     <ol className="grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-3 gap-y-2 text-xs sm:grid-cols-3 sm:grid-rows-4">
-        {MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => (
-            <li key={MAASAMS.en[i]} aria-current={i === activeIndex || undefined} className={`rounded px-1.5 py-1 ${i === activeIndex ? 'bg-accent' : ''}`}>
+        {MASA_NAKSHATRA_ORIGINS.map((origin, i) => (
+            <li key={MASAS.en[i]} aria-current={i === activeIndex || undefined} className={`rounded px-1.5 py-1 ${i === activeIndex ? 'bg-accent' : ''}`}>
                 {origin.nakshatras.length === 1 ? (
                     <button type="button" onClick={() => onSelect(`NAK_${origin.nakshatras[0]}`)} className="block w-full text-left">
-                        <span className="block font-semibold">{i + 1}. {MAASAMS[lang][i]}</span>
+                        <span className="block font-semibold">{i + 1}. {MASAS[lang][i]}</span>
                         <span className="link font-normal text-muted-foreground">{origin[lang]}</span>
                     </button>
                 ) : (
                     <>
-                        <div className="font-semibold">{i + 1}. {MAASAMS[lang][i]}</div>
+                        <div className="font-semibold">{i + 1}. {MASAS[lang][i]}</div>
                         <div className="text-muted-foreground">
                             {origin[lang].split(' / ').map((name, n) => (
                                 <Fragment key={name}>
@@ -69,7 +70,7 @@ const YearList = ({ lang, ui, activeIndex }) => (
     <details>
         <summary className="link w-fit cursor-pointer text-sm">{ui.yearNames}</summary>
         <ol className="mt-3 grid grid-flow-col grid-cols-4 grid-rows-[repeat(15,auto)] gap-x-1 gap-y-0.5 text-[11px] leading-snug">
-            {SAMVATSARAMS[lang].map((name, i) => (
+            {SAMVATSARAS[lang].map((name, i) => (
                 <li key={name} aria-current={i === activeIndex || undefined} className={`min-w-0 rounded px-1 py-0.5 [overflow-wrap:anywhere] ${i === activeIndex ? 'bg-accent font-semibold' : ''}`}>
                     <span className="block text-[10px] text-muted-foreground">{i + 1}</span>
                     {name}
@@ -91,8 +92,8 @@ export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAni
                 </>
             );
         case 'shashtipurthi':
-            return <YearList lang={lang} ui={ui} activeIndex={data.samvatsaramIdx} />;
-        case 'maasam_names':
+            return <YearList lang={lang} ui={ui} activeIndex={data.samvatsaraIdx} />;
+        case 'masa_names':
             return (
                 <>
                     <MonthList lang={lang} activeIndex={data.amantaIdx} onSelect={onSelect} />

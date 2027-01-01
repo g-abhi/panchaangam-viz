@@ -1,11 +1,11 @@
 // Bilingual (English & Telugu) astronomical and Vedic reference data
-// for interactive Graha/Rasi/Nakshatra inspection, Fun Facts, and Sidereal vs Solar Day simulation.
+// for interactive Graha/Rashi/Nakshatra inspection, Fun Facts, and Sidereal vs Solar Day simulation.
 
 import { RASIS, NAKSHATRAS } from './calendarNames.js';
 
 export { RASIS as RASI_NAMES, NAKSHATRAS as NAKSHATRA_NAMES };
 
-// Parashari Rasi Lordship: index 0 (Aries) .. 11 (Pisces) -> graha key
+// Parāśarī Rashi Lordship: index 0 (Aries) .. 11 (Pisces) -> graha key
 export const RASI_LORDS = [
     'PLANET_4', // 0: Aries (Mesha) -> Mars
     'PLANET_3', // 1: Taurus (Vrishabha) -> Venus
@@ -18,7 +18,7 @@ export const RASI_LORDS = [
     'PLANET_5', // 8: Sagittarius (Dhanus) -> Jupiter
     'PLANET_6', // 9: Capricorn (Makara) -> Saturn
     'PLANET_6', // 10: Aquarius (Kumbha) -> Saturn
-    'PLANET_5', // 11: Pisces (Meena) -> Jupiter
+    'PLANET_5', // 11: Pisces (Mina) -> Jupiter
 ];
 
 // Canonical order of the 9 Navagrahas
@@ -54,7 +54,7 @@ export const GRAHA_INFO = {
         key: 'SUN',
         isGraha: true,
         name: { en: "Sun", te: "సూర్యుడు" },
-        sanskrit: { en: "Surya", te: "సూర్య" },
+        sanskrit: { en: "Sūrya", te: "సూర్య" },
         color: "#fbbf24",
         lordOf: [4], // Leo
         team: 'deva',
@@ -74,7 +74,7 @@ export const GRAHA_INFO = {
         key: 'MOON',
         isGraha: true,
         name: { en: "Moon", te: "చంద్రుడు" },
-        sanskrit: { en: "Chandra", te: "చంద్ర" },
+        sanskrit: { en: "Candra", te: "చంద్ర" },
         color: "#e2e8f0",
         lordOf: [3], // Cancer
         team: 'deva',
@@ -94,7 +94,7 @@ export const GRAHA_INFO = {
         key: 'EARTH',
         isGraha: false,
         name: { en: "Earth", te: "భూమి" },
-        sanskrit: { en: "Prithvi / Bhugola", te: "పృథ్వీ / భూగోళం" },
+        sanskrit: { en: "Pṛthvī / Bhūgola", te: "పృథ్వీ / భూగోళం" },
         color: "#60a5fa",
         lordOf: [],
         team: null,
@@ -105,7 +105,7 @@ export const GRAHA_INFO = {
             revolution: { en: "365.256 d (sidereal) • 365.242 d (tropical)", te: "365.256 రో. (నక్షత్ర) • 365.242 రో. (సాయన)" },
             tilt: { en: "23.44° (causes seasons)", te: "23.44° (ఋతువులకు కారణం)" },
             fact: {
-                en: "Earth is the vantage point for Vedic Panchaangam rather than one of the 9 Navagrahas. Its ~1° daily orbital advance adds ~4 minutes to make a 24-hour solar day.",
+                en: "Earth is the vantage point for Vedic Pañcāṅga rather than one of the 9 Navagrahas. Its ~1° daily orbital advance adds ~4 minutes to make a 24-hour solar day.",
                 te: "పంచాంగాన్ని భూమి నుండి చూసి లెక్కిస్తాము; భూమి నవగ్రహాలలో ఒకటి కాదు. సూర్యుని చుట్టూ రోజుకు ~1° కదలడం వల్ల సౌర దినం ~4 నిమిషాలు ఎక్కువగా (24 గం.) ఉంటుంది."
             }
         }
@@ -134,7 +134,7 @@ export const GRAHA_INFO = {
         key: 'PLANET_3',
         isGraha: true,
         name: { en: "Venus", te: "శుక్రుడు" },
-        sanskrit: { en: "Shukra", te: "శుక్ర" },
+        sanskrit: { en: "Śukra", te: "శుక్ర" },
         color: "#fef3c7",
         lordOf: [1, 6], // Taurus, Libra
         team: 'asura',
@@ -154,7 +154,7 @@ export const GRAHA_INFO = {
         key: 'PLANET_4',
         isGraha: true,
         name: { en: "Mars", te: "కుజుడు" },
-        sanskrit: { en: "Mangala / Kuja", te: "మంగళ / కుజ" },
+        sanskrit: { en: "Maṅgala / Kuja", te: "మంగళ / కుజ" },
         color: "#fb7185",
         lordOf: [0, 7], // Aries, Scorpio
         team: 'deva',
@@ -174,7 +174,7 @@ export const GRAHA_INFO = {
         key: 'PLANET_5',
         isGraha: true,
         name: { en: "Jupiter", te: "గురుడు" },
-        sanskrit: { en: "Guru / Brihaspati", te: "గురు / బృహస్పతి" },
+        sanskrit: { en: "Guru / Bṛhaspati", te: "గురు / బృహస్పతి" },
         color: "#f59e0b",
         lordOf: [8, 11], // Sagittarius, Pisces
         team: 'deva',
@@ -194,7 +194,7 @@ export const GRAHA_INFO = {
         key: 'PLANET_6',
         isGraha: true,
         name: { en: "Saturn", te: "శని" },
-        sanskrit: { en: "Shani", te: "శని" },
+        sanskrit: { en: "Śani", te: "శని" },
         color: "#fcd34d",
         lordOf: [9, 10], // Capricorn, Aquarius
         team: 'asura',
@@ -205,7 +205,7 @@ export const GRAHA_INFO = {
             revolution: { en: "29.46 Earth years (10,759 d)", te: "29.46 భూమి సం. (10,759 రో.)" },
             tilt: { en: "26.73°", te: "26.73°" },
             fact: {
-                en: "Saturn and Jupiter meet about every 20 years; every third meeting (~60 years: ~2 Saturn and ~5 Jupiter orbits) falls in nearly the same part of the sky, a pattern often linked to the cycle of 60 named years (Samvatsara).",
+                en: "Saturn and Jupiter meet about every 20 years; every third meeting (~60 years: ~2 Saturn and ~5 Jupiter orbits) falls in nearly the same part of the sky, a pattern often linked to the cycle of 60 named years (Saṃvatsara).",
                 te: "శని, గురుడు ~20 ఏళ్లకు ఒకసారి కలుస్తాయి; ప్రతి మూడవ కలయిక (~60 ఏళ్లు: శని ~2, గురుడు ~5 ప్రదక్షిణలు) దాదాపు ఒకే చోట జరుగుతుంది — 60 సంవత్సరాల చక్రానికి దీనితో సంబంధం ఉందని తరచూ చెబుతారు."
             }
         }
@@ -214,18 +214,18 @@ export const GRAHA_INFO = {
         key: 'RAHU',
         isGraha: true,
         isNode: true,
-        name: { en: "Rahu", te: "రాహువు" },
+        name: { en: "Rāhu", te: "రాహువు" },
         sanskrit: { en: "North Lunar Node", te: "ఉత్తర చంద్ర పాతం" },
         color: "#4ade80",
         lordOf: [],
         lordNote: {
-            en: "None (Chaya Graha / shadow node)",
+            en: "None (Chāyā Graha / shadow node)",
             te: "లేదు (ఛాయా గ్రహం)"
         },
         team: 'asura',
         simPlanetId: null,
         eclipseUse: {
-            en: "An eclipse needs two things at once: a New or Full Moon, and the Moon close to Rahu or Ketu.\n\nSurya Grahana (as Amavasya ends): if the Moon is within about 15° of Rahu or Ketu, there is always one somewhere on Earth. From 15° to 18° there may be. Beyond 18° there is none.\n\nChandra Grahana (as Pournami ends): within about 9° there is always one. From 9° to 12° there may be. Beyond 12° the Moon misses Earth's dark shadow.\n\nWhy distance matters: at Rahu or Ketu the Moon is exactly on the Sun's path. Farther away it is above or below that path, and this gap is its latitude (vikshepa). At 12° the gap is about 1°, which is twice the width of the Moon.\n\nRahu is the point that is calculated (the texts call it pata, the node), and it moves backwards through the Rasis. Both kinds of eclipse can happen near Rahu. Examples: the solar eclipse of 8 April 2024 and the lunar eclipse of 7 September 2025.",
+            en: "An eclipse needs two things at once: a New or Full Moon, and the Moon close to Rāhu or Ketu.\n\nSolar eclipse (Sūrya Grahaṇa), as the New Moon day (Amāvāsyā) ends: if the Moon is within about 15° of Rāhu or Ketu, there is always one somewhere on Earth. From 15° to 18° there may be. Beyond 18° there is none.\n\nLunar eclipse (Candra Grahaṇa), as the Full Moon day (Pūrṇimā) ends: within about 9° there is always one. From 9° to 12° there may be. Beyond 12° the Moon misses Earth's dark shadow.\n\nWhy distance matters: at Rāhu or Ketu the Moon is exactly on the Sun's path. Farther away it is above or below that path, and this gap is its latitude (vikṣepa). At 12° the gap is about 1°, which is twice the width of the Moon.\n\nRāhu is the point that is calculated (the texts call it pāta, the node), and it moves backwards through the Rāśis. Both kinds of eclipse can happen near Rāhu. Examples: the solar eclipse of 8 April 2024 and the lunar eclipse of 7 September 2025.",
             te: "గ్రహణానికి రెండు విషయాలు ఒకేసారి జరగాలి: అమావాస్య లేదా పౌర్ణమి కావాలి, చంద్రుడు రాహువు లేదా కేతువు దగ్గర ఉండాలి.\n\nసూర్య గ్రహణం (అమావాస్య ముగిసే సమయం): చంద్రుడు రాహువు లేదా కేతువుకు సుమారు 15° లోపు ఉంటే భూమిపై ఎక్కడో ఒక చోట తప్పక గ్రహణం ఉంటుంది. 15° నుండి 18° మధ్య ఉండవచ్చు, ఉండకపోవచ్చు. 18° దాటితే ఉండదు.\n\nచంద్ర గ్రహణం (పౌర్ణమి ముగిసే సమయం): సుమారు 9° లోపు ఉంటే తప్పక ఉంటుంది. 9° నుండి 12° మధ్య ఉండవచ్చు, ఉండకపోవచ్చు. 12° దాటితే చంద్రుడు భూమి ముదురు నీడలోకి రాడు.\n\nదూరం ఎందుకు ముఖ్యం: రాహువు లేదా కేతువు వద్ద చంద్రుడు సరిగ్గా సూర్యుని మార్గంపై ఉంటాడు. దూరం పెరిగే కొద్దీ ఆ మార్గానికి పైన లేదా కింద ఉంటాడు; ఈ తేడానే విక్షేపం. 12° వద్ద ఈ తేడా సుమారు 1°, అంటే చంద్రుని వెడల్పుకు రెండింతలు.\n\nగణనలో కనుగొనే బిందువు రాహువే (గ్రంథాలలో దీని పేరు పాతం); ఇది రాశులలో వెనుకకు కదులుతుంది. రెండు రకాల గ్రహణాలూ రాహువు దగ్గర రావచ్చు. ఉదాహరణలు: 2024 ఏప్రిల్ 8 సూర్య గ్రహణం, 2025 సెప్టెంబర్ 7 చంద్ర గ్రహణం."
         },
         science: {
@@ -234,7 +234,7 @@ export const GRAHA_INFO = {
             revolution: { en: "18.61 yrs (retrograde nodal cycle)", te: "18.61 సం. (వక్ర పాత చక్రం)" },
             tilt: { en: "5.14° (Moon–ecliptic intersection)", te: "5.14° (చంద్ర–సూర్య మార్గ ఖండన)" },
             fact: {
-                en: "Ascending point where the Moon crosses north of the ecliptic. Eclipses happen when a New or Full Moon occurs near Rahu or Ketu.",
+                en: "Ascending point where the Moon crosses north of the ecliptic. Eclipses happen when a New or Full Moon occurs near Rāhu or Ketu.",
                 te: "చంద్రుడు క్రాంతివృత్తాన్ని దక్షిణం నుండి ఉత్తరానికి దాటే బిందువు. అమావాస్య లేదా పూర్ణిమ రాహు–కేతువుల వద్ద వచ్చినప్పుడు గ్రహణాలు సంభవిస్తాయి."
             }
         }
@@ -248,22 +248,22 @@ export const GRAHA_INFO = {
         color: "#f87171",
         lordOf: [],
         lordNote: {
-            en: "None (Chaya Graha / shadow node)",
+            en: "None (Chāyā Graha / shadow node)",
             te: "లేదు (ఛాయా గ్రహం)"
         },
         team: 'asura',
         simPlanetId: null,
         eclipseUse: {
-            en: "An eclipse needs two things at once: a New or Full Moon, and the Moon close to Rahu or Ketu.\n\nSurya Grahana (as Amavasya ends): if the Moon is within about 15° of Rahu or Ketu, there is always one somewhere on Earth. From 15° to 18° there may be. Beyond 18° there is none.\n\nChandra Grahana (as Pournami ends): within about 9° there is always one. From 9° to 12° there may be. Beyond 12° the Moon misses Earth's dark shadow.\n\nWhy distance matters: at Rahu or Ketu the Moon is exactly on the Sun's path. Farther away it is above or below that path, and this gap is its latitude (vikshepa). At 12° the gap is about 1°, which is twice the width of the Moon.\n\nKetu is always exactly opposite Rahu, so its place is Rahu's plus 180°. Both kinds of eclipse can happen near Ketu. Examples: the lunar eclipse of 3 March 2026 and the solar eclipse of 2 August 2027.",
+            en: "An eclipse needs two things at once: a New or Full Moon, and the Moon close to Rāhu or Ketu.\n\nSolar eclipse (Sūrya Grahaṇa), as the New Moon day (Amāvāsyā) ends: if the Moon is within about 15° of Rāhu or Ketu, there is always one somewhere on Earth. From 15° to 18° there may be. Beyond 18° there is none.\n\nLunar eclipse (Candra Grahaṇa), as the Full Moon day (Pūrṇimā) ends: within about 9° there is always one. From 9° to 12° there may be. Beyond 12° the Moon misses Earth's dark shadow.\n\nWhy distance matters: at Rāhu or Ketu the Moon is exactly on the Sun's path. Farther away it is above or below that path, and this gap is its latitude (vikṣepa). At 12° the gap is about 1°, which is twice the width of the Moon.\n\nKetu is always exactly opposite Rāhu, so its place is Rāhu's plus 180°. Both kinds of eclipse can happen near Ketu. Examples: the lunar eclipse of 3 March 2026 and the solar eclipse of 2 August 2027.",
             te: "గ్రహణానికి రెండు విషయాలు ఒకేసారి జరగాలి: అమావాస్య లేదా పౌర్ణమి కావాలి, చంద్రుడు రాహువు లేదా కేతువు దగ్గర ఉండాలి.\n\nసూర్య గ్రహణం (అమావాస్య ముగిసే సమయం): చంద్రుడు రాహువు లేదా కేతువుకు సుమారు 15° లోపు ఉంటే భూమిపై ఎక్కడో ఒక చోట తప్పక గ్రహణం ఉంటుంది. 15° నుండి 18° మధ్య ఉండవచ్చు, ఉండకపోవచ్చు. 18° దాటితే ఉండదు.\n\nచంద్ర గ్రహణం (పౌర్ణమి ముగిసే సమయం): సుమారు 9° లోపు ఉంటే తప్పక ఉంటుంది. 9° నుండి 12° మధ్య ఉండవచ్చు, ఉండకపోవచ్చు. 12° దాటితే చంద్రుడు భూమి ముదురు నీడలోకి రాడు.\n\nదూరం ఎందుకు ముఖ్యం: రాహువు లేదా కేతువు వద్ద చంద్రుడు సరిగ్గా సూర్యుని మార్గంపై ఉంటాడు. దూరం పెరిగే కొద్దీ ఆ మార్గానికి పైన లేదా కింద ఉంటాడు; ఈ తేడానే విక్షేపం. 12° వద్ద ఈ తేడా సుమారు 1°, అంటే చంద్రుని వెడల్పుకు రెండింతలు.\n\nకేతువు ఎప్పుడూ రాహువుకు సరిగ్గా ఎదురుగా ఉంటుంది, కాబట్టి రాహువు స్థానానికి 180° కలిపితే కేతువు స్థానం వస్తుంది. రెండు రకాల గ్రహణాలూ కేతువు దగ్గర రావచ్చు. ఉదాహరణలు: 2026 మార్చి 3 చంద్ర గ్రహణం, 2027 ఆగస్టు 2 సూర్య గ్రహణం."
         },
         science: {
             rotation: { en: "N/A (mathematical orbital point)", te: "వర్తించదు (గణిత కక్ష్యా బిందువు)" },
             rotationDir: { en: "CW / Retrograde drift", te: "సవ్య / వక్ర గమనం (CW)" },
-            revolution: { en: "18.61 yrs (always 180° from Rahu)", te: "18.61 సం. (రాహువుకు ఎప్పుడూ 180°)" },
+            revolution: { en: "18.61 yrs (always 180° from Rāhu)", te: "18.61 సం. (రాహువుకు ఎప్పుడూ 180°)" },
             tilt: { en: "5.14° (Moon–ecliptic intersection)", te: "5.14° (చంద్ర–సూర్య మార్గ ఖండన)" },
             fact: {
-                en: "Descending point where the Moon crosses south of the ecliptic. The slow turning of the Rahu–Ketu line produces the 18.6-year Lunar Standstill cycle.",
+                en: "Descending point where the Moon crosses south of the ecliptic. The slow turning of the Rāhu–Ketu line produces the 18.6-year Lunar Standstill cycle.",
                 te: "చంద్రుడు క్రాంతివృత్తాన్ని ఉత్తరం నుండి దక్షిణానికి దాటే బిందువు. రాహు–కేతువుల కదలికే 18.6 ఏళ్ల చంద్ర స్తంభన (Lunar Standstill) చక్రానికి కారణం."
             }
         }
@@ -278,7 +278,7 @@ export function formatArcminDMS(totalArcmin) {
     return `${deg}° ${min.toString().padStart(2, '0')}'`;
 }
 
-// Exact degree within a Rasi (0..30) formatted as D° MM'
+// Exact degree within a Rashi (0..30) formatted as D° MM'
 export function formatDegInRasi(lonDeg) {
     const normLon = ((lonDeg % 360) + 360) % 360;
     const degInRasi = normLon % 30;
@@ -288,7 +288,7 @@ export function formatDegInRasi(lonDeg) {
     return `${d}° ${m.toString().padStart(2, '0')}'`;
 }
 
-// Returns the 4 padas of a Nakshatra (0..26) with exact Rasi mapping and degree ranges
+// Returns the 4 padas of a Nakshatra (0..26) with exact Rashi mapping and degree ranges
 export function getNakshatraPadas(nakIdx) {
     const safeIdx = ((nakIdx % 27) + 27) % 27;
     const nakStartMin = safeIdx * 800; // 13° 20' = 800 arcmin
@@ -446,6 +446,7 @@ export function formatDayDuration(days) {
 export const PLANETARY_DIRECTION_TABLE = [
     {
         id: 'mercury',
+        target: 'PLANET_2',
         planet: { en: "Mercury", te: "బుధుడు" },
         spin: { en: "CCW", te: "అపసవ్య (CCW)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
@@ -455,6 +456,7 @@ export const PLANETARY_DIRECTION_TABLE = [
     },
     {
         id: 'venus',
+        target: 'PLANET_3',
         planet: { en: "Venus", te: "శుక్రుడు" },
         spin: { en: "CW (Retrograde)", te: "సవ్య (CW / విలోమ)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
@@ -464,6 +466,7 @@ export const PLANETARY_DIRECTION_TABLE = [
     },
     {
         id: 'earth',
+        target: 'EARTH',
         planet: { en: "Earth", te: "భూమి" },
         spin: { en: "CCW", te: "అపసవ్య (CCW)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
@@ -474,6 +477,7 @@ export const PLANETARY_DIRECTION_TABLE = [
     },
     {
         id: 'mars',
+        target: 'PLANET_4',
         planet: { en: "Mars", te: "కుజుడు" },
         spin: { en: "CCW", te: "అపసవ్య (CCW)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
@@ -483,6 +487,7 @@ export const PLANETARY_DIRECTION_TABLE = [
     },
     {
         id: 'jupiter',
+        target: 'PLANET_5',
         planet: { en: "Jupiter", te: "గురుడు" },
         spin: { en: "CCW", te: "అపసవ్య (CCW)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },
@@ -492,6 +497,7 @@ export const PLANETARY_DIRECTION_TABLE = [
     },
     {
         id: 'saturn',
+        target: 'PLANET_6',
         planet: { en: "Saturn", te: "శని" },
         spin: { en: "CCW", te: "అపసవ్య (CCW)" },
         orbit: { en: "CCW", te: "అపసవ్య (CCW)" },

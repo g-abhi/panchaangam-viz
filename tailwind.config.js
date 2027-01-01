@@ -55,8 +55,8 @@ export default {
                 sm: "calc(var(--radius) - 4px)",
             },
             fontFamily: {
-                sans: ['"Lora"', '"Noto Serif Telugu"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
-                display: ['"Libre Baskerville"', '"Noto Serif Telugu"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+                sans: ['"Lora"', '"Noto Serif"', '"Noto Serif Telugu"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+                display: ['"Libre Baskerville"', '"Noto Serif"', '"Noto Serif Telugu"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
             },
             transitionTimingFunction: {
                 observatory: "cubic-bezier(0.23, 1, 0.32, 1)",

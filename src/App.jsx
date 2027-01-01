@@ -4,7 +4,7 @@ import { readSetting } from '@/lib/storage';
 
 // three.js and the ephemeris are large, so they load after the first paint of index.html.
 const loadApp = async () => {
-    const [app, { initEphemeris }] = await Promise.all([import('./Panchaangam'), import('@/lib/ephemeris')]);
+    const [app, { initEphemeris }] = await Promise.all([import('./Panchanga'), import('@/lib/ephemeris')]);
     await initEphemeris();
     return app;
 };

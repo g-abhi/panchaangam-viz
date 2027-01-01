@@ -11,7 +11,7 @@ const jupiter = (jd) => swe.calc_ut(jd, swe.SE_JUPITER, siderealFlags())[0];
 const midnight = (date) => toJD(Date.parse(`${date}T00:00:00+05:30`));
 const rasiAt = (jd) => RASIS.en[Math.floor(jupiter(jd) / 30)];
 
-test('Jupiter changes Rasi on the days the Pushkaralu article gives', () => {
+test('Jupiter changes Rāśi on the days the Pushkaralu article gives', () => {
     for (const [date, from, to] of [
         ['2020-03-30', 'Sagittarius', 'Capricorn'], ['2020-11-20', 'Sagittarius', 'Capricorn'], // Tungabhadra
         ['2026-10-31', 'Cancer', 'Leo'], ['2027-01-25', 'Leo', 'Cancer'], ['2027-06-26', 'Cancer', 'Leo'], // Godavari

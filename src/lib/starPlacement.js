@@ -2,14 +2,14 @@ import { NAKSHATRAS } from '../data/calendarNames.js';
 import { NAKSHATRA_FIGURES } from '../data/constellations.js';
 import { padasOfTarget } from './padas.js';
 
-// The constellations of the zodiac, in the order of the Rasis named after them.
+// The constellations of the zodiac, in the order of the Rashis named after them.
 const ZODIAC = ['Ari', 'Tau', 'Gem', 'Cnc', 'Leo', 'Vir', 'Lib', 'Sco', 'Sgr', 'Cap', 'Aqr', 'Psc'];
 
 /**
- * How the stars of a Nakshatra sit against the Rasis it is counted in, or null if they agree:
+ * How the stars of a Nakshatra sit against the Rashis it is counted in, or null if they agree:
  * - `outside`: its stars are in constellations that are not in the zodiac (Hasta, in Corvus);
- * - `other`: they are in the constellation of a different Rasi (Mula, in Scorpius);
- * - `shared`: they are in the constellation of one of its Rasis, but `padas` fall in the other (Krittika).
+ * - `other`: they are in the constellation of a different Rashi (Mula, in Scorpius);
+ * - `shared`: they are in the constellation of one of its Rashis, but `padas` fall in the other (Krittika).
  */
 export const starPlacement = (index) => {
     const { stars } = NAKSHATRA_FIGURES[NAKSHATRAS.en[index]];

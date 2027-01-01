@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Interactive 3D view of the astronomy behind the Vedic calendar (Panchaangam), in English and Telugu",
+  "description": "Interactive 3D view of the astronomy behind the Vedic calendar (Pañcāṅga), in English and Telugu",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",

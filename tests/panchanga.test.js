@@ -1,8 +1,8 @@
 import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
 import { initEphemeris, swe, findNewMoon, findUgadi, sunLongitude } from '../src/lib/ephemeris.js';
-import { computePanchanga, karanaIndex, samvatsaramIndex } from '../src/lib/panchanga.js';
-import { SAMVATSARAMS } from '../src/data/calendarNames.js';
+import { computePanchanga, karanaIndex, samvatsaraIndex } from '../src/lib/panchanga.js';
+import { SAMVATSARAS } from '../src/data/calendarNames.js';
 import { fromJD, toJD } from '../src/lib/time.js';
 
 const HYDERABAD = { lat: 17.385, lon: 78.4867, alt: 0, timezone: 'Asia/Kolkata' };
@@ -26,39 +26,39 @@ test('month boundaries are right within hours of a new moon', () => {
 });
 
 test('month name does not change before the new moon', () => {
-    assert.equal(at('2025-03-29T06:00:00Z').amanta, 'Phalguna');
-    assert.equal(at('2025-03-29T12:00:00Z').amanta, 'Chaitra');
+    assert.equal(at('2025-03-29T06:00:00Z').amanta, 'Phālguna');
+    assert.equal(at('2025-03-29T12:00:00Z').amanta, 'Caitra');
 });
 
-test('Ugadi 2025: published date is 30 March, Vishvavasu begins', () => {
+test('Ugadi 2025: published date is 30 March, Viśvāvasu begins', () => {
     const sunrise = at('2025-03-30T00:45:00Z');
-    assert.equal(sunrise.tithi, 'Shukla Padyami');
-    assert.equal(sunrise.amanta, 'Chaitra');
-    assert.equal(sunrise.samvatsaram, 'Vishvavasu');
-    assert.equal(sunrise.varam, 'Sunday');
-    assert.equal(at('2025-03-29T06:00:00Z').samvatsaram, 'Krodhi');
+    assert.equal(sunrise.tithi, 'Śukla Pratipad');
+    assert.equal(sunrise.amanta, 'Caitra');
+    assert.equal(sunrise.samvatsara, 'Viśvāvasu');
+    assert.equal(sunrise.vara, 'Sunday');
+    assert.equal(at('2025-03-29T06:00:00Z').samvatsara, 'Krodhī');
 });
 
 test('known intercalary months', () => {
-    assert.equal(at('2023-08-01T06:00:00Z').amanta, 'Adhika Shravana');
-    assert.equal(at('2026-06-01T06:00:00Z').amanta, 'Adhika Jyeshtha');
+    assert.equal(at('2023-08-01T06:00:00Z').amanta, 'Leap (Adhika) Śrāvaṇa');
+    assert.equal(at('2026-06-01T06:00:00Z').amanta, 'Leap (Adhika) Jyeṣṭha');
     // Including the first hours of the month, where the old search picked the wrong new moon.
     const start = findNewMoon(toJD(Date.parse('2023-08-01T00:00:00Z')), -1);
-    assert.equal(computePanchanga(start + 0.1, HYDERABAD).amanta, 'Adhika Shravana');
+    assert.equal(computePanchanga(start + 0.1, HYDERABAD).amanta, 'Leap (Adhika) Śrāvaṇa');
 });
 
 test('every year in the supported range has a Samvatsaram name', () => {
     for (let year = 1800; year <= 2399; year += 7) {
-        const idx = samvatsaramIndex(toJD(Date.UTC(year, 6, 1)));
-        assert.ok(SAMVATSARAMS.en[idx], `year ${year}`);
+        const idx = samvatsaraIndex(toJD(Date.UTC(year, 6, 1)));
+        assert.ok(SAMVATSARAS.en[idx], `year ${year}`);
     }
-    assert.equal(SAMVATSARAMS.en[samvatsaramIndex(toJD(Date.UTC(1927, 6, 1)))], 'Prabhava');
-    assert.equal(SAMVATSARAMS.en[samvatsaramIndex(toJD(Date.UTC(1867, 6, 1)))], 'Prabhava');
+    assert.equal(SAMVATSARAS.en[samvatsaraIndex(toJD(Date.UTC(1927, 6, 1)))], 'Prabhava');
+    assert.equal(SAMVATSARAS.en[samvatsaraIndex(toJD(Date.UTC(1867, 6, 1)))], 'Prabhava');
 });
 
-test('Makara Sankranti 2025 falls on 14 January', () => {
-    assert.equal(at('2025-01-13T12:00:00Z').soura, 'Sagittarius');
-    assert.equal(at('2025-01-14T12:00:00Z').soura, 'Capricorn');
+test('Makara Saṅkrānti 2025 falls on 14 January', () => {
+    assert.equal(at('2025-01-13T12:00:00Z').soura, 'Sagittarius (Dhanus)');
+    assert.equal(at('2025-01-14T12:00:00Z').soura, 'Capricorn (Makara)');
 });
 
 test('karana cycle covers all 60 half-tithis', () => {
@@ -106,11 +106,11 @@ test('Lahiri ayanamsa is about 24.2° today and near zero in 285 CE', () => {
 
 test('Telugu output uses Telugu names', () => {
     const te = at('2025-03-30T00:45:00Z', HYDERABAD, 'te');
-    assert.equal(te.samvatsaram, 'విశ్వావసు');
-    assert.equal(te.varam, 'ఆదివారం');
+    assert.equal(te.samvatsara, 'విశ్వావసు');
+    assert.equal(te.vara, 'ఆదివారం');
 });
 
-test('Ugadi is a new moon with the Sun in Meena', () => {
+test('Ugadi is a new moon with the Sun in Mīna', () => {
     for (const year of [1850, 2000, 2026, 2300]) {
         const lon = sunLongitude(findUgadi(year));
         assert.ok(lon >= 330 || lon < 1, `${year}: ${lon}`);

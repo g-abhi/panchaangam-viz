@@ -13,7 +13,7 @@ const APPROACH_DISTANCE = { SUN: 420, EARTH: 150, MOON: 80, RAHU: 80, KETU: 80, 
 
 // Selecting a sign or Nakshatra shows it with its stars behind, from inside the ring and a little above.
 const SKY_VIEW_PITCH = THREE.MathUtils.degToRad(24);
-// A graha with a line to its Rasi is seen from Earth's side, a little above, with the Rasi to its left, clear of the card.
+// A graha with a line to its Rashi is seen from Earth's side, a little above, with the Rashi to its left, clear of the card.
 const SIGHT_VIEW_PITCH = THREE.MathUtils.degToRad(16);
 const SIGHT_VIEW_PITCH_OVER_SUN = THREE.MathUtils.degToRad(50); // when the Sun would stand in the way
 const SIGHT_VIEW_TURN = THREE.MathUtils.degToRad(-14);
@@ -151,7 +151,7 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
             target?.startsWith('NAK_') ||
             target?.startsWith('PADA_');
 
-        // The rings move with Earth, so the view of a Rasi or Nakshatra moves along.
+        // The rings move with Earth, so the view of a Rashi or Nakshatra moves along.
         const earth = targetsRef.current.earth;
         if (earth) {
             const moved = earthMoveRef.current.copy(earthPosRef.current).negate();
@@ -161,7 +161,7 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
             }
         }
 
-        // One-shot smooth camera glide whenever a new Rasi/Nakshatra/Pada is selected
+        // One-shot smooth camera glide whenever a new Rashi/Nakshatra/Pada is selected
         if (isZodiacTarget && lastFramedTargetRef.current !== framing) {
             if (frameZodiacTarget(target)) {
                 lastFramedTargetRef.current = framing;
@@ -189,7 +189,7 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
             return;
         }
 
-        // Let user freely pan/pinch-zoom around a stationary Rasi/Nakshatra once framed
+        // Let user freely pan/pinch-zoom around a stationary Rashi/Nakshatra once framed
         if (isZodiacTarget && zodiacReleasedRef.current) {
             controls.minDistance = target.startsWith('PADA_') ? 80 : 110;
             controls.maxDistance = MAX_DISTANCE;

@@ -4,12 +4,12 @@ import { toDMS } from '../../lib/angles.js';
 import { padasOfTarget } from '../../lib/padas.js';
 import BodyLabel from './BodyLabel.jsx';
 
-export default function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, activePada = null, labelSize = 12, showPadas = false, bandWidth = 10, focused = false, dimmed = false, targetPrefix = '', targetsRef = null, onFocus = null, focusTarget = null, occupantLabel = '', onHover = null, padaTargets = [], hoverTarget = null, markedPada = null }) {
+export default function ZodiacWheel({ radius, labelRadius = radius, segments, labels, dataKeys, color, activeIndex, activePada = null, labelSize = 12, showPadas = false, bandWidth = 10, focused = false, dimmed = false, targetPrefix = '', targetsRef = null, onFocus = null, focusTarget = null, occupantLabel = '', onHover = null, padaTargets = [], hoverTarget = null, markedPada = null }) {
     const angleStep = (Math.PI * 2) / segments;
     const innerR = radius - bandWidth / 2;
     const outerR = radius + bandWidth / 2;
     const dimFactor = dimmed ? 0.35 : 1.0;
-    // The Moon's Nakshatra always shows its Padas; `padaTargets` lists the Nakshatras and Rasis selected or named in the panel, `hoverTarget` the one under the mouse.
+    // The Moon's Nakshatra always shows its Padas; `padaTargets` lists the Nakshatras and Rashis selected or named in the panel, `hoverTarget` the one under the mouse.
     const requestedPadas = [...new Set([...padaTargets, hoverTarget].flatMap(padasOfTarget))];
     const inspectedPadas = requestedPadas.filter((pada) => Math.floor(pada / 4) !== activeIndex);
 
@@ -189,7 +189,7 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
 
                         {/* Label */}
                         <Html
-                            position={[radius, 1.0, 0]}
+                            position={[labelRadius, 1.0, 0]}
                             center
                             zIndexRange={[isSelected || isFocused ? 112 : 100, 0]}
                             style={{ pointerEvents: 'none' }}

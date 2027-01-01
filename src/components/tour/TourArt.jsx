@@ -101,13 +101,13 @@ const drawing = (() => {
         leo: path(outlines[0].map((line) => line.map(place))),
         magha: path(outlines[1].map((line) => line.map(place))),
         leoLines: path(figureLines(SKY_FIGURES.find(({ rasi }) => rasi === 4)).map((chain) => chain.map(star))),
-        maghaLines: path(NAKSHATRA_FIGURES.Magha.lines.map((chain) => chain.map(star))),
+        maghaLines: path(NAKSHATRA_FIGURES[NAKSHATRAS.en[9]].lines.map((chain) => chain.map(star))),
         stars: starsOfTarget(LEO).map((id) => ({ id, at: star(id), r: starSize(id) * 0.42 })),
         regulus: star(REGULUS),
     };
 })();
 
-/** A star is clicked twice: first its Nakshatra's shape appears, then its Rasi's. */
+/** A star is clicked twice: first its Nakshatra's shape appears, then its Rashi's. */
 const CLICKS = [1, 6];
 const Move = ({ lang }) => {
     const t = useSeconds(8) % MOVE_SECONDS;
@@ -247,7 +247,7 @@ const Limbs = ({ ui, lang }) => {
     const active = toNakshatra > 0.5 ? 'nakshatra' : 'tithi';
     const sample = lang === 'te'
         ? { tithi: 'శుక్ల పంచమి', nakshatra: 'రోహిణి' }
-        : { tithi: 'Shukla Panchami', nakshatra: 'Rohini' };
+        : { tithi: 'Śukla Pañcamī', nakshatra: 'Rohiṇī' };
     const [cx, cy] = [20, 104];
     const at = (r, deg) => polar(cx, cy, r, deg).join(' ');
     return (

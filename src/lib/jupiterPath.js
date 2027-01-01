@@ -41,7 +41,7 @@ const signChanges = (path, value) => path.slice(1).flatMap((sample, i) => {
     return Math.sign(before) !== Math.sign(after) && Math.abs(after - before) < 90 ? [i + before / (before - after)] : [];
 });
 
-/** When Jupiter crosses the start of a Rasi, in either direction. */
+/** When Jupiter crosses the start of a Rashi, in either direction. */
 export const rasiCrossings = (path, rasi) => signChanges(path, ({ seen }) => turn(rasi * 30, seen));
 
 /** When Earth passes between the Sun and Jupiter. */

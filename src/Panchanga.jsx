@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Eye } from 'lucide-react';
 import EntityInfoPopup from '@/components/EntityInfoPopup';
+import GlossaryTab from '@/components/GlossaryTab';
 import FunFactsTab from '@/components/facts/FunFactsTab';
 import FeedbackModal from '@/components/modals/FeedbackModal';
 import JupiterLoopModal from '@/components/modals/JupiterLoopModal';
@@ -47,7 +48,7 @@ const DEFAULT_LOCATION = {
 const nowJD = () => toJD(Date.now());
 
 /** The whole application. Expects the ephemeris to be initialised (see App.jsx). */
-export default function Panchaangam() {
+export default function Panchanga() {
     const [initial] = useState(() => readUrlState(window.location));
 
     // Presentation
@@ -55,6 +56,10 @@ export default function Panchaangam() {
     const { theme, toggleTheme } = useTheme();
     const ui = UI_STRINGS[lang];
     const [activeTab, setActiveTab] = useState(initial.tab);
+    const [term, setTerm] = useState(initial.term); // the glossary entry asked for
+    const [readingPlace, setReadingPlace] = useState(null); // { tab, scroll } of the text that linked to the glossary
+    const panelRef = useRef(null);
+    const scrollToRestore = useRef(null);
     const splitPane = useSplitPane();
     const [isPanelOpen, setIsPanelOpen] = useState(() => window.innerWidth >= LARGE_SCREEN_PX);
     const [showTour, setShowTour] = useState(() => initial.tutorial || !readSetting(TOUR_SEEN_KEY));
@@ -88,11 +93,13 @@ export default function Panchaangam() {
     };
 
     useUrlSync(
-        { focus: focusTarget, sky, view: VIEW_PRESETS[viewPreset?.id] ? viewPreset.id : null, tab: activeTab, tutorial: showTour, lang },
+        { focus: focusTarget, sky, view: VIEW_PRESETS[viewPreset?.id] ? viewPreset.id : null, tab: activeTab, term, tutorial: showTour, lang },
         (next) => {
             setFocusTarget(next.focus);
             setSky(next.sky);
             setActiveTab(next.tab);
+            setTerm(next.term);
+            setReadingPlace(null);
             setShowTour(next.tutorial);
             setLang(next.lang ?? 'en');
             stampRef.current += 1;
@@ -115,7 +122,29 @@ export default function Panchaangam() {
         if (hasDetails(target)) setDetailsTarget(target);
     }, []);
 
-    const skyLinks = useMemo(() => ({ select }), [select]);
+    const define = useCallback((id) => {
+        if (activeTab !== 'glossary') setReadingPlace(isPanelOpen ? { tab: activeTab, scroll: panelRef.current.scrollTop } : null);
+        setTerm(id);
+        setActiveTab('glossary');
+        setIsPanelOpen(true);
+    }, [activeTab, isPanelOpen]);
+
+    const changeTab = (tab) => {
+        setActiveTab(tab);
+        setTerm(null);
+        setReadingPlace(null);
+    };
+
+    const returnToReading = () => {
+        scrollToRestore.current = readingPlace.scroll;
+        changeTab(readingPlace.tab);
+    };
+    useLayoutEffect(() => {
+        if (scrollToRestore.current !== null && panelRef.current) panelRef.current.scrollTop = scrollToRestore.current;
+        scrollToRestore.current = null;
+    }, [activeTab]);
+
+    const skyLinks = useMemo(() => ({ select, define }), [select, define]);
 
     const showView = (id) => {
         stampRef.current += 1;
@@ -178,9 +207,9 @@ export default function Panchaangam() {
                                 onOpenTour={() => setShowTour(true)}
                                 onHide={() => setIsPanelOpen(false)}
                                 activeTab={activeTab}
-                                onTabChange={setActiveTab}
+                                onTabChange={changeTab}
                             />
-                            <div key={activeTab} role="tabpanel" className="panel-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4 sm:px-5">
+                            <div key={activeTab} ref={panelRef} role="tabpanel" className="panel-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4 sm:px-5">
                                 {activeTab === 'panchaangam' && (
                                     <div className="space-y-5">
                                         <TimeControls
@@ -216,6 +245,7 @@ export default function Panchaangam() {
                                 {activeTab === 'funfacts' && (
                                     <FunFactsTab onSelect={select} ui={ui} lang={lang} data={data} onOpenDayAnimation={openDayAnimation} onOpenMoonAnimation={openMoonAnimation} onOpenJupiterAnimation={openJupiterAnimation} />
                                 )}
+                                {activeTab === 'glossary' && <GlossaryTab ui={ui} lang={lang} term={term} onBack={readingPlace && returnToReading} />}
                                 <footer className="mt-6 flex flex-wrap gap-x-5 gap-y-1 border-t pt-4 text-[13px]">
                                     <button type="button" onClick={() => setModal({ type: 'feedback' })} className="link">{ui.feedback}</button>
                                     <a href={REPOSITORY_URL} target="_blank" rel="noreferrer" className="link">{ui.sourceCode}</a>

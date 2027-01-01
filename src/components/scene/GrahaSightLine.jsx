@@ -16,7 +16,7 @@ const LABEL_UPDATE_SECONDS = 0.15;
 const LINE = [[R_EARTH, 0, 0], [RADIUS, 0, 0]];
 const NO_RAYCAST = () => null;
 
-/** Sidereal longitude seen from Earth, which decides the Rasi. */
+/** Sidereal longitude seen from Earth, which decides the Rashi. */
 const longitudeOf = (key, jd) => {
     if (key === 'KETU') return norm(longitudeOf('RAHU', jd) + 180);
     const body = { SUN: swe.SE_SUN, MOON: swe.SE_MOON, RAHU: swe.SE_MEAN_NODE }[key] ?? Number(key.split('_')[1]);
@@ -24,8 +24,8 @@ const longitudeOf = (key, jd) => {
 };
 
 /**
- * For the selected graha: a straight line from Earth through it to its place on the Rasi ring, a marker with the exact
- * position, and its Rasi lit up. The Sun and the Moon already have their beams, so they get no second line.
+ * For the selected graha: a straight line from Earth through it to its place on the Rashi ring, a marker with the exact
+ * position, and its Rashi lit up. The Sun and the Moon already have their beams, so they get no second line.
  *
  * Drawn around Earth. The line follows the calculated longitude; it meets the planet because distances are true to scale.
  */

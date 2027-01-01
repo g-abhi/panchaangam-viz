@@ -23,13 +23,13 @@ test('well-known stars stand where published sidereal positions put them', () =>
     }
 });
 
-test('stars lie on the sphere, and every Nakshatra and Rasi has some', () => {
+test('stars lie on the sphere, and every Nakṣatra and Rāśi has some', () => {
     assert.ok(Math.abs(Math.hypot(...starPosition('alBoo', 100)) - 100) < 1e-9);
     for (let i = 0; i < 27; i++) assert.ok(starsOfTarget(`NAK_${i}`).length > 0);
     for (let i = 0; i < 12; i++) assert.ok(starsOfTarget(`RASI_${i}`).length > 3);
 });
 
-test('every Rasi and Nakshatra has a symbol, drawn close to its stars', () => {
+test('every Rāśi and Nakṣatra has a symbol, drawn close to its stars', () => {
     assert.equal(Object.keys(SYMBOLS).length, 39);
     for (const target of Object.keys(SYMBOLS)) {
         const points = symbolLines(target, 1).flat();
@@ -50,12 +50,12 @@ test('the lion faces west, with its tail at Denebola', () => {
     assert.ok(Math.min(...points.map((p) => Math.hypot(p[0] - tail[0], p[1] - tail[1], p[2] - tail[2]))) < 0.03);
 });
 
-test('the article on Nakshatra stars matches the star data', () => {
+test('the article on Nakṣatra stars matches the star data', () => {
     const zodiac = new Set(SKY_FIGURES.filter(({ rasi }) => rasi !== undefined).map(({ lines }) => lines[0][0].slice(-3)));
     const offZodiac = Object.values(NAKSHATRA_FIGURES).flatMap(({ stars }, i) => (stars.some((id) => zodiac.has(id.slice(-3))) ? [] : [i]));
     assert.deepEqual(NAKSHATRAS_OFF_ZODIAC, offZodiac);
     assert.deepEqual(FACT_TABLES.nakshatra_stars.rows.map((row) => row[2].en), [
-        'Taurus / Gemini', 'Gemini', 'Cancer', 'Virgo', 'Libra', 'Capricorn', 'Capricorn / Aquarius', 'Aquarius / Pisces', 'Pisces',
+        'Taurus (Vṛṣabha) / Gemini (Mithuna)', 'Gemini (Mithuna)', 'Cancer (Karka)', 'Virgo (Kanyā)', 'Libra (Tulā)', 'Capricorn (Makara)', 'Capricorn (Makara) / Aquarius (Kumbha)', 'Aquarius (Kumbha) / Pisces (Mīna)', 'Pisces (Mīna)',
     ]);
     for (const row of FACT_TABLES.nakshatra_stars.rows) {
         for (const cell of row) {
@@ -67,10 +67,10 @@ test('the article on Nakshatra stars matches the star data', () => {
     assert.equal(Math.round(before(14, 'alBoo')), 6);
 });
 
-test('clicking a star selects its Nakshatra, then its Rasi', () => {
+test('clicking a star selects its Nakṣatra, then its Rāśi', () => {
     assert.deepEqual(targetsOfStar('alLeo'), ['NAK_9', 'RASI_4']); // Regulus: Magha, Leo
     assert.deepEqual(targetsOfStar('alSco'), ['NAK_17', 'RASI_7']); // Antares: Jyeshtha, Scorpio
-    assert.deepEqual(targetsOfStar('alBoo'), ['NAK_14']); // Arcturus: Swati, outside the zodiac
+    assert.deepEqual(targetsOfStar('alBoo'), ['NAK_14']); // Arcturus: Svati, outside the zodiac
     assert.deepEqual(targetsOfStar('beGem'), ['NAK_6', 'RASI_2']);
     assert.deepEqual(targetsOfStar('deCap'), ['RASI_9']);
     assert.match(targetsOfStar('beOri')[0], /^NAK_[45]$/); // Rigel: a Nakshatra in Orion
@@ -103,7 +103,7 @@ test('the tint fills closed shapes only', () => {
     assert.equal(insideOfLines(isLine, 6, 5)[14], 0);
 });
 
-test('every Rasi lights its whole constellation, and the large Nakshatras their full number', () => {
+test('every Rāśi lights its whole constellation, and the large Nakṣatras their full number', () => {
     for (let i = 0; i < 12; i++) assert.ok(starsOfTarget(`RASI_${i}`).length + OTHER_STARS_OF[`RASI_${i}`].length >= 25, `RASI_${i}`);
     assert.equal(1 + OTHER_STARS_OF.NAK_23.length, 100);
     assert.equal(1 + OTHER_STARS_OF.NAK_26.length, 32);
@@ -111,7 +111,7 @@ test('every Rasi lights its whole constellation, and the large Nakshatras their 
     for (const indices of Object.values(OTHER_STARS_OF)) assert.ok(indices.every((i) => OTHER_STARS[i]));
 });
 
-test('every star of a Nakshatra lies on the outline of its symbol', () => {
+test('every star of a Nakṣatra lies on the outline of its symbol', () => {
     for (let i = 0; i < 27; i++) {
         if (i === 23) continue; // a circle around its stars
         const points = symbolStrokes(`NAK_${i}`).flat();
@@ -122,7 +122,7 @@ test('every star of a Nakshatra lies on the outline of its symbol', () => {
     }
 });
 
-test('the circle of Shatabhisha holds its hundred stars', () => {
+test('the circle of Śatabhiṣā holds its hundred stars', () => {
     const center = starPosition('laAqr', 1);
     const apart = (p) => Math.acos(p[0] * center[0] + p[1] * center[1] + p[2] * center[2]);
     const radius = Math.min(...symbolLines('NAK_23', 1).flat().map(apart));
@@ -137,7 +137,7 @@ test('every star has a readable name', () => {
     for (const id of Object.keys(STARS)) assert.doesNotMatch(starName(id), /undefined|^[a-z]{2,3} /, id);
 });
 
-test('the serpent follows the stars of Hydra beyond the five of Ashlesha', () => {
+test('the serpent follows the stars of Hydra beyond the five of Āśleṣā', () => {
     assert.equal(starsOfTarget('NAK_8').length, 5);
     assert.ok(belongsToTarget('epHya') && !belongsToTarget('alHya'));
     const points = symbolLines('NAK_8', 1).flat();

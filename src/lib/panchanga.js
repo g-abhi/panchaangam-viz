@@ -1,8 +1,9 @@
-// The calendar itself: turns an instant and a place into Panchaangam values.
+// The calendar itself: turns an instant and a place into Panchanga values.
 // No React or three.js here, so it can be unit-tested and reused.
 
+import { rashiName } from './names.js';
 import {
-    RASIS, NAKSHATRAS, TITHIS, YOGAS, KARANAS, VARAMS, MAASAMS, SAMVATSARAMS,
+    NAKSHATRAS, TITHIS, YOGAS, KARANAS, VARAS, MASAS, SAMVATSARAS,
 } from '../data/calendarNames.js';
 import { PLANET_DATA } from '../data/planets.js';
 import { UI_STRINGS } from '../data/uiStrings.js';
@@ -41,8 +42,8 @@ export const lunarMonth = (jd, elong) => {
     };
 };
 
-/** Index into SAMVATSARAMS; the year turns over at Ugadi. */
-export const samvatsaramIndex = (jd) => {
+/** Index into SAMVATSARAS; the year turns over at Ugadi. */
+export const samvatsaraIndex = (jd) => {
     const year = fromJD(jd).getUTCFullYear();
     const lunarYear = jd >= findUgadi(year) ? year : year - 1;
     return norm60(lunarYear - 1987); // 1987–88 was Prabhava
@@ -101,7 +102,7 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
     const elong = norm(moon - sun);
 
     const month = lunarMonth(jd, elong);
-    const monthName = (index) => (month.isAdhika ? `${ui.adhika} ` : '') + MAASAMS[lang][index];
+    const monthName = (index) => (month.isAdhika ? `${ui.adhika} ` : '') + MASAS[lang][index];
 
     const tithiIdx = Math.floor(elong / 12);
     const nakIdx = Math.floor(moon / NAKSHATRA_SPAN);
@@ -122,9 +123,9 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
     }
 
     const ayanamsa = swe.get_ayanamsa_ut(jd);
-    const lagnamLong = siderealAscendant(swe, jd, location.lat, location.lon, ayanamsa);
+    const lagnaLong = siderealAscendant(swe, jd, location.lat, location.lon, ayanamsa);
 
-    const samvatsaramIdx = samvatsaramIndex(jd);
+    const samvatsaraIdx = samvatsaraIndex(jd);
     return {
         simJD: jd,
         date: formatDateTime(jd, timezone, lang),
@@ -134,31 +135,31 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
         ayanamsa,
         grahaLongs,
         distances,
-        samvatsaram: SAMVATSARAMS[lang][samvatsaramIdx],
-        samvatsaramIdx,
-        ayanam: sun >= 270 || sun < 90 ? ui.uttarayanam : ui.dakshinayanam,
+        samvatsara: SAMVATSARAS[lang][samvatsaraIdx],
+        samvatsaraIdx,
+        ayana: sun >= 270 || sun < 90 ? ui.uttarayana : ui.dakshinayana,
         amanta: monthName(month.amanta),
         amantaIdx: month.isAdhika ? -1 : month.amanta,
         purnimanta: monthName(month.purnimanta),
-        soura: RASIS[lang][sunRasiIdx],
+        soura: rashiName(sunRasiIdx, lang),
         sunRasiIdx,
         tithi: TITHIS[lang][tithiIdx],
         tithiIdx,
         tithiUntil: until((tithiIdx + 1) * 12, 'TITHI'),
-        varam: VARAMS[lang][today.weekday],
-        varamIdx: today.weekday,
+        vara: VARAS[lang][today.weekday],
+        varaIdx: today.weekday,
         nakshatra: NAKSHATRAS[lang][nakIdx],
         nakIdx,
         nakshatraUntil: until((nakIdx + 1) * NAKSHATRA_SPAN, 'NAKSHATRA'),
         pada,
-        moonRasi: RASIS[lang][moonRasiIdx],
+        moonRasi: rashiName(moonRasiIdx, lang),
         yoga: YOGAS[lang][yogaIdx],
         yogaIdx,
         yogaUntil: until((yogaIdx + 1) * NAKSHATRA_SPAN, 'YOGA'),
         karana: KARANAS[lang][karanaIdx],
         karanaIdx,
         karanaUntil: until((Math.floor(elong / 6) + 1) * 6, 'KARANA'),
-        lagnam: lagnamLong === null ? '—' : RASIS[lang][Math.floor(lagnamLong / 30)],
+        lagna: lagnaLong === null ? '—' : rashiName(Math.floor(lagnaLong / 30), lang),
         ...dayCache.events,
         eclipse: dayCache.eclipse,
     };

@@ -1,21 +1,18 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import SkyText from '@/components/SkyText';
-import { KARANAS, NAKSHATRAS, TITHIS, VARAMS, YOGAS } from '@/data/calendarNames';
-import { PLANET_DATA } from '@/data/planets';
-
-const planetName = (id, lang) => PLANET_DATA.find((p) => p.id === id).name[lang];
+import { GRAHA_INFO } from '@/data/astrologyData';
+import { KARANAS, NAKSHATRAS, TITHIS, VARAS, VARA_GRAHAS, YOGAS } from '@/data/calendarNames';
 
 const getLimbs = (ui, lang, data) => [
     { key: 'tithi', count: ui.tithiCount, desc: ui.tithiDesc, note: ui.tithiOrderNote, values: TITHIS[lang], current: data.tithiIdx },
     {
-        key: 'varam',
-        count: ui.varamCount,
-        desc: ui.varamDesc,
-        values: VARAMS[lang],
-        current: data.varamIdx,
-        // Rulers of Sunday to Saturday: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn.
-        rulers: [ui.sun, ui.moon, ...[4, 2, 5, 3, 6].map((id) => planetName(id, lang))],
+        key: 'vara',
+        count: ui.varaCount,
+        desc: ui.varaDesc,
+        values: lang === 'te' ? VARAS.te : VARAS.en.map((name, i) => `${name} (${VARAS.sanskrit[i]})`),
+        current: data.varaIdx,
+        rulers: VARA_GRAHAS.map((key) => GRAHA_INFO[key].name[lang]),
     },
     { key: 'nakshatra', count: ui.nakshatraCount, desc: ui.nakshatraDesc, values: NAKSHATRAS[lang], current: data.nakIdx },
     { key: 'yoga', count: ui.yogaCount, desc: ui.yogaDesc, values: YOGAS[lang], current: data.yogaIdx },
@@ -24,11 +21,11 @@ const getLimbs = (ui, lang, data) => [
 
 /** One value of a part. Weekdays come with their graha; only these and the Nakshatras are things in the 3D view. */
 const nameOf = ({ key, values, rulers }, idx) => {
-    const name = `${values[idx]}${rulers ? ` (${rulers[idx]})` : ''}`;
+    const name = `${values[idx]}${rulers ? `: ${rulers[idx]}` : ''}`;
     return key === 'nakshatra' || rulers ? <SkyText>{name}</SkyText> : name;
 };
 
-/** The five limbs (pancha + anga) that give the Panchaangam its name. */
+/** The five limbs (pancha + anga) that give the Panchanga its name. */
 export default function LimbsTab({ ui, lang, data }) {
     const [openLimb, setOpenLimb] = useState(null);
     return (

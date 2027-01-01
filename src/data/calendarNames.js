@@ -5,61 +5,62 @@
 /** 12 sidereal zodiac signs, 30° each. */
 export const RASIS = {
     en: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
-    sanskrit: ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrishchika", "Dhanus", "Makara", "Kumbha", "Meena"],
+    sanskrit: ["Meṣa", "Vṛṣabha", "Mithuna", "Karka", "Siṃha", "Kanyā", "Tulā", "Vṛścika", "Dhanus", "Makara", "Kumbha", "Mīna"],
     te: ["మేష", "వృషభ", "మిథున", "కర్కాటక", "సింహ", "కన్య", "తుల", "వృశ్చిక", "ధనుస్సు", "మకర", "కుంభ", "మీన"]
 };
 
 /** 27 lunar mansions, 13°20' each. */
 export const NAKSHATRAS = {
-    en: ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Arudra", "Punarvasu", "Pushyami", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purvashadha", "Uttarashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"],
+    en: ["Aśvinī", "Bharaṇī", "Kṛttikā", "Rohiṇī", "Mṛgaśirā", "Ārdrā", "Punarvasu", "Puṣya", "Āśleṣā", "Maghā", "Pūrva Phalgunī", "Uttara Phalgunī", "Hasta", "Citrā", "Svātī", "Viśākhā", "Anurādhā", "Jyeṣṭhā", "Mūla", "Pūrvāṣāḍhā", "Uttarāṣāḍhā", "Śravaṇa", "Dhaniṣṭhā", "Śatabhiṣā", "Pūrva Bhādrapadā", "Uttara Bhādrapadā", "Revatī"],
     te: ["అశ్విని", "భరణి", "కృత్తిక", "రోహిణి", "మృగశిర", "ఆరుద్ర", "పునర్వసు", "పుష్యమి", "ఆశ్లేష", "మఖ", "పూర్వ ఫల్గుణి", "ఉత్తర ఫల్గుణి", "హస్త", "చిత్ర", "స్వాతి", "విశాఖ", "అనూరాధ", "జ్యేష్ఠ", "మూల", "పూర్వాషాఢ", "ఉత్తరాషాఢ", "శ్రవణం", "ధనిష్ఠ", "శతభిషం", "పూర్వాభాద్ర", "ఉత్తరాభాద్ర", "రేవతి"]
 };
 
 /** 30 lunar days: 0–14 Shukla Paksha (waxing), 15–29 Krishna Paksha (waning). */
 export const TITHIS = {
-    en: ["Shukla Padyami", "Shukla Vidiya", "Shukla Tadiya", "Shukla Chavithi", "Shukla Panchami", "Shukla Shashthi", "Shukla Saptami", "Shukla Ashtami", "Shukla Navami", "Shukla Dashami", "Shukla Ekadashi", "Shukla Dwadashi", "Shukla Trayodashi", "Shukla Chaturdashi", "Pournami",
-         "Krishna Padyami", "Krishna Vidiya", "Krishna Tadiya", "Krishna Chavithi", "Krishna Panchami", "Krishna Shashthi", "Krishna Saptami", "Krishna Ashtami", "Krishna Navami", "Krishna Dashami", "Krishna Ekadashi", "Krishna Dwadashi", "Krishna Trayodashi", "Krishna Chaturdashi", "Amavasya"],
+    en: ["Śukla Pratipad", "Śukla Dvitīyā", "Śukla Tṛtīyā", "Śukla Caturthī", "Śukla Pañcamī", "Śukla Ṣaṣṭhī", "Śukla Saptamī", "Śukla Aṣṭamī", "Śukla Navamī", "Śukla Daśamī", "Śukla Ekādaśī", "Śukla Dvādaśī", "Śukla Trayodaśī", "Śukla Caturdaśī", "Pūrṇimā",
+         "Kṛṣṇa Pratipad", "Kṛṣṇa Dvitīyā", "Kṛṣṇa Tṛtīyā", "Kṛṣṇa Caturthī", "Kṛṣṇa Pañcamī", "Kṛṣṇa Ṣaṣṭhī", "Kṛṣṇa Saptamī", "Kṛṣṇa Aṣṭamī", "Kṛṣṇa Navamī", "Kṛṣṇa Daśamī", "Kṛṣṇa Ekādaśī", "Kṛṣṇa Dvādaśī", "Kṛṣṇa Trayodaśī", "Kṛṣṇa Caturdaśī", "Amāvāsyā"],
     te: ["శుక్ల పాడ్యమి", "శుక్ల విదియ", "శుక్ల తదియ", "శుక్ల చవితి", "శుక్ల పంచమి", "శుక్ల షష్ఠి", "శుక్ల సప్తమి", "శుక్ల అష్టమి", "శుక్ల నవమి", "శుక్ల దశమి", "శుక్ల ఏకాదశి", "శుక్ల ద్వాదశి", "శుక్ల త్రయోదశి", "శుక్ల చతుర్దశి", "పూర్ణిమ",
          "కృష్ణ పాడ్యమి", "కృష్ణ విదియ", "కృష్ణ తదియ", "కృష్ణ చవితి", "కృష్ణ పంచమి", "కృష్ణ షష్ఠి", "కృష్ణ సప్తమి", "కృష్ణ అష్టమి", "కృష్ణ నవమి", "కృష్ణ దశమి", "కృష్ణ ఏకాదశి", "కృష్ణ ద్వాదశి", "కృష్ణ త్రయోదశి", "కృష్ణ చతుర్దశి", "అమావాస్య"]
 };
 
 /** 27 yogas: (Sun + Moon longitude) in steps of 13°20'. */
 export const YOGAS = {
-    en: ["Vishkumbha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda", "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra", "Siddhi", "Vyatipata", "Variyan", "Parigha", "Shiva", "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma", "Indra", "Vaidhriti"],
+    en: ["Viṣkambha", "Prīti", "Āyuṣmān", "Saubhāgya", "Śobhana", "Atigaṇḍa", "Sukarmā", "Dhṛti", "Śūla", "Gaṇḍa", "Vṛddhi", "Dhruva", "Vyāghāta", "Harṣaṇa", "Vajra", "Siddhi", "Vyatīpāta", "Varīyān", "Parigha", "Śiva", "Siddha", "Sādhya", "Śubha", "Śukla", "Brahma", "Indra", "Vaidhṛti"],
     te: ["విష్కుంభం", "ప్రీతి", "ఆయుష్మాన్", "సౌభాగ్యం", "శోభనం", "అతిగండం", "సుకర్మ", "ధృతి", "శూలం", "గండం", "వృద్ధి", "ధ్రువం", "వ్యాఘాతం", "హర్షణం", "వజ్రం", "సిద్ధి", "వ్యతీపాతం", "వరీయాన్", "పరిఘం", "శివం", "సిద్ధం", "సాధ్యం", "శుభం", "శుక్లం", "బ్రహ్మం", "ఐంద్రం", "వైధృతి"]
 };
 
 /** 11 karanas: 7 repeating (0–6), then 4 fixed (7–10). */
 export const KARANAS = {
-    en: ["Bava", "Balava", "Kaulava", "Taitula", "Garaja", "Vanija", "Vishti", "Shakuni", "Chatushpada", "Naga", "Kimstughna"],
+    en: ["Bava", "Bālava", "Kaulava", "Taitila", "Garaja", "Vaṇija", "Viṣṭi", "Śakuni", "Catuṣpada", "Nāga", "Kiṃstughna"],
     te: ["బవ", "బాలవ", "కౌలవ", "తైతుల", "గరజ", "వణిజ", "విష్టి", "శకుని", "చతుష్పాద", "నాగవ", "కింస్తుఘ్నం"]
 };
 
 /** Weekdays, Sunday first (matches Date.getDay()). */
-export const VARAMS = {
+export const VARAS = {
+    sanskrit: ["Ravivāra", "Somavāra", "Maṅgalavāra", "Budhavāra", "Guruvāra", "Śukravāra", "Śanivāra"],
     en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     te: ["ఆదివారం", "సోమవారం", "మంగళవారం", "బుధవారం", "గురువారం", "శుక్రవారం", "శనివారం"]
 };
 
 /** The graha each weekday is named after, and the word for "day" that follows its name. */
-export const VARAM_GRAHAS = ['SUN', 'MOON', 'PLANET_4', 'PLANET_2', 'PLANET_5', 'PLANET_3', 'PLANET_6'];
-export const VARAM_SUFFIX = { en: "day", te: "వారం" };
+export const VARA_GRAHAS = ['SUN', 'MOON', 'PLANET_4', 'PLANET_2', 'PLANET_5', 'PLANET_3', 'PLANET_6'];
+export const VARA_SUFFIX = { en: "day", te: "వారం" };
 
-/** 12 lunar months. Index = the Rasi the Sun enters during that month. */
-export const MAASAMS = {
-    en: ["Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada", "Ashwayuja", "Karthika", "Margashira", "Pushya", "Magha", "Phalguna"],
+/** 12 lunar months. Index = the Rashi the Sun enters during that month. */
+export const MASAS = {
+    en: ["Caitra", "Vaiśākha", "Jyeṣṭha", "Āṣāḍha", "Śrāvaṇa", "Bhādrapada", "Āśvina", "Kārttika", "Mārgaśīrṣa", "Pauṣa", "Māgha", "Phālguna"],
     te: ["చైత్రము", "వైశాఖము", "జ్యేష్ఠము", "ఆషాఢము", "శ్రావణము", "భాద్రపదము", "ఆశ్వయుజము", "కార్తీకము", "మార్గశిరము", "పుష్యము", "మాఘము", "ఫాల్గుణము"]
 };
 
 /** 60-year cycle. Index 0 (Prabhava) began in 1987 CE. */
-export const SAMVATSARAMS = {
+export const SAMVATSARAS = {
     en: [
-        "Prabhava", "Vibhava", "Shukla", "Pramoduta", "Prajotpatti", "Angirasa", "Srimukha", "Bhava", "Yuva", "Dhata",
-        "Ishvara", "Bahudhanya", "Pramadi", "Vikrama", "Vrisha", "Chitrabhanu", "Svabhanu", "Tarana", "Parthiva", "Vyaya",
-        "Sarvajittu", "Sarvadhari", "Virodhi", "Vikriti", "Khara", "Nandana", "Vijaya", "Jaya", "Manmatha", "Durmukhi",
-        "Hevilambi", "Vilambi", "Vikari", "Sharvari", "Plava", "Shubhakrutu", "Shobhakrutu", "Krodhi", "Vishvavasu", "Parabhava",
-        "Plavanga", "Kilaka", "Saumya", "Sadharana", "Virodhikrutu", "Paridhavi", "Pramadicha", "Ananda", "Rakshasa", "Nala",
-        "Pingala", "Kalayukti", "Siddharthi", "Raudri", "Durmati", "Dundubhi", "Rudhirodgari", "Raktakshi", "Krodhana", "Akshaya"
+        "Prabhava", "Vibhava", "Śukla", "Pramodūta", "Prajotpatti", "Āṅgirasa", "Śrīmukha", "Bhāva", "Yuva", "Dhātā",
+        "Īśvara", "Bahudhānya", "Pramādī", "Vikrama", "Vṛṣa", "Citrabhānu", "Svabhānu", "Tāraṇa", "Pārthiva", "Vyaya",
+        "Sarvajit", "Sarvadhārī", "Virodhī", "Vikṛti", "Khara", "Nandana", "Vijaya", "Jaya", "Manmatha", "Durmukhī",
+        "Hevilambī", "Vilambī", "Vikārī", "Śārvarī", "Plava", "Śubhakṛt", "Śobhakṛt", "Krodhī", "Viśvāvasu", "Parābhava",
+        "Plavaṅga", "Kīlaka", "Saumya", "Sādhāraṇa", "Virodhikṛt", "Paridhāvī", "Pramādīca", "Ānanda", "Rākṣasa", "Nala",
+        "Piṅgala", "Kālayukti", "Siddhārthī", "Raudrī", "Durmati", "Dundubhi", "Rudhirodgārī", "Raktākṣī", "Krodhana", "Akṣaya"
     ],
     te: [
         "ప్రభవ", "విభవ", "శుక్ల", "ప్రమోదూత", "ప్రజోత్పత్తి", "అంగీరస", "శ్రీముఖ", "భావ", "యువ", "ధాత",
@@ -73,17 +74,17 @@ export const SAMVATSARAMS = {
 
 /** The Nakshatra(s) near which each lunar month's Full Moon falls, giving the month its name.
  *  `nakshatras` are their indexes, in the order of the names on either side of a slash. */
-export const MAASAM_NAKSHATRA_ORIGINS = [
-    { en: "Chitra", te: "చిత్ర", nakshatras: [13] },
-    { en: "Vishakha", te: "విశాఖ", nakshatras: [15] },
-    { en: "Jyeshtha", te: "జ్యేష్ఠ", nakshatras: [17] },
-    { en: "Purva / Uttara", te: "పూర్వ / ఉత్తరాషాఢ", nakshatras: [19, 20] },
-    { en: "Shravana", te: "శ్రవణం", nakshatras: [21] },
-    { en: "Purva / Uttara", te: "పూర్వ / ఉత్తరాభాద్ర", nakshatras: [24, 25] },
-    { en: "Ashwini", te: "అశ్విని", nakshatras: [0] },
-    { en: "Krittika", te: "కృత్తిక", nakshatras: [2] },
-    { en: "Mrigashira", te: "మృగశిర", nakshatras: [4] },
-    { en: "Pushyami", te: "పుష్యమి", nakshatras: [7] },
-    { en: "Magha", te: "మఖ", nakshatras: [9] },
-    { en: "Purva / Uttara", te: "పూర్వ / ఉత్తర ఫల్గుణి", nakshatras: [10, 11] }
+export const MASA_NAKSHATRA_ORIGINS = [
+    { en: "Citrā", te: "చిత్ర", nakshatras: [13] },
+    { en: "Viśākhā", te: "విశాఖ", nakshatras: [15] },
+    { en: "Jyeṣṭhā", te: "జ్యేష్ఠ", nakshatras: [17] },
+    { en: "Pūrva / Uttara", te: "పూర్వ / ఉత్తరాషాఢ", nakshatras: [19, 20] },
+    { en: "Śravaṇa", te: "శ్రవణం", nakshatras: [21] },
+    { en: "Pūrva / Uttara", te: "పూర్వ / ఉత్తరాభాద్ర", nakshatras: [24, 25] },
+    { en: "Aśvinī", te: "అశ్విని", nakshatras: [0] },
+    { en: "Kṛttikā", te: "కృత్తిక", nakshatras: [2] },
+    { en: "Mṛgaśirā", te: "మృగశిర", nakshatras: [4] },
+    { en: "Puṣya", te: "పుష్యమి", nakshatras: [7] },
+    { en: "Maghā", te: "మఖ", nakshatras: [9] },
+    { en: "Pūrva / Uttara", te: "పూర్వ / ఉత్తర ఫల్గుణి", nakshatras: [10, 11] }
 ];

@@ -9,7 +9,7 @@ export const TOUR_STEPS = [
         id: 'welcome',
         en: {
             title: 'A calendar you can see in the sky',
-            body: 'A Panchaangam describes where the Sun and Moon are. This app shows both together: the calendar values and the sky they come from, for the same moment.',
+            body: 'A Vedic almanac (Pañcāṅga) describes where the Sun and Moon are. This app shows both together: the calendar values and the sky they come from, for the same moment.',
             points: [
                 ['The panel', 'shows the calendar for the chosen time and place.'],
                 ['The black view', 'shows the Sun, Earth, Moon and planets at that moment.'],
@@ -34,8 +34,8 @@ export const TOUR_STEPS = [
             body: 'Look from any angle, or let the app take you to a body and follow it.',
             points: [
                 ['Drag to turn, scroll or pinch to zoom', 'Drag with the right button or two fingers to slide.'],
-                ['Click or tap any body, Rasi or Nakshatra', 'The camera goes there and a card opens with its details.'],
-                ['Click or tap a star', 'The shape of its Nakshatra appears. Choose the star again for its Rasi: here Magha, a throne, then Leo, a lion.'],
+                ['Click or tap any body, Rāśi or Nakṣatra', 'The camera goes there and a card opens with its details.'],
+                ['Click or tap a star', 'The shape of its Nakṣatra appears. Choose the star again for its Rāśi: here Maghā, a throne, then Leo (Siṃha), a lion.'],
                 ['Use the bar at the bottom', 'Zodiac, Solar System and Earth & Moon are ready-made views. Solar System brings you back to the full view.'],
             ],
         },
@@ -56,8 +56,8 @@ export const TOUR_STEPS = [
             title: 'Read the rings, beams and wedge',
             body: 'Two beams start at Earth and point past the Sun and the Moon to the rings. Where they land is the calendar.',
             points: [
-                ['Gold ring, 12 Rasis', 'The gold beam shows the Rasi the Sun is in. This sets the solar month.'],
-                ['Blue ring, 27 Nakshatras', 'The blue beam shows the Nakshatra the Moon is in.'],
+                ['Gold ring, 12 Rāśis', 'The gold beam shows the Rāśi the Sun is in. This sets the solar month.'],
+                ['Blue ring, 27 Nakṣatras', 'The blue beam shows the Nakṣatra the Moon is in.'],
                 ['Yellow wedge at Earth', 'The angle between the beams. Every 12° is one Tithi. Legend lists all the colours.'],
             ],
         },
@@ -75,7 +75,7 @@ export const TOUR_STEPS = [
         id: 'time',
         en: {
             title: 'Travel to any date and place',
-            body: 'Tithis and Nakshatras change at the same instant everywhere, but the clock time, sunrise and visible eclipses depend on where you are.',
+            body: 'Tithis and Nakṣatras change at the same instant everywhere, but the clock time, sunrise and visible eclipses depend on where you are.',
             points: [
                 ['Speed slider', 'Right runs time forward, left runs it backward. The middle is real time.'],
                 ['Calendar and pin buttons', 'Pick any date from 1800 to 2399, or search for your city.'],
@@ -96,11 +96,11 @@ export const TOUR_STEPS = [
         id: 'limbs',
         en: {
             title: 'Follow the five parts',
-            body: 'Tithi, Varam, Nakshatra, Yoga and Karana are the five parts (pancha anga). The panel shows each one now, and when it ends.',
+            body: 'Tithi, day (Vāra), Nakṣatra, Yoga and Karaṇa are the five parts (pañca aṅga). The panel shows each one now, and when it ends.',
             points: [
-                ['Point at a value with the mouse', 'Tithi, Nakshatra and Rasi light up in the 3D view.'],
+                ['Point at a value with the mouse', 'Tithi, Nakṣatra and Rāśi light up in the 3D view.'],
                 ['Click or tap an underlined value', 'The camera takes you to it.'],
-                ['Press the small ?', 'It explains the term. The Five Parts tab lists every name in order.'],
+                ['Press the small ?', 'It explains the term. The Five Parts tab lists every name in order, and the Glossary explains the other terms.'],
             ],
         },
         te: {
@@ -109,7 +109,7 @@ export const TOUR_STEPS = [
             points: [
                 ['విలువపై మౌస్ ఉంచండి', 'తిథి, నక్షత్రం, రాశి 3D దృశ్యంలో ప్రకాశిస్తాయి.'],
                 ['గీత ఉన్న విలువను క్లిక్ చేయండి', 'కెమెరా మిమ్మల్ని అక్కడికి తీసుకెళ్తుంది.'],
-                ['చిన్న ? నొక్కండి', 'ఆ పదానికి వివరణ వస్తుంది. “ఐదు అంగాలు” ట్యాబ్‌లో అన్ని పేర్లు వరుసగా ఉంటాయి.'],
+                ['చిన్న ? నొక్కండి', 'ఆ పదానికి వివరణ వస్తుంది. “ఐదు అంగాలు” ట్యాబ్‌లో అన్ని పేర్లు వరుసగా ఉంటాయి; మిగతా పదాల అర్థాలు “పదకోశం”లో ఉన్నాయి.'],
             ],
         },
     },

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { grahaName } from '../../lib/names.js';
 import BodyLabel from './BodyLabel.jsx';
 import * as THREE from 'three';
 import OrbitPath from './OrbitPath.jsx';
@@ -7,7 +8,7 @@ import { auToVisual, R_EARTH } from './sceneScale.js';
 
 export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, simJDRef, onFocus, targetsRef, focusTarget }) {
     const meshRef = useRef();
-    const { color, orbitalPeriod, relRadius, visRadius, ring, name, rotationPeriod, id, brightness = 1, nightGlow } = data;
+    const { color, orbitalPeriod, relRadius, visRadius, ring, rotationPeriod, id, brightness = 1, nightGlow } = data;
     const targetKey = `planet_${id}`;
 
     // Register mesh ref for camera tracking & deterministic 60Hz orbit + rotation sync to simJD
@@ -59,7 +60,7 @@ export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, 
                 )}
 
                 <BodyLabel position={[0, 0, 0]} bodyRadius={displayRadius} selected={isActive3D} onClick={handleClick}>
-                    {name[lang]}
+                    {grahaName(`PLANET_${id}`, lang)}
                 </BodyLabel>
             </mesh>
         </group>

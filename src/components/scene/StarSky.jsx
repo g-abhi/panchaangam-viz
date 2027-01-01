@@ -1,10 +1,11 @@
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
-import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
+import { NAKSHATRAS } from '../../data/calendarNames.js';
 import { CONSTELLATION_NAMES, figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
 import { OTHER_STARS, OTHER_STARS_OF, STARS } from '../../data/stars.js';
 import { bodyOfTarget, sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfFigure, starsOfTarget, symbolLines } from '../../lib/sky.js';
+import { rashiName } from '../../lib/names.js';
 import BodyLabel from './BodyLabel.jsx';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 import SymbolBody from './SymbolBody.jsx';
@@ -76,7 +77,7 @@ const OtherStars = () => (
     </>
 );
 
-/** The fainter stars that belong to a selected Rasi or Nakshatra. */
+/** The fainter stars that belong to a selected Rashi or Nakshatra. */
 const MemberStars = ({ target }) => {
     const stars = useMemo(() => (OTHER_STARS_OF[target] ?? []).map((i) => OTHER_STARS[i]), [target]);
     return stars.length > 0 ? <SmallStars stars={stars} scale={0.85} color="#d8bd7c" /> : null;
@@ -114,7 +115,7 @@ const FigureLabel = ({ target, sky, tone, maxDistance, children }) => {
 /**
  * The real stars behind the zodiac ring, in their true directions and drawn by true brightness.
  * The stars of each Nakshatra stand out; those of the Moon's Nakshatra and of every Nakshatra or
- * Rasi in `targets` are lit. The ones in `targets` also show
+ * Rashi in `targets` are lit. The ones in `targets` also show
  * their symbol and name; without any, the Moon's Nakshatra is named. A constellation in `sky` is lit
  * and named too.
  */
@@ -175,7 +176,7 @@ function StarSky({ ui, lang, activeNak, sky, targets }) {
                     <FigureLabel key={target} target={target} maxDistance={chosen.length > 0 ? CHOSEN_LABEL_MAX_DISTANCE : LABEL_MAX_DISTANCE} tone={isNakshatra ? 'text-lunar' : 'text-solar'}>
                         {isNakshatra
                             ? `${NAKSHATRAS[lang][index]} · ${NAKSHATRA_FIGURES[NAKSHATRAS.en[index]].label[lang]}`
-                            : ui.starsOf.replace('{name}', RASIS[lang][index])}
+                            : ui.starsOf.replace('{name}', rashiName(index, lang))}
                     </FigureLabel>
                 );
             })}

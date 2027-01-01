@@ -163,7 +163,7 @@ export function detectEclipse(swe, dayStartJD, location, formatTime) {
 export const nextRiseOrSet = (swe, jd, body, kind, geopos) =>
     swe.rise_trans(jd, body, null, swe.SEFLG_SWIEPH, kind, geopos, 1013.25, 15)?.[0] || null;
 
-/** Sidereal ascendant (Lagnam) in degrees [0, 360), or null where it is undefined. */
+/** Sidereal ascendant (Lagna) in degrees [0, 360), or null where it is undefined. */
 export const siderealAscendant = (swe, jd, lat, lon, ayanamsa) => {
     const ascendant = swe.houses(jd, lat, lon, 'W').ascmc[0];
     return Number.isFinite(ascendant) ? norm(ascendant - ayanamsa) : null;

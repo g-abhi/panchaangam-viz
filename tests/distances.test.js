@@ -8,7 +8,7 @@ import { computePanchanga } from '../src/lib/panchanga.js';
 
 before(initEphemeris);
 
-test('every body but Rahu and Ketu has a distance', () => {
+test('every body but Rāhu and Ketu has a distance', () => {
     const { distances } = computePanchanga(2461406.8, { lat: 17.4, lon: 78.5, alt: 0, timezone: 'Asia/Kolkata' });
     assert.deepEqual(Object.keys(distances).sort(), ['EARTH', 'MOON', 'PLANET_2', 'PLANET_3', 'PLANET_4', 'PLANET_5', 'PLANET_6', 'SUN']);
     assert.ok(Object.keys(distances).every((key) => GRAHA_INFO[key]));

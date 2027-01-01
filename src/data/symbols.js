@@ -1,4 +1,4 @@
-// Line drawings of the traditional symbol of each Rasi and Nakshatra, drawn to fit its real stars.
+// Line drawings of the traditional symbol of each Rashi and Nakshatra, drawn to fit its real stars.
 // Points are degrees to the right and up, as seen in the sky, from the middle of the figure's stars.
 // Each stroke starts with its kind: c closed curve, o open curve, z polygon, l straight lines.
 // When drawn, outlines are bent slightly to pass through nearby stars (see bendToStars in src/lib/symbols.js).
@@ -168,7 +168,7 @@ export const SYMBOLS = {
         ],
     },
     RASI_9: {
-        name: { en: 'Makara (sea creature)', te: 'మకరం (జలచరం)' },
+        name: { en: 'Sea creature (Makara)', te: 'మకరం (జలచరం)' },
         strokes: [
             'c 5,5 7.2,6.6 9,5.6 11.6,5 13.8,5.6 14.4,7.2 13,8.5 10.6,8.3 9.2,9.4 10.4,10.7 14,10.7 16.8,8.6 17,5.2 15,3.2 12,2.8 9.2,2.2 12,1 15.4,1.2 15.8,-.2 12.4,-1.6 9.8,-3 8.2,-6 5,-7.9 0,-7.2 -5,-5 -8,-2.4 -10.6,-1.8 -14,-3.6 -12.8,-.2 -14.6,3.8 -11.2,3.4 -8.4,2 -4,2.8 1,3.4',
             'c 8,4.7 7.9,5 7.6,5.2 7.3,5 7.1,4.7 7.3,4.4 7.6,4.2 7.9,4.4',
@@ -221,7 +221,7 @@ export const SYMBOLS = {
         ],
     },
     NAK_1: {
-        name: { en: 'Yoni (womb)', te: 'యోని (గర్భం)' },
+        name: { en: 'Womb (Yoni)', te: 'యోని (గర్భం)' },
         strokes: [
             'c 0,-3 1.5,-1 2.9,1.5 1.7,2.3 0,1.9 -1.7,2.3 -2.9,1.5 -1.5,-1',
             'c 0,-1.6 .9,0 0,1 -.9,0',
@@ -306,7 +306,7 @@ export const SYMBOLS = {
     NAK_8: {
         name: { en: 'Serpent', te: 'సర్పం' },
         note: {
-            en: 'The stars of Ashlesha are the five in its head. The body follows the other stars of Hydra, the water snake.',
+            en: 'The stars of Āśleṣā are the five in its head. The body follows the other stars of Hydra, the water snake.',
             te: 'తలలోని ఐదు తారలే ఆశ్లేష. శరీరం హైడ్రా (నీటి పాము) లోని మిగతా తారల వెంట సాగుతుంది.',
         },
         strokes: [

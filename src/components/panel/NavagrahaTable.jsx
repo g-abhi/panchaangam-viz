@@ -1,7 +1,7 @@
 import { Crown, Shield, Sparkles } from 'lucide-react';
 import SkyText from '@/components/SkyText';
 import { GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, formatDegInRasi } from '@/data/astrologyData';
-import { RASIS } from '@/data/calendarNames';
+import { grahaName, rashiName } from '@/lib/names';
 import HelpTip from './HelpTip';
 
 const TeamIcon = ({ team, ...props }) => (team === 'deva' ? <Sparkles {...props} /> : <Shield {...props} />);
@@ -34,7 +34,7 @@ export default function NavagrahaTable({ ui, lang, grahaLongs, onSelect }) {
                                 <td>
                                     <span className="flex items-center gap-1.5">
                                         <button type="button" onClick={() => onSelect(key)} className="link">
-                                            {graha.name[lang]}
+                                            {grahaName(key, lang)}
                                         </button>
                                         <TeamIcon team={graha.team} aria-label={team.label[lang]} className="h-3 w-3 shrink-0 text-muted-foreground" />
                                         {team.head === key && <Crown aria-label={ui.teamHead} className="h-3 w-3 shrink-0 text-solar" />}
@@ -42,7 +42,7 @@ export default function NavagrahaTable({ ui, lang, grahaLongs, onSelect }) {
                                 </td>
                                 <td>
                                     <button type="button" onClick={() => onSelect(`RASI_${rasiIdx}`)} className="link">
-                                        {RASIS[lang][rasiIdx]}
+                                        {rashiName(rasiIdx, lang)}
                                     </button>{' '}
                                     <span className="whitespace-nowrap text-xs text-muted-foreground">{formatDegInRasi(longitude)}</span>
                                 </td>
@@ -53,7 +53,7 @@ export default function NavagrahaTable({ ui, lang, grahaLongs, onSelect }) {
                                         <span key={idx}>
                                             {i > 0 && ', '}
                                             <button type="button" onClick={() => onSelect(`RASI_${idx}`)} className="link">
-                                                {RASIS[lang][idx]}
+                                                {rashiName(idx, lang)}
                                             </button>
                                         </span>
                                     ))}

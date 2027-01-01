@@ -1,7 +1,8 @@
 // Tables shown under some articles in the "Fun facts" tab. Cells are { en, te } or plain strings. A `home` is the Nakshatra
 // to open with the stars and constellations named in the cell.
 
-import { NAKSHATRAS, RASIS } from './calendarNames.js';
+import { NAKSHATRAS } from './calendarNames.js';
+import { rashiName } from '../lib/names.js';
 import { NAKSHATRA_FIGURES } from './constellations.js';
 
 const cell = (en, te) => ({ en, te });
@@ -12,16 +13,16 @@ export const NAKSHATRAS_OFF_ZODIAC = [4, 5, 8, 12, 14, 21, 22, 24, 25];
 const rasisOfNakshatra = (index, lang) => {
     const first = Math.floor((index * 4) / 9);
     const last = Math.floor((index * 4 + 3) / 9);
-    return [...new Set([first, last])].map((rasi) => RASIS[lang][rasi]).join(' / ');
+    return [...new Set([first, last])].map((rasi) => rashiName(rasi, lang)).join(' / ');
 };
 
 export const FACT_TABLES = {
     // Both eclipse tables are checked against the ephemeris in tests/eclipseNodes.test.js.
     eclipse_limits: {
         columns: [
-            { en: 'Moon to Rahu or Ketu', te: 'చంద్రునికి, రాహు/కేతువుకు దూరం' },
-            { en: 'New Moon: solar eclipse (Surya Grahana)', te: 'అమావాస్య: సూర్య గ్రహణం' },
-            { en: 'Full Moon: lunar eclipse (Chandra Grahana)', te: 'పౌర్ణమి: చంద్ర గ్రహణం' },
+            { en: 'Moon to Rāhu or Ketu', te: 'చంద్రునికి, రాహు/కేతువుకు దూరం' },
+            { en: 'New Moon (Amāvāsyā): solar eclipse (Sūrya Grahaṇa)', te: 'అమావాస్య: సూర్య గ్రహణం' },
+            { en: 'Full Moon (Pūrṇimā): lunar eclipse (Candra Grahaṇa)', te: 'పౌర్ణమి: చంద్ర గ్రహణం' },
         ],
         rows: [
             ['0°–9°', { en: 'Always', te: 'తప్పక ఉంటుంది' }, { en: 'Always', te: 'తప్పక ఉంటుంది' }],
@@ -37,10 +38,10 @@ export const FACT_TABLES = {
             { en: "Node nearest the Moon", te: 'చంద్రునికి దగ్గరి పాతం' },
         ],
         rows: [
-            [{ en: 'Solar (Surya Grahana)\n8 Apr 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Rahu, 4° away', te: 'రాహువు, 4° దూరం' }],
-            [{ en: 'Lunar (Chandra Grahana)\n7 Sep 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo 21°', te: 'సింహ 21°' }, { en: 'Aquarius 21°', te: 'కుంభ 21°' }, { en: 'Rahu, 3° away', te: 'రాహువు, 3° దూరం' }],
-            [{ en: 'Lunar (Chandra Grahana)\n3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius 18°', te: 'కుంభ 18°' }, { en: 'Leo 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
-            [{ en: 'Solar (Surya Grahana)\n2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
+            [{ en: 'Solar (Sūrya Grahaṇa)\n8 Apr 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces (Mīna) 25°', te: 'మీన 25°' }, { en: 'Pisces (Mīna) 25°', te: 'మీన 25°' }, { en: 'Rāhu, 4° away', te: 'రాహువు, 4° దూరం' }],
+            [{ en: 'Lunar (Candra Grahaṇa)\n7 Sep 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo (Siṃha) 21°', te: 'సింహ 21°' }, { en: 'Aquarius (Kumbha) 21°', te: 'కుంభ 21°' }, { en: 'Rāhu, 3° away', te: 'రాహువు, 3° దూరం' }],
+            [{ en: 'Lunar (Candra Grahaṇa)\n3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius (Kumbha) 18°', te: 'కుంభ 18°' }, { en: 'Leo (Siṃha) 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
+            [{ en: 'Solar (Sūrya Grahaṇa)\n2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer (Karka) 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer (Karka) 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
         ],
         // Where each one is seen, in the order of the rows.
         rowNotes: [
@@ -51,7 +52,7 @@ export const FACT_TABLES = {
         ],
     },
     nakshatra_stars: {
-        columns: [cell('Nakshatra', 'నక్షత్రం'), cell('Its stars', 'దాని తారలు'), cell('Its Rasi', 'దాని రాశి')],
+        columns: [cell('Nakṣatra', 'నక్షత్రం'), cell('Its stars', 'దాని తారలు'), cell('Its Rāśi', 'దాని రాశి')],
         rows: NAKSHATRAS_OFF_ZODIAC.map((i) => [
             cell(NAKSHATRAS.en[i], NAKSHATRAS.te[i]),
             { ...NAKSHATRA_FIGURES[NAKSHATRAS.en[i]].label, home: `NAK_${i}` },
@@ -59,26 +60,26 @@ export const FACT_TABLES = {
         ]),
     },
     leap_year_adhika_comparison: {
-        columns: [cell('Aspect', 'అంశం'), cell('Gregorian leap day', 'గ్రెగోరియన్ లీప్ రోజు'), cell('Vedic Adhika Maasa', 'వైదిక అధిక మాసం')],
+        columns: [cell('Aspect', 'అంశం'), cell('Gregorian leap day', 'గ్రెగోరియన్ లీప్ రోజు'), cell('Vedic leap month (Adhika Māsa)', 'వైదిక అధిక మాసం')],
         rows: [
             [cell('Cause of drift', 'కారణం'), cell('365.2422 − 365 ≈ +5.8 h/yr', '365.2422 − 365 ≈ +5.8 గం./ఏడాది'), cell('365.256 − 354.37 ≈ +10.9 d/yr', '365.256 − 354.37 ≈ +10.9 రో./ఏడాది')],
             [cell('What is added', 'చేర్చేది'), cell('1 day (Feb 29)', '1 రోజు (ఫిబ్రవరి 29)'), cell('1 lunar month (~29.53 d)', '1 చాంద్రమాసం (~29.53 రో.)')],
-            [cell('What triggers it', 'నిర్ణయ విధానం'), cell('Fixed rule (÷4; centuries ÷400)', 'స్థిర గణిత నియమం (÷4; శతాబ్దం ÷400)'), cell('Astronomy: a lunar month with no Sankranti', 'ఖగోళ గణన: సూర్య సంక్రమణం లేని చాంద్రమాసం')],
+            [cell('What triggers it', 'నిర్ణయ విధానం'), cell('Fixed rule (÷4; centuries ÷400)', 'స్థిర గణిత నియమం (÷4; శతాబ్దం ÷400)'), cell('Astronomy: a lunar month with no Saṅkrānti', 'ఖగోళ గణన: సూర్య సంక్రమణం లేని చాంద్రమాసం')],
             [cell('How often', 'ఎంత తరచుగా'), cell('97 times in 400 years', '400 ఏళ్లలో 97 సార్లు'), cell('About 7 times in 19 years', '19 ఏళ్లలో సుమారు 7 సార్లు')],
-            [cell('Stays tied to', 'దేనితో ముడిపడి ఉంటుంది'), cell('Seasons and solstices', 'ఋతువులు, అయనాంతాలు'), cell('Moon phases and sidereal Rasis', 'చంద్ర కళలు, నిరయన రాశులు')],
+            [cell('Stays tied to', 'దేనితో ముడిపడి ఉంటుంది'), cell('Seasons and solstices', 'ఋతువులు, అయనాంతాలు'), cell('Moon phases and sidereal Rāśis', 'చంద్ర కళలు, నిరయన రాశులు')],
         ],
     },
     moon_motion_phases: {
         columns: [cell('Phase', 'కళ'), cell('Angle', 'కోణం'), cell('Lit', 'కాంతి'), cell('Tithi', 'తిథి')],
         rows: [
-            [cell('New Moon', 'అమావాస్య'), '0°', '0%', cell('End of Amavasya', 'అమావాస్య ముగింపు')],
-            [cell('Waxing Crescent', 'పెరిగే నెలవంక'), '0°–90°', '0–50%', cell('Shukla 1–8', 'శుక్ల 1–8')],
-            [cell('First Quarter', 'మొదటి అర్ధచంద్రుడు'), '90°', '50%', cell('Middle of Shukla Ashtami', 'శుక్ల అష్టమి మధ్య')],
-            [cell('Waxing Gibbous', 'పెరిగే చంద్రుడు (సగానికి పైగా)'), '90°–180°', '50–100%', cell('Shukla 8–15', 'శుక్ల 8–15')],
-            [cell('Full Moon', 'పూర్ణిమ'), '180°', '100%', cell('End of Pournami', 'పూర్ణిమ ముగింపు')],
-            [cell('Waning Gibbous', 'తరిగే చంద్రుడు (సగానికి పైగా)'), '180°–270°', '100–50%', cell('Krishna 1–8', 'కృష్ణ 1–8')],
-            [cell('Last Quarter', 'చివరి అర్ధచంద్రుడు'), '270°', '50%', cell('Middle of Krishna Ashtami', 'కృష్ణ అష్టమి మధ్య')],
-            [cell('Waning Crescent', 'తరిగే నెలవంక'), '270°–360°', '50–0%', cell('Krishna 8–15', 'కృష్ణ 8–15')],
+            [cell('New Moon (Amāvāsyā)', 'అమావాస్య'), '0°', '0%', cell('End of Amāvāsyā', 'అమావాస్య ముగింపు')],
+            [cell('Waxing Crescent', 'పెరిగే నెలవంక'), '0°–90°', '0–50%', cell('Śukla 1–8', 'శుక్ల 1–8')],
+            [cell('First Quarter', 'మొదటి అర్ధచంద్రుడు'), '90°', '50%', cell('Middle of Śukla Aṣṭamī', 'శుక్ల అష్టమి మధ్య')],
+            [cell('Waxing Gibbous', 'పెరిగే చంద్రుడు (సగానికి పైగా)'), '90°–180°', '50–100%', cell('Śukla 8–15', 'శుక్ల 8–15')],
+            [cell('Full Moon (Pūrṇimā)', 'పూర్ణిమ'), '180°', '100%', cell('End of Pūrṇimā', 'పూర్ణిమ ముగింపు')],
+            [cell('Waning Gibbous', 'తరిగే చంద్రుడు (సగానికి పైగా)'), '180°–270°', '100–50%', cell('Kṛṣṇa 1–8', 'కృష్ణ 1–8')],
+            [cell('Last Quarter', 'చివరి అర్ధచంద్రుడు'), '270°', '50%', cell('Middle of Kṛṣṇa Aṣṭamī', 'కృష్ణ అష్టమి మధ్య')],
+            [cell('Waning Crescent', 'తరిగే నెలవంక'), '270°–360°', '50–0%', cell('Kṛṣṇa 8–15', 'కృష్ణ 8–15')],
         ],
     },
     calendar_comparison: {

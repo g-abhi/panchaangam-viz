@@ -2,9 +2,10 @@ import { BookOpen, Moon, Sun, X } from 'lucide-react';
 import LanguageToggle from './LanguageToggle';
 
 const TABS = [
-    { id: 'panchaangam', key: 'tabPanchaangam' },
+    { id: 'panchaangam', key: 'tabPanchanga' },
     { id: 'glance', key: 'tabGlance' },
     { id: 'funfacts', key: 'tabFunFacts' },
+    { id: 'glossary', key: 'tabGlossary' },
 ];
 
 export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleTheme, onOpenTour, onHide, activeTab, onTabChange }) {
@@ -28,7 +29,7 @@ export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleThe
             </div>
             <p className="mt-1 text-[13px] italic text-muted-foreground">{ui.subtitle}</p>
 
-            <div className="mt-3 flex gap-5" role="tablist">
+            <div className="mt-3 flex flex-wrap gap-x-4 phone:gap-x-3" role="tablist">
                 {TABS.map(({ id, key }) => (
                     <button
                         key={id}
@@ -36,7 +37,7 @@ export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleThe
                         role="tab"
                         aria-selected={activeTab === id}
                         onClick={() => onTabChange(id)}
-                        className={`-mb-px border-b-2 pb-2 pt-1 text-sm transition-colors ${activeTab === id ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+                        className={`-mb-px whitespace-nowrap border-b-2 pb-2 pt-1 text-sm transition-colors ${activeTab === id ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
                     >
                         {ui[key]}
                     </button>

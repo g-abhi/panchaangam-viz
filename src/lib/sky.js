@@ -9,7 +9,7 @@ import { bendToStars, strokePoints } from './symbols.js';
 const RAD = Math.PI / 180;
 
 // The Pleiades span barely 1° of sky, so they are drawn larger around Alcyone to tell them apart.
-const PLEIADES = new Set(NAKSHATRA_FIGURES.Krittika.stars);
+const PLEIADES = new Set(NAKSHATRA_FIGURES[NAKSHATRAS.en[2]].stars);
 const PLEIADES_CENTER = STARS.etTau;
 const PLEIADES_SCALE = 5;
 
@@ -88,7 +88,7 @@ export const starsOnSymbol = (target) => {
     });
 };
 
-// A Nakshatra's outline passes through all its stars. A Rasi's stars are mostly the bones inside its body,
+// A Nakshatra's outline passes through all its stars. A Rashi's stars are mostly the bones inside its body,
 // so only the ones close to the outline pull it.
 const REACH = { NAK: 2, RASI: 0.6 };
 const strokesCache = new Map();
@@ -113,7 +113,7 @@ const nakshatraWith = (id) => NAKSHATRAS.en.findIndex((name) => NAKSHATRA_FIGURE
 const gap = (a, b) => Math.hypot(...starPosition(a, 1).map((v, i) => v - starPosition(b, 1)[i]));
 
 /**
- * What a star stands for: its Nakshatra, then the Rasi whose constellation it is in. A star with neither,
+ * What a star stands for: its Nakshatra, then the Rashi whose constellation it is in. A star with neither,
  * such as Rigel in Orion, stands for the nearest Nakshatra of its constellation.
  */
 export const targetsOfStar = (id) => {
@@ -128,7 +128,7 @@ export const targetsOfStar = (id) => {
 };
 
 /**
- * Something picked out in the sky along with a Nakshatra or Rasi: 'STAR_alOri' or 'FIGURE_Orion'.
+ * Something picked out in the sky along with a Nakshatra or Rashi: 'STAR_alOri' or 'FIGURE_Orion'.
  * These are the stars of such a constellation (none for a single star or nothing).
  */
 export const starsOfFigure = (sky) => {
@@ -136,7 +136,7 @@ export const starsOfFigure = (sky) => {
     return figure ? [...new Set(figureLines(figure).flat())] : [];
 };
 
-/** The Nakshatras and Rasis that a star or constellation goes with. */
+/** The Nakshatras and Rashis that a star or constellation goes with. */
 export const targetsOfSky = (sky) => {
     if (sky.startsWith('STAR_')) return targetsOfStar(sky.slice(5));
     const nakshatras = starsOfFigure(sky).map(nakshatraWith).filter((i) => i >= 0).sort((a, b) => a - b).map((i) => `NAK_${i}`);

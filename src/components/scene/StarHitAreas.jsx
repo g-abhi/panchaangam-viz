@@ -25,7 +25,7 @@ const LINE_AREAS = figureSegments().map(({ start, end, targets }) => ({
     targets,
 }));
 
-/** What a star is, in a few words: its Nakshatra or Rasi, or the Nakshatra whose constellation it shares. */
+/** What a star is, in a few words: its Nakshatra or Rashi, or the Nakshatra whose constellation it shares. */
 const describe = (id, ui, lang) => {
     const [kind, index] = targetsOfStar(id)[0].split('_');
     const name = (kind === 'NAK' ? NAKSHATRAS : RASIS)[lang][index];

@@ -6,14 +6,12 @@ import { Button } from '@/components/ui/button';
 import {
     GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, RASI_LORDS, formatArcminDMS, formatDegInRasi, getNakshatraPadas,
 } from '@/data/astrologyData';
-import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
+import { NAKSHATRAS } from '@/data/calendarNames';
 import { GRAHA_ORIGINS, NAKSHATRA_ORIGINS, RASI_ORIGINS } from '@/data/nameOrigins';
 import { starNote } from '@/data/starNotes';
 import { SYMBOLS } from '@/data/symbols';
+import { grahaName, rashiName } from '@/lib/names';
 import { nakshatrasInRasi } from '@/lib/padas';
-
-const rasiLabel = (idx, lang) =>
-    lang === 'te' ? RASIS.te[idx] : `${RASIS.en[idx]} (${RASIS.sanskrit[idx]})`;
 
 const Header = ({ title, tag, detail, color, ui, onClose }) => (
     <div className="phone:sticky phone:top-0 phone:z-10 phone:bg-popover phone:pt-4 flex items-start justify-between gap-3 border-b pb-3">
@@ -74,11 +72,11 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
             {isGraha && (
                 <div className="space-y-3">
                     <Row label={ui.currentRasi}>
-                        <Links items={[{ target: `RASI_${rasiIdx}`, label: rasiLabel(rasiIdx, lang), note: formatDegInRasi(longitude) }]} onSelect={onSelect} />
+                        <Links items={[{ target: `RASI_${rasiIdx}`, label: rashiName(rasiIdx, lang), note: formatDegInRasi(longitude) }]} onSelect={onSelect} />
                     </Row>
                     <Row label={ui.lordOf}>
                         {graha.lordOf.length > 0
-                            ? <Links items={graha.lordOf.map((i) => ({ target: `RASI_${i}`, label: rasiLabel(i, lang) }))} onSelect={onSelect} />
+                            ? <Links items={graha.lordOf.map((i) => ({ target: `RASI_${i}`, label: rashiName(i, lang) }))} onSelect={onSelect} />
                             : <span className="font-normal text-muted-foreground">{text(graha.lordNote?.[lang] ?? '')}</span>}
                     </Row>
                     <Row label={ui.traditionalGroup}>
@@ -91,7 +89,7 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
                             )}
                         </span>
                         <span className="mt-1 block text-[13px]">
-                            <Links items={team.members.filter((k) => k !== graha.key).map((k) => ({ target: k, label: GRAHA_INFO[k].name[lang] }))} onSelect={onSelect} />
+                            <Links items={team.members.filter((k) => k !== graha.key).map((k) => ({ target: k, label: grahaName(k, lang) }))} onSelect={onSelect} />
                         </span>
                     </Row>
                 </div>
@@ -145,11 +143,11 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
     const lord = RASI_LORDS[index];
     const occupants = NAVAGRAHA_KEYS
         .filter((key) => Math.floor(grahaLongs[key] / 30) === index)
-        .map((key) => ({ target: key, label: GRAHA_INFO[key].name[lang], note: formatDegInRasi(grahaLongs[key]) }));
+        .map((key) => ({ target: key, label: grahaName(key, lang), note: formatDegInRasi(grahaLongs[key]) }));
     return (
         <>
             <Header
-                title={rasiLabel(index, lang)}
+                title={rashiName(index, lang)}
                 tag={`${ui.rasiKind} ${index + 1}/12`}
                 detail={`${formatArcminDMS(index * 1800)} – ${formatArcminDMS((index + 1) * 1800)}`}
                 ui={ui}
@@ -158,7 +156,7 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
             <NameOrigin origin={RASI_ORIGINS[index]} self={`RASI_${index}`} ui={ui} lang={lang} />
             <Row label={ui.symbol}>{SYMBOLS[`RASI_${index}`].name[lang]}<SymbolNote target={`RASI_${index}`} ui={ui} lang={lang} /></Row>
             <Row label={ui.rasiLord}>
-                <Links items={[{ target: lord, label: GRAHA_INFO[lord].name[lang] }]} onSelect={onSelect} />
+                <Links items={[{ target: lord, label: grahaName(lord, lang) }]} onSelect={onSelect} />
             </Row>
             <Row label={ui.padasHere}>
                 <Links
@@ -205,7 +203,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
                                     {p.pada}{isMoonHere && <span className="ml-1.5 text-xs text-lunar"><SkyText>{ui.moon}</SkyText></span>}
                                 </td>
                                 <td>
-                                    <button type="button" onClick={() => onSelect(`RASI_${p.rasiIdx}`)} className="link">{RASIS[lang][p.rasiIdx]}</button>
+                                    <button type="button" onClick={() => onSelect(`RASI_${p.rasiIdx}`)} className="link">{rashiName(p.rasiIdx, lang)}</button>
                                 </td>
                                 <td className="whitespace-nowrap">{p.rasiStart} – {p.rasiEnd}</td>
                             </tr>
@@ -227,7 +225,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
     );
 }
 
-/** Details of whatever was last selected in the 3D view: a body, a Rasi or a Nakshatra. */
+/** Details of whatever was last selected in the 3D view: a body, a Rashi or a Nakshatra. */
 export default function EntityInfoPopup({ target, ui, lang, data, isPanelOpen, onSelect, onClose, onZoom, onOpenDayAnimation, onOpenMoonAnimation, onOpenJupiterAnimation }) {
     useEffect(() => {
         if (!target) return undefined;

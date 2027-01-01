@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NAKSHATRAS, RASIS } from '../src/data/calendarNames.js';
+import { GLOSSARY_TERMS } from '../src/data/glossary.js';
 import { linkNames } from '../src/lib/skyNames.js';
 
 const links = (text, options) => linkNames(text, options).filter((piece) => piece.target).map(({ text: name, target, sky }) => [name, target, ...(sky ? [sky] : [])]);
@@ -11,7 +12,7 @@ test('names in running text become links, and the text stays the same', () => {
     assert.equal(linkNames(text).map((piece) => piece.text ?? piece).join(''), text);
 });
 
-test('every Rasi and Nakshatra is recognised in both languages', () => {
+test('every Rāśi and Nakṣatra is recognised in both languages', () => {
     for (const lang of ['en', 'te']) {
         RASIS[lang].forEach((name, i) => assert.deepEqual(links(name), [[name, `RASI_${i}`]]));
         NAKSHATRAS[lang].forEach((name, i) => assert.deepEqual(links(name), [[name, `NAK_${i}`]]));
@@ -25,7 +26,7 @@ test('Telugu names are found with their endings', () => {
 });
 
 test('phrases that only contain a name are left alone', () => {
-    assert.deepEqual(links('Full Moon, New Moon, Makara Sankranti, the Surya Siddhanta, Sunday and Moonrise'), []);
+    assert.deepEqual(links('Full Moon, New Moon, Makara Saṅkrānti, the Sūrya Siddhānta, Sunday and Moonrise'), []);
 });
 
 test('a name is linked once in each paragraph, and never to itself', () => {
@@ -34,7 +35,22 @@ test('a name is linked once in each paragraph, and never to itself', () => {
     assert.deepEqual(links('The Moon orbits Earth.', { self: 'MOON' }), [['Earth', 'EARTH']]);
 });
 
-test('a constellation opens with the Nakshatra the text is about', () => {
+test('a constellation opens with the Nakṣatra the text is about', () => {
     assert.deepEqual(links('Betelgeuse, in Orion', { home: 'NAK_5' }), [['Betelgeuse', 'NAK_5', 'STAR_alOri'], ['Orion', 'NAK_5', 'FIGURE_Orion']]);
     assert.deepEqual(links('Orion'), [['Orion', 'NAK_4', 'FIGURE_Orion']]);
+});
+
+test('key terms link to the glossary, once in each text', () => {
+    const terms = (text, options) => linkNames(text, options).filter((piece) => piece.term).map(({ text: name, term }) => [name, term]);
+    assert.deepEqual(terms('A Tithi ends.\n\nAnother Tithi of the Adhika Māsa.'), [['Tithi', 'tithi'], ['Adhika Māsa', 'adhika-masa']]);
+    assert.deepEqual(terms('The Sūrya Siddhānta on Candra Grahaṇa'), [['Sūrya Siddhānta', 'surya-siddhanta'], ['Candra Grahaṇa', 'grahana']]);
+    assert.deepEqual(terms('అధిక మాసంలో అమావాస్యకు'), [['అధిక మాసంలో', 'adhika-masa'], ['అమావాస్యకు', 'amavasya']]);
+    assert.deepEqual(terms('Rāśi, Nakṣatra and graha are in the 3D view'), []);
+    assert.deepEqual(terms('One Tithi', { self: 'TERM_tithi' }), []);
+});
+
+test('each glossary term that can be linked is found in its own entry', () => {
+    for (const { id, match, en, te, def } of GLOSSARY_TERMS.filter((term) => term.match)) {
+        assert.ok(match.some((source) => new RegExp(source, 'u').test(`${en} ${te} ${def.en} ${def.te}`)), id);
+    }
 });

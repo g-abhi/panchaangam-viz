@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { GRAHA_INFO } from '@/data/astrologyData';
+import { grahaName } from '@/lib/names';
 
 // The same surface pictures as the 3D view, so the browser already has them.
 const SURFACES = {
@@ -72,7 +73,7 @@ export default function GrahaLink({ target, lang, onSelect }) {
     return (
         <button type="button" onClick={() => onSelect(target)} className="flex items-center gap-3 pt-1">
             <GrahaPicture target={target} />
-            <span className="link text-sm">{GRAHA_INFO[target].name[lang]}</span>
+            <span className="link text-sm">{grahaName(target, lang)}</span>
         </button>
     );
 }
