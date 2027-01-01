@@ -97,7 +97,7 @@ export default function JupiterLoopModal({ ui, lang, onClose }) {
                 <Stats
                     items={[
                         { label: t.date, value: format.date(days) },
-                        { label: t.place, value: `${rashiName(Math.floor(now.seen / 30), lang)} ${formatDegInRasi(now.seen)}` },
+                        { label: t.place, value: `${rashiName(Math.floor(now.seen / 30), lang)}\n${formatDegInRasi(now.seen)}` },
                         { label: t.seen, value: formatSpeed(now.seenSpeed, t), tone: now.seenSpeed < 0 ? 'text-eclipse' : 'text-solar' },
                         { label: t.orbit, value: formatSpeed(now.orbitSpeed, t) },
                     ]}

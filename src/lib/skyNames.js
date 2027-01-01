@@ -52,6 +52,15 @@ const entries = [
 const LETTER = '[\\p{L}\\p{M}\\u200c]';
 const NAME = new RegExp(`(?<!${LETTER})(?:${entries.map(({ source }) => `(${source})`).join('|')})(?!${LETTER})`, 'gu');
 
+const entryOf = (match) => entries[match.slice(1).findIndex((group) => group !== undefined)];
+
+/** With the Sanskrit name that follows in parentheses, if it is of the same thing: "Jupiter (Guru)". */
+const withSecondName = (name, rest, target) => {
+    const [added, second] = rest.match(/^ \(([^()]+)\)/) ?? [];
+    const [match] = second ? second.matchAll(NAME) : [];
+    return match?.[0] === second && second && entryOf(match).target === target ? name + added : name;
+};
+
 /**
  * `text` cut into strings and links: `{ text, target, sky }` to the 3D view and `{ text, term }` to the glossary. Only the
  * first mention of a thing in each paragraph, and of a term in the whole text, is a link.
@@ -64,6 +73,7 @@ export const linkNames = (text, { self, home = self } = {}) => {
     let checked = 0;
     let seen = new Set();
     const add = (start, name, { target, sky }) => {
+        if (start < end) return;
         if (text.slice(checked, start).includes('\n\n')) seen = new Set();
         checked = start;
         const key = sky ?? target;
@@ -71,8 +81,9 @@ export const linkNames = (text, { self, home = self } = {}) => {
         seen.add(key);
         const targets = sky ? targetsOfSky(sky) : [target];
         if (start > end) pieces.push(text.slice(end, start));
-        pieces.push({ text: name, target: targets.includes(home) ? home : targets[0], ...(sky && { sky }) });
-        end = start + name.length;
+        const fullName = sky ? name : withSecondName(name, text.slice(start + name.length), target);
+        pieces.push({ text: fullName, target: targets.includes(home) ? home : targets[0], ...(sky && { sky }) });
+        end = start + fullName.length;
     };
     const seenTerms = new Set();
     const addTerm = (start, name, term) => {
@@ -83,7 +94,7 @@ export const linkNames = (text, { self, home = self } = {}) => {
         end = start + name.length;
     };
     for (const match of text.matchAll(NAME)) {
-        const entry = entries[match.slice(1).findIndex((group) => group !== undefined)];
+        const entry = entryOf(match);
         if (entry.term) {
             addTerm(match.index, match[0], entry.term);
         } else if (entry.split) {

@@ -21,7 +21,7 @@ export default function VerseQuote({ source, url, linkText = 'GRETIL', verses, l
                 </blockquote>
             ))}
             <figcaption className="field-label">
-                <cite className="not-italic">{source[lang]}</cite>
+                <cite className="not-italic"><SkyText>{source[lang]}</SkyText></cite>
                 {' · '}
                 <a href={url} target="_blank" rel="noreferrer" className="link">{linkText}</a>
             </figcaption>

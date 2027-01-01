@@ -1,4 +1,5 @@
 // Shared pieces of the two explainer animations: a black canvas stage above paper controls.
+import SkyText from '@/components/SkyText';
 import { Pause, Play, RotateCcw, X } from 'lucide-react';
 
 const StageButton = ({ label, onClick, children }) => (
@@ -37,8 +38,8 @@ export const Stats = ({ items }) => (
     <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {items.map(({ label, value, tone = '' }, i) => (
             <div key={i}>
-                <dt className="field-label">{label}</dt>
-                <dd className={`mt-0.5 text-sm font-semibold tabular-nums ${tone}`}>{value}</dd>
+                <dt className="field-label"><SkyText>{label}</SkyText></dt>
+                <dd className={`mt-0.5 whitespace-pre-line text-sm font-semibold tabular-nums ${tone}`}><SkyText>{value}</SkyText></dd>
             </div>
         ))}
     </dl>

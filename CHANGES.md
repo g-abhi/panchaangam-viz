@@ -108,3 +108,5 @@
 77. A Glossary tab explains 40 key terms. The first mention of a term in a text, with a dotted underline, opens its entry, and a button leads back to the same place.
 78. The README shows the quick tour as an animation. `node scripts/record-tour.mjs` records it again.
 79. English text uses American spelling and dates: color, center, September 7, 2025.
+80. Graha, Rāśi, Nakṣatra and Pāda link to the glossary like the other key terms. Labels, table headings, notes and sources have links too; titles, buttons and the tour do not. A link covers both names: Jupiter (Guru).
+81. Glossary meanings are hidden until their term is chosen. A term opened from a link is already open.

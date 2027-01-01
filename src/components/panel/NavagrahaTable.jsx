@@ -13,10 +13,10 @@ export default function NavagrahaTable({ ui, lang, grahaLongs, onSelect }) {
             <table className="data-table mt-2 text-[13px]">
                 <thead>
                     <tr>
-                        <th>{ui.graha}</th>
+                        <th><SkyText>{ui.graha}</SkyText></th>
                         <th>
                             <span className="inline-flex items-center gap-1">
-                                {ui.currentRasi}
+                                <SkyText>{ui.currentRasi}</SkyText>
                                 <HelpTip label={`${ui.currentRasi}: ${ui.explain}`}>{ui.degreesDesc}</HelpTip>
                             </span>
                         </th>

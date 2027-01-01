@@ -19,11 +19,8 @@ const getLimbs = (ui, lang, data) => [
     { key: 'karana', count: ui.karanaCount, desc: ui.karanaDesc, values: KARANAS[lang], current: data.karanaIdx },
 ];
 
-/** One value of a part. Weekdays come with their graha; only these and the Nakshatras are things in the 3D view. */
-const nameOf = ({ key, values, rulers }, idx) => {
-    const name = `${values[idx]}${rulers ? `: ${rulers[idx]}` : ''}`;
-    return key === 'nakshatra' || rulers ? <SkyText>{name}</SkyText> : name;
-};
+/** One value of a part. Weekdays come with their graha. */
+const nameOf = ({ values, rulers }, idx) => <SkyText>{`${values[idx]}${rulers ? `: ${rulers[idx]}` : ''}`}</SkyText>;
 
 /** The five limbs (pancha + anga) that give the Panchanga its name. */
 export default function LimbsTab({ ui, lang, data }) {
@@ -41,7 +38,7 @@ export default function LimbsTab({ ui, lang, data }) {
                         <section key={limb.key} className="py-4">
                             <div className="flex items-baseline justify-between gap-3">
                                 <h3 className="text-[15px] font-bold">{i + 1}. {ui[limb.key]}</h3>
-                                <span className="field-label shrink-0 text-right">{limb.count}</span>
+                                <span className="field-label shrink-0 text-right"><SkyText>{limb.count}</SkyText></span>
                             </div>
                             <p className="mt-1.5 text-sm leading-relaxed text-foreground/85"><SkyText>{limb.desc}</SkyText></p>
                             <p className="mt-2 text-sm">
@@ -59,7 +56,7 @@ export default function LimbsTab({ ui, lang, data }) {
                             </button>
                             {isOpen && (
                                 <>
-                                    {limb.note && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{limb.note}</p>}
+                                    {limb.note && <p className="mt-2 text-xs leading-relaxed text-muted-foreground"><SkyText>{limb.note}</SkyText></p>}
                                     {/* Two columns, each read from top to bottom. */}
                                     <ol
                                         className="mt-2 grid grid-flow-col grid-cols-2 gap-x-3 gap-y-0.5 text-[13px]"

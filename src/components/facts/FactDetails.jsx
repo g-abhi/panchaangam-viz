@@ -77,7 +77,7 @@ const YearList = ({ lang, ui, activeIndex }) => (
                 </li>
             ))}
         </ol>
-        <p className="field-label mt-2">{ui.highlightedYearNote}</p>
+        <p className="field-label mt-2"><SkyText>{ui.highlightedYearNote}</SkyText></p>
     </details>
 );
 
@@ -97,7 +97,7 @@ export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAni
             return (
                 <>
                     <MonthList lang={lang} activeIndex={data.amantaIdx} onSelect={onSelect} />
-                    <p className="field-label">{ui.highlightedMonthNote}</p>
+                    <p className="field-label"><SkyText>{ui.highlightedMonthNote}</SkyText></p>
                 </>
             );
         case 'rahu_ketu_eclipses':

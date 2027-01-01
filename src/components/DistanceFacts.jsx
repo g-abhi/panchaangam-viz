@@ -4,9 +4,9 @@ import { roughly } from '@/lib/bigNumbers';
 
 const Fact = ({ label, value, note }) => (
     <div>
-        <div className="field-label">{label}</div>
+        <div className="field-label"><SkyText>{label}</SkyText></div>
         <div className="mt-0.5 text-sm font-semibold tabular-nums">{value}</div>
-        {note && <div className="mt-0.5 text-xs text-muted-foreground">{note}</div>}
+        {note && <div className="mt-0.5 text-xs text-muted-foreground"><SkyText>{note}</SkyText></div>}
     </div>
 );
 

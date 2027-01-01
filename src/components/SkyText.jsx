@@ -4,11 +4,12 @@ import { linkNames } from '@/lib/skyNames';
 
 /**
  * Text with links: every graha, Rashi, Nakshatra, star and constellation opens in the 3D view, and key terms (dotted
- * underline) open in the glossary. `self` and `home` are as in linkNames.
+ * underline) open in the glossary. `self` and `home` are as in linkNames. Anything that is not a string is left as it is.
  */
 export default function SkyText({ children, self, home }) {
     const { select, define } = useSkyLinks();
-    const pieces = useMemo(() => linkNames(children, { self, home }), [children, self, home]);
+    const pieces = useMemo(() => (typeof children === 'string' ? linkNames(children, { self, home }) : null), [children, self, home]);
+    if (!pieces) return children;
     return pieces.map((piece, i) => (typeof piece === 'string' ? piece : (
         <button
             key={i}

@@ -19,6 +19,11 @@ test('every Rāśi and Nakṣatra is recognized in both languages', () => {
     }
 });
 
+test('a link covers the English and the Sanskrit name', () => {
+    assert.deepEqual(links('Jupiter (Guru) is in Leo (Siṃha).'), [['Jupiter (Guru)', 'PLANET_5'], ['Leo (Siṃha)', 'RASI_4']]);
+    assert.deepEqual(links('Leo (Jupiter)'), [['Leo', 'RASI_4'], ['Jupiter', 'PLANET_5']]);
+});
+
 test('Telugu names are found with their endings', () => {
     assert.deepEqual(links('చంద్రునికి, సూర్యుని, రాహువుకు'), [['చంద్రునికి', 'MOON'], ['సూర్యుని', 'SUN'], ['రాహువుకు', 'RAHU']]);
     assert.deepEqual(links('సూర్యచంద్రుల'), [['సూర్య', 'SUN'], ['చంద్రుల', 'MOON']]);
@@ -45,7 +50,7 @@ test('key terms link to the glossary, once in each text', () => {
     assert.deepEqual(terms('A Tithi ends.\n\nAnother Tithi of the Adhika Māsa.'), [['Tithi', 'tithi'], ['Adhika Māsa', 'adhika-masa']]);
     assert.deepEqual(terms('The Sūrya Siddhānta on Candra Grahaṇa'), [['Sūrya Siddhānta', 'surya-siddhanta'], ['Candra Grahaṇa', 'grahana']]);
     assert.deepEqual(terms('అధిక మాసంలో అమావాస్యకు'), [['అధిక మాసంలో', 'adhika-masa'], ['అమావాస్యకు', 'amavasya']]);
-    assert.deepEqual(terms('Rāśi, Nakṣatra and graha are in the 3D view'), []);
+    assert.deepEqual(terms('The graha is in the Rāśi Leo'), [['graha', 'graha'], ['Rāśi', 'rashi']]);
     assert.deepEqual(terms('One Tithi', { self: 'TERM_tithi' }), []);
 });
 

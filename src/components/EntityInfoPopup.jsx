@@ -13,13 +13,13 @@ import { SYMBOLS } from '@/data/symbols';
 import { grahaName, rashiName } from '@/lib/names';
 import { nakshatrasInRasi } from '@/lib/padas';
 
-const Header = ({ title, tag, detail, color, ui, onClose }) => (
+const Header = ({ self, title, tag, detail, color, ui, onClose }) => (
     <div className="phone:sticky phone:top-0 phone:z-10 phone:bg-popover phone:pt-4 flex items-start justify-between gap-3 border-b pb-3">
         <div className="flex min-w-0 items-start gap-2.5">
             {color && <span className="mt-1.5 h-3 w-3 shrink-0 rounded-full border" style={{ backgroundColor: color }} />}
             <div className="min-w-0">
                 <h2 className="text-base font-bold leading-snug">{title}</h2>
-                <p className="field-label">{[tag, detail].filter(Boolean).join(' · ')}</p>
+                <p className="field-label"><SkyText self={self}>{[tag, detail].filter(Boolean).join(' · ')}</SkyText></p>
             </div>
         </div>
         <button type="button" onClick={onClose} aria-label={ui.close} className="-mr-1 -mt-1 shrink-0 rounded p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground">
@@ -34,7 +34,7 @@ const SymbolNote = ({ target, ui, lang }) => (
 
 const Row = ({ label, children }) => (
     <div>
-        <div className="field-label">{label}</div>
+        <div className="field-label"><SkyText>{label}</SkyText></div>
         <div className="mt-0.5 text-sm font-semibold leading-snug">{children}</div>
     </div>
 );
@@ -67,7 +67,7 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
 
     return (
         <>
-            <Header title={graha.name[lang]} tag={kind} detail={graha.sanskrit[lang]} color={graha.color} ui={ui} onClose={onClose} />
+            <Header self={graha.key} title={graha.name[lang]} tag={kind} detail={graha.sanskrit[lang]} color={graha.color} ui={ui} onClose={onClose} />
             <NameOrigin origin={GRAHA_ORIGINS[graha.key]} self={graha.key} ui={ui} lang={lang} />
             {isGraha && (
                 <div className="space-y-3">
@@ -147,6 +147,7 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
     return (
         <>
             <Header
+                self={`RASI_${index}`}
                 title={rashiName(index, lang)}
                 tag={`${ui.rasiKind} ${index + 1}/12`}
                 detail={`${formatArcminDMS(index * 1800)} – ${formatArcminDMS((index + 1) * 1800)}`}
@@ -183,15 +184,15 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
     const note = starNote(index, lang);
     return (
         <>
-            <Header title={NAKSHATRAS[lang][index]} tag={`${ui.nakshatra} ${index + 1}/27`} detail={`${info.absStart} – ${info.absEnd}`} ui={ui} onClose={onClose} />
+            <Header self={`NAK_${index}`} title={NAKSHATRAS[lang][index]} tag={`${ui.nakshatra} ${index + 1}/27`} detail={`${info.absStart} – ${info.absEnd}`} ui={ui} onClose={onClose} />
             <NameOrigin origin={NAKSHATRA_ORIGINS[index]} self={`NAK_${index}`} ui={ui} lang={lang} />
             <Row label={ui.symbol}>{SYMBOLS[`NAK_${index}`].name[lang]}<SymbolNote target={`NAK_${index}`} ui={ui} lang={lang} /></Row>
             <table className="data-table text-[13px]">
                 <thead>
                     <tr>
-                        <th>{ui.pada}</th>
-                        <th>{ui.rasiKind}</th>
-                        <th>{ui.degreesInRasi}</th>
+                        <th><SkyText>{ui.pada}</SkyText></th>
+                        <th><SkyText>{ui.rasiKind}</SkyText></th>
+                        <th><SkyText>{ui.degreesInRasi}</SkyText></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -211,7 +212,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
                     })}
                 </tbody>
             </table>
-            <p className="text-xs leading-relaxed text-muted-foreground">{ui.padaNote}</p>
+            <p className="text-xs leading-relaxed text-muted-foreground"><SkyText>{ui.padaNote}</SkyText></p>
             {note && (
                 <div className="border-t pt-3">
                     <h3 className="section-title">{ui.starsAndRasi}</h3>

@@ -1,3 +1,4 @@
+import SkyText from '@/components/SkyText';
 import { eclipseClassLabel, eclipseName } from '@/lib/eclipseLabels';
 
 const formatDuration = (seconds, ui) => {
@@ -46,14 +47,14 @@ export default function EclipseCard({ eclipse, ui, onGoTo }) {
 
     return (
         <section className="rounded border border-eclipse/50 bg-card p-4">
-            <h2 className="text-sm font-bold text-eclipse">{eclipseName(eclipse, ui)}</h2>
+            <h2 className="text-sm font-bold text-eclipse"><SkyText>{eclipseName(eclipse, ui)}</SkyText></h2>
             <p className="mt-0.5 text-[13px] text-muted-foreground">
-                {eclipseClassLabel(eclipse, ui)} · {ui.eclipseVisibleHere}
+                <SkyText>{`${eclipseClassLabel(eclipse, ui)} · ${ui.eclipseVisibleHere}`}</SkyText>
             </p>
             <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                 {stats.map(({ label, value }) => (
                     <div key={label}>
-                        <dt className="field-label">{label}</dt>
+                        <dt className="field-label"><SkyText>{label}</SkyText></dt>
                         <dd className="text-[15px] font-semibold tabular-nums">{value}</dd>
                     </div>
                 ))}
@@ -61,7 +62,7 @@ export default function EclipseCard({ eclipse, ui, onGoTo }) {
             <dl className="mt-3 space-y-1 border-t pt-2.5 text-[13px]">
                 {buildTimeline(eclipse, ui).map(({ key, label, time }) => (
                     <div key={key} className={`flex justify-between gap-3 ${key === 'maximum' ? 'font-semibold' : 'text-muted-foreground'}`}>
-                        <dt>{label}</dt>
+                        <dt><SkyText>{label}</SkyText></dt>
                         <dd className="tabular-nums">{time}</dd>
                     </div>
                 ))}

@@ -1,5 +1,5 @@
 // The Glossary tab. `match` holds the spellings that link to a term from running text (see src/lib/skyNames.js).
-// Terms without `match` are things shown in the 3D view, or words too common to link.
+// A term without `match` is not linked.
 
 const T = '[\\u0c00-\\u0c7f]*'; // the rest of a Telugu word, such as a case ending
 
@@ -29,7 +29,7 @@ export const GLOSSARY = [
                 },
             },
             {
-                id: 'nakshatra', en: 'Lunar mansion (Nakṣatra)', te: 'నక్షత్రం',
+                id: 'nakshatra', en: 'Lunar mansion (Nakṣatra)', te: 'నక్షత్రం', match: ['[Nn]akṣatras?', `నక్షత్ర(?:ం|ా)${T}`],
                 def: {
                     en: 'One of 27 equal parts, 13°20′ each, of the Sun’s yearly path, named after stars in that direction. The day’s Nakṣatra is the one the Moon is in. It crosses about one a day.',
                     te: 'సూర్యుని వార్షిక మార్గంలోని 27 సమాన భాగాలలో (ఒక్కోటి 13°20′) ఒకటి. ఆ దిశలోని తారల పేరు దానికి ఉంటుంది. చంద్రుడు ఉన్న నక్షత్రమే ఆ రోజు నక్షత్రం; చంద్రుడు రోజుకు సుమారు ఒకటి దాటుతాడు.',
@@ -57,14 +57,14 @@ export const GLOSSARY = [
                 },
             },
             {
-                id: 'rashi', en: 'Zodiac sign (Rāśi)', te: 'రాశి',
+                id: 'rashi', en: 'Zodiac sign (Rāśi)', te: 'రాశి', match: ['(?:Candra |Janma )?Rāśis?', `రాశ(?:ి(?!చక్ర)|ు)${T}`],
                 def: {
                     en: 'One of twelve equal parts, 30° each, of the Sun’s yearly path. It shares its name with a constellation but is not the same as it.',
                     te: 'సూర్యుని వార్షిక మార్గంలోని పన్నెండు సమాన భాగాలలో (ఒక్కోటి 30°) ఒకటి. దానికి ఒక తారామండలం పేరే ఉంటుంది, కానీ రెండూ ఒకటి కావు.',
                 },
             },
             {
-                id: 'pada', en: 'Quarter (Pāda)', te: 'పాదం',
+                id: 'pada', en: 'Quarter (Pāda)', te: 'పాదం', match: ['Pādas?', `పాద(?:ం|ా)${T}`],
                 def: {
                     en: 'A quarter of a Nakṣatra, 3°20′. Nine Pādas make one Rāśi.',
                     te: 'నక్షత్రంలో నాలుగో వంతు, 3°20′. తొమ్మిది పాదాలు ఒక రాశి.',
@@ -172,7 +172,7 @@ export const GLOSSARY = [
         title: { en: 'The sky and its measures', te: 'ఆకాశం, కొలతలు' },
         terms: [
             {
-                id: 'graha', en: 'Graha', te: 'గ్రహం',
+                id: 'graha', en: 'Graha', te: 'గ్రహం', match: ['(?:[Nn]ava|[Cc]hāyā )?[Gg]rahas?', `(?:నవ)?గ్రహ(?:ం|ా)${T}`],
                 def: {
                     en: 'One of the nine moving bodies of the calendar: the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rāhu and Ketu. The word means “seizer”. It is wider than “planet”: it includes the Sun, the Moon and two points that have no body.',
                     te: 'పంచాంగంలోని కదిలే తొమ్మిదింటిలో ఒకటి: సూర్యుడు, చంద్రుడు, కుజుడు, బుధుడు, గురుడు, శుక్రుడు, శని, రాహువు, కేతువు. ఈ పదానికి “పట్టుకునేది” అని అర్థం. ఆధునిక “గ్రహం” (planet) కంటే దీని అర్థం విస్తృతం: సూర్యుడు, చంద్రుడు, భౌతిక రూపం లేని రెండు బిందువులూ ఇందులో ఉన్నాయి.',

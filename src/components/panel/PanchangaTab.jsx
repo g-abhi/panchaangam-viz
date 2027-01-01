@@ -52,17 +52,17 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
 
             <section className="grid grid-cols-2 gap-x-5 gap-y-4 border-t pt-4">
                 <Field label={ui.samvatsara} value={data.samvatsara} help={ui.samvatsaraDesc} ui={ui} />
-                <Field label={ui.ayana} value={data.ayana} help={ui.ayanaDesc} ui={ui} />
+                <Field label={ui.ayana} value={<SkyText>{data.ayana}</SkyText>} help={ui.ayanaDesc} ui={ui} />
                 <div className="col-span-2">
                     <div className="flex items-center gap-1.5">
-                        <span className="field-label">{ui.lunarMonth}</span>
+                        <span className="field-label"><SkyText>{ui.lunarMonth}</SkyText></span>
                         <HelpTip label={`${ui.lunarMonth}: ${ui.explain}`}>{ui.lunarMonthDesc}</HelpTip>
                     </div>
                     <div className="grid grid-cols-2 gap-x-5">
                         {[['amanta', data.amanta], ['purnimanta', data.purnimanta]].map(([key, value]) => (
                             <div key={key}>
                                 <div className="text-[15px] font-semibold leading-snug">{value}</div>
-                                <div className="field-label">{ui[key]}</div>
+                                <div className="field-label"><SkyText>{ui[key]}</SkyText></div>
                             </div>
                         ))}
                     </div>
