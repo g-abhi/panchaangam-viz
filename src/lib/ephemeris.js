@@ -7,6 +7,26 @@ import { norm } from './angles.js';
 /** One shared WASM instance; the library keeps global state, so there must never be two. */
 export const swe = new SwissEph();
 
+/**
+ * Replaces the library's own `calc_ut`, which reserves room for 4 numbers although Swiss Ephemeris
+ * always writes 6. The other 2 overwrote its cached planet data, so later positions of Mercury to
+ * Saturn came out wrong by up to tens of degrees.
+ *
+ * @returns {number[]} [longitude, latitude, distance, and the speed of each (0 without SEFLG_SPEED)]
+ */
+swe.calc_ut = (jd, body, flags) => {
+    const M = swe.SweModule;
+    const result = M._malloc(6 * Float64Array.BYTES_PER_ELEMENT);
+    const error = M._malloc(256);
+    try {
+        M.ccall('swe_calc_ut', 'number', ['number', 'number', 'number', 'pointer', 'pointer'], [jd, body, flags, result, error]);
+        return Array.from(M.HEAPF64.subarray(result / 8, result / 8 + 6));
+    } finally {
+        M._free(result);
+        M._free(error);
+    }
+};
+
 let initPromise = null;
 
 /** Load the WASM module once and select the Lahiri ayanamsa. Safe to call repeatedly. */
