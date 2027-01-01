@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import TourArt from './TourArt';
 import { TOUR_STEPS } from './tourSteps';
 
-const PAGE_DURATION_MS = 16000;
+const PAGE_SECONDS = 16;
 const LAST = TOUR_STEPS.length - 1;
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,14 +36,15 @@ export default function Tour({ ui, lang, onLangChange, onClose }) {
 
     useEffect(() => {
         if (!autoPlay || index === LAST) return undefined;
+        const duration = (TOUR_STEPS[index].seconds ?? PAGE_SECONDS) * 1000;
         let elapsed = 0;
         let previous = performance.now();
         const timer = setInterval(() => {
             const now = performance.now();
             if (!isHeldRef.current) elapsed += now - previous;
             previous = now;
-            if (elapsed >= PAGE_DURATION_MS) goTo(index + 1);
-            else setProgress(elapsed / PAGE_DURATION_MS);
+            if (elapsed >= duration) goTo(index + 1);
+            else setProgress(elapsed / duration);
         }, 100);
         return () => clearInterval(timer);
     }, [autoPlay, index, goTo]);

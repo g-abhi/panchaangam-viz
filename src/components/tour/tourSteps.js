@@ -1,5 +1,8 @@
 // The quick tour. Six pages; each has a drawing (TourArt.jsx), one idea and a few things to try.
-// `points` are [action, explanation] pairs.
+// `points` are [action, explanation] pairs. `seconds` is how long a page stays, if not the usual time.
+
+/** Page 2 stays for exactly one run of its drawing. */
+export const MOVE_SECONDS = 12;
 
 export const TOUR_STEPS = [
     {
@@ -25,6 +28,7 @@ export const TOUR_STEPS = [
     },
     {
         id: 'move',
+        seconds: MOVE_SECONDS,
         en: {
             title: 'Move around the 3D view',
             body: 'Look from any angle, or let the app take you to a body and follow it.',

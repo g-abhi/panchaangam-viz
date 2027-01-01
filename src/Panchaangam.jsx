@@ -264,7 +264,7 @@ export default function Panchaangam() {
                         {!isPanelOpen && (
                             <div className="absolute inset-x-4 top-4 z-40 flex items-center justify-between gap-3">
                                 <button type="button" onClick={() => setIsPanelOpen(true)} aria-label={ui.showPanel} className="h-9 rounded border border-input bg-card px-3 font-display text-sm font-bold hover:bg-accent">
-                                    {ui.title} <span aria-hidden="true" className="inline-block -rotate-90 wide:rotate-0">→</span>
+                                    {ui.title} <span aria-hidden="true">→</span>
                                 </button>
                                 <LanguageToggle lang={lang} onChange={changeLang} />
                             </div>

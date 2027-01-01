@@ -4,6 +4,7 @@ import { CalendarDays, MapPin, Pause, RotateCcw } from 'lucide-react';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '@/data/constellations';
 import { starPosition, starSize, starsOfTarget, symbolLines } from '@/lib/sky';
+import { MOVE_SECONDS } from './tourSteps';
 
 const GOLD = '#e3a857';
 const BLUE = '#86b9d6';
@@ -107,12 +108,12 @@ const drawing = (() => {
 })();
 
 /** A star is clicked twice: first its Nakshatra's shape appears, then its Rasi's. */
-const CLICKS = [1, 4.5];
+const CLICKS = [1, 6];
 const Move = ({ lang }) => {
-    const t = useSeconds(8) % 9.5;
-    const end = 1 - ease(t, 9, 9.5);
-    const first = ease(t, 1.2, 1.7) * (1 - ease(t, 4.5, 4.9));
-    const second = ease(t, 4.7, 5.2) * end;
+    const t = useSeconds(8) % MOVE_SECONDS;
+    const end = 1 - ease(t, MOVE_SECONDS - 0.5, MOVE_SECONDS);
+    const first = ease(t, 1.2, 1.7) * (1 - ease(t, 6, 6.4));
+    const second = ease(t, 6.2, 6.7) * end;
     const sinceClick = Math.min(...CLICKS.map((at) => (t < at ? Infinity : (t - at) / 0.65)));
     const [x, y] = drawing.regulus;
     const cardTitle = (text, color, opacity) => (
