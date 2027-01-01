@@ -172,7 +172,7 @@ export const UI_STRINGS = {
         eclipseMinShort: "m",
         eclipseSecShort: "s",
         tabPanchaangam: "Panchaangam",
-        tabGlance: "Five parts",
+        tabGlance: "Five Parts",
         tabFunFacts: "Fun Facts",
         glanceTitle: "The five parts of the calendar",
         glanceSubtitle: "Pancha (five) + Anga (part, literally limb)",

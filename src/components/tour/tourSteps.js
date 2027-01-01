@@ -94,7 +94,7 @@ export const TOUR_STEPS = [
             points: [
                 ['Point at a value', 'Tithi, Nakshatra and Rasi light up in the 3D view.'],
                 ['Click an underlined value', 'The camera takes you to it.'],
-                ['Press the small ?', 'It explains the term. The Five parts tab lists every name in order.'],
+                ['Press the small ?', 'It explains the term. The Five Parts tab lists every name in order.'],
             ],
         },
         te: {
