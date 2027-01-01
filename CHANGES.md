@@ -52,7 +52,7 @@
 36. The beams and rings now match the colours named in the legend. The Moon and Mercury are lighter, to stand out from the black sky. Selecting or pointing at a Nakshatra shows its four Padas, and a Rasi shows the nine Padas in it. A "?" explains the degrees and arcminutes in the graha table. The Rahu and Ketu cards and a new article explain how the two nodes are used to calculate solar and lunar eclipses, quoting Surya Siddhanta 4.6 and 4.9, and how close the Moon must be to a node for an eclipse, by modern measurement and by the Surya Siddhanta's own values.
 37. New six-page tour covering the 3D controls, how to read the scene, time and place, the five parts, eclipses and animations. It waits when you point at it and stops advancing once you navigate.
 
-    The constellations are now the real stars, at their true positions and brightness, in place of small invented drawings. Selecting a Nakshatra or Rasi shows it with its stars and an outline of its symbol, such as a lion for Simha. Every card explains the origin of the name. The weekday links to its graha, and Moonrise and Moonset have up and down arrows like Sunrise and Sunset.
+    The constellations are now the real stars, at their true positions and brightness, in place of small invented drawings. Selecting a Nakshatra or Rasi shows it with its stars and an outline of its symbol, such as a lion for Simha. A new article explains why a Nakshatra's stars can lie outside its Rasi. Every card explains the origin of the name. The weekday links to its graha, and Moonrise and Moonset have up and down arrows like Sunrise and Sunset.
 
 ## Code
 

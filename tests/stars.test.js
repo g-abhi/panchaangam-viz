@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
 import { SYMBOLS } from '../src/data/symbols.js';
+import { FACT_TABLES, NAKSHATRAS_OFF_ZODIAC } from '../src/data/factTables.js';
 import { STARS } from '../src/data/stars.js';
 import { starPosition, starsOfTarget, symbolLines } from '../src/lib/sky.js';
 
@@ -43,4 +44,16 @@ test('the lion faces west, with its tail at Denebola', () => {
     const points = symbolLines('RASI_4', 1).flat();
     const tail = starPosition('beLeo', 1);
     assert.ok(Math.min(...points.map((p) => Math.hypot(p[0] - tail[0], p[1] - tail[1], p[2] - tail[2]))) < 0.03);
+});
+
+test('the article on Nakshatra stars matches the star data', () => {
+    const zodiac = new Set(SKY_FIGURES.filter(({ rasi }) => rasi !== undefined).map(({ lines }) => lines[0][0].slice(-3)));
+    const offZodiac = Object.values(NAKSHATRA_FIGURES).flatMap(({ stars }, i) => (stars.some((id) => zodiac.has(id.slice(-3))) ? [] : [i]));
+    assert.deepEqual(NAKSHATRAS_OFF_ZODIAC, offZodiac);
+    assert.deepEqual(FACT_TABLES.nakshatra_stars.rows.map((row) => row[2].en), [
+        'Taurus / Gemini', 'Gemini', 'Cancer', 'Virgo', 'Libra', 'Capricorn', 'Capricorn / Aquarius', 'Aquarius / Pisces', 'Pisces',
+    ]);
+    const before = (index, id) => (index * 40) / 3 - STARS[id][0];
+    assert.equal(Math.round(before(17, 'alSco')), 1);
+    assert.equal(Math.round(before(14, 'alBoo')), 6);
 });

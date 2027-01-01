@@ -1,6 +1,18 @@
 // Tables shown under some articles in the "Fun facts" tab. Cells are { en, te } or plain strings.
 
+import { NAKSHATRAS, RASIS } from './calendarNames.js';
+import { NAKSHATRA_FIGURES } from './constellations.js';
+
 const cell = (en, te) => ({ en, te });
+
+/** Nakshatras whose stars are outside the twelve zodiac constellations (checked in tests/stars.test.js). */
+export const NAKSHATRAS_OFF_ZODIAC = [4, 5, 8, 12, 14, 21, 22, 24, 25];
+
+const rasisOfNakshatra = (index, lang) => {
+    const first = Math.floor((index * 4) / 9);
+    const last = Math.floor((index * 4 + 3) / 9);
+    return [...new Set([first, last])].map((rasi) => RASIS[lang][rasi]).join(' / ');
+};
 
 export const FACT_TABLES = {
     // Both eclipse tables are checked against the ephemeris in tests/eclipseNodes.test.js.
@@ -29,6 +41,14 @@ export const FACT_TABLES = {
             [{ en: 'Chandra, 3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius 18°', te: 'కుంభ 18°' }, { en: 'Leo 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
             [{ en: 'Surya, 2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
         ],
+    },
+    nakshatra_stars: {
+        columns: [cell('Nakshatra', 'నక్షత్రం'), cell('Its stars', 'దాని తారలు'), cell('Its Rasi', 'దాని రాశి')],
+        rows: NAKSHATRAS_OFF_ZODIAC.map((i) => [
+            cell(NAKSHATRAS.en[i], NAKSHATRAS.te[i]),
+            NAKSHATRA_FIGURES[NAKSHATRAS.en[i]].label,
+            cell(rasisOfNakshatra(i, 'en'), rasisOfNakshatra(i, 'te')),
+        ]),
     },
     leap_year_adhika_comparison: {
         columns: [cell('Aspect', 'అంశం'), cell('Gregorian leap day', 'గ్రెగోరియన్ లీప్ రోజు'), cell('Vedic Adhika Maasam', 'వైదిక అధిక మాసం')],

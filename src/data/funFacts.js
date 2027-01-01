@@ -49,6 +49,12 @@ export const FUN_FACTS = {
             body: "Vedic texts give both counts: the Taittiriya Samhita lists 27, while the Atharvaveda lists 28, adding Abhijit (linked to the bright star Vega) between Uttarashadha and Shravana. Later Siddhantic astronomy standardized on 27: 360° divides into 27 equal spans of 13°20' (4 Padas of 3°20' each), aligning seamlessly with the 12 Rasis (27 × 4 = 108 = 12 × 9 Padas), and closely matches the Moon's 27.32-day sidereal orbit. Abhijit is still honored in special systems like Abhijit Muhurta."
         },
         {
+            id: "nakshatra_stars",
+            badge: "Stars & Segments",
+            title: "Why a Nakshatra's Stars Can Lie Outside Its Rasi",
+            body: "Hasta is in Virgo, yet its stars are not part of the maiden: they form a separate constellation, Corvus, to the south. Rasis and Nakshatras are two different ways to divide the same circle, the Sun's yearly path.\n\nThe 12 Rasis are equal parts of 30°, named after the constellations along that path. The 27 Nakshatras are equal parts of 13°20′, each named after noticeable stars in that direction, and those stars can be well north or south of the path. The stars of 18 Nakshatras belong to a zodiac constellation. Those of the other nine do not, as the table shows.\n\nReal stars are also not evenly spaced, so some stand just outside their own Nakshatra's part. Antares, the main star of Jyeshtha, is about 1° before the start of Jyeshtha. Arcturus, the star of Swati, is about 6° before the start of Swati. Select a Nakshatra in the 3D view to compare its part of the ring with its stars."
+        },
+        {
             id: "gregorian_leap_years",
             badge: "Solar Precision",
             title: "Why the Gregorian Calendar Uses Leap Years",
@@ -133,6 +139,12 @@ export const FUN_FACTS = {
             badge: "ఖగోళ గణితం",
             title: "నక్షత్రాలు 27 లేదా 28?",
             body: "వైదిక గ్రంథాలలో రెండు లెక్కలూ ఉన్నాయి: తైత్తిరీయ సంహితలో 27, అథర్వవేదంలో ఉత్తరాషాఢ, శ్రవణం మధ్య అభిజిత్‌తో (Vega నక్షత్రం) కలిపి 28. తర్వాతి సిద్ధాంత ఖగోళ శాస్త్రంలో 360° వృత్తాన్ని 27 సమాన భాగాలుగా విభజిస్తే ప్రతి నక్షత్రానికి 13°20' (4 పాదాలు × 3°20') వస్తుంది, మరియు 12 రాశులతో ఖచ్చితంగా సరిపోతుంది (27 × 4 = 108 = 12 × 9 పాదాలు). అలాగే చంద్రుని నక్షత్ర కక్ష్యా కాలం (27.32 రోజులు) కూడా 27కే దగ్గరగా ఉంటుంది. అభిజిత్ ముహూర్తం వంటి ప్రత్యేక సందర్భాలలో అభిజిత్ నక్షత్రాన్ని ఇప్పటికీ గౌరవిస్తారు."
+        },
+        {
+            id: "nakshatra_stars",
+            badge: "తారలు & విభాగాలు",
+            title: "ఒక నక్షత్రపు తారలు దాని రాశి బయట ఎందుకు ఉండవచ్చు?",
+            body: "హస్త నక్షత్రం కన్యా రాశిలో ఉంది; కానీ దాని తారలు కన్య ఆకారంలో భాగం కావు. అవి దక్షిణాన ఉన్న కార్వస్ (Corvus) అనే వేరే తారామండలానివి. రాశులు, నక్షత్రాలు ఒకే వృత్తాన్ని (సూర్యుని వార్షిక మార్గాన్ని) విభజించే రెండు వేర్వేరు పద్ధతులు.\n\n12 రాశులు ఒక్కొక్కటి 30° ఉన్న సమాన భాగాలు; ఆ మార్గంలోని తారామండలాల పేర్లు వీటికి వచ్చాయి. 27 నక్షత్రాలు ఒక్కొక్కటి 13°20′ ఉన్న సమాన భాగాలు; ఆ దిశలో స్పష్టంగా కనిపించే తారల పేర్లు వీటికి వచ్చాయి. ఆ తారలు సూర్యుని మార్గానికి చాలా ఉత్తరాన లేదా దక్షిణాన ఉండవచ్చు. 18 నక్షత్రాల తారలు రాశిచక్రంలోని తారామండలాలలో ఉన్నాయి. మిగిలిన తొమ్మిదింటి తారలు వేరే తారామండలాలలో ఉన్నాయి; వాటిని పట్టికలో చూడండి.\n\nఆకాశంలో తారలు సమాన దూరాలలో ఉండవు. అందుకే కొన్ని తారలు తమ నక్షత్ర భాగానికి కొద్దిగా బయట ఉంటాయి. జ్యేష్ఠ ప్రధాన తార అంటారెస్ (Antares) జ్యేష్ఠ భాగం మొదలవడానికి సుమారు 1° ముందు ఉంది. స్వాతి తార ఆర్క్‌టురస్ (Arcturus) స్వాతి భాగానికి సుమారు 6° ముందు ఉంది. 3D దృశ్యంలో ఒక నక్షత్రాన్ని ఎంచుకుని, వలయంలోని దాని భాగాన్ని దాని తారలతో పోల్చి చూడండి."
         },
         {
             id: "gregorian_leap_years",
