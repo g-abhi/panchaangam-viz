@@ -3,11 +3,13 @@ import { GRAHA_INFO } from '@/data/astrologyData';
 
 // The same surface pictures as the 3D view, so the browser already has them.
 const SURFACES = {
-    SUN: 'sun_texture', MOON: 'moon_texture',
+    SUN: 'sun_texture', MOON: 'moon_texture', EARTH: 'earth_vibrant',
     PLANET_2: 'mercury', PLANET_3: 'venus', PLANET_4: 'mars', PLANET_5: 'jupiter', PLANET_6: 'saturn',
 };
 // The 3D view lightens these two dark surfaces as well.
 const BRIGHTNESS = { MOON: 1.7, PLANET_2: 1.5 };
+// Where on the map, from 0 to 0.5, the half that faces us begins. Earth shows India.
+const MAP_START = { EARTH: 0.467 };
 const CENTRE = 28;
 
 /** Saturn's ring is one shape; its far half goes behind the globe and its near half in front. */
@@ -23,8 +25,8 @@ const Ring = ({ r, half, color }) => {
     );
 };
 
-/** A small picture of a graha as the 3D view shows it: a globe, or a ring for the points Rahu and Ketu. */
-export default function GrahaPicture({ target }) {
+/** A small picture of a graha, or of Earth, as the 3D view shows it: a globe, or a ring for the points Rahu and Ketu. */
+function GrahaPicture({ target }) {
     const id = useId();
     const { color, isNode } = GRAHA_INFO[target];
     const isSun = target === 'SUN';
@@ -52,7 +54,7 @@ export default function GrahaPicture({ target }) {
                     {/* The map goes once round the globe, so half of it faces us. */}
                     <image
                         href={`${import.meta.env.BASE_URL}assets/${SURFACES[target]}.jpg`}
-                        x={CENTRE - r} y={CENTRE - r} width={4 * r} height={2 * r}
+                        x={CENTRE - r - 4 * r * (MAP_START[target] ?? 0)} y={CENTRE - r} width={4 * r} height={2 * r}
                         preserveAspectRatio="none"
                         clipPath={`url(#${id}-globe)`}
                         style={BRIGHTNESS[target] && { filter: `brightness(${BRIGHTNESS[target]})` }}
@@ -62,5 +64,15 @@ export default function GrahaPicture({ target }) {
                 </>
             )}
         </svg>
+    );
+}
+
+/** The picture and name of a graha or Earth, which open it in the 3D view. */
+export default function GrahaLink({ target, lang, onSelect }) {
+    return (
+        <button type="button" onClick={() => onSelect(target)} className="flex items-center gap-3 pt-1">
+            <GrahaPicture target={target} />
+            <span className="link text-sm">{GRAHA_INFO[target].name[lang]}</span>
+        </button>
     );
 }

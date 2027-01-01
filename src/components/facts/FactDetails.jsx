@@ -6,6 +6,7 @@ import { FACT_TABLES } from '@/data/factTables';
 import { PUSHKARALU_RIVERS } from '@/data/pushkaram';
 import { ECLIPSE_VERSES, NAVAGRAHA_STOTRAM } from '@/data/verses';
 import FactTable from './FactTable';
+import GrahaLink from './GrahaLink';
 import VerseQuote from './VerseQuote';
 
 const DIRECTION_COLUMNS = [
@@ -87,6 +88,8 @@ export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAni
                     <VerseQuote {...ECLIPSE_VERSES} lang={lang} />
                 </>
             );
+        case 'bhugol':
+            return <GrahaLink target="EARTH" lang={lang} onSelect={onSelect} />;
         case 'navagraha_stotram':
             return <VerseQuote {...NAVAGRAHA_STOTRAM} lang={lang} onSelect={onSelect} />;
         case 'spin_orbit_directions':
