@@ -28,3 +28,35 @@ export const strokePoints = (stroke) => {
     if (kind === 'z') return [...points, points[0]];
     return smooth(points, kind === 'c');
 };
+
+const STEP = 0.25;
+
+/** The same line with a point at least every quarter of a degree, so that it can bend. */
+const withMorePoints = (points) => points.flatMap((point, i) => {
+    if (i === 0) return [point];
+    const [[x, y], [dx, dy]] = [points[i - 1], [point[0] - points[i - 1][0], point[1] - points[i - 1][1]]];
+    const count = Math.max(1, Math.ceil(Math.hypot(dx, dy) / STEP));
+    return Array.from({ length: count }, (_, k) => [x + (dx * (k + 1)) / count, y + (dy * (k + 1)) / count]);
+});
+
+/** Bends lines gently so that they pass through each of `stars` that is at most `reach` degrees away. */
+export const bendToStars = (lines, stars, reach) => {
+    let bent = lines.map(withMorePoints);
+    for (let round = 0; round < 12; round++) {
+        for (const star of stars) {
+            const nearest = bent.flat().reduce((best, point) => {
+                const distance = Math.hypot(star[0] - point[0], star[1] - point[1]);
+                return distance < best.distance ? { point, distance } : best;
+            }, { distance: Infinity });
+            if (nearest.distance > reach || nearest.distance < 0.02) continue;
+            const [cx, cy] = nearest.point;
+            const width = Math.min(2.5, Math.max(0.45, nearest.distance * 1.7));
+            const [dx, dy] = [star[0] - cx, star[1] - cy];
+            bent = bent.map((line) => line.map(([x, y]) => {
+                const pull = Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * width ** 2));
+                return [x + dx * pull, y + dy * pull];
+            }));
+        }
+    }
+    return bent;
+};

@@ -4,7 +4,7 @@ import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../data/constellati
 import { NAKSHATRAS } from '../data/calendarNames.js';
 import { STARS } from '../data/stars.js';
 import { SYMBOLS } from '../data/symbols.js';
-import { strokePoints } from './symbols.js';
+import { bendToStars, strokePoints } from './symbols.js';
 
 const RAD = Math.PI / 180;
 
@@ -45,31 +45,61 @@ export const starsOfTarget = (target) => {
 };
 
 /**
- * A function that lays a point of the symbol of 'NAK_i' or 'RASI_i', in degrees to the right and up, over its
- * stars on a sphere of the given radius. Symbols are centred on the main stars, without the `more` ones.
+ * The plane a symbol is drawn on: it touches the sky at the middle of the main stars (without the `more` ones),
+ * and its units are degrees to the right and up.
  */
-export const symbolPlacer = (target, radius) => {
+const symbolPlane = (target) => {
     const [kind, index] = target.split('_');
-    const center = (kind === 'RASI' ? [...new Set(rasiFigure(index).lines.flat())] : starsOfTarget(target)).map((id) => starPosition(id, 1)).reduce((sum, p) => sum.map((v, i) => v + p[i]), [0, 0, 0]);
+    const center = (kind === 'RASI' ? [...new Set(rasiFigure(index).lines.flat())] : starsOfTarget(target))
+        .map((id) => starPosition(id, 1)).reduce((sum, p) => sum.map((v, i) => v + p[i]), [0, 0, 0]);
     const inPlane = Math.hypot(center[0], center[2]);
     const length = Math.hypot(...center);
-    const [x, y, z] = center.map((v) => v / length);
+    const middle = center.map((v) => v / length);
     // Seen from inside the sphere, longitude grows to the left.
     const right = [-center[2] / inPlane, 0, center[0] / inPlane];
-    const up = [-right[2] * y, right[2] * x - right[0] * z, right[0] * y];
+    const up = [-right[2] * middle[1], right[2] * middle[0] - right[0] * middle[2], right[0] * middle[1]];
+    return { middle, right, up };
+};
+
+/** A function that lays a point of the symbol of 'NAK_i' or 'RASI_i' over its stars on a sphere of the given radius. */
+export const symbolPlacer = (target, radius) => {
+    const { middle, right, up } = symbolPlane(target);
     return ([toRight, toUp]) => {
         const [a, b] = [Math.tan(toRight * RAD), Math.tan(toUp * RAD)];
-        const point = [x, y, z].map((v, i) => v + a * right[i] + b * up[i]);
+        const point = middle.map((v, i) => v + a * right[i] + b * up[i]);
         const scale = radius / Math.hypot(...point);
         return point.map((v) => v * scale);
     };
 };
 
+/** Where the stars of a target are on the plane of its symbol. */
+export const starsOnSymbol = (target) => {
+    const { middle, right, up } = symbolPlane(target);
+    const along = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    return starsOfTarget(target).map((id) => {
+        const star = starPosition(id, 1);
+        return [right, up].map((axis) => Math.atan(along(star, axis) / along(star, middle)) / RAD);
+    });
+};
+
+// A Nakshatra's outline passes through all its stars. A Rasi's stars are mostly the bones inside its body,
+// so only the ones close to the outline pull it.
+const REACH = { NAK: 2, RASI: 0.6 };
+const strokesCache = new Map();
+
+/** The symbol of 'NAK_i' or 'RASI_i' as lines of points on its plane. */
+export const symbolStrokes = (target) => {
+    if (!SYMBOLS[target]) return [];
+    if (!strokesCache.has(target)) {
+        strokesCache.set(target, bendToStars(SYMBOLS[target].strokes.map(strokePoints), starsOnSymbol(target), REACH[target.split('_')[0]]));
+    }
+    return strokesCache.get(target);
+};
+
 /** The lines of the symbol of 'NAK_i' or 'RASI_i', laid over its stars. */
 export const symbolLines = (target, radius) => {
-    if (!SYMBOLS[target]) return [];
-    const place = symbolPlacer(target, radius);
-    return SYMBOLS[target].strokes.map((stroke) => strokePoints(stroke).map(place));
+    const strokes = symbolStrokes(target);
+    return strokes.length > 0 ? strokes.map((line) => line.map(symbolPlacer(target, radius))) : [];
 };
 
 const figuresWith = (id) => SKY_FIGURES.filter((figure) => figureLines(figure).flat().includes(id));

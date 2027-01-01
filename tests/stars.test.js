@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
 import { SYMBOLS } from '../src/data/symbols.js';
 import { FACT_TABLES, NAKSHATRAS_OFF_ZODIAC } from '../src/data/factTables.js';
-import { OTHER_STARS, STARS } from '../src/data/stars.js';
+import { OTHER_STARS, OTHER_STARS_OF, STARS } from '../src/data/stars.js';
 import { insideOfLines } from '../src/lib/symbolFill.js';
-import { figureSegments, nextTarget, starPosition, starsOfTarget, symbolLines, targetsOfStar } from '../src/lib/sky.js';
+import { figureSegments, nextTarget, skyPosition, starPosition, starsOfTarget, starsOnSymbol, symbolLines, symbolStrokes, targetsOfStar } from '../src/lib/sky.js';
 
 test('every star used in a figure has a position', () => {
     for (const figure of [...Object.values(NAKSHATRA_FIGURES), ...SKY_FIGURES]) {
@@ -32,6 +32,7 @@ test('every Rasi and Nakshatra has a symbol, drawn close to its stars', () => {
     for (const target of Object.keys(SYMBOLS)) {
         const points = symbolLines(target, 1).flat();
         assert.ok(points.every((p) => Math.abs(Math.hypot(...p) - 1) < 1e-9), target);
+        if (target === 'NAK_23') continue; // a circle around its stars
         // No star is more than 8° from the drawing.
         for (const id of starsOfTarget(target)) {
             const star = starPosition(id, 1);
@@ -74,7 +75,7 @@ test('clicking a star selects its Nakshatra, then its Rasi', () => {
 });
 
 test('the other stars are real naked-eye stars, each drawn once', () => {
-    assert.ok(OTHER_STARS.length > 700, String(OTHER_STARS.length));
+    assert.ok(OTHER_STARS.length > 4500, String(OTHER_STARS.length));
     assert.ok(OTHER_STARS.every(([, , magnitude]) => magnitude >= -1.5 && magnitude <= 6));
     // Sirius, the brightest: sidereal longitude about 80.2°, latitude -39.6°.
     const [longitude, latitude] = OTHER_STARS.reduce((best, star) => (star[2] < best[2] ? star : best));
@@ -93,4 +94,30 @@ test('the tint fills closed shapes only', () => {
     assert.deepEqual([...insideOfLines(isLine, 6, 5)], [...['......', '.####.', '.####.', '.####.', '......'].join('')].map((c) => (c === '#' ? 1 : 0)));
     isLine[13] = 0; // a gap lets the outside in
     assert.equal(insideOfLines(isLine, 6, 5)[14], 0);
+});
+
+test('every Rasi lights its whole constellation, and the large Nakshatras their full number', () => {
+    for (let i = 0; i < 12; i++) assert.ok(starsOfTarget(`RASI_${i}`).length + OTHER_STARS_OF[`RASI_${i}`].length >= 25, `RASI_${i}`);
+    assert.equal(1 + OTHER_STARS_OF.NAK_23.length, 100);
+    assert.equal(1 + OTHER_STARS_OF.NAK_26.length, 32);
+    assert.ok(OTHER_STARS_OF.NAK_26.every((i) => OTHER_STARS[i][1] > STARS.zePsc[1]));
+    for (const indices of Object.values(OTHER_STARS_OF)) assert.ok(indices.every((i) => OTHER_STARS[i]));
+});
+
+test('every star of a Nakshatra lies on the outline of its symbol', () => {
+    for (let i = 0; i < 27; i++) {
+        if (i === 23) continue; // a circle around its stars
+        const points = symbolStrokes(`NAK_${i}`).flat();
+        for (const [x, y] of starsOnSymbol(`NAK_${i}`)) {
+            const nearest = Math.min(...points.map((p) => Math.hypot(p[0] - x, p[1] - y)));
+            assert.ok(nearest < 0.15, `NAK_${i} ${nearest}`);
+        }
+    }
+});
+
+test('the circle of Shatabhisha holds its hundred stars', () => {
+    const center = starPosition('laAqr', 1);
+    const apart = (p) => Math.acos(p[0] * center[0] + p[1] * center[1] + p[2] * center[2]);
+    const radius = Math.min(...symbolLines('NAK_23', 1).flat().map(apart));
+    for (const i of OTHER_STARS_OF.NAK_23) assert.ok(apart(skyPosition(OTHER_STARS[i], 1)) < radius);
 });

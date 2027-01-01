@@ -1,9 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import { SYMBOLS } from '../../data/symbols.js';
-import { symbolPlacer } from '../../lib/sky.js';
+import { symbolPlacer, symbolStrokes } from '../../lib/sky.js';
 import { insideOfLines } from '../../lib/symbolFill.js';
-import { strokePoints } from '../../lib/symbols.js';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 
 const PIXELS = 384; // along the longer side
@@ -15,7 +13,7 @@ const NO_RAYCAST = () => null;
 
 /** The inside of a symbol as a texture, with the rectangle it covers in the symbol's own degrees. */
 const bodyTexture = (target) => {
-    const strokes = SYMBOLS[target].strokes.map(strokePoints);
+    const strokes = symbolStrokes(target);
     const [xs, ys] = [0, 1].map((axis) => strokes.flat().map((point) => point[axis]));
     const [left, right, bottom, top] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const scale = (PIXELS - 2 * MARGIN) / Math.max(right - left, top - bottom);

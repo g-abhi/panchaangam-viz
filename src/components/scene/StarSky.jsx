@@ -3,7 +3,7 @@ import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
-import { OTHER_STARS, STARS } from '../../data/stars.js';
+import { OTHER_STARS, OTHER_STARS_OF, STARS } from '../../data/stars.js';
 import { sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import BodyLabel from './BodyLabel.jsx';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
@@ -31,27 +31,53 @@ const Lines = ({ chains, color, opacity, lit }) => {
     return <Line segments points={points} color={color} transparent opacity={opacity} depthWrite={false} lineWidth={lit ? 2.2 : 1} raycast={NO_RAYCAST} />;
 };
 
-/** The real stars outside the figures, kept small and dim so that the figures stand out. */
-const OtherStars = () => {
+const FIRST_FAINT = OTHER_STARS.findIndex(([, , magnitude]) => magnitude > 4.5);
+const otherPosition = ([longitude, latitude]) => skyPosition([longitude, latitude], R_VIS_CONSTELLATION);
+
+/** Some of OTHER_STARS as small spheres. */
+const SmallStars = ({ stars, scale, color }) => {
     const ref = useRef();
     useLayoutEffect(() => {
         const matrix = new THREE.Matrix4();
-        const color = new THREE.Color();
-        OTHER_STARS.forEach(([longitude, latitude, magnitude], i) => {
-            const size = sizeOfMagnitude(magnitude) * 0.62;
-            matrix.makeScale(size, size, size).setPosition(...skyPosition([longitude, latitude], R_VIS_CONSTELLATION));
-            ref.current.setMatrixAt(i, matrix);
-            ref.current.setColorAt(i, color.set('#aeb9c9').multiplyScalar(Math.min(0.75, Math.max(0.28, 0.95 - 0.13 * magnitude))));
+        const tint = new THREE.Color();
+        stars.forEach((star, i) => {
+            const size = sizeOfMagnitude(star[2]) * scale;
+            ref.current.setMatrixAt(i, matrix.makeScale(size, size, size).setPosition(...otherPosition(star)));
+            ref.current.setColorAt(i, color ? tint.set(color) : tint.set('#aeb9c9').multiplyScalar(Math.min(0.75, 0.95 - 0.13 * star[2])));
         });
         ref.current.instanceMatrix.needsUpdate = true;
         ref.current.instanceColor.needsUpdate = true;
-    }, []);
+    }, [stars, scale, color]);
     return (
-        <instancedMesh ref={ref} args={[undefined, undefined, OTHER_STARS.length]} frustumCulled={false} raycast={NO_RAYCAST}>
+        <instancedMesh ref={ref} args={[undefined, undefined, stars.length]} frustumCulled={false} raycast={NO_RAYCAST}>
             <icosahedronGeometry args={[1, 1]} />
             <meshBasicMaterial toneMapped={false} />
         </instancedMesh>
     );
+};
+
+const BRIGHTER = OTHER_STARS.slice(0, FIRST_FAINT);
+const FAINT_POSITIONS = new Float32Array(OTHER_STARS.slice(FIRST_FAINT).flatMap(otherPosition));
+const FAINT_COLORS = new Float32Array(OTHER_STARS.slice(FIRST_FAINT).flatMap(([, , magnitude]) => Array(3).fill(0.42 - 0.14 * (magnitude - 4.5))));
+
+/** The real stars outside the figures, kept small and dim so that the figures stand out. */
+const OtherStars = () => (
+    <>
+        <SmallStars stars={BRIGHTER} scale={0.62} />
+        <points frustumCulled={false} raycast={NO_RAYCAST}>
+            <bufferGeometry>
+                <bufferAttribute attach="attributes-position" args={[FAINT_POSITIONS, 3]} count={FAINT_POSITIONS.length / 3} array={FAINT_POSITIONS} itemSize={3} />
+                <bufferAttribute attach="attributes-color" args={[FAINT_COLORS, 3]} count={FAINT_COLORS.length / 3} array={FAINT_COLORS} itemSize={3} />
+            </bufferGeometry>
+            <pointsMaterial size={1.5} sizeAttenuation={false} vertexColors depthWrite={false} toneMapped={false} />
+        </points>
+    </>
+);
+
+/** The fainter stars that belong to a selected Rasi or Nakshatra. */
+const MemberStars = ({ target }) => {
+    const stars = useMemo(() => (OTHER_STARS_OF[target] ?? []).map((i) => OTHER_STARS[i]), [target]);
+    return stars.length > 0 ? <SmallStars stars={stars} scale={0.85} color="#d8bd7c" /> : null;
 };
 
 /** The traditional symbol drawn over its stars. */
@@ -120,6 +146,7 @@ function StarSky({ ui, lang, activeNak, targets }) {
                 return <Lines key={name} chains={NAKSHATRA_FIGURES[name].lines} color={isShown ? '#a5dcff' : '#86b9d6'} opacity={isShown ? 1 : 0.6} lit={isShown} />;
             })}
 
+            {chosen.map((target) => <MemberStars key={target} target={target} />)}
             {chosen.map((target) => <SymbolBody key={target} target={target} />)}
             {chosen.map((target) => <SymbolOutline key={target} target={target} />)}
             {(chosen.length > 0 ? chosen : shown).map((target) => {

@@ -1,17 +1,5 @@
 // Canvas drawing for the sidereal day / solar day animation.
 
-const STARFIELD = Array.from({ length: 72 }, (_, i) => {
-    const s1 = Math.sin(i * 12.9898 + 1.23) * 43758.5453;
-    const s2 = Math.sin(i * 78.233 + 4.56) * 43758.5453;
-    const s3 = Math.sin(i * 39.425 + 9.87) * 43758.5453;
-    return {
-        x: s1 - Math.floor(s1),
-        y: s2 - Math.floor(s2),
-        r: 0.7 + (s3 - Math.floor(s3)) * 1.4,
-        a: 0.25 + (s3 - Math.floor(s3)) * 0.55,
-    };
-});
-
 export function getLocalPhaseLabel(hourAngleDeg, lang) {
     const h = ((hourAngleDeg % 360) + 360) % 360;
     const isTe = lang === 'te';
@@ -49,14 +37,6 @@ export function drawSiderealDay(canvas, { planet, progressDays, effectiveOrbital
     bgGrad.addColorStop(1, '#000000');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
-
-    // Stars
-    for (const st of STARFIELD) {
-        ctx.fillStyle = `rgba(226, 232, 240, ${st.a})`;
-        ctx.beginPath();
-        ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
-        ctx.fill();
-    }
 
     const sunX = W * 0.55;
     const sunY = H * 0.54;

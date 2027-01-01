@@ -5,7 +5,9 @@
 
 /**
  * The stars of each Nakshatra, in the usual identification (E. Burgess, 1860). Texts differ on
- * some of them. Shatabhisha ("a hundred") and Revati (32 in some lists) are marked by their principal star.
+ * some of them. Shatabhisha ("a hundred") and Revati (32) are large groups of faint stars that the texts do not
+ * list one by one: `around` takes the nearest ones to the principal star, which is the brightest of Shatabhisha
+ * and the southernmost of Revati (Surya Siddhanta 8).
  */
 export const NAKSHATRA_FIGURES = {
     'Ashwini': { label: { en: 'Aries', te: 'మేష రాశి' }, stars: ['alAri', 'beAri', 'gaAri'], lines: [['alAri', 'beAri', 'gaAri']] },
@@ -31,10 +33,10 @@ export const NAKSHATRA_FIGURES = {
     'Uttarashadha': { label: { en: 'Sagittarius', te: 'ధనుస్సు రాశి' }, stars: ['siSgr', 'zeSgr'], lines: [['siSgr', 'zeSgr']] },
     'Shravana': { label: { en: 'Altair, in Aquila', te: 'ఆల్టెయిర్ (Altair)' }, stars: ['alAql', 'beAql', 'gaAql'], lines: [['gaAql', 'alAql', 'beAql']] },
     'Dhanishta': { label: { en: 'Delphinus', te: 'డెల్ఫినస్ (Delphinus)' }, stars: ['alDel', 'beDel', 'deDel', 'ga-2Del'], lines: [['beDel', 'alDel', 'ga-2Del', 'deDel', 'beDel']] },
-    'Shatabhisha': { label: { en: 'Aquarius', te: 'కుంభ రాశి' }, stars: ['laAqr'], lines: [] },
+    'Shatabhisha': { label: { en: 'Aquarius', te: 'కుంభ రాశి' }, stars: ['laAqr'], lines: [], around: { star: 'laAqr', count: 100, only: 'fainter' } },
     'Purva Bhadrapada': { label: { en: 'Pegasus', te: 'పెగాసస్ (Pegasus)' }, stars: ['alPeg', 'bePeg'], lines: [['alPeg', 'bePeg']] },
     'Uttara Bhadrapada': { label: { en: 'Pegasus and Andromeda', te: 'పెగాసస్, ఆండ్రోమెడా (Pegasus, Andromeda)' }, stars: ['gaPeg', 'alAnd'], lines: [['gaPeg', 'alAnd']] },
-    'Revati': { label: { en: 'Pisces', te: 'మీన రాశి' }, stars: ['zePsc'], lines: [] },
+    'Revati': { label: { en: 'Pisces', te: 'మీన రాశి' }, stars: ['zePsc'], lines: [], around: { star: 'zePsc', count: 32, only: 'north' } },
 };
 
 /**
@@ -53,7 +55,7 @@ export const SKY_FIGURES = [
     { name: 'Sagittarius', rasi: 8, lines: [['ga-2Sgr', 'deSgr', 'epSgr', 'ga-2Sgr'], ['deSgr', 'laSgr', 'phSgr', 'deSgr'], ['phSgr', 'siSgr', 'taSgr', 'zeSgr', 'phSgr'], ['zeSgr', 'epSgr'], ['laSgr', 'muSgr'], ['siSgr', 'omiSgr', 'piSgr']], more: [['epSgr', 'etSgr']] },
     { name: 'Capricornus', rasi: 9, lines: [['al-2Cap', 'be-1Cap', 'psCap', 'omeCap', 'zeCap', 'epCap', 'deCap', 'gaCap', 'ioCap', 'thCap', 'al-2Cap']] },
     { name: 'Aquarius', rasi: 10, lines: [['epAqr', 'beAqr', 'alAqr', 'gaAqr', 'ze-1Aqr', 'etAqr'], ['alAqr', 'thAqr', 'laAqr', 'phAqr', 'ps-1Aqr'], ['laAqr', 'ta-2Aqr', 'deAqr']], more: [['beAqr', 'xiAqr', 'thAqr'], ['etAqr', 'kaAqr', 'laAqr']] },
-    { name: 'Pisces', rasi: 11, lines: [['gaPsc', 'kaPsc', 'laPsc', 'ioPsc', 'thPsc', 'gaPsc'], ['ioPsc', 'omePsc', 'dePsc', 'epPsc', 'zePsc', 'nuPsc', 'alPsc', 'omiPsc', 'etPsc', 'phPsc', 'upPsc', 'taPsc']] },
+    { name: 'Pisces', rasi: 11, lines: [['gaPsc', 'kaPsc', 'laPsc'], ['thPsc', 'ioPsc', 'omePsc', 'dePsc', 'epPsc', 'zePsc', 'nuPsc', 'alPsc', 'omiPsc', 'etPsc', 'phPsc', 'upPsc', 'taPsc']], more: [['laPsc', '19Psc', 'ioPsc'], ['thPsc', '7Psc', 'gaPsc']] },
     { name: 'Orion', lines: [['laOri', 'alOri', 'gaOri', 'laOri'], ['alOri', 'zeOri', 'epOri', 'deOri', 'gaOri'], ['zeOri', 'kaOri', 'beOri', 'deOri']] },
     { name: 'Hydra, head', lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya', 'zeHya', 'thHya', 'ioHya', 'alHya']] },
     { name: 'Corvus', lines: [['alCrv', 'epCrv', 'gaCrv', 'deCrv', 'beCrv', 'epCrv']] },

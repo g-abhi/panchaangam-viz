@@ -65,7 +65,7 @@ This is an independent project. It is not affiliated with or endorsed by any spa
 
 ## Licence and credits
 
-The code is under [GPL-3.0-or-later](LICENSE), because it bundles `swisseph-wasm` and `country-state-city`, which are GPL-3.0. The Swiss Ephemeris itself is by Astrodienst AG and has its own licence terms.
+The code is under [GPL-3.0-or-later](LICENSE), because it bundles `swisseph-wasm` and `country-state-city`, which are GPL-3.0. The Swiss Ephemeris itself is by Astrodienst AG and has its own licence terms. The background stars come from the Yale Bright Star Catalogue, 5th edition (Hoffleit and Warren, 1991).
 
 The planet textures in `public/assets` are AI-generated illustrations, not spacecraft imagery.
 

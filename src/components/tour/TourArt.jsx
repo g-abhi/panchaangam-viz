@@ -17,9 +17,6 @@ const polar = (cx, cy, r, deg) => {
 
 const Sky = ({ children }) => (
     <svg viewBox="0 0 360 170" className="h-full w-full" fontFamily="Lora, 'Noto Serif Telugu', serif">
-        {[[24, 30], [70, 148], [118, 16], [250, 154], [300, 22], [338, 96], [18, 108], [212, 12]].map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="1" fill={INK} opacity="0.6" />
-        ))}
         {children}
     </svg>
 );

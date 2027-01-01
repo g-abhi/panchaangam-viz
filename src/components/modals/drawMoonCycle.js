@@ -4,18 +4,6 @@ export const SIDEREAL_MONTH_DAYS = 27.32166;
 export const SYNODIC_MONTH_DAYS = 29.53059;
 export const EARTH_SIDEREAL_YEAR_DAYS = 365.25636;
 
-const STARFIELD = Array.from({ length: 72 }, (_, i) => {
-    const s1 = Math.sin(i * 19.31 + 0.77) * 43758.5453;
-    const s2 = Math.sin(i * 47.73 + 3.14) * 43758.5453;
-    const s3 = Math.sin(i * 83.17 + 6.28) * 43758.5453;
-    return {
-        x: s1 - Math.floor(s1),
-        y: s2 - Math.floor(s2),
-        r: 0.7 + (s3 - Math.floor(s3)) * 1.3,
-        a: 0.22 + (s3 - Math.floor(s3)) * 0.55,
-    };
-});
-
 export function getPhaseInfo(elongDeg, lang) {
     const e = ((elongDeg % 360) + 360) % 360;
     const isTe = lang === 'te';
@@ -78,14 +66,6 @@ export function drawMoonCycle(canvas, { progressDays, tidallyLocked, lang }) {
     bgGrad.addColorStop(1, '#000000');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
-
-    // Stars
-    for (const st of STARFIELD) {
-        ctx.fillStyle = `rgba(226, 232, 240, ${st.a})`;
-        ctx.beginPath();
-        ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
-        ctx.fill();
-    }
 
     // True-angle geometry: Sun on left, Earth advances ~26.9° (sidereal) / ~29.1° (synodic) CCW
     const sunX = Math.max(46, W * 0.13);
