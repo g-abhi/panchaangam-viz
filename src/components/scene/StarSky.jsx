@@ -2,11 +2,12 @@ import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
-import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
-import { STARS } from '../../data/stars.js';
-import { starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
+import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
+import { OTHER_STARS, STARS } from '../../data/stars.js';
+import { sizeOfMagnitude, skyPosition, starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import BodyLabel from './BodyLabel.jsx';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
+import SymbolBody from './SymbolBody.jsx';
 
 const STAR_IDS = Object.keys(STARS);
 const NAKSHATRA_STARS = new Set(Object.values(NAKSHATRA_FIGURES).flatMap(({ stars }) => stars));
@@ -15,6 +16,7 @@ const STAR_COLORS = {
     nakshatra: new THREE.Color('#cfe8fb'),
     lit: new THREE.Color('#ffe9a8'),
 };
+const SKY_FIGURE_CHAINS = SKY_FIGURES.map((figure) => ({ ...figure, chains: figureLines(figure) }));
 const NO_RAYCAST = () => null;
 const LABEL_GAP = 45;
 const BELOW_RING = -120; // figures centred lower than this are named underneath
@@ -27,6 +29,29 @@ const Lines = ({ chains, color, opacity, lit }) => {
     ])), [chains]);
     if (points.length === 0) return null;
     return <Line segments points={points} color={color} transparent opacity={opacity} depthWrite={false} lineWidth={lit ? 2.2 : 1} raycast={NO_RAYCAST} />;
+};
+
+/** The real stars outside the figures, kept small and dim so that the figures stand out. */
+const OtherStars = () => {
+    const ref = useRef();
+    useLayoutEffect(() => {
+        const matrix = new THREE.Matrix4();
+        const color = new THREE.Color();
+        OTHER_STARS.forEach(([longitude, latitude, magnitude], i) => {
+            const size = sizeOfMagnitude(magnitude) * 0.62;
+            matrix.makeScale(size, size, size).setPosition(...skyPosition([longitude, latitude], R_VIS_CONSTELLATION));
+            ref.current.setMatrixAt(i, matrix);
+            ref.current.setColorAt(i, color.set('#aeb9c9').multiplyScalar(Math.min(0.75, Math.max(0.28, 0.95 - 0.13 * magnitude))));
+        });
+        ref.current.instanceMatrix.needsUpdate = true;
+        ref.current.instanceColor.needsUpdate = true;
+    }, []);
+    return (
+        <instancedMesh ref={ref} args={[undefined, undefined, OTHER_STARS.length]} frustumCulled={false} raycast={NO_RAYCAST}>
+            <icosahedronGeometry args={[1, 1]} />
+            <meshBasicMaterial toneMapped={false} />
+        </instancedMesh>
+    );
 };
 
 /** The traditional symbol drawn over its stars. */
@@ -80,20 +105,22 @@ function StarSky({ ui, lang, activeNak, targets }) {
 
     return (
         <group>
+            <OtherStars />
             <instancedMesh ref={starsRef} args={[undefined, undefined, STAR_IDS.length]} frustumCulled={false} raycast={NO_RAYCAST}>
                 <sphereGeometry args={[1, 24, 16]} />
                 <meshBasicMaterial toneMapped={false} />
             </instancedMesh>
 
-            {SKY_FIGURES.map(({ name, rasi, lines }) => {
+            {SKY_FIGURE_CHAINS.map(({ name, rasi, chains }) => {
                 const isShown = rasi !== undefined && shown.includes(`RASI_${rasi}`);
-                return <Lines key={name} chains={lines} color={isShown ? '#e3a857' : '#8494aa'} opacity={isShown ? 0.9 : 0.35} lit={isShown} />;
+                return <Lines key={name} chains={chains} color={isShown ? '#e3a857' : '#8494aa'} opacity={isShown ? 0.9 : 0.35} lit={isShown} />;
             })}
             {NAKSHATRAS.en.map((name, i) => {
                 const isShown = shown.includes(`NAK_${i}`);
                 return <Lines key={name} chains={NAKSHATRA_FIGURES[name].lines} color={isShown ? '#a5dcff' : '#86b9d6'} opacity={isShown ? 1 : 0.6} lit={isShown} />;
             })}
 
+            {chosen.map((target) => <SymbolBody key={target} target={target} />)}
             {chosen.map((target) => <SymbolOutline key={target} target={target} />)}
             {(chosen.length > 0 ? chosen : shown).map((target) => {
                 const [kind, index] = target.split('_');

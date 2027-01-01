@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
+import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
 import { SYMBOLS } from '../src/data/symbols.js';
 import { FACT_TABLES, NAKSHATRAS_OFF_ZODIAC } from '../src/data/factTables.js';
-import { STARS } from '../src/data/stars.js';
+import { OTHER_STARS, STARS } from '../src/data/stars.js';
+import { insideOfLines } from '../src/lib/symbolFill.js';
 import { figureSegments, nextTarget, starPosition, starsOfTarget, symbolLines, targetsOfStar } from '../src/lib/sky.js';
 
 test('every star used in a figure has a position', () => {
-    for (const { stars = [], lines } of [...Object.values(NAKSHATRA_FIGURES), ...SKY_FIGURES]) {
-        for (const id of [...stars, ...lines.flat()]) assert.ok(STARS[id], id);
+    for (const figure of [...Object.values(NAKSHATRA_FIGURES), ...SKY_FIGURES]) {
+        for (const id of [...(figure.stars ?? []), ...figureLines(figure).flat()]) assert.ok(STARS[id], id);
     }
 });
 
@@ -70,4 +71,26 @@ test('clicking a star selects its Nakshatra, then its Rasi', () => {
     assert.equal(nextTarget(['NAK_9', 'RASI_4'], 'RASI_4'), 'NAK_9');
     for (const id of Object.keys(STARS)) assert.ok(targetsOfStar(id).length > 0, id);
     for (const { targets } of figureSegments()) assert.ok(targets.length > 0);
+});
+
+test('the other stars are real naked-eye stars, each drawn once', () => {
+    assert.ok(OTHER_STARS.length > 700, String(OTHER_STARS.length));
+    assert.ok(OTHER_STARS.every(([, , magnitude]) => magnitude >= -1.5 && magnitude <= 6));
+    // Sirius, the brightest: sidereal longitude about 80.2°, latitude -39.6°.
+    const [longitude, latitude] = OTHER_STARS.reduce((best, star) => (star[2] < best[2] ? star : best));
+    assert.ok(Math.abs(longitude - 80.2) < 0.2 && Math.abs(latitude + 39.6) < 0.1, `${longitude} ${latitude}`);
+});
+
+test('stars that fill out a constellation belong to it', () => {
+    for (const { lines, more = [] } of SKY_FIGURES) {
+        for (const id of more.flat()) assert.equal(id.slice(-3), lines[0][0].slice(-3), id);
+    }
+});
+
+test('the tint fills closed shapes only', () => {
+    const picture = ['......', '.####.', '.#..#.', '.####.', '......'].join('');
+    const isLine = Uint8Array.from(picture, (c) => (c === '#' ? 1 : 0));
+    assert.deepEqual([...insideOfLines(isLine, 6, 5)], [...['......', '.####.', '.####.', '.####.', '......'].join('')].map((c) => (c === '#' ? 1 : 0)));
+    isLine[13] = 0; // a gap lets the outside in
+    assert.equal(insideOfLines(isLine, 6, 5)[14], 0);
 });

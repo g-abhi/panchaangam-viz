@@ -37,19 +37,22 @@ export const NAKSHATRA_FIGURES = {
     'Revati': { label: { en: 'Pisces', te: 'మీన రాశి' }, stars: ['zePsc'], lines: [] },
 };
 
-/** The modern constellations those stars belong to, with the usual stick figures. `rasi` is the Rasi of the same name. */
+/**
+ * The modern constellations those stars belong to. `lines` is the usual stick figure; `more` adds fainter
+ * stars of the same constellation that fill out limbs and heads. `rasi` is the Rasi of the same name.
+ */
 export const SKY_FIGURES = [
-    { name: 'Aries', rasi: 0, lines: [['41Ari', 'alAri', 'beAri', 'gaAri']] },
-    { name: 'Taurus', rasi: 1, lines: [['zeTau', 'alTau', 'th-2Tau', 'gaTau', 'de-1Tau', 'epTau', 'beTau'], ['gaTau', 'laTau', 'xiTau', 'omiTau']] },
-    { name: 'Gemini', rasi: 2, lines: [['alGem', 'taGem', 'epGem', 'muGem', 'etGem'], ['epGem', 'nuGem'], ['taGem', 'ioGem', 'upGem', 'beGem'], ['upGem', 'kaGem'], ['upGem', 'deGem', 'zeGem', 'gaGem'], ['deGem', 'laGem', 'xiGem']] },
-    { name: 'Cancer', rasi: 3, lines: [['ioCnc', 'gaCnc', 'deCnc', 'alCnc'], ['deCnc', 'beCnc']] },
-    { name: 'Leo', rasi: 4, lines: [['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo'], ['ga-1Leo', 'deLeo', 'beLeo', 'thLeo', 'alLeo'], ['deLeo', 'thLeo']] },
-    { name: 'Virgo', rasi: 5, lines: [['alVir', 'thVir', 'gaVir', 'etVir', 'beVir', 'nuVir'], ['gaVir', 'deVir', 'epVir'], ['deVir', 'zeVir', 'alVir'], ['zeVir', 'taVir', '109Vir'], ['alVir', 'kaVir', 'laVir']] },
+    { name: 'Aries', rasi: 0, lines: [['41Ari', 'alAri', 'beAri', 'gaAri']], more: [['41Ari', 'nuAri', 'thAri', 'alAri']] },
+    { name: 'Taurus', rasi: 1, lines: [['zeTau', 'alTau', 'th-2Tau', 'gaTau', 'de-1Tau', 'epTau', 'beTau'], ['gaTau', 'laTau', 'xiTau', 'omiTau']], more: [['laTau', 'muTau', 'nuTau']] },
+    { name: 'Gemini', rasi: 2, lines: [['alGem', 'taGem', 'epGem', 'muGem', 'etGem'], ['epGem', 'nuGem'], ['taGem', 'ioGem', 'upGem', 'beGem'], ['upGem', 'kaGem'], ['upGem', 'deGem', 'zeGem', 'gaGem'], ['deGem', 'laGem', 'xiGem']], more: [['taGem', 'thGem']] },
+    { name: 'Cancer', rasi: 3, lines: [['ioCnc', 'gaCnc', 'deCnc', 'alCnc'], ['deCnc', 'beCnc']], more: [['gaCnc', 'xiCnc'], ['gaCnc', 'chCnc'], ['alCnc', 'kaCnc'], ['deCnc', 'zeCnc']] },
+    { name: 'Leo', rasi: 4, lines: [['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo'], ['ga-1Leo', 'deLeo', 'beLeo', 'thLeo', 'alLeo'], ['deLeo', 'thLeo']], more: [['epLeo', 'laLeo', 'kaLeo', 'muLeo'], ['thLeo', 'chLeo'], ['alLeo', 'psLeo']] },
+    { name: 'Virgo', rasi: 5, lines: [['alVir', 'thVir', 'gaVir', 'etVir', 'beVir', 'nuVir'], ['gaVir', 'deVir', 'epVir'], ['deVir', 'zeVir', 'alVir'], ['zeVir', 'taVir', '109Vir'], ['alVir', 'kaVir', 'laVir']], more: [['109Vir', 'muVir', 'laVir'], ['epVir', 'rhVir']] },
     { name: 'Libra', rasi: 6, lines: [['siLib', 'al-2Lib', 'beLib', 'gaLib'], ['al-2Lib', 'gaLib'], ['gaLib', 'upLib', 'taLib']] },
-    { name: 'Scorpius', rasi: 7, lines: [['be-1Sco', 'deSco', 'piSco', 'rhSco'], ['deSco', 'siSco', 'alSco', 'taSco', 'epSco', 'mu-1Sco', 'ze-2Sco', 'etSco', 'thSco', 'io-1Sco', 'kaSco', 'laSco', 'upSco']] },
-    { name: 'Sagittarius', rasi: 8, lines: [['ga-2Sgr', 'deSgr', 'epSgr', 'ga-2Sgr'], ['deSgr', 'laSgr', 'phSgr', 'deSgr'], ['phSgr', 'siSgr', 'taSgr', 'zeSgr', 'phSgr'], ['zeSgr', 'epSgr'], ['laSgr', 'muSgr'], ['siSgr', 'omiSgr', 'piSgr']] },
+    { name: 'Scorpius', rasi: 7, lines: [['be-1Sco', 'deSco', 'piSco', 'rhSco'], ['deSco', 'siSco', 'alSco', 'taSco', 'epSco', 'mu-1Sco', 'ze-2Sco', 'etSco', 'thSco', 'io-1Sco', 'kaSco', 'laSco', 'upSco']], more: [['be-1Sco', 'nuSco']] },
+    { name: 'Sagittarius', rasi: 8, lines: [['ga-2Sgr', 'deSgr', 'epSgr', 'ga-2Sgr'], ['deSgr', 'laSgr', 'phSgr', 'deSgr'], ['phSgr', 'siSgr', 'taSgr', 'zeSgr', 'phSgr'], ['zeSgr', 'epSgr'], ['laSgr', 'muSgr'], ['siSgr', 'omiSgr', 'piSgr']], more: [['epSgr', 'etSgr']] },
     { name: 'Capricornus', rasi: 9, lines: [['al-2Cap', 'be-1Cap', 'psCap', 'omeCap', 'zeCap', 'epCap', 'deCap', 'gaCap', 'ioCap', 'thCap', 'al-2Cap']] },
-    { name: 'Aquarius', rasi: 10, lines: [['epAqr', 'beAqr', 'alAqr', 'gaAqr', 'ze-1Aqr', 'etAqr'], ['alAqr', 'thAqr', 'laAqr', 'phAqr', 'ps-1Aqr'], ['laAqr', 'ta-2Aqr', 'deAqr']] },
+    { name: 'Aquarius', rasi: 10, lines: [['epAqr', 'beAqr', 'alAqr', 'gaAqr', 'ze-1Aqr', 'etAqr'], ['alAqr', 'thAqr', 'laAqr', 'phAqr', 'ps-1Aqr'], ['laAqr', 'ta-2Aqr', 'deAqr']], more: [['beAqr', 'xiAqr', 'thAqr'], ['etAqr', 'kaAqr', 'laAqr']] },
     { name: 'Pisces', rasi: 11, lines: [['gaPsc', 'kaPsc', 'laPsc', 'ioPsc', 'thPsc', 'gaPsc'], ['ioPsc', 'omePsc', 'dePsc', 'epPsc', 'zePsc', 'nuPsc', 'alPsc', 'omiPsc', 'etPsc', 'phPsc', 'upPsc', 'taPsc']] },
     { name: 'Orion', lines: [['laOri', 'alOri', 'gaOri', 'laOri'], ['alOri', 'zeOri', 'epOri', 'deOri', 'gaOri'], ['zeOri', 'kaOri', 'beOri', 'deOri']] },
     { name: 'Hydra, head', lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya', 'zeHya', 'thHya', 'ioHya', 'alHya']] },
@@ -59,3 +62,6 @@ export const SKY_FIGURES = [
     { name: 'Delphinus', lines: [['epDel', 'beDel', 'alDel', 'ga-2Del', 'deDel', 'beDel']] },
     { name: 'Pegasus', lines: [['alPeg', 'bePeg', 'alAnd', 'gaPeg', 'alPeg', 'zePeg', 'thPeg', 'epPeg'], ['bePeg', 'etPeg']] },
 ];
+
+/** Every line of a constellation. */
+export const figureLines = ({ lines, more = [] }) => [...lines, ...more];

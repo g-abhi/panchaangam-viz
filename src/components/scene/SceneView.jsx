@@ -1,5 +1,5 @@
 import { Component, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { OrbitControls, Stars } from '@react-three/drei';
+import { OrbitControls } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import CameraFollower from './CameraFollower.jsx';
 import ResponsiveCameraRig from './ResponsiveCameraRig.jsx';
@@ -84,7 +84,6 @@ export default function SceneView({ ui, focusTarget, viewPreset, ...sceneProps }
                 resize={{ scroll: true, debounce: 50 }}
                 onCreated={handleCreated}
             >
-                <Stars radius={700} depth={150} count={6000} factor={7} saturation={0} fade speed={0} />
                 <Suspense fallback={null}>
                     <SolarSystem targetsRef={targetsRef} focusTarget={focusTarget} {...sceneProps} />
                     <ReportReady onReady={handleReady} />

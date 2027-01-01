@@ -1,7 +1,7 @@
 // Line drawings for the quick tour. They use the same colours as the 3D view.
 import { CalendarDays, MapPin, Pause, RotateCcw } from 'lucide-react';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
-import { NAKSHATRA_FIGURES, SKY_FIGURES } from '@/data/constellations';
+import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '@/data/constellations';
 import { starPosition, starSize, starsOfTarget, symbolLines } from '@/lib/sky';
 
 const GOLD = '#e3a857';
@@ -62,7 +62,7 @@ const drawing = (() => {
     return {
         leo: path(outlines[0].map((line) => line.map(place))),
         magha: path(outlines[1].map((line) => line.map(place))),
-        leoLines: path(SKY_FIGURES.find(({ rasi }) => rasi === 4).lines.map((chain) => chain.map(star))),
+        leoLines: path(figureLines(SKY_FIGURES.find(({ rasi }) => rasi === 4)).map((chain) => chain.map(star))),
         maghaLines: path(NAKSHATRA_FIGURES.Magha.lines.map((chain) => chain.map(star))),
         stars: starsOfTarget(LEO).map((id) => ({ id, at: star(id), r: starSize(id) * 0.42 })),
         regulus: star(REGULUS),
