@@ -195,7 +195,7 @@ export const UI_STRINGS = {
         hideList: "Hide list",
         funFactsTitle: "The astronomy behind the calendar",
         funFactsSubtitle: "Short explanations, with traditional belief and measured fact kept apart",
-        highlightedMonthNote: "Month 1 is Chaitra because Ugadi, the new year, is its first day. The highlighted month is the one at the selected time (Amanta).",
+        highlightedMonthNote: "Month 1 is Chaitra because Ugadi, the new year, is its first day. The highlighted month is the one at the selected time (Amanta). Choose a month to see its Nakshatra in the 3D view.",
         yearNames: "The 60 year names (Samvatsara)",
         highlightedYearNote: "The highlighted year is the one at the selected time.",
         scaleNote: "Distances from the Sun are to scale. Body sizes and the Moon's distance are exaggerated. Directions and angles come from the ephemeris."
@@ -393,7 +393,7 @@ export const UI_STRINGS = {
         hideList: "జాబితా దాచండి",
         funFactsTitle: "ఖగోళ విజ్ఞాన విశేషాలు",
         funFactsSubtitle: "సంప్రదాయ నమ్మకాలను, కొలిచిన వాస్తవాలను వేర్వేరుగా చూపే చిన్న వివరణలు",
-        highlightedMonthNote: "ఉగాది చైత్ర మాసపు మొదటి రోజు కాబట్టి చైత్రం 1వ మాసం. హైలైట్ చేసినది ఎంచుకున్న సమయంలోని మాసం (అమాంత).",
+        highlightedMonthNote: "ఉగాది చైత్ర మాసపు మొదటి రోజు కాబట్టి చైత్రం 1వ మాసం. హైలైట్ చేసినది ఎంచుకున్న సమయంలోని మాసం (అమాంత). ఒక మాసాన్ని ఎంచుకుంటే దాని నక్షత్రం 3D దృశ్యంలో కనిపిస్తుంది.",
         yearNames: "60 సంవత్సరాల పేర్లు",
         highlightedYearNote: "హైలైట్ చేసినది ఎంచుకున్న సమయంలోని సంవత్సరం.",
         scaleNote: "సూర్యుని నుండి దూరాలు నిజమైన నిష్పత్తిలో ఉన్నాయి. గ్రహాల పరిమాణాలు, చంద్రుని దూరం పెద్దవిగా చూపబడ్డాయి. దిశలు, కోణాలు ఖగోళ గణన నుండి వచ్చినవే."

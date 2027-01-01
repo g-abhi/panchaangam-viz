@@ -57,3 +57,17 @@ test('the Navagraha Stotram has a verse for each graha, in weekday order, in bot
         assert.ok(meaning.en && meaning.te);
     }
 });
+
+test('each month opens the Nakshatras it is named after', () => {
+    const start = (name) => name.slice(0, 4).toLowerCase();
+    names.MAASAM_NAKSHATRA_ORIGINS.forEach(({ en, te, nakshatras }, month) => {
+        assert.equal(te.split(' / ').length, nakshatras.length);
+        const opened = nakshatras.map((i) => names.NAKSHATRAS.en[i]);
+        assert.deepEqual(opened.map(start), en.split(' / ').map(start));
+        // Purvashadha and Purva Bhadrapada both start with Purva, so check the second part against the month.
+        if (nakshatras.length === 2) {
+            const family = names.MAASAMS.en[month].slice(1, 7).toLowerCase();
+            for (const name of opened) assert.ok(name.toLowerCase().includes(family), name);
+        }
+    });
+});

@@ -1,7 +1,8 @@
+import { Fragment } from 'react';
 import { Orbit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PLANETARY_DIRECTION_TABLE } from '@/data/astrologyData';
-import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, RASIS, SAMVATSARAMS } from '@/data/calendarNames';
+import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, NAKSHATRAS, RASIS, SAMVATSARAMS } from '@/data/calendarNames';
 import { FACT_TABLES } from '@/data/factTables';
 import { PUSHKARALU_RIVERS } from '@/data/pushkaram';
 import { ECLIPSE_VERSES, NAVAGRAHA_STOTRAM } from '@/data/verses';
@@ -34,13 +35,29 @@ const RiverList = ({ lang }) => (
     </ul>
 );
 
-/** The twelve months, numbered down each column from Chaitra, with the current one marked. */
-const MonthList = ({ lang, activeIndex }) => (
+/** The twelve months, numbered down each column from Chaitra, with the current one marked. Each opens its Nakshatra. */
+const MonthList = ({ lang, activeIndex, onSelect }) => (
     <ol className="grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-3 gap-y-2 text-xs sm:grid-cols-3 sm:grid-rows-4">
         {MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => (
-            <li key={origin.en} aria-current={i === activeIndex || undefined} className={`rounded px-1.5 py-1 ${i === activeIndex ? 'bg-accent' : ''}`}>
-                <div className="font-semibold">{i + 1}. {MAASAMS[lang][i]}</div>
-                <div className="text-muted-foreground">{origin[lang]}</div>
+            <li key={MAASAMS.en[i]} aria-current={i === activeIndex || undefined} className={`rounded px-1.5 py-1 ${i === activeIndex ? 'bg-accent' : ''}`}>
+                {origin.nakshatras.length === 1 ? (
+                    <button type="button" onClick={() => onSelect(`NAK_${origin.nakshatras[0]}`)} className="block w-full text-left">
+                        <span className="block font-semibold">{i + 1}. {MAASAMS[lang][i]}</span>
+                        <span className="link font-normal text-muted-foreground">{origin[lang]}</span>
+                    </button>
+                ) : (
+                    <>
+                        <div className="font-semibold">{i + 1}. {MAASAMS[lang][i]}</div>
+                        <div className="text-muted-foreground">
+                            {origin[lang].split(' / ').map((name, n) => (
+                                <Fragment key={name}>
+                                    {n > 0 && ' / '}
+                                    <button type="button" onClick={() => onSelect(`NAK_${origin.nakshatras[n]}`)} aria-label={NAKSHATRAS[lang][origin.nakshatras[n]]} className="link text-left font-normal text-muted-foreground">{name}</button>
+                                </Fragment>
+                            ))}
+                        </div>
+                    </>
+                )}
             </li>
         ))}
     </ol>
@@ -72,7 +89,7 @@ export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAni
         case 'maasam_names':
             return (
                 <>
-                    <MonthList lang={lang} activeIndex={data.amantaIdx} />
+                    <MonthList lang={lang} activeIndex={data.amantaIdx} onSelect={onSelect} />
                     <p className="field-label">{ui.highlightedMonthNote}</p>
                 </>
             );

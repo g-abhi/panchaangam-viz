@@ -96,3 +96,4 @@
 65. Each verse of the Navagraha Stotram has a small picture of its graha, as the 3D view shows it.
 66. The Navagraha article explains Rahu Kalam and Yamagandam.
 67. The Bhugol article has a picture of Earth, showing India, that opens Earth in the 3D view.
+68. Each month in the lunar months list opens its Nakshatra in the 3D view; months named after a pair have a link for each.

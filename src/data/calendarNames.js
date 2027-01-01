@@ -71,18 +71,19 @@ export const SAMVATSARAMS = {
     ]
 };
 
-/** The Nakshatra(s) near which each lunar month's Full Moon falls, giving the month its name. */
+/** The Nakshatra(s) near which each lunar month's Full Moon falls, giving the month its name.
+ *  `nakshatras` are their indexes, in the order of the names on either side of a slash. */
 export const MAASAM_NAKSHATRA_ORIGINS = [
-    { en: "Chitra", te: "చిత్ర" },
-    { en: "Vishakha", te: "విశాఖ" },
-    { en: "Jyeshtha", te: "జ్యేష్ఠ" },
-    { en: "Purva / Uttara Ashadha", te: "పూర్వ / ఉత్తరాషాఢ" },
-    { en: "Shravana", te: "శ్రవణం" },
-    { en: "Purva / Uttara Bhadrapada", te: "పూర్వ / ఉత్తరాభాద్ర" },
-    { en: "Ashwini", te: "అశ్విని" },
-    { en: "Krittika", te: "కృత్తిక" },
-    { en: "Mrigashira", te: "మృగశిర" },
-    { en: "Pushyami", te: "పుష్యమి" },
-    { en: "Magha", te: "మఖ" },
-    { en: "Purva / Uttara Phalguni", te: "పూర్వ / ఉత్తర ఫల్గుణి" }
+    { en: "Chitra", te: "చిత్ర", nakshatras: [13] },
+    { en: "Vishakha", te: "విశాఖ", nakshatras: [15] },
+    { en: "Jyeshtha", te: "జ్యేష్ఠ", nakshatras: [17] },
+    { en: "Purva / Uttara", te: "పూర్వ / ఉత్తరాషాఢ", nakshatras: [19, 20] },
+    { en: "Shravana", te: "శ్రవణం", nakshatras: [21] },
+    { en: "Purva / Uttara", te: "పూర్వ / ఉత్తరాభాద్ర", nakshatras: [24, 25] },
+    { en: "Ashwini", te: "అశ్విని", nakshatras: [0] },
+    { en: "Krittika", te: "కృత్తిక", nakshatras: [2] },
+    { en: "Mrigashira", te: "మృగశిర", nakshatras: [4] },
+    { en: "Pushyami", te: "పుష్యమి", nakshatras: [7] },
+    { en: "Magha", te: "మఖ", nakshatras: [9] },
+    { en: "Purva / Uttara", te: "పూర్వ / ఉత్తర ఫల్గుణి", nakshatras: [10, 11] }
 ];
