@@ -1,4 +1,4 @@
-// The quick tour. Six pages; each has a drawing (TourArt.jsx), one idea and three things to try.
+// The quick tour. Six pages; each has a drawing (TourArt.jsx), one idea and a few things to try.
 // `points` are [action, explanation] pairs.
 
 export const TOUR_STEPS = [
@@ -31,6 +31,7 @@ export const TOUR_STEPS = [
             points: [
                 ['Drag to turn, scroll or pinch to zoom', 'Drag with the right button or two fingers to slide.'],
                 ['Click any body, Rasi or Nakshatra', 'The camera goes there and a card opens with its details.'],
+                ['Click a star', 'The shape of its Nakshatra appears. Click the star again for its Rasi: here Magha, a throne, then Leo, a lion.'],
                 ['Use the bar at the bottom', 'Zodiac, Solar System and Earth & Moon are ready-made views. Solar System brings you back to the full view.'],
             ],
         },
@@ -40,6 +41,7 @@ export const TOUR_STEPS = [
             points: [
                 ['తిప్పడానికి డ్రాగ్, జూమ్‌కు స్క్రోల్ లేదా పించ్', 'పక్కకు జరపడానికి కుడి బటన్‌తో లేదా రెండు వేళ్లతో డ్రాగ్ చేయండి.'],
                 ['ఏదైనా గ్రహం, రాశి లేదా నక్షత్రాన్ని క్లిక్ చేయండి', 'కెమెరా అక్కడికి వెళ్తుంది; వివరాల కార్డ్ తెరుచుకుంటుంది.'],
+                ['ఒక తారను క్లిక్ చేయండి', 'దాని నక్షత్రపు ఆకారం కనిపిస్తుంది. అదే తారను మళ్లీ క్లిక్ చేస్తే దాని రాశి ఆకారం వస్తుంది: ఇక్కడ మొదట మఖ (సింహాసనం), తర్వాత సింహ రాశి (సింహం).'],
                 ['కింది బార్‌ను వాడండి', 'రాశిచక్రం, సౌర కుటుంబం, భూమి & చంద్రుడు సిద్ధంగా ఉన్న దృశ్యాలు. సౌర కుటుంబం నొక్కితే పూర్తి దృశ్యానికి తిరిగి వస్తారు.'],
             ],
         },

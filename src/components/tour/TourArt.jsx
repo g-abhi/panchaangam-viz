@@ -1,5 +1,8 @@
 // Line drawings for the quick tour. They use the same colours as the 3D view.
 import { CalendarDays, MapPin, Pause, RotateCcw } from 'lucide-react';
+import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
+import { NAKSHATRA_FIGURES, SKY_FIGURES } from '@/data/constellations';
+import { starPosition, starSize, starsOfTarget, symbolLines } from '@/lib/sky';
 
 const GOLD = '#e3a857';
 const BLUE = '#86b9d6';
@@ -41,21 +44,63 @@ const Welcome = ({ ui }) => (
     </Sky>
 );
 
-const Move = ({ ui }) => (
-    <Sky>
-        <ellipse cx="150" cy="80" rx="86" ry="30" fill="none" stroke={FAINT} />
-        <circle cx="150" cy="80" r="20" fill="#5b8fc0" />
-        <rect x="122" y="28" width="56" height="19" rx="3" fill={GOLD} />
-        <text x="150" y="41.5" fontSize="11" fontWeight="600" textAnchor="middle" fill="#1a1511">{ui.earth}</text>
-        <path d="M74 128 C110 146 190 146 226 128" fill="none" stroke={INK} strokeWidth="1.6" />
-        <path d="M80 122 L73 128 L82 132 M220 122 L227 128 L218 132" fill="none" stroke={INK} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="258" y="34" width="78" height="96" rx="4" fill="#211c17" stroke={FAINT} />
-        <rect x="268" y="46" width="42" height="5" rx="2" fill={GOLD} />
-        {[62, 74, 86, 98].map((y, i) => <rect key={y} x="268" y={y} width={[56, 48, 54, 36][i]} height="3.5" rx="1.5" fill={FAINT} />)}
-        <rect x="268" y="112" width="58" height="9" rx="2" fill={GOLD} opacity="0.8" />
-        <path d="M184 78 L246 78" stroke={FAINT} strokeDasharray="3 4" />
-    </Sky>
-);
+// Magha and Leo from the real star data, laid flat: longitude grows to the left, latitude upwards.
+const LEO = 'RASI_4';
+const MAGHA = 'NAK_9';
+const REGULUS = 'alLeo';
+const flat = ([x, y, z]) => [(-Math.atan2(-z, x) * 180) / Math.PI, (-Math.asin(y) * 180) / Math.PI];
+const drawing = (() => {
+    const outlines = [LEO, MAGHA].map((target) => symbolLines(target, 1).map((line) => line.map(flat)));
+    const all = outlines.flat(2);
+    const [xs, ys] = [0, 1].map((axis) => all.map((point) => point[axis]));
+    const [left, top] = [Math.min(...xs), Math.min(...ys)];
+    const scale = Math.min(222 / (Math.max(...xs) - left), 138 / (Math.max(...ys) - top));
+    const marginTop = (170 - (Math.max(...ys) - top) * scale) / 2;
+    const place = ([x, y]) => [16 + (x - left) * scale, marginTop + (y - top) * scale].map((v) => Number(v.toFixed(1)));
+    const star = (id) => place(flat(starPosition(id, 1)));
+    const path = (lines) => lines.map((line) => `M${line.map((point) => point.join(' ')).join('L')}`).join('');
+    return {
+        leo: path(outlines[0].map((line) => line.map(place))),
+        magha: path(outlines[1].map((line) => line.map(place))),
+        leoLines: path(SKY_FIGURES.find(({ rasi }) => rasi === 4).lines.map((chain) => chain.map(star))),
+        maghaLines: path(NAKSHATRA_FIGURES.Magha.lines.map((chain) => chain.map(star))),
+        stars: starsOfTarget(LEO).map((id) => ({ id, at: star(id), r: starSize(id) * 0.42 })),
+        regulus: star(REGULUS),
+    };
+})();
+
+/** A star is clicked twice: first its Nakshatra's shape appears, then its Rasi's. Timing is in index.css. */
+const Move = ({ lang }) => {
+    const [x, y] = drawing.regulus;
+    const cardTitle = (text, color, className) => (
+        <text x="268" y="56" fontSize="12" fontWeight="700" fill={color} className={className}>{text}</text>
+    );
+    return (
+        <Sky>
+            <path d={drawing.leoLines} fill="none" stroke={FAINT} />
+            <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+                <g className="tour-first">
+                    <path d={drawing.magha} stroke="#d9eefc" strokeWidth="1.2" />
+                    <path d={drawing.maghaLines} stroke={BLUE} strokeWidth="1.8" />
+                </g>
+                <g className="tour-second">
+                    <path d={drawing.leo} stroke="#f6dfb0" strokeWidth="1.2" />
+                    <path d={drawing.leoLines} stroke={GOLD} strokeWidth="1.8" />
+                </g>
+            </g>
+            {drawing.stars.map(({ id, at, r }) => <circle key={id} cx={at[0]} cy={at[1]} r={r} fill="#ffe9a8" />)}
+
+            <rect x="258" y="34" width="86" height="100" rx="4" fill="#211c17" stroke={FAINT} />
+            {cardTitle(NAKSHATRAS[lang][9], BLUE, 'tour-first')}
+            {cardTitle(RASIS[lang][4], GOLD, 'tour-second')}
+            {[68, 80, 92, 104].map((top, i) => <rect key={top} x="268" y={top} width={[62, 52, 58, 38][i]} height="3.5" rx="1.5" fill={FAINT} />)}
+            <rect x="268" y="116" width="66" height="9" rx="2" fill={GOLD} opacity="0.8" />
+
+            <circle cx={x} cy={y} r="11" fill="none" stroke={INK} strokeWidth="1.6" className="tour-tap" />
+            <path d="M0 0 L0 15 L4 11.5 L6.8 17.5 L9.4 16.3 L6.7 10.6 L11.5 10.3 Z" transform={`translate(${x + 1} ${y + 1})`} fill={INK} stroke="#000" strokeWidth="0.8" />
+        </Sky>
+    );
+};
 
 const Read = ({ ui }) => {
     // Schematic: Earth at the centre, Sun beam at 25°, Moon beam at 85° (60° apart = 5 Tithis).

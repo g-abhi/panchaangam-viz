@@ -191,7 +191,7 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                         <Html
                             position={[radius, 1.0, 0]}
                             center
-                            zIndexRange={[isSelected ? 112 : 100, 0]}
+                            zIndexRange={[isSelected || isFocused ? 112 : 100, 0]}
                             style={{ pointerEvents: 'none' }}
                         >
                             <div className="relative flex flex-col items-center group pointer-events-auto">
@@ -205,7 +205,7 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                                         e.stopPropagation();
                                         onFocus?.(`${targetPrefix.toUpperCase()}_${i}`);
                                     }}
-                                    className={`touch-manipulation cursor-pointer whitespace-nowrap rounded border px-1.5 py-px font-sans font-semibold transition-opacity ${isSelected || isFocused ? '' : dimmed ? 'opacity-25 group-hover:opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
+                                    className={`touch-manipulation cursor-pointer whitespace-nowrap rounded border px-1.5 py-px font-sans transition-opacity ${isSelected || isFocused ? 'font-bold' : 'font-medium'} ${isSelected || isFocused ? '' : dimmed ? 'opacity-25 group-hover:opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
                                     style={{
                                         backgroundColor: isSelected ? color : 'rgba(0,0,0,0.72)',
                                         color: isSelected ? '#1a1511' : color,

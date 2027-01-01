@@ -4,7 +4,7 @@ import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
 import { SYMBOLS } from '../src/data/symbols.js';
 import { FACT_TABLES, NAKSHATRAS_OFF_ZODIAC } from '../src/data/factTables.js';
 import { STARS } from '../src/data/stars.js';
-import { starPosition, starsOfTarget, symbolLines } from '../src/lib/sky.js';
+import { figureSegments, nextTarget, starPosition, starsOfTarget, symbolLines, targetsOfStar } from '../src/lib/sky.js';
 
 test('every star used in a figure has a position', () => {
     for (const { stars = [], lines } of [...Object.values(NAKSHATRA_FIGURES), ...SKY_FIGURES]) {
@@ -56,4 +56,18 @@ test('the article on Nakshatra stars matches the star data', () => {
     const before = (index, id) => (index * 40) / 3 - STARS[id][0];
     assert.equal(Math.round(before(17, 'alSco')), 1);
     assert.equal(Math.round(before(14, 'alBoo')), 6);
+});
+
+test('clicking a star selects its Nakshatra, then its Rasi', () => {
+    assert.deepEqual(targetsOfStar('alLeo'), ['NAK_9', 'RASI_4']); // Regulus: Magha, Leo
+    assert.deepEqual(targetsOfStar('alSco'), ['NAK_17', 'RASI_7']); // Antares: Jyeshtha, Scorpio
+    assert.deepEqual(targetsOfStar('alBoo'), ['NAK_14']); // Arcturus: Swati, outside the zodiac
+    assert.deepEqual(targetsOfStar('beGem'), ['NAK_6', 'RASI_2']);
+    assert.deepEqual(targetsOfStar('deCap'), ['RASI_9']);
+    assert.match(targetsOfStar('beOri')[0], /^NAK_[45]$/); // Rigel: a Nakshatra in Orion
+    assert.equal(nextTarget(['NAK_9', 'RASI_4'], 'SUN'), 'NAK_9');
+    assert.equal(nextTarget(['NAK_9', 'RASI_4'], 'NAK_9'), 'RASI_4');
+    assert.equal(nextTarget(['NAK_9', 'RASI_4'], 'RASI_4'), 'NAK_9');
+    for (const id of Object.keys(STARS)) assert.ok(targetsOfStar(id).length > 0, id);
+    for (const { targets } of figureSegments()) assert.ok(targets.length > 0);
 });

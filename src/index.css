@@ -172,3 +172,40 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Quick tour, page 2: a star is clicked at 1 s (its Nakshatra appears) and at 4.5 s (its Rasi appears). */
+.tour-first {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tour-first {
+    animation: tour-first 4.9s linear both;
+  }
+
+  .tour-second {
+    animation: tour-appear 0.5s ease-out 4.7s both;
+  }
+
+  .tour-tap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tour-tap 3.5s ease-out 1s 2 both;
+  }
+}
+
+@keyframes tour-first {
+  0%, 24% { opacity: 0; }
+  34%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes tour-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tour-tap {
+  0% { opacity: 1; transform: scale(0.2); }
+  18%, 100% { opacity: 0; transform: scale(1.5); }
+}

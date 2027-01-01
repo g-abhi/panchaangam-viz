@@ -56,3 +56,34 @@ export const symbolLines = (target, radius) => {
         return point.map((v) => v * scale);
     }));
 };
+
+const figuresWith = (id) => SKY_FIGURES.filter(({ lines }) => lines.some((chain) => chain.includes(id)));
+const nakshatraWith = (id) => NAKSHATRAS.en.findIndex((name) => NAKSHATRA_FIGURES[name].stars.includes(id));
+const gap = (a, b) => Math.hypot(...starPosition(a, 1).map((v, i) => v - starPosition(b, 1)[i]));
+
+/**
+ * What a star stands for: its Nakshatra, then the Rasi whose constellation it is in. A star with neither,
+ * such as Rigel in Orion, stands for the nearest Nakshatra of its constellation.
+ */
+export const targetsOfStar = (id) => {
+    const figures = figuresWith(id);
+    const targets = figures.filter(({ rasi }) => rasi !== undefined).map(({ rasi }) => `RASI_${rasi}`);
+    const nakshatra = nakshatraWith(id);
+    if (nakshatra >= 0) return [`NAK_${nakshatra}`, ...targets];
+    if (targets.length > 0) return targets;
+    const neighbours = figures.flatMap(({ lines }) => lines.flat()).filter((other) => nakshatraWith(other) >= 0);
+    const nearest = neighbours.reduce((best, other) => (gap(id, other) < gap(id, best) ? other : best));
+    return [`NAK_${nakshatraWith(nearest)}`];
+};
+
+/** Every line between two stars, with what it stands for. Lines of Nakshatras come first. */
+export const figureSegments = () => {
+    const pairs = (lines, targetsOf) => lines.flatMap((chain) => chain.slice(1).map((end, i) => ({ start: chain[i], end, targets: targetsOf(chain[i]) })));
+    return [
+        ...NAKSHATRAS.en.flatMap((name) => pairs(NAKSHATRA_FIGURES[name].lines, targetsOfStar)),
+        ...SKY_FIGURES.flatMap(({ rasi, lines }) => pairs(lines, rasi === undefined ? targetsOfStar : () => [`RASI_${rasi}`])),
+    ];
+};
+
+/** The target a click selects: the first one, or the next one when it is already selected. */
+export const nextTarget = (targets, current) => targets[(targets.indexOf(current) + 1) % targets.length];

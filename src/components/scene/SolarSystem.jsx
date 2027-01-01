@@ -14,6 +14,7 @@ import HighlightBeam from './HighlightBeam.jsx';
 import LunarNodes from './LunarNodes.jsx';
 import OrbitalTrail from './OrbitalTrail.jsx';
 import PlanetOrbit from './PlanetOrbit.jsx';
+import StarHitAreas from './StarHitAreas.jsx';
 import StarSky from './StarSky.jsx';
 import SunCorona from './SunCorona.jsx';
 import { useBodyTextures } from './textures.js';
@@ -453,6 +454,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
             <ambientLight intensity={0.25} />
 
+            <StarHitAreas focusTarget={focusTarget} onFocus={onFocus} onHover={setHoverTarget} />
             <StarSky ui={ui} lang={lang} activeNak={activeNak} targets={[focusTarget, hoverTarget, panelTarget]} />
         </group>
     );
