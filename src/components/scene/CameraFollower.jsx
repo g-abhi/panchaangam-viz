@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { starPosition, starsOfTarget } from '../../lib/sky.js';
+import { starPosition, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import { DEFAULT_FOCUS } from '../../lib/viewState.js';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 
@@ -48,7 +48,9 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
 
         if (!tight && !isPada) {
             const box = new THREE.Box3().setFromPoints([
-                pos, ...starsOfTarget(tKey).map((id) => new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION))),
+                pos,
+                ...starsOfTarget(tKey).map((id) => new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION))),
+                ...symbolLines(tKey, R_VIS_CONSTELLATION).flat().map((point) => new THREE.Vector3(...point)),
             ]);
             const sphere = box.getBoundingSphere(new THREE.Sphere());
             const halfFov = Math.atan(Math.tan(halfVFovRad) * Math.min(1, aspect));

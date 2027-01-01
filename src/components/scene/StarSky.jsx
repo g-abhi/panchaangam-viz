@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
 import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
 import { STARS } from '../../data/stars.js';
-import { starPosition, starSize, starsOfTarget } from '../../lib/sky.js';
+import { starPosition, starSize, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import BodyLabel from './BodyLabel.jsx';
 import { R_VIS_CONSTELLATION } from './sceneScale.js';
 
@@ -29,13 +29,23 @@ const Lines = ({ chains, color, opacity, lit }) => {
     return <Line segments points={points} color={color} transparent opacity={opacity} depthWrite={false} lineWidth={lit ? 2.2 : 1} raycast={NO_RAYCAST} />;
 };
 
+/** The traditional symbol drawn over its stars. */
+const SymbolOutline = ({ target }) => {
+    const points = useMemo(() => symbolLines(target, R_VIS_CONSTELLATION).flatMap((line) =>
+        line.slice(1).flatMap((point, i) => [line[i], point])), [target]);
+    return <Line segments points={points} color={target.startsWith('NAK') ? '#d9eefc' : '#f6dfb0'} transparent opacity={0.75} depthWrite={false} lineWidth={1.5} raycast={NO_RAYCAST} />;
+};
+
 /** Name on the side of a figure away from the zodiac ring. */
-const FigureLabel = ({ stars, tone, children }) => {
+const FigureLabel = ({ target, tone, children }) => {
     const position = useMemo(() => {
-        const box = new THREE.Box3().setFromPoints(stars.map((id) => new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION))));
+        const box = new THREE.Box3().setFromPoints([
+            ...starsOfTarget(target).map((id) => starPosition(id, R_VIS_CONSTELLATION)),
+            ...symbolLines(target, R_VIS_CONSTELLATION).flat(),
+        ].map((point) => new THREE.Vector3(...point)));
         const center = box.getCenter(new THREE.Vector3());
         return [center.x, center.y > BELOW_RING ? box.max.y + LABEL_GAP : box.min.y - LABEL_GAP, center.z];
-    }, [stars]);
+    }, [target]);
     return (
         <BodyLabel position={position} maxDistance={LABEL_MAX_DISTANCE} className={`pointer-events-none whitespace-nowrap text-[12px] ${tone}`}>
             {children}
@@ -46,7 +56,8 @@ const FigureLabel = ({ stars, tone, children }) => {
 /**
  * The real stars behind the zodiac ring, in their true directions and drawn by true brightness.
  * The stars of each Nakshatra stand out; those of the Moon's Nakshatra and of every Nakshatra or
- * Rasi in `targets` are lit. The ones in `targets` are named or, without any, the Moon's.
+ * Rasi in `targets` are lit. The ones in `targets` also show
+ * their symbol and name; without any, the Moon's Nakshatra is named.
  */
 function StarSky({ ui, lang, activeNak, targets }) {
     const starsRef = useRef();
@@ -83,11 +94,12 @@ function StarSky({ ui, lang, activeNak, targets }) {
                 return <Lines key={name} chains={NAKSHATRA_FIGURES[name].lines} color={isShown ? '#a5dcff' : '#86b9d6'} opacity={isShown ? 1 : 0.6} lit={isShown} />;
             })}
 
+            {chosen.map((target) => <SymbolOutline key={target} target={target} />)}
             {(chosen.length > 0 ? chosen : shown).map((target) => {
                 const [kind, index] = target.split('_');
                 const isNakshatra = kind === 'NAK';
                 return (
-                    <FigureLabel key={target} stars={starsOfTarget(target)} tone={isNakshatra ? 'text-lunar' : 'text-solar'}>
+                    <FigureLabel key={target} target={target} tone={isNakshatra ? 'text-lunar' : 'text-solar'}>
                         {isNakshatra
                             ? `${NAKSHATRAS[lang][index]} · ${NAKSHATRA_FIGURES[NAKSHATRAS.en[index]].label[lang]}`
                             : ui.starsOf.replace('{name}', RASIS[lang][index])}

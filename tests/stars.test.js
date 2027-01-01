@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../src/data/constellations.js';
+import { SYMBOLS } from '../src/data/symbols.js';
 import { STARS } from '../src/data/stars.js';
-import { starPosition, starsOfTarget } from '../src/lib/sky.js';
+import { starPosition, starsOfTarget, symbolLines } from '../src/lib/sky.js';
 
 test('every star used in a figure has a position', () => {
     for (const { stars = [], lines } of [...Object.values(NAKSHATRA_FIGURES), ...SKY_FIGURES]) {
@@ -22,4 +23,24 @@ test('stars lie on the sphere, and every Nakshatra and Rasi has some', () => {
     assert.ok(Math.abs(Math.hypot(...starPosition('alBoo', 100)) - 100) < 1e-9);
     for (let i = 0; i < 27; i++) assert.ok(starsOfTarget(`NAK_${i}`).length > 0);
     for (let i = 0; i < 12; i++) assert.ok(starsOfTarget(`RASI_${i}`).length > 3);
+});
+
+test('every Rasi and Nakshatra has a symbol, drawn close to its stars', () => {
+    assert.equal(Object.keys(SYMBOLS).length, 39);
+    for (const target of Object.keys(SYMBOLS)) {
+        const points = symbolLines(target, 1).flat();
+        assert.ok(points.every((p) => Math.abs(Math.hypot(...p) - 1) < 1e-9), target);
+        // No star is more than 8° from the drawing.
+        for (const id of starsOfTarget(target)) {
+            const star = starPosition(id, 1);
+            const nearest = Math.min(...points.map((p) => Math.hypot(p[0] - star[0], p[1] - star[1], p[2] - star[2])));
+            assert.ok(nearest < 0.14, `${target} ${id} ${nearest}`);
+        }
+    }
+});
+
+test('the lion faces west, with its tail at Denebola', () => {
+    const points = symbolLines('RASI_4', 1).flat();
+    const tail = starPosition('beLeo', 1);
+    assert.ok(Math.min(...points.map((p) => Math.hypot(p[0] - tail[0], p[1] - tail[1], p[2] - tail[2]))) < 0.03);
 });

@@ -32,6 +32,7 @@ Ending times are solved from the ephemeris.
 - The rings are centred on the Sun, while Rasis and Nakshatras are defined as seen from Earth. The highlighted segments use the calculated longitude and always agree with the panel.
 - The stars behind the rings are real: positions and brightness come from the star catalogue that ships with the Swiss Ephemeris (five faint ones from published Hipparcos and Gaia values). They are placed by sidereal longitude and ecliptic latitude, as seen from the Sun's place in the model. The Pleiades are drawn 5 times larger so that their stars can be told apart. The small background stars are decoration.
 - The stars of each Nakshatra follow E. Burgess's identification (1860). Texts differ on some of them, and Shatabhisha and Revati show only their principal star.
+- The outlines shown for a selected Rasi or Nakshatra (a lion for Simha, a hand for Hasta) are our own drawings of the traditional symbols, fitted to the real stars. Nakshatra symbols differ between texts; the app shows one per Nakshatra.
 - The 27 Nakshatras are equal divisions of 13°20′, but their stars are not evenly spaced. Some therefore stand outside their own division: Arcturus, the star of Swati, is about 6° before it.
 - The explanations of names follow standard dictionaries. Where the origin is uncertain or only traditional, the card says so.
 
