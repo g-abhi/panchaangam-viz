@@ -80,3 +80,4 @@
 49. Distances from the Sun are now to scale, with the real oval orbits, and the rings and stars are centred on Earth. Before, distances were compressed and the rings were centred on the Sun, so a planet could appear in front of the wrong Rasi.
 50. Dropdowns no longer show a second arrow in browsers that draw their own.
 51. Mercury no longer has black patches at its poles. Its picture had strips of empty space above and below the map.
+52. Mercury has a new surface picture, made by `scripts/make-mercury-texture.py`. It has no seam and no stretched poles. The craters are invented, not a map of the real ones.
