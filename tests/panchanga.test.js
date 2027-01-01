@@ -1,9 +1,10 @@
 import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
-import { initEphemeris, swe, findNewMoon, findUgadi, sunLongitude } from '../src/lib/ephemeris.js';
+import { initEphemeris, siderealFlags, swe, findNewMoon, findUgadi, sunLongitude } from '../src/lib/ephemeris.js';
 import { computePanchanga, karanaIndex, samvatsaraIndex } from '../src/lib/panchanga.js';
 import { SAMVATSARAS } from '../src/data/calendarNames.js';
-import { fromJD, toJD } from '../src/lib/time.js';
+import { norm } from '../src/lib/angles.js';
+import { formatTime, fromJD, toJD } from '../src/lib/time.js';
 
 const HYDERABAD = { lat: 17.385, lon: 78.4867, alt: 0, timezone: 'Asia/Kolkata' };
 const at = (iso, location = HYDERABAD, lang = 'en') => computePanchanga(toJD(Date.parse(iso)), location, lang);
@@ -114,5 +115,25 @@ test('Ugadi is a new moon with the Sun in Mīna', () => {
     for (const year of [1850, 2000, 2026, 2300]) {
         const lon = sunLongitude(findUgadi(year));
         assert.ok(lon >= 330 || lon < 1, `${year}: ${lon}`);
+    }
+});
+
+test('the Pada changes at the time shown, and the last one ends with the Nakshatra', () => {
+    const MINUTE = 1 / 1440;
+    let jd = toJD(Date.parse('2027-01-01T18:00:00Z'));
+    for (let i = 0; i < 12; i++) {
+        const now = computePanchanga(jd, HYDERABAD);
+        assert.equal(now.padaUntil === now.nakshatraUntil, now.pada === 4, `Pada ${now.pada}`);
+        // Step to the first minute of the next Pada.
+        let next = now;
+        for (let t = jd; next.pada === now.pada; t += MINUTE) {
+            assert.ok(t - jd < 0.35);
+            jd = t;
+            const moon = norm(swe.calc_ut(t, swe.SE_MOON, siderealFlags())[0]);
+            next = { pada: Math.floor((moon % (360 / 27)) / (360 / 108)) + 1 };
+        }
+        const shown = now.padaUntil.replace(/ \(.*/, '');
+        const near = [jd - MINUTE, jd].map((t) => formatTime(t, HYDERABAD.timezone));
+        assert.ok(near.includes(shown), `${shown} is not ${near.join(' or ')}`);
     }
 });

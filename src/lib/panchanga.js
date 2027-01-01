@@ -154,6 +154,7 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
         nakIdx,
         nakshatraUntil: until((nakIdx + 1) * NAKSHATRA_SPAN, 'NAKSHATRA'),
         pada,
+        padaUntil: until((Math.floor(moon / PADA_SPAN) + 1) * PADA_SPAN, 'NAKSHATRA'), // both are the Moon's longitude
         moonRasi: rashiName(moonRasiIdx, lang),
         yoga: YOGAS[lang][yogaIdx],
         yogaIdx,

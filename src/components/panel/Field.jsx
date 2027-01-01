@@ -1,12 +1,15 @@
 import SkyText from '@/components/SkyText';
 import HelpTip from './HelpTip';
 
+const Until = ({ time, ui }) => <div className="field-label mt-0.5 tabular-nums">{ui.untilPre} {time}{ui.untilPost}</div>;
+
 /**
  * One calendar value. When `onShow` is given, the value is a button that points to it in the
  * 3D view, and hovering highlights the matching part of the scene.
  * `linkTitle` replaces the button's tooltip, and `suffix` is the end of the value, left out of the link.
+ * `pada` is the quarter of the value that the Moon is in, with its own end, `padaUntil`.
  */
-export default function Field({ label, value, until, help, ui, pada, suffix = '', linkTitle = ui.showInSky, isActive = false, onHover, onLeave, onShow }) {
+export default function Field({ label, value, until, help, ui, pada, padaUntil, suffix = '', linkTitle = ui.showInSky, isActive = false, onHover, onLeave, onShow }) {
     return (
         <div
             onMouseEnter={onHover}
@@ -27,19 +30,18 @@ export default function Field({ label, value, until, help, ui, pada, suffix = ''
             ) : (
                 <div className="text-[15px] font-semibold leading-snug">{value}</div>
             )}
+            {until && <Until time={until} ui={ui} />}
             {pada && (
-                <div className="mt-1 flex items-center gap-2">
-                    <div className="flex max-w-[88px] flex-1 gap-1" aria-hidden="true">
-                        {[1, 2, 3, 4].map((p) => (
-                            <div key={p} className={`h-1 flex-1 rounded-full ${p === pada ? 'bg-primary' : 'bg-secondary'}`} />
-                        ))}
+                <div className="mt-2">
+                    <div className="flex items-center gap-2">
+                        <div className="flex max-w-[88px] flex-1 gap-1" aria-hidden="true">
+                            {[1, 2, 3, 4].map((p) => (
+                                <div key={p} className={`h-1 flex-1 rounded-full ${p === pada ? 'bg-primary' : 'bg-secondary'}`} />
+                            ))}
+                        </div>
+                        <span className="field-label tabular-nums"><SkyText>{`${ui.pada} ${pada}`}</SkyText></span>
                     </div>
-                    <span className="field-label tabular-nums"><SkyText>{`${ui.pada} ${pada}`}</SkyText></span>
-                </div>
-            )}
-            {until && (
-                <div className="field-label mt-0.5 tabular-nums">
-                    {ui.untilPre} {until}{ui.untilPost}
+                    <Until time={padaUntil} ui={ui} />
                 </div>
             )}
         </div>

@@ -44,7 +44,7 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
                     help={ui.varaDesc}
                     ui={ui}
                 />
-                <Field label={ui.nakshatra} value={data.nakshatra} until={data.nakshatraUntil} pada={data.pada} help={ui.nakshatraDesc} ui={ui} {...linked('nakshatra')} />
+                <Field label={ui.nakshatra} value={data.nakshatra} until={data.nakshatraUntil} pada={data.pada} padaUntil={data.padaUntil} help={ui.nakshatraDesc} ui={ui} {...linked('nakshatra')} />
                 <Field label={ui.moonRasi} value={data.moonRasi} help={ui.moonRasiDesc} ui={ui} {...linked('moonRasi')} />
                 <Field label={ui.yoga} value={data.yoga} until={data.yogaUntil} help={ui.yogaDesc} ui={ui} />
                 <Field label={ui.karana} value={data.karana} until={data.karanaUntil} help={ui.karanaDesc} ui={ui} />
