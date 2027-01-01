@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { placeLabel } from './labelPlacement.js';
 
 const UP = -Math.PI / 2;
+const RING_CLEARANCE = { x: 60, y: 16 }; // pixels; names are wider than they are tall
 const worldPosition = new THREE.Vector3();
 const centerPosition = new THREE.Vector3();
 
@@ -22,11 +23,14 @@ const toScreen = (vector, camera, size) => {
 /**
  * Name tag that keeps a constant, readable size on screen. Past `maxDistance` it is hidden.
  *
+ * With `clearRing` the tag moves towards the centre of the scene as the camera backs away, so that
+ * it does not cover the names on the zodiac ring.
+ *
  * With `bodyRadius` the tag is movable: `position` is the centre of the body, and the tag goes to
  * a free place around it. It prefers the top, or with `outwardFrom` (a ref to the group the body
  * circles) the side facing away from that centre.
  */
-export default function BodyLabel({ position, bodyRadius = null, outwardFrom = null, maxDistance = Infinity, selected = false, onClick, className = 'text-[13px]', children }) {
+export default function BodyLabel({ position, bodyRadius = null, outwardFrom = null, maxDistance = Infinity, clearRing = false, selected = false, onClick, className = 'text-[13px]', children }) {
     const anchorRef = useRef();
     const labelRef = useRef();
     const placeRef = useRef(0);
@@ -46,7 +50,16 @@ export default function BodyLabel({ position, bodyRadius = null, outwardFrom = n
 
         const tagSize = { width: label.offsetWidth, height: label.offsetHeight };
         if (bodyRadius === null) {
-            occupied.set(anchorRef, [{ x, y: y - tagSize.height / 2, ...tagSize }]);
+            const shift = { x: 0, y: 0 };
+            if (clearRing) {
+                const center = toScreen(centerPosition.set(0, 0, 0), camera, size);
+                const length = Math.hypot(center.x - x, center.y - y) || 1;
+                const amount = THREE.MathUtils.smoothstep(distance, 1100, 2400);
+                shift.x = (amount * RING_CLEARANCE.x * (center.x - x)) / length;
+                shift.y = (amount * RING_CLEARANCE.y * (center.y - y)) / length;
+                label.style.transform = `translate(${shift.x}px, calc(-50% + ${shift.y}px))`;
+            }
+            occupied.set(anchorRef, [{ x: x + shift.x, y: y + shift.y - tagSize.height / 2, ...tagSize }]);
             return;
         }
 

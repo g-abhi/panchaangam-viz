@@ -62,6 +62,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
     const [activeRasi, setActiveRasi] = useState(0);
     const [activeNak, setActiveNak] = useState(0);
+    const [hoverTarget, setHoverTarget] = useState(null);
     const [activePada, setActivePada] = useState(0);
     const [liveSky, setLiveSky] = useState({ sun: 0, moon: 0, tithi: '' });
 
@@ -248,6 +249,9 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
     });
 
+    // Pointing at a value in the panel shows the Padas of the Nakshatra or Rasi it names.
+    const panelTarget = { nakshatra: `NAK_${activeNak}`, rasi: `RASI_${activeRasi}`, moonRasi: `RASI_${Math.floor(liveSky.moon / 30)}` }[highlightedLimb] ?? null;
+
     return (
         <group>
             {/* Sun + Corona */}
@@ -281,6 +285,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                 focused={highlightedLimb === 'rasi'}
                 dimmed={highlightedLimb === 'nakshatra' || highlightedLimb === 'tithi'}
                 targetPrefix="rasi"
+                onHover={setHoverTarget}
                 targetsRef={targetsRef}
                 onFocus={onFocus}
                 focusTarget={focusTarget}
@@ -315,6 +320,10 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                 focused={highlightedLimb === 'nakshatra' || highlightedLimb === 'moonRasi'}
                 dimmed={highlightedLimb === 'rasi'}
                 targetPrefix="nak"
+                onHover={setHoverTarget}
+                padaTargets={[focusTarget, panelTarget]}
+                hoverTarget={hoverTarget}
+                markedPada={Math.floor(liveSky.sun / (10 / 3))}
                 targetsRef={targetsRef}
                 onFocus={onFocus}
                 focusTarget={focusTarget}

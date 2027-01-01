@@ -1,17 +1,17 @@
 import * as THREE from 'three';
 import { Html } from '@react-three/drei';
 import { toDMS } from '../../lib/angles.js';
+import { padasOfTarget } from '../../lib/padas.js';
 import BodyLabel from './BodyLabel.jsx';
 
-export default function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, activePada = null, labelSize = 12, showPadas = false, bandWidth = 10, focused = false, dimmed = false, targetPrefix = '', targetsRef = null, onFocus = null, focusTarget = null, occupantLabel = '' }) {
+export default function ZodiacWheel({ radius, segments, labels, dataKeys, color, activeIndex, activePada = null, labelSize = 12, showPadas = false, bandWidth = 10, focused = false, dimmed = false, targetPrefix = '', targetsRef = null, onFocus = null, focusTarget = null, occupantLabel = '', onHover = null, padaTargets = [], hoverTarget = null, markedPada = null }) {
     const angleStep = (Math.PI * 2) / segments;
     const innerR = radius - bandWidth / 2;
     const outerR = radius + bandWidth / 2;
     const dimFactor = dimmed ? 0.35 : 1.0;
-    // A selected Nakshatra that the Moon is not in shows its Padas too, until something else is selected.
-    const inspectedIndex = showPadas
-        ? labels.findIndex((_, i) => i !== activeIndex && focusTarget === `${targetPrefix.toUpperCase()}_${i}`)
-        : -1;
+    // The Moon's Nakshatra always shows its Padas; `padaTargets` lists the Nakshatras and Rasis selected or named in the panel, `hoverTarget` the one under the mouse.
+    const requestedPadas = [...new Set([...padaTargets, hoverTarget].flatMap(padasOfTarget))];
+    const inspectedPadas = requestedPadas.filter((pada) => Math.floor(pada / 4) !== activeIndex);
 
     return (
         <group>
@@ -58,21 +58,21 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
 
             {/* Pada sub-dividers (only for Nakshatras) */}
             {showPadas && labels.map((_, i) => {
-                const isActiveNak = i === activeIndex || i === inspectedIndex;
                 return [1, 2, 3].map(p => {
                     const subAngle = (i * angleStep) + (p * (angleStep / 4));
                     const globalPadaIdx = i * 4 + p;
+                    const isShown = i === activeIndex || inspectedPadas.includes(globalPadaIdx) || inspectedPadas.includes(globalPadaIdx - 1);
                     const isRasiBound = globalPadaIdx % 9 === 0;
-                    const tickLen = isRasiBound ? bandWidth : (isActiveNak ? bandWidth * 0.65 : bandWidth * 0.45);
+                    const tickLen = isRasiBound ? bandWidth : (isShown ? bandWidth * 0.65 : bandWidth * 0.45);
                     const tickPos = isRasiBound ? radius : (outerR - tickLen / 2);
 
                     return (
                         <group key={`pada-${i}-${p}`} rotation={[0, subAngle, 0]}>
                             <mesh position={[tickPos, 0.14, 0]}>
-                                <boxGeometry args={[tickLen, 0.3, isRasiBound ? 2.4 : (isActiveNak ? 1.35 : 0.55)]} />
+                                <boxGeometry args={[tickLen, 0.3, isRasiBound ? 2.4 : (isShown ? 1.35 : 0.55)]} />
                                 <meshBasicMaterial
-                                    color={isRasiBound ? "#fbbf24" : (isActiveNak ? "#fef08a" : color)}
-                                    opacity={isRasiBound ? 1.0 : (isActiveNak ? 0.98 : 0.65)}
+                                    color={isRasiBound ? "#fbbf24" : (isShown ? "#fef08a" : color)}
+                                    opacity={isRasiBound ? 1.0 : (isShown ? 0.98 : 0.65)}
                                     transparent
                                 />
                             </mesh>
@@ -118,8 +118,10 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                         />
                         <BodyLabel
                             position={[innerR - bandWidth * 0.25, 1.8, 0]}
-                            maxDistance={1100}
-                            className="!px-1.5 text-[11px] tabular-nums"
+                            maxDistance={requestedPadas.includes(activeIndex * 4 + pIdx) ? Infinity : 1100}
+                            clearRing
+                            // Not clickable during a hover, or it could take the mouse from the name that shows it.
+                            className={`!px-1 !py-0 text-[11px] tabular-nums ${hoverTarget ? 'pointer-events-none' : ''}`}
                             selected={isCurrentPada || focusTarget === `PADA_${pIdx + 1}`}
                             onClick={() => onFocus(`PADA_${pIdx + 1}`)}
                         >
@@ -129,14 +131,15 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                 );
             })}
 
-            {inspectedIndex >= 0 && [0, 1, 2, 3].map((pIdx) => (
-                <group key={`inspected-pada-${pIdx}`} rotation={[0, (inspectedIndex + (pIdx + 0.5) / 4) * angleStep, 0]}>
+            {inspectedPadas.map((pada) => (
+                <group key={`inspected-pada-${pada}`} rotation={[0, (pada + 0.5) * (angleStep / 4), 0]}>
                     <BodyLabel
                         position={[innerR - bandWidth * 0.25, 1.8, 0]}
-                        maxDistance={1100}
-                        className="pointer-events-none !px-1.5 text-[11px] tabular-nums"
+                        clearRing
+                        className="pointer-events-none !px-1 !py-0 text-[11px] tabular-nums"
+                        selected={pada === markedPada}
                     >
-                        P{pIdx + 1}
+                        P{(pada % 4) + 1}
                     </BodyLabel>
                 </group>
             ))}
@@ -194,6 +197,9 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                             <div className="relative flex flex-col items-center group pointer-events-auto">
                                 {/* The Label Pill */}
                                 <div
+                                    title={`${enName}: ${toDMS(degStart)} – ${toDMS(degEnd)}`}
+                                    onPointerEnter={() => onHover?.(`${targetPrefix.toUpperCase()}_${i}`)}
+                                    onPointerLeave={() => onHover?.(null)}
                                     onClick={(e) => {
                                         if (!targetPrefix) return;
                                         e.stopPropagation();
@@ -209,11 +215,6 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                                 >
                                     {label}
                                     {isSelected && occupantLabel && <span className="font-normal"> · {occupantLabel}</span>}
-                                </div>
-
-                                <div className="pointer-events-none absolute bottom-full z-[9999] mb-3 w-max rounded border border-border bg-popover px-3 py-2 text-center opacity-0 transition-opacity group-hover:opacity-100">
-                                    <p className="font-display text-sm font-bold text-foreground">{enName}</p>
-                                    <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">{toDMS(degStart)} – {toDMS(degEnd)}</p>
                                 </div>
                             </div>
                         </Html>

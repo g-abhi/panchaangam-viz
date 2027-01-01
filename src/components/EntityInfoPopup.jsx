@@ -5,6 +5,7 @@ import {
     GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, RASI_LORDS, formatArcminDMS, formatDegInRasi, getNakshatraPadas,
 } from '@/data/astrologyData';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
+import { nakshatrasInRasi } from '@/lib/padas';
 
 const rasiLabel = (idx, lang) =>
     lang === 'te' ? RASIS.te[idx] : `${RASIS.en[idx]} (${RASIS.sanskrit[idx]})`;
@@ -131,6 +132,16 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
             />
             <Row label={ui.rasiLord}>
                 <Links items={[{ target: lord, label: GRAHA_INFO[lord].name[lang] }]} onSelect={onSelect} />
+            </Row>
+            <Row label={ui.padasHere}>
+                <Links
+                    items={nakshatrasInRasi(index).map(({ nakshatra, from, to }) => ({
+                        target: `NAK_${nakshatra}`,
+                        label: NAKSHATRAS[lang][nakshatra],
+                        note: from === to ? `P${from}` : `P${from}–${to}`,
+                    }))}
+                    onSelect={onSelect}
+                />
             </Row>
             <Row label={ui.grahasHere}>
                 {occupants.length > 0 ? <Links items={occupants} onSelect={onSelect} /> : <span className="font-normal text-muted-foreground">{ui.none}</span>}
