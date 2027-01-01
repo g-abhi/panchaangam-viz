@@ -18,7 +18,7 @@ const Ring = ({ r, half, color }) => {
         <path
             d={`M${CENTRE - outer} ${CENTRE}A${outer} ${outer * 0.3} 0 0 ${sweep} ${CENTRE + outer} ${CENTRE}L${CENTRE + inner} ${CENTRE}A${inner} ${inner * 0.3} 0 0 ${1 - sweep} ${CENTRE - inner} ${CENTRE}Z`}
             fill={color}
-            opacity="0.7"
+            opacity="0.85"
         />
     );
 };
@@ -29,21 +29,21 @@ export default function GrahaPicture({ target }) {
     const { color, isNode } = GRAHA_INFO[target];
     const isSun = target === 'SUN';
     const isSaturn = target === 'PLANET_6';
-    const r = isSaturn ? 12 : 18;
+    const r = isSaturn ? 13 : isSun ? 19 : 22;
     return (
-        <svg viewBox="0 0 56 56" className="h-14 w-14 shrink-0 rounded bg-black" aria-hidden="true">
+        <svg viewBox="0 0 56 56" className="h-14 w-14 shrink-0" aria-hidden="true">
             {isNode ? (
-                <ellipse cx={CENTRE} cy={CENTRE} rx="13" ry="7" fill="none" stroke={color} strokeWidth="5" />
+                <ellipse cx={CENTRE} cy={CENTRE} rx="17" ry="9" fill="none" stroke={color} strokeWidth="6" />
             ) : (
                 <>
                     <defs>
                         <clipPath id={`${id}-globe`}><circle cx={CENTRE} cy={CENTRE} r={r} /></clipPath>
                         <radialGradient id={`${id}-shade`} cx="0.38" cy="0.35" r="0.72">
-                            <stop offset="0.5" stopColor="#000" stopOpacity="0" />
-                            <stop offset="1" stopColor="#000" stopOpacity="0.75" />
+                            <stop offset="0.45" stopColor="#1c1208" stopOpacity="0" />
+                            <stop offset="1" stopColor="#1c1208" stopOpacity="0.8" />
                         </radialGradient>
                         <radialGradient id={`${id}-glow`}>
-                            <stop offset="0.6" stopColor="#ff8c00" stopOpacity="0.55" />
+                            <stop offset="0.62" stopColor="#ff8c00" stopOpacity="0.5" />
                             <stop offset="1" stopColor="#ff8c00" stopOpacity="0" />
                         </radialGradient>
                     </defs>

@@ -41,6 +41,7 @@ Ending times are solved from the ephemeris.
 - **Yojanas.** The cards turn modern distances into yojanas with the Surya Siddhanta's figure for Earth's diameter, 1,600 yojanas (1.59), and the real 12,742 km. That makes a yojana about 7.96 km. Other texts imply other lengths.
 
 - **Navagraha Stotram.** The text follows Vignanam. Other copies differ in a few words: `kṣīrodārṇavasambhavam` for the Moon, `maṅgalaṃ` for Mars, `sattvaguṇopetaṃ` for Mercury and `mahāvīryaṃ` for Rahu. In Ketu's verse, `tārakāgrahamastakam` has been explained in more than one way. The closing verses on benefits are translated as part of the hymn, not as claims by the app.
+- **Rahu Kalam and Yamagandam.** That these make up for Rahu and Ketu having no weekday is a popular tradition; we found no early text for it. Yamagandam is given to Ketu, Yama or Jupiter, depending on the source. The weekly sums in the article assume an average day of 12 hours from sunrise to sunset. They balance only when Rahu and Ketu are counted as a pair: 8 × 21 = 168 hours.
 - **Pushkaralu rivers.** Lists differ, notably for Scorpio and Sagittarius.
 - **Deva and Asura groups of the grahas.** Sources differ, notably on Ketu. The app shows one grouping and says so.
 - **The 60-year cycle and Jupiter–Saturn conjunctions.** The periods are close (about 59.6 years), but the app does not claim that one was derived from the other.
