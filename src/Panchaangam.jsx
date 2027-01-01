@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Eye } from 'lucide-react';
 import EntityInfoPopup from '@/components/EntityInfoPopup';
 import FunFactsTab from '@/components/facts/FunFactsTab';
 import FeedbackModal from '@/components/modals/FeedbackModal';
@@ -263,8 +264,8 @@ export default function Panchaangam() {
                         <ViewBar ui={ui} activeView={viewPreset?.id} onView={showView} />
                         {!isPanelOpen && (
                             <div className="absolute inset-x-4 top-4 z-40 flex items-center justify-between gap-3">
-                                <button type="button" onClick={() => setIsPanelOpen(true)} aria-label={ui.showPanel} className="h-9 rounded border border-input bg-card px-3 font-display text-sm font-bold hover:bg-accent">
-                                    {ui.title} <span aria-hidden="true">→</span>
+                                <button type="button" onClick={() => setIsPanelOpen(true)} aria-label={ui.showPanel} className="flex h-9 items-center gap-2 rounded border border-input bg-card px-3 font-display text-sm font-bold hover:bg-accent">
+                                    {ui.title}<Eye className="h-4 w-4" aria-hidden="true" />
                                 </button>
                                 <LanguageToggle lang={lang} onChange={changeLang} />
                             </div>

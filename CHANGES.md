@@ -92,3 +92,4 @@
 61. Page 2 of the tutorial stays for exactly one run of its drawing (12 seconds), and the button that opens the panel has a right arrow on every screen size.
 62. The four example eclipses say where each one is seen, and English names them as solar (Surya Grahana) and lunar (Chandra Grahana).
 63. The tutorial works like a story: click the right side to go on and the left side to go back. Skip, Back and Next are gone. Resting the mouse on it no longer pauses the timer; pressing and holding does, as does the pause button, which now resumes where it stopped.
+64. The button that opens the panel has an eye in place of the arrow.
