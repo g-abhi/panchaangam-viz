@@ -118,6 +118,26 @@ test('Ugadi is a new moon with the Sun in Mīna', () => {
     }
 });
 
+test('a solar eclipse at sunrise or sunset lists only what can be seen', () => {
+    const rising = at('2035-09-02T03:00:00Z').eclipse; // from Hyderabad; it begins at 4:54 AM, before sunrise
+    assert.deepEqual(Object.keys(rising.contacts), ['sunrise', 'maximum', 'fourthContact']);
+    assert.match(rising.contacts.sunrise, /^06:0\d AM$/);
+    assert.equal(rising.overallDuration, null);
+    const setting = at('2034-03-20T06:00:00Z', { lat: 26.1, lon: 91.8, alt: 0, timezone: 'Asia/Kolkata' }).eclipse; // Guwahati
+    assert.deepEqual(Object.keys(setting.contacts), ['firstContact', 'maximum', 'sunset']);
+    const whole = at('2027-08-02T06:00:00Z').eclipse;
+    // timeanddate.com: 3:58, 4:47 and 5:33 PM, with the seconds cut off.
+    assert.deepEqual(whole.contacts, { firstContact: '03:58 PM', maximum: '04:48 PM', fourthContact: '05:33 PM' });
+});
+
+test('rise and set times agree with published ones', () => {
+    // US Naval Observatory: rise and set times, to the nearest minute.
+    const day = at('2027-01-12T06:00:00Z');
+    assert.deepEqual([day.sunrise, day.sunset, day.moonrise, day.moonset], ['06:49 AM', '06:00 PM', '09:39 AM', '09:44 PM']);
+    const newYork = at('2027-02-10T17:00:00Z', { lat: 40.7128, lon: -74.006, alt: 0, timezone: 'America/New_York' });
+    assert.deepEqual([newYork.sunrise, newYork.sunset, newYork.moonrise, newYork.moonset], ['06:56 AM', '05:25 PM', '08:30 AM', '09:42 PM']);
+});
+
 test('the Pada changes at the time shown, and the last one ends with the Nakshatra', () => {
     const MINUTE = 1 / 1440;
     let jd = toJD(Date.parse('2027-01-01T18:00:00Z'));

@@ -30,6 +30,13 @@ test('later days are counted', () => {
     assert.equal(formatTime(ref - 1, 'UTC', { refJD: ref }), '06:00 AM (−1)');
 });
 
+test('event times are given to the nearest minute', () => {
+    const time = (text) => formatTime(toJD(Date.parse(text)), 'UTC', { refJD: toJD(Date.parse('2025-01-01T06:00:00Z')) });
+    assert.equal(time('2025-01-01T06:48:29Z'), '06:48 AM');
+    assert.equal(time('2025-01-01T06:48:31Z'), '06:49 AM');
+    assert.equal(time('2025-01-01T23:59:45Z'), '12:00 AM (+1)');
+});
+
 test('degrees never lose an arcminute to rounding error', () => {
     assert.equal(toDMS(360 / 27), "13° 20'");
     assert.equal(toDMS((360 / 27) * 7), "93° 20'");

@@ -34,7 +34,7 @@ export const FUN_FACTS = {
             id: "masa_names",
             badge: "Star-Named Months",
             title: "How Lunar Months Got Their Names & Order",
-            body: "Each of the 12 lunar months (Māsa) is named after the Nakṣatra (star group) where the Full Moon (Pūrṇimā) typically occurs that month. The order begins with Caitra — the spring season when the Sun (Sūrya) enters sidereal Aries (Meṣa) and the Full Moon rises opposite it in Citrā (~180° away). Each month after that, Earth advances ~30° around the Sun, shifting the Full Moon by ~2–3 Nakṣatras along the 27-star zodiac wheel (27 ÷ 12 ≈ 2.25)."
+            body: "Each of the 12 lunar months (Māsa) is named after the Nakṣatra (star group) where the Full Moon (Pūrṇimā) typically occurs that month. The order begins with Caitra — the spring season when the Sun (Sūrya) enters sidereal Aries (Meṣa) and the Full Moon rises opposite it in Citrā (~180° away). Each month after that, Earth advances ~30° around the Sun, shifting the Full Moon by ~2–3 Nakṣatras along the wheel of 27 Nakṣatras (27 ÷ 12 ≈ 2.25)."
         },
         {
             id: "chinese_vedic",

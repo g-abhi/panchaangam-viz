@@ -35,7 +35,7 @@ The app is served from `/panchaangam-viz/`. Change `base` in `vite.config.js` to
 ```
 src/
   App.jsx            loads the ephemeris, then the application
-  Panchanga.jsx    application state and layout
+  Panchanga.jsx      application state and layout
   lib/               calculations; no React (panchanga.js is the place to start)
   data/              names, interface text and articles in both languages
   hooks/             theme, URL, split pane, city search, animation playback
@@ -62,12 +62,17 @@ docs/ACCURACY.md     methods, conventions and known limits
 | `view` | `chakra`, `solar`, `earth-moon` |
 | `tab` | `at-a-glance`, `fun-facts`, `glossary` |
 | `term` | with `tab=glossary`, the entry to show: `tithi`, `adhika-masa` |
-| `lang` | `te` |
+| `lang` | `en`, `te` |
 | `tutorial` | `1` |
+| `time` | a moment in universal time: `2027-01-12T01:18:58Z` |
+| `lat`, `lon`, `place` | with `time`, the place in degrees and its name: `17.385`, `78.4867`, `Hyderabad, Telangana, India` |
+| `camera` | with `time`, where the camera is and what it looks at, as the link button writes them |
+
+The link button next to the calendar button makes a link with `time`, the place and `camera`. Otherwise they are never in the address, because they can be someone's birth details.
 
 ## Accuracy
 
-Positions come from the Swiss Ephemeris with the Lahiri ayanamsa. In the 3D view, distances from the Sun, directions and angles are to scale; body sizes and the Moon's distance are enlarged. Read [docs/ACCURACY.md](docs/ACCURACY.md) before relying on the output, especially for choosing the date of a festival or ritual.
+Positions come from the Swiss Ephemeris with the Lahiri ayanamsa. In the 3D view, distances from the Sun, directions and angles are to scale; body sizes and the Moon's distance are enlarged. Positions, rise and set times and eclipses have been compared with NASA JPL, the US Naval Observatory and timeanddate.com. Read [docs/ACCURACY.md](docs/ACCURACY.md) before relying on the output, especially for choosing the date of a festival or ritual.
 
 This is an independent project. It is not affiliated with or endorsed by any space agency or government.
 

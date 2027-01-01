@@ -13,9 +13,25 @@
 | Lunar month | Named by the Rāśi the Sun enters between two new moons. If it enters none, the month is Adhika |
 | Year (Saṃvatsara) | 60-year cycle with Prabhava in 1987–88, changing at the new moon that begins Caitra |
 | Rāhu, Ketu | Mean lunar nodes |
-| Eclipses | Local circumstances for the chosen place |
+| Eclipses | Local circumstances for the chosen place; what happens below the horizon is left out |
 
-Ending times are solved from the ephemeris.
+Ending times are solved from the ephemeris. Times of events (endings, rise and set, eclipses) are rounded to the nearest minute; the clock itself is not.
+
+Rise and set are for the upper edge of the disc, with average refraction. Moonrise here can be a few minutes earlier, and moonset later, than in a Pañcāṅga that uses the center of the disc.
+
+## How it compares with other sources
+
+Checked in January 2027:
+
+| Compared with | What | Result |
+| --- | --- | --- |
+| NASA JPL Horizons | Longitudes of the Sun, Moon and five planets, before the ayanāṃśa is taken off, on 16 dates from 1800 to 2399 (Saturn: 6 dates, to 2200) | Within 0.5″ from 1800 to 2027, and within about 3″ in 2050 |
+| US Naval Observatory | Sunrise, sunset, moonrise and moonset in Hyderabad, New York, Sydney and London on two days | Within a minute |
+| US Naval Observatory | The 25 New and Full Moons of 2027 | Within a minute |
+| timeanddate.com | Eclipses visible from Hyderabad, 2027 to 2036 | The same 19; the two compared in detail agree within a minute |
+| Drik Panchang | Tithi, Nakṣatra, Pāda, Yoga, Karaṇa and Lagna in Hyderabad on two days | Within about two minutes |
+
+**The far future is less certain.** Earth's rotation slows irregularly, so nobody can say exactly how clocks will run against the sky centuries from now. The app and NASA's figures already differ by about 7 minutes of time in 2399, which moves the Moon by 0.06°.
 
 ## Where this differs from a printed Pañcāṅga
 
@@ -62,4 +78,4 @@ The limits in the Rāhu and Ketu article (15° and 18° for solar, 9° and 12° 
 
 ## What the tests check
 
-`npm test` compares the app with independently known dates: Ugadi 2025, the Adhika months of 2023 and 2026, Makara Saṅkrānti 2025, the total lunar eclipse of September 7, 2025, from Hyderabad and the total solar eclipse of April 8, 2024, from Dallas, among others.
+`npm test` compares the app with independently known dates: Ugadi 2025, the Adhika months of 2023 and 2026, Makara Saṅkrānti 2025, the total lunar eclipse of September 7, 2025, from Hyderabad the total solar eclipse of April 8, 2024, from Dallas, and US Naval Observatory rise and set times, among others.

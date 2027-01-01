@@ -8,7 +8,7 @@ export const GLOSSARY = [
         title: { en: 'The calendar', te: 'పంచాంగం' },
         terms: [
             {
-                id: 'panchanga', en: 'Vedic almanac (Pañcāṅga)', te: 'పంచాంగం', match: ['Pañcāṅgas?'],
+                id: 'panchanga', en: 'Vedic almanac (Pañcāṅga)', te: 'పంచాంగం', match: ['Pañcāṅgas?', `పంచాంగ(?:ం|ా)${T}`],
                 def: {
                     en: 'A calendar that describes each day by five values: Tithi, Vāra, Nakṣatra, Yoga and Karaṇa. The name joins pañca, “five”, and aṅga, “limb” or “part”.',
                     te: 'ప్రతి రోజును తిథి, వారం, నక్షత్రం, యోగం, కరణం అనే ఐదు అంగాలతో తెలిపే క్యాలెండర్. పంచ అంటే ఐదు, అంగం అంటే భాగం.',
@@ -139,7 +139,7 @@ export const GLOSSARY = [
                 },
             },
             {
-                id: 'ayana', en: 'Half-year (Ayana)', te: 'అయనం', match: ['Ayana', 'Uttarāyaṇa', 'Dakṣiṇāyana', `(?:ఉత్తరాయణ|దక్షిణాయన)${T}`],
+                id: 'ayana', en: 'Half-year (Ayana)', te: 'అయనం', match: ['Ayana', 'Uttarāyaṇa', 'Dakṣiṇāyana', `(?:ఉత్తరాయణ|దక్షిణాయన)${T}`, 'అయనం'],
                 def: {
                     en: 'Half of the Sun’s yearly course. In Uttarāyaṇa its rising point moves north, in Dakṣiṇāyana south. Calendars that use the sidereal zodiac begin them about 24 days after the solstices.',
                     te: 'సూర్యుని వార్షిక గమనంలో సగం. ఉత్తరాయణంలో సూర్యోదయ బిందువు ఉత్తరానికి, దక్షిణాయనంలో దక్షిణానికి జరుగుతుంది. నిరయన రాశిచక్రాన్ని వాడే పంచాంగాలలో ఇవి అయనాంతాల తర్వాత సుమారు 24 రోజులకు మొదలవుతాయి.',
@@ -186,7 +186,7 @@ export const GLOSSARY = [
                 },
             },
             {
-                id: 'sidereal', en: 'Sidereal (Nirayaṇa)', te: 'నిరయన', match: ['[Ss]idereal', `నిరయన${T}`],
+                id: 'sidereal', en: 'Sidereal (Nirayaṇa)', te: 'నిరయన', match: ['[Ss]idereal', `నిరయన${T}`, 'నక్షత్ర(?= (?:దిన|మాస|భ్రమణ|కక్ష్య|ఆధారిత|•)|\\))'],
                 def: {
                     en: 'Measured against the stars. The Vedic calendar places the Rāśis this way. A sidereal day or month is one full turn relative to the stars.',
                     te: 'తారల ఆధారంగా కొలిచేది. వైదిక పంచాంగం రాశులను ఇలాగే లెక్కిస్తుంది. నక్షత్ర దినం, నక్షత్ర మాసం అంటే తారలతో పోల్చితే ఒక పూర్తి చుట్టు.',
@@ -235,7 +235,7 @@ export const GLOSSARY = [
                 },
             },
             {
-                id: 'retrograde', en: 'Backward motion, retrograde (Vakra)', te: 'వక్ర గతి', match: ['[Rr]etrograde', 'vakra', `వక్ర గతి${T}`],
+                id: 'retrograde', en: 'Backward motion, retrograde (Vakra)', te: 'వక్ర గతి', match: ['[Rr]etrograde', 'vakra', `వక్ర గ(?:తి|మన)${T}`],
                 def: {
                     en: 'A planet’s apparent backward movement against the stars when Earth overtakes it, or it overtakes Earth. The same word is used for a planet that spins clockwise, such as Venus. Prograde is the opposite.',
                     te: 'భూమి ఒక గ్రహాన్ని, లేదా ఆ గ్రహం భూమిని దాటి వెళ్లేటప్పుడు అది తారల నేపథ్యంలో వెనుకకు కదులుతున్నట్లు కనిపించడం.',

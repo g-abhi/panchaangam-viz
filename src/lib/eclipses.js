@@ -49,6 +49,8 @@ const SE_ECL_ANNULAR = 8;
 const SE_ECL_PARTIAL = 16;
 const SE_ECL_ANNULAR_TOTAL = 32;
 const SE_ECL_PENUMBRAL = 64;
+// Whether the Sun is up at each contact of a solar eclipse, first to fourth
+const CONTACT_VISIBLE = [512, 1024, 2048, 4096];
 
 /**
  * Classify an eclipse from the return flags and attributes of the `*_how` functions.
@@ -85,7 +87,7 @@ export function classifyEclipse(retFlag, attr, isSolar) {
  * @param {function} formatTime - Formats a Julian Day as local clock time
  * @returns {object|null}
  *   type, classification, magnitude, obscuration (solar only, % of disc area), contacts
- *   (formatted times), totalityDuration / overallDuration (seconds), and
+ *   (formatted times; only what happens above the horizon), totalityDuration / overallDuration (seconds), and
  *   shadowStartJD / shadowEndJD: when the 3D view should draw the shadow.
  */
 export function detectEclipse(swe, dayStartJD, location, formatTime) {
@@ -102,17 +104,22 @@ export function detectEclipse(swe, dayStartJD, location, formatTime) {
 
     const solar = swe.sol_eclipse_when_loc(searchJD, flags, geopos, 0);
     if (solar) {
-        const [maxJD, c1, c2, c3, c4] = solar.tret;
-        const begin = c1 || maxJD;
-        const end = c4 || maxJD;
-        const how = overlapsDay(begin, end) ? swe.sol_eclipse_how(maxJD, flags, geopos) : null;
+        const [maxJD, ...times] = solar.tret;
+        const [c1, c2, c3, c4] = CONTACT_VISIBLE.map((flag, i) => (solar.retFlag & flag ? times[i] : 0));
+        // If it begins or ends below the horizon, it is seen from sunrise or until sunset.
+        const riseOrSet = (kind, jd) => nextRiseOrSet(swe, jd, swe.SE_SUN, kind, geopos);
+        const sunrise = c1 ? 0 : riseOrSet(swe.SE_CALC_RISE, times[0]);
+        const sunset = c4 ? 0 : riseOrSet(swe.SE_CALC_SET, maxJD - 0.01);
+        const begin = times[0] || maxJD;
+        const end = times[3] || maxJD;
+        const how = overlapsDay(c1 || sunrise || maxJD, c4 || sunset || maxJD) ? swe.sol_eclipse_how(maxJD, flags, geopos) : null;
         if (how && how.attr[0] > 0) {
             return {
                 type: 'SOLAR',
                 ...classifyEclipse(how.retFlag, how.attr, true),
                 contacts: formatContacts([
-                    ['firstContact', c1], ['secondContact', c2], ['maximum', maxJD],
-                    ['thirdContact', c3], ['fourthContact', c4],
+                    ['sunrise', sunrise], ['firstContact', c1], ['secondContact', c2], ['maximum', maxJD],
+                    ['thirdContact', c3], ['fourthContact', c4], ['sunset', sunset],
                 ]),
                 totalityDuration: secondsBetween(c2, c3),
                 overallDuration: secondsBetween(c1, c4),

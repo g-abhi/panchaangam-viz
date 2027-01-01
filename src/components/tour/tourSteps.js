@@ -121,7 +121,7 @@ export const TOUR_STEPS = [
             points: [
                 ['Try an eclipse', 'Pick September 7, 2025, in Hyderabad, then “Go to the maximum”.'],
                 ['Open an animation', 'Click or tap the Moon or a planet to see why the lunar month and the solar day differ from one full turn.'],
-                ['Make it yours', 'Read Fun facts, switch to తెలుగు or dark mode, and drag the divider. The book button reopens this tour.'],
+                ['Make it yours', 'Read Fun facts, find anything with the magnifying glass, switch to తెలుగు or dark mode, and drag the divider. The book button reopens this tour.'],
             ],
         },
         te: {
@@ -130,7 +130,7 @@ export const TOUR_STEPS = [
             points: [
                 ['ఒక గ్రహణం చూడండి', 'హైదరాబాద్‌లో 7 సెప్టెంబర్ 2025 ఎంచుకుని, “గరిష్ఠ సమయానికి వెళ్లండి” నొక్కండి.'],
                 ['యానిమేషన్ తెరవండి', 'చంద్రుడిని లేదా ఒక గ్రహాన్ని క్లిక్ చేయండి. చాంద్రమాసం, సౌర దినం ఒక పూర్తి భ్రమణ కాలానికి ఎందుకు భిన్నంగా ఉంటాయో తెలుస్తుంది.'],
-                ['మీకు నచ్చినట్లు మార్చండి', 'ఆసక్తికర విషయాలు చదవండి, భాష లేదా డార్క్ మోడ్ మార్చండి, మధ్య గీతను లాగండి. పుస్తకం బటన్ ఈ పరిచయాన్ని మళ్లీ తెరుస్తుంది.'],
+                ['మీకు నచ్చినట్లు మార్చండి', 'ఆసక్తికర విషయాలు చదవండి, భూతద్దం బటన్‌తో ఏదైనా వెతకండి, భాష లేదా డార్క్ మోడ్ మార్చండి, మధ్య గీతను లాగండి. పుస్తకం బటన్ ఈ పరిచయాన్ని మళ్లీ తెరుస్తుంది.'],
             ],
         },
     },

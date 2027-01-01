@@ -12,7 +12,7 @@ import {
     swe, siderealFlags, sunLongitude, findNewMoon, findTransit, findUgadi,
 } from './ephemeris.js';
 import { detectEclipse, nextRiseOrSet, siderealAscendant } from './eclipses.js';
-import { formatDateTime, formatTime, fromJD, getLocalDate, getLocalMidnightJD } from './time.js';
+import { formatDateTime, formatTime, fromJD, getLocalDate, getLocalMidnightJD, roundToMinute } from './time.js';
 
 const NAKSHATRA_SPAN = 360 / 27;
 const PADA_SPAN = 360 / 108;
@@ -59,7 +59,7 @@ const riseAndSet = (dayStartJD, location, lang) => {
     };
     const sunriseJD = nextRiseOrSet(swe, dayStartJD, swe.SE_SUN, swe.SE_CALC_RISE, geopos);
     return {
-        sunriseJD: sunriseJD && sunriseJD < dayStartJD + 1 ? sunriseJD : null, // near the poles the next one can be months away
+        sunriseJD: sunriseJD && sunriseJD < dayStartJD + 1 ? roundToMinute(sunriseJD) : null, // near the poles the next one can be months away
         sunrise: event(swe.SE_SUN, swe.SE_CALC_RISE),
         sunset: event(swe.SE_SUN, swe.SE_CALC_SET),
         moonrise: event(swe.SE_MOON, swe.SE_CALC_RISE),

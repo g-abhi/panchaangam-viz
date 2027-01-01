@@ -106,20 +106,24 @@ export const getLocalMidnightJD = (jd, timezone) => {
     return localMidnightToJD(year, month, day, timezone);
 };
 
+/** The nearest whole minute, as almanacs print the times of events. */
+export const roundToMinute = (jd) => toJD(Math.round(fromJD(jd) / 60000) * 60000);
+
 /**
- * Format `jd` in the observer's zone. With `refJD`, a later civil date is marked with the number
+ * The time of an event, to the nearest minute, in the observer's zone. With `refJD`, a later civil date is marked with the number
  * of days it lies ahead, e.g. "01:12 AM (+1)".
  */
 export const formatTime = (jd, timezone, { lang = 'en', refJD = null } = {}) => {
+    const rounded = roundToMinute(jd);
     const text = getFormatter(LOCALES[lang] ?? LOCALES.en, {
         timeZone: timezone,
         hour: '2-digit',
         minute: '2-digit',
         hour12: true,
-    }).format(fromJD(jd));
+    }).format(fromJD(rounded));
     if (refJD === null) return text;
     const a = getLocalDate(refJD, timezone);
-    const b = getLocalDate(jd, timezone);
+    const b = getLocalDate(rounded, timezone);
     const days = Math.round(
         (Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / MS_PER_DAY
     );

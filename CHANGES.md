@@ -116,3 +116,7 @@
 85. A button copies a link to the time, place and view on the screen. The address bar never shows them unless such a link was opened. One's own position is rounded to about a kilometer.
 86. The language is always in the address, English too, so a link opens in the language it was copied in.
 87. The end of the Nakṣatra is directly below its name, and the Pāda has an end time of its own below it. Before, the one time under the Pāda could be read as the Pāda's.
+88. Times of events are rounded to the nearest minute, like those of the US Naval Observatory, and no longer cut off.
+89. A solar eclipse that is under way at sunrise or sunset lists the sunrise or sunset, not the contact below the horizon.
+90. The help for a graha's degrees no longer says that the rings are centered on the Sun; they are centered on Earth.
+91. The Telugu words for Pañcāṅga, Ayana, sidereal and backward motion link to the glossary, as the English ones do.

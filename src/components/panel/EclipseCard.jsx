@@ -14,11 +14,13 @@ const buildTimeline = (eclipse, ui) => {
     const central = isAnnular ? ui.eclipseAnnularity : ui.eclipseTotality;
     const rows = eclipse.type === 'SOLAR'
         ? [
+            ['sunrise', ui.sunrise],
             ['firstContact', ui.eclipseBegin],
             ['secondContact', `${central}: ${ui.eclipseBegin}`],
             ['maximum', ui.eclipseMaximum],
             ['thirdContact', `${central}: ${ui.eclipseEnd}`],
             ['fourthContact', ui.eclipseEnd],
+            ['sunset', ui.sunset],
         ]
         : [
             ['penumbralBegin', `${ui.eclipsePenumbral}: ${ui.eclipseBegin}`],
