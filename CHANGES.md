@@ -100,3 +100,4 @@
 69. In the table of Nakshatras whose stars lie outside their Rasi, every name is a link, including the stars and constellations. A chosen star or constellation is named in the 3D view and is part of the address, with its Nakshatra or Rasi: `?focus=arudra&star=betelgeuse`.
 70. Every mention of a graha, Earth, Rasi, Nakshatra, star or drawn constellation in articles, cards, tables, help, the legend and the animation windows is a link to it in the 3D view (the first mention in each paragraph). `src/lib/skyNames.js` finds the names.
 71. All tables share one style: small grey column names, no bold first column, more space between rows.
+72. The Pushkaralu article explains why Jupiter seems to move backward, and which of its two entries into a Rasi has set recent festivals.

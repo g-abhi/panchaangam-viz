@@ -43,6 +43,7 @@ Ending times are solved from the ephemeris.
 - **Navagraha Stotram.** The text follows Vignanam. Other copies differ in a few words: `kṣīrodārṇavasambhavam` for the Moon, `maṅgalaṃ` for Mars, `sattvaguṇopetaṃ` for Mercury and `mahāvīryaṃ` for Rahu. In Ketu's verse, `tārakāgrahamastakam` has been explained in more than one way. The closing verses on benefits are translated as part of the hymn, not as claims by the app.
 - **Rahu Kalam and Yamagandam.** That these make up for Rahu and Ketu having no weekday is a popular tradition; we found no early text for it. Yamagandam is given to Ketu, Yama or Jupiter, depending on the source. The weekly sums in the article assume an average day of 12 hours from sunrise to sunset. They balance only when Rahu and Ketu are counted as a pair: 8 × 21 = 168 hours.
 - **Pushkaralu rivers.** Lists differ, notably for Scorpio and Sagittarius.
+- **Pushkaralu dates.** When Jupiter enters a Rasi twice because of its retrograde motion, the article says recent festivals used the later entry. This rests on the dates of the Tungabhadra (20 November 2020) and Godavari (announced for 26 June 2027) festivals, not on a rule found in a text. Some lists give the first entry for other years.
 - **Deva and Asura groups of the grahas.** Sources differ, notably on Ketu. The app shows one grouping and says so.
 - **The 60-year cycle and Jupiter–Saturn conjunctions.** The periods are close (about 59.6 years), but the app does not claim that one was derived from the other.
 
