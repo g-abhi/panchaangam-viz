@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { Select } from '@/components/ui/select';
-import { CalendarDays, MapPin, Pause, Play, RotateCcw } from 'lucide-react';
-import { Calendar } from '@/components/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { MapPin, Pause, Play, RotateCcw } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import { formatLocationName } from '@/data/locations';
 import {
     REAL_TIME_SPEED, SPEED_UNITS, clampSpeed, isRealTime, sliderToSpeed, speedToSlider, splitSpeed,
 } from '@/lib/speed';
-import { getLocalDate, localMidnightToJD, toJD } from '@/lib/time';
+import CopyLinkButton from './CopyLinkButton';
+import DateTimePicker from './DateTimePicker';
 import LocationSearch from './LocationSearch';
 
 const unitDays = (id) => SPEED_UNITS.find((u) => u.id === id).days;
@@ -77,40 +76,8 @@ function SpeedControl({ ui, speed, onSpeedChange }) {
     );
 }
 
-function DatePicker({ ui, lang, jd, timezone, onPick }) {
-    const [open, setOpen] = useState(false);
-    // react-day-picker works in the browser's zone; only the calendar fields of these dates matter.
-    const toCalendarDate = ({ year, month, day }) => new Date(year, month - 1, day);
-    const selected = toCalendarDate(getLocalDate(jd, timezone));
-    return (
-        <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <button type="button" className="icon-button" aria-label={ui.pickDate} title={ui.pickDate}>
-                    <CalendarDays className="h-4 w-4" />
-                </button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="end" onOpenAutoFocus={(e) => e.preventDefault()}>
-                <Calendar
-                    mode="single"
-                    locale={lang === 'te' ? 'te-IN' : 'en-US'}
-                    fromYear={1800}
-                    toYear={2399}
-                    defaultMonth={selected}
-                    selected={selected}
-                    today={toCalendarDate(getLocalDate(toJD(Date.now()), timezone))}
-                    onSelect={(date) => {
-                        if (!date) return;
-                        onPick(localMidnightToJD(date.getFullYear(), date.getMonth() + 1, date.getDate(), timezone));
-                        setOpen(false);
-                    }}
-                />
-            </PopoverContent>
-        </Popover>
-    );
-}
-
 /** Date, place, and everything that moves the simulation through time. */
-export default function TimeControls({ ui, lang, data, jd, location, onLocationChange, speed, onSpeedChange, paused, onPausedChange, isLive, onReturnToNow, onPickDate }) {
+export default function TimeControls({ ui, lang, data, jd, location, onLocationChange, speed, onSpeedChange, paused, onPausedChange, isLive, onReturnToNow, onPickDate, onPickTime, getLink }) {
     const [isSearching, setIsSearching] = useState(false);
     const status = paused ? ui.paused : isLive ? ui.live : ui.simulated;
 
@@ -136,10 +103,11 @@ export default function TimeControls({ ui, lang, data, jd, location, onLocationC
                     {paused ? <Play className="h-4 w-4 fill-current" /> : <Pause className="h-4 w-4 fill-current" />}
                     {paused ? ui.playLabel : ui.pauseLabel}
                 </button>
-                <DatePicker ui={ui} lang={lang} jd={jd} timezone={location.timezone} onPick={onPickDate} />
+                <DateTimePicker ui={ui} lang={lang} jd={jd} timezone={location.timezone} sunriseJD={data.sunriseJD} onPickDate={onPickDate} onPickTime={onPickTime} />
                 <button type="button" className="icon-button" aria-expanded={isSearching} onClick={() => setIsSearching((v) => !v)} aria-label={ui.changePlace} title={ui.changePlace}>
                     <MapPin className="h-4 w-4" />
                 </button>
+                <CopyLinkButton ui={ui} getLink={getLink} />
                 <button type="button" className="icon-button" onClick={onReturnToNow} aria-label={ui.returnToNow} title={ui.returnToNow}>
                     <RotateCcw className="h-4 w-4" />
                 </button>

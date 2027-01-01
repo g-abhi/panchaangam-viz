@@ -26,7 +26,7 @@ import { computePanchanga } from '@/lib/panchanga';
 import { REAL_TIME_SPEED, isRealTime } from '@/lib/speed';
 import { readSetting, writeSetting } from '@/lib/storage';
 import { toJD } from '@/lib/time';
-import { VIEW_PRESETS, hasDetails, readUrlState } from '@/lib/viewState';
+import { VIEW_PRESETS, buildUrl, hasDetails, readUrlState } from '@/lib/viewState';
 
 const REPOSITORY_URL = 'https://github.com/g-abhi/panchaangam-viz';
 const TOUR_SEEN_KEY = 'tutorial_seen_v2';
@@ -48,6 +48,12 @@ const DEFAULT_LOCATION = {
 
 const nowJD = () => toJD(Date.now());
 
+/** The view that a link asks for; a link to a moment also says where its camera was. */
+const linkedView = ({ view, camera }, stamp) => {
+    if (camera) return { id: view ?? 'link', ...camera, followTarget: 'EARTH', camera, stamp };
+    return view && { id: view, ...VIEW_PRESETS[view], stamp };
+};
+
 /** The whole application. Expects the ephemeris to be initialized (see App.jsx). */
 export default function Panchanga() {
     const [initial] = useState(() => readUrlState(window.location));
@@ -63,26 +69,27 @@ export default function Panchanga() {
     const scrollToRestore = useRef(null);
     const [article, setArticle] = useState(null); // { id } of the article to scroll to
     const splitPane = useSplitPane();
-    const [isPanelOpen, setIsPanelOpen] = useState(() => window.innerWidth >= LARGE_SCREEN_PX);
-    const [showTour, setShowTour] = useState(() => initial.tutorial || !readSetting(TOUR_SEEN_KEY));
+    const [isPanelOpen, setIsPanelOpen] = useState(() => initial.moment !== null || window.innerWidth >= LARGE_SCREEN_PX);
+    const [showTour, setShowTour] = useState(() => initial.tutorial || (!initial.moment && !readSetting(TOUR_SEEN_KEY)));
     const [modal, setModal] = useState(null); // { type: 'search' | 'feedback' | 'moon' | 'day' | 'jupiter', planetId? }
 
     // Simulation
-    const [location, setLocation] = useState(DEFAULT_LOCATION);
+    const [location, setLocation] = useState(() => initial.moment?.location ?? DEFAULT_LOCATION);
     // An object, so that jumping to the same instant twice still restarts the clock from it.
-    const [anchor, setAnchor] = useState(() => ({ jd: nowJD() }));
+    const [anchor, setAnchor] = useState(() => ({ jd: initial.moment?.jd ?? nowJD() }));
+    const [moment, setMoment] = useState(initial.moment); // from a link; stays in the address until the time or place changes
     const [speed, setSpeed] = useState(REAL_TIME_SPEED);
-    const [paused, setPaused] = useState(false);
+    const [paused, setPaused] = useState(initial.moment !== null);
     const [data, setData] = useState(() => computePanchanga(anchor.jd, location, lang));
 
     // Selection in the 3D view
     const [focusTarget, setFocusTarget] = useState(initial.focus);
     const [sky, setSky] = useState(initial.sky); // a star or constellation picked out with it
-    const [viewPreset, setViewPreset] = useState(() =>
-        initial.view && { id: initial.view, ...VIEW_PRESETS[initial.view], stamp: 1 });
+    const [viewPreset, setViewPreset] = useState(() => linkedView(initial, 1));
     const [detailsTarget, setDetailsTarget] = useState(null);
     const [highlight, setHighlight] = useState(null);
     const stampRef = useRef(1);
+    const cameraRef = useRef(null); // () => { position, target }
 
     useEffect(() => {
         document.documentElement.lang = lang;
@@ -94,8 +101,9 @@ export default function Panchanga() {
         writeSetting('lang', next);
     };
 
+    const view = VIEW_PRESETS[viewPreset?.id] ? viewPreset.id : null;
     useUrlSync(
-        { focus: focusTarget, sky, view: VIEW_PRESETS[viewPreset?.id] ? viewPreset.id : null, tab: activeTab, term, tutorial: showTour, lang },
+        { focus: focusTarget, sky, view, tab: activeTab, term, tutorial: showTour, lang, moment, camera: viewPreset?.camera ?? null },
         (next) => {
             setFocusTarget(next.focus);
             setSky(next.sky);
@@ -105,11 +113,39 @@ export default function Panchanga() {
             setShowTour(next.tutorial);
             setLang(next.lang ?? 'en');
             stampRef.current += 1;
-            setViewPreset(next.view && { id: next.view, ...VIEW_PRESETS[next.view], stamp: stampRef.current });
+            setViewPreset(linkedView(next, stampRef.current));
+            setMoment(next.moment);
+            if (next.moment) {
+                setAnchor({ jd: next.moment.jd });
+                setPaused(true);
+                if (next.moment.location) setLocation(next.moment.location);
+            }
         }
     );
 
-    const goToTime = (jd) => setAnchor({ jd });
+    const goToTime = (jd) => {
+        setAnchor({ jd });
+        setMoment(null);
+        setData(computePanchanga(jd, location, lang)); // now, and not with the next frame, for the next key typed
+    };
+    const pinTime = (jd) => {
+        goToTime(jd);
+        setPaused(true);
+    };
+    const changePaused = (next) => {
+        setPaused(next);
+        if (!next) setMoment(null);
+    };
+    const changeLocation = (next) => {
+        setLocation(next);
+        setMoment(null);
+    };
+
+    /** A link to the moment, place and view on the screen. */
+    const getLink = () => window.location.origin + buildUrl(window.location, {
+        focus: focusTarget, sky, view, tab: activeTab, term, tutorial: false, lang,
+        moment: { jd: data.simJD, location }, camera: cameraRef.current?.() ?? null,
+    });
 
     const returnToNow = () => {
         goToTime(nowJD());
@@ -247,14 +283,16 @@ export default function Panchanga() {
                                             data={data}
                                             jd={data.simJD}
                                             location={location}
-                                            onLocationChange={setLocation}
+                                            onLocationChange={changeLocation}
                                             speed={speed}
                                             onSpeedChange={setSpeed}
                                             paused={paused}
-                                            onPausedChange={setPaused}
+                                            onPausedChange={changePaused}
                                             isLive={isLive}
                                             onReturnToNow={returnToNow}
                                             onPickDate={goToTime}
+                                            onPickTime={pinTime}
+                                            getLink={getLink}
                                         />
                                         <div className="border-t pt-5">
                                             <PanchangaTab
@@ -307,6 +345,7 @@ export default function Panchanga() {
                             focusTarget={focusTarget}
                             sky={sky}
                             viewPreset={viewPreset}
+                            cameraRef={cameraRef}
                             eclipseType={isShadowFalling ? eclipse.type : null}
                             highlightedLimb={highlight}
                         />

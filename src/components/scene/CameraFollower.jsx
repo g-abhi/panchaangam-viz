@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { starPosition, starsOfFigure, starsOfTarget, symbolLines } from '../../lib/sky.js';
@@ -27,8 +27,11 @@ const R_STARS = R_VIS_CONSTELLATION * SKY_SCALE;
 const MAX_DISTANCE = 9000;
 const CARD_BESIDE_FIGURE_PX = 700;
 
-/** Moves the camera to the selected body, sign or ready-made view, and keeps following it. */
-export default function CameraFollower({ target, sky, targetsRef, viewPreset }) {
+/**
+ * Moves the camera to the selected body, sign or ready-made view, and keeps following it. `cameraRef` gets a function that
+ * tells where the camera is, for a link: { position, target }, both from Earth.
+ */
+export default function CameraFollower({ target, sky, targetsRef, viewPreset, cameraRef }) {
     const { controls, camera, size } = useThree();
     const framing = sky?.startsWith('FIGURE_') ? `${target} ${sky}` : target; // a whole constellation needs more room
     const targetPosRef = useRef(new THREE.Vector3());
@@ -44,6 +47,16 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
     const earthMoveRef = useRef(new THREE.Vector3());
     const markerPosRef = useRef(new THREE.Vector3());
     const sightRef = useRef(new THREE.Vector3());
+
+    useImperativeHandle(cameraRef, () => () => {
+        const earth = targetsRef.current?.earth?.getWorldPosition(new THREE.Vector3());
+        if (!controls || !earth?.lengthSq()) return null; // Earth is at the origin only until its place is known
+        // In the middle of a glide, where it is going.
+        const [position, lookedAt] = presetActiveRef.current
+            ? [presetGoalPosRef.current, presetGoalTargetRef.current]
+            : [camera.position, controls.target];
+        return { position: position.clone().sub(earth).toArray(), target: lookedAt.clone().sub(earth).toArray() };
+    }, [camera, controls, targetsRef]);
 
     const frameZodiacTarget = useCallback((tKey, tight = false) => {
         const obj = targetsRef.current?.[tKey.toLowerCase()];
@@ -127,10 +140,10 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
             if (viewPreset.followTarget) {
                 const followed = targetsRef.current[viewPreset.followTarget.toLowerCase()];
                 if (!followed) return false;
-                followed.getWorldPosition(goal);
-            }
-            presetGoalPosRef.current.set(...viewPreset.position);
-            if (viewPreset.followTarget) presetGoalPosRef.current.add(goal);
+                goal.add(followed.getWorldPosition(radialRef.current));
+                presetGoalPosRef.current.copy(radialRef.current);
+            } else presetGoalPosRef.current.set(0, 0, 0);
+            presetGoalPosRef.current.add(new THREE.Vector3(...viewPreset.position));
             presetActiveRef.current = true;
             zodiacReleasedRef.current = false;
         }
@@ -156,8 +169,12 @@ export default function CameraFollower({ target, sky, targetsRef, viewPreset }) 
         if (earth) {
             const moved = earthMoveRef.current.copy(earthPosRef.current).negate();
             moved.add(earth.getWorldPosition(earthPosRef.current));
+            const goals = [presetGoalPosRef.current, presetGoalTargetRef.current];
             if (isZodiacTarget && lastFramedTargetRef.current === framing) {
-                for (const point of [camera.position, controls.target, presetGoalPosRef.current, presetGoalTargetRef.current]) point.add(moved);
+                for (const point of [camera.position, controls.target, ...goals]) point.add(moved);
+            } else if (presetActiveRef.current && viewPreset?.followTarget === 'EARTH') {
+                // Also when the app opens, where Earth gets its place only after the first frame.
+                for (const point of goals) point.add(moved);
             }
         }
 

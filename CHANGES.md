@@ -112,3 +112,6 @@
 81. Glossary meanings are hidden until their term is chosen. A term opened from a link is already open.
 82. In the animation of Jupiter's backward motion, the Rāśis no longer move with Earth. Fixed parallel lines show the direction of the start of Leo, which is the same from everywhere on Earth's orbit.
 83. Search (the magnifying glass, `/` or Ctrl/Cmd+K) opens grahas, Rāśis, Nakṣatras, stars, constellations, glossary terms, articles, views and animations. It finds both languages and the usual spellings of Sanskrit.
+84. The date pop-up also sets the time: hour, minute and AM/PM (24-hour typing works too), or sunrise, in the time zone of the chosen place. Picking a date keeps the time instead of going to midnight. Times that a clock change skips or repeats are explained.
+85. A button copies a link to the time, place and view on the screen. The address bar never shows them unless such a link was opened. One's own position is rounded to about a kilometer.
+86. The language is always in the address, English too, so a link opens in the language it was copied in.

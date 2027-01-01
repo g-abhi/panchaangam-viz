@@ -57,7 +57,9 @@ const riseAndSet = (dayStartJD, location, lang) => {
         const jd = nextRiseOrSet(swe, dayStartJD, body, kind, geopos);
         return jd ? formatTime(jd, location.timezone, { lang, refJD: dayStartJD + 0.5 }) : '—';
     };
+    const sunriseJD = nextRiseOrSet(swe, dayStartJD, swe.SE_SUN, swe.SE_CALC_RISE, geopos);
     return {
+        sunriseJD: sunriseJD && sunriseJD < dayStartJD + 1 ? sunriseJD : null, // near the poles the next one can be months away
         sunrise: event(swe.SE_SUN, swe.SE_CALC_RISE),
         sunset: event(swe.SE_SUN, swe.SE_CALC_SET),
         moonrise: event(swe.SE_MOON, swe.SE_CALC_RISE),

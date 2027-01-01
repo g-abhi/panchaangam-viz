@@ -78,7 +78,7 @@ export const TOUR_STEPS = [
             body: 'Tithis and Nakṣatras change at the same instant everywhere, but the clock time, sunrise and visible eclipses depend on where you are.',
             points: [
                 ['Speed slider', 'Right runs time forward, left runs it backward. The middle is real time.'],
-                ['Calendar and pin buttons', 'Pick any date from 1800 to 2399, or search for your city.'],
+                ['Calendar and pin buttons', 'Pick any date from 1800 to 2399 and a time, or search for your city. The link button copies that moment.'],
                 ['Circular arrow', 'Returns to the present, live.'],
             ],
         },
@@ -87,7 +87,7 @@ export const TOUR_STEPS = [
             body: 'తిథి, నక్షత్రం ప్రపంచమంతటా ఒకే క్షణంలో మారతాయి. కానీ గడియారం సమయం, సూర్యోదయం, కనిపించే గ్రహణాలు మీ ప్రదేశాన్ని బట్టి ఉంటాయి.',
             points: [
                 ['వేగం స్లైడర్', 'కుడికి జరిపితే కాలం ముందుకు, ఎడమకు జరిపితే వెనక్కి నడుస్తుంది. మధ్యలో నిజ సమయం.'],
-                ['క్యాలెండర్, పిన్ బటన్లు', '1800 నుండి 2399 వరకు ఏ తేదీనైనా ఎంచుకోండి, లేదా మీ నగరాన్ని వెతకండి.'],
+                ['క్యాలెండర్, పిన్ బటన్లు', '1800 నుండి 2399 వరకు ఏ తేదీనైనా, సమయాన్నైనా ఎంచుకోండి, లేదా మీ నగరాన్ని వెతకండి. లింక్ బటన్ ఆ క్షణాన్ని కాపీ చేస్తుంది.'],
                 ['గుండ్రటి బాణం', 'ప్రస్తుత సమయానికి తిరిగి తెస్తుంది.'],
             ],
         },

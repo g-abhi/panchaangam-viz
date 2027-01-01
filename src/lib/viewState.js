@@ -1,6 +1,9 @@
 // What the camera is looking at, and how that maps to shareable URLs such as
 // ?focus=jupiter, ?focus=ardra&star=betelgeuse, ?view=chakra, ?tab=fun-facts, ?tab=glossary&term=tithi, ?lang=te and ?tutorial=1.
+// A link to a moment also has ?time=2027-01-01T09:35:12Z&lat=17.385&lon=78.4867&place=…&camera=…. It is made only when asked
+// for, since the time and place can be someone's birth details.
 
+import tzlookup from 'tz-lookup';
 import { NAKSHATRAS, RASIS } from '../data/calendarNames.js';
 import { SKY_FIGURES } from '../data/constellations.js';
 import { GLOSSARY_TERMS } from '../data/glossary.js';
@@ -9,6 +12,7 @@ import { STARS } from '../data/stars.js';
 import { withoutMarks } from './names.js';
 import { targetsOfSky } from './sky.js';
 import { plainSlug, starSlug } from './starNames.js';
+import { fromJD, toJD } from './time.js';
 
 export const DEFAULT_FOCUS = 'EARTH';
 export const TABS = ['panchaangam', 'glance', 'funfacts', 'glossary'];
@@ -67,6 +71,38 @@ const readParams = ({ search, hash }) => {
     return params;
 };
 
+const MAX_PLACE_LENGTH = 120;
+const MAX_CAMERA_COORDINATE = 20000;
+const readNumber = (text, limit) => (text && Math.abs(Number(text)) <= limit ? Number(text) : null);
+const coordinatesName = (lat, lon) => `${Math.abs(lat)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lon)}° ${lon < 0 ? 'W' : 'E'}`;
+
+const readPlace = (params) => {
+    const [lat, lon] = [readNumber(params.get('lat'), 90), readNumber(params.get('lon'), 180)];
+    if (lat === null || lon === null) return null;
+    const name = (params.get('place') ?? '').trim().slice(0, MAX_PLACE_LENGTH);
+    const parts = name.split(', ');
+    const [cityName, stateName, countryName] = parts.length === 3 ? parts : [];
+    return { name: name || coordinatesName(lat, lon), cityName, stateName, countryName, lat, lon, alt: 0, timezone: tzlookup(lat, lon) };
+};
+
+/** { jd, location } of a link to a moment, or null. `location` is null if the link has no usable place. */
+const readMoment = (params) => {
+    const time = params.get('time') ?? '';
+    const ms = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z$/.test(time) ? Date.parse(time) : NaN;
+    return Number.isNaN(ms) ? null : { jd: toJD(ms), location: readPlace(params) };
+};
+
+/** Where the camera is and what it looks at, both from Earth. */
+const readCamera = (params) => {
+    const numbers = (params.get('camera') ?? '').split('_').map((text) => readNumber(text, MAX_CAMERA_COORDINATE));
+    return numbers.length === 6 && !numbers.includes(null) ? { position: numbers.slice(0, 3), target: numbers.slice(3) } : null;
+};
+
+/** One's own position is rounded to about a kilometer, which changes sunrise by only a few seconds. */
+const sharedPlace = ({ isCurrentLocation, lat, lon, name }) => (isCurrentLocation
+    ? { lat: Number(lat.toFixed(2)), lon: Number(lon.toFixed(2)), name: '' }
+    : { lat, lon, name });
+
 export const readUrlState = (location) => {
     const params = readParams(location);
     const view = slugify(params.get('view') ?? '');
@@ -78,7 +114,10 @@ export const readUrlState = (location) => {
     if (sky && !params.has('focus')) [focus] = targetsOfSky(sky);
     const tab = SLUG_TO_TAB[slugify(params.get('tab') ?? '')] ?? 'panchaangam';
     const term = tab === 'glossary' && GLOSSARY_TERMS.find(({ id }) => id === params.get('term'))?.id;
+    const moment = readMoment(params);
     return {
+        moment,
+        camera: moment && readCamera(params),
         focus,
         // A star or constellation only goes with its own Nakshatra or Rashi.
         sky: sky && targetsOfSky(sky).includes(focus) ? sky : null,
@@ -90,8 +129,8 @@ export const readUrlState = (location) => {
     };
 };
 
-/** The URL for a state; defaults are left out, unrelated query parameters are kept. */
-export const buildUrl = (location, { focus, sky, view, tab, term, tutorial, lang }) => {
+/** The URL for a state; defaults other than the language are left out, unrelated query parameters are kept. */
+export const buildUrl = (location, { focus, sky, view, tab, term, tutorial, lang, moment = null, camera = null }) => {
     const params = readParams(location);
     params.delete('tour');
     const set = (key, value) => (value ? params.set(key, value) : params.delete(key));
@@ -102,7 +141,13 @@ export const buildUrl = (location, { focus, sky, view, tab, term, tutorial, lang
     set('tab', TAB_SLUGS[tab]);
     set('term', tab === 'glossary' && term);
     set('tutorial', tutorial ? '1' : '');
-    set('lang', lang === 'en' ? '' : lang);
+    set('lang', lang); // always, so that a link looks the same to everyone, whatever language they used last
+    const place = moment?.location && sharedPlace(moment.location);
+    set('time', moment && `${new Date(Math.round(fromJD(moment.jd) / 1000) * 1000).toISOString().slice(0, 19)}Z`);
+    set('lat', place && String(place.lat));
+    set('lon', place && String(place.lon));
+    set('place', place?.name);
+    set('camera', moment && camera && [...camera.position, ...camera.target].map(Math.round).join('_'));
     const query = params.toString();
     const queryStart = location.hash.indexOf('?');
     const hash = queryStart === -1 ? location.hash : location.hash.slice(0, queryStart);

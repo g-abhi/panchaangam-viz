@@ -45,7 +45,7 @@ const ReportReady = ({ onReady }) => {
 };
 
 /** The 3D canvas: stars, model, camera, and recovery from a lost graphics context. */
-export default function SceneView({ ui, focusTarget, sky, viewPreset, ...sceneProps }) {
+export default function SceneView({ ui, focusTarget, sky, viewPreset, cameraRef, ...sceneProps }) {
     const [canvasKey, setCanvasKey] = useState(0);
     const [ready, setReady] = useState(false);
     const [contextLost, setContextLost] = useState(false);
@@ -90,7 +90,7 @@ export default function SceneView({ ui, focusTarget, sky, viewPreset, ...scenePr
                     <ReportReady onReady={handleReady} />
                 </Suspense>
                 <ResponsiveCameraRig />
-                <CameraFollower target={focusTarget} sky={sky} targetsRef={targetsRef} viewPreset={viewPreset} />
+                <CameraFollower target={focusTarget} sky={sky} targetsRef={targetsRef} viewPreset={viewPreset} cameraRef={cameraRef} />
                 <OrbitControls makeDefault enableDamping dampingFactor={0.07} screenSpacePanning={false} rotateSpeed={0.75} panSpeed={0.85} />
             </Canvas>
             {!ready && (

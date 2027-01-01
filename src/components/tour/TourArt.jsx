@@ -1,6 +1,6 @@
 // Animated drawings for the quick tour. They use the same colors as the 3D view.
 import { useEffect, useState } from 'react';
-import { CalendarDays, MapPin, Pause, RotateCcw } from 'lucide-react';
+import { CalendarDays, Link2, MapPin, Pause, RotateCcw } from 'lucide-react';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
 import { figureLines, NAKSHATRA_FIGURES, SKY_FIGURES } from '@/data/constellations';
 import { starPosition, starSize, starsOfTarget, symbolLines } from '@/lib/sky';
@@ -227,7 +227,7 @@ const Time = ({ ui, lang }) => {
                 <span className="flex h-9 flex-1 items-center justify-center gap-2 rounded bg-primary text-sm font-semibold text-primary-foreground">
                     <Pause className="h-4 w-4 fill-current" />{ui.pauseLabel}
                 </span>
-                {[CalendarDays, MapPin, RotateCcw].map((Icon, i) => <span key={i} className="icon-button"><Icon className="h-4 w-4" /></span>)}
+                {[CalendarDays, MapPin, Link2, RotateCcw].map((Icon, i) => <span key={i} className="icon-button"><Icon className="h-4 w-4" /></span>)}
             </div>
             <div className="relative mt-5 h-1.5 rounded-full bg-secondary">
                 <div className="absolute left-1/2 top-1/2 h-3 w-px -translate-y-1/2 bg-muted-foreground" />

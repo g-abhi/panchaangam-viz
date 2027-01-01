@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatTime, fromJD, getLocalDate, localMidnightToJD, toJD } from '../src/lib/time.js';
+import { formatTime, fromJD, getLocalDate, getLocalTime, hour24, localMidnightToJD, localTimeToJDs, toJD, zoneName } from '../src/lib/time.js';
 import { toDMS } from '../src/lib/angles.js';
 
 const iso = (jd) => new Date(Math.round(fromJD(jd).getTime() / 1000) * 1000).toISOString();
@@ -34,4 +34,32 @@ test('degrees never lose an arcminute to rounding error', () => {
     assert.equal(toDMS(360 / 27), "13° 20'");
     assert.equal(toDMS((360 / 27) * 7), "93° 20'");
     assert.equal(toDMS(30), "30° 00'");
+});
+
+test('clock times in assorted zones, and back', () => {
+    for (const zone of ['Asia/Kolkata', 'Asia/Kathmandu', 'America/New_York', 'Europe/London', 'UTC', 'Pacific/Apia']) {
+        for (let minutes = 0; minutes < 1440; minutes += 7) {
+            const time = { hour: Math.floor(minutes / 60), minute: minutes % 60 };
+            const { jds, skipped } = localTimeToJDs(1995, 6, 15, time.hour, time.minute, zone);
+            assert.equal(jds.length, 1);
+            assert.equal(skipped, false);
+            assert.deepEqual(getLocalTime(jds[0], zone), time, zone);
+            assert.equal(getLocalDate(jds[0], zone).key, '1995-6-15');
+        }
+    }
+    assert.equal(iso(localTimeToJDs(2027, 1, 1, 15, 5, 'Asia/Kolkata').jds[0]), '2027-01-01T09:35:00.000Z');
+});
+
+test('clock times that a clock change skips or repeats', () => {
+    const skippedTime = localTimeToJDs(2025, 3, 9, 2, 30, 'America/New_York');
+    assert.equal(skippedTime.skipped, true);
+    assert.deepEqual(skippedTime.jds.map(iso), ['2025-03-09T07:30:00.000Z']); // 3:30 EDT
+    const repeated = localTimeToJDs(2025, 11, 2, 1, 30, 'America/New_York');
+    assert.deepEqual(repeated.jds.map(iso), ['2025-11-02T05:30:00.000Z', '2025-11-02T06:30:00.000Z']);
+    assert.deepEqual(repeated.jds.map((jd) => zoneName(jd, 'America/New_York')), ['EDT', 'EST']);
+});
+
+test('a typed hour is read as 12-hour or 24-hour time', () => {
+    const cases = [['3', false, 3], ['3', true, 15], ['12', false, 0], ['12', true, 12], ['15', false, 15], ['00', true, 0], ['05', true, 17], ['0', true, null], ['', false, null], ['24', false, null]];
+    for (const [text, isPM, hour] of cases) assert.equal(hour24(text, isPM), hour, `${text} ${isPM}`);
 });

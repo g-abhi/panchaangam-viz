@@ -5,7 +5,7 @@ const UNIX_EPOCH_JD = 2440587.5;
 const MS_PER_DAY = 86400000;
 
 export const toJD = (ms) => ms / MS_PER_DAY + UNIX_EPOCH_JD;
-export const fromJD = (jd) => new Date((jd - UNIX_EPOCH_JD) * MS_PER_DAY);
+export const fromJD = (jd) => new Date(Math.round((jd - UNIX_EPOCH_JD) * MS_PER_DAY)); // a JD is exact to about 0.04 ms
 
 // Intl formatters are expensive to construct and these run several times a second.
 const formatterCache = new Map();
@@ -63,6 +63,42 @@ export const localMidnightToJD = (year, month, day, timezone) => {
     utcMs = wallMs - getOffsetMs(utcMs, timezone);
     return toJD(utcMs);
 };
+
+/** Clock time of `jd` in `timezone`: { hour: 0–23, minute }. */
+export const getLocalTime = (jd, timezone) => {
+    const parts = getFormatter('en-US', { timeZone: timezone, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(fromJD(jd));
+    const get = (type) => parseInt(parts.find((p) => p.type === type).value, 10);
+    return { hour: get('hour'), minute: get('minute') };
+};
+
+/**
+ * When a clock in `timezone` shows the given date and time (month is 1–12, hour 0–23), as { jds, skipped }. Where clocks are set back, a
+ * time happens twice and both are given, the earlier first. Where they are set forward, some times never happen: then
+ * `skipped` is true and the one instant given is as much later as the clocks moved, so 2:30 gives 3:30.
+ */
+export const localTimeToJDs = (year, month, day, hour, minute, timezone) => {
+    const wallMs = Date.UTC(year, month - 1, day, hour, minute);
+    const offsets = [wallMs - MS_PER_DAY, wallMs + MS_PER_DAY].map((ms) => getOffsetMs(ms, timezone));
+    const instants = [...new Set(offsets.map((offset) => wallMs - offset))]
+        .filter((ms) => ms + getOffsetMs(ms, timezone) === wallMs)
+        .sort((a, b) => a - b);
+    const skipped = instants.length === 0;
+    return { jds: (skipped ? [wallMs - offsets[0]] : instants).map(toJD), skipped };
+};
+
+/**
+ * The hour, 0–23, that someone means by typing `text`; null if it is none or not finished. 1 to 12 go with `isPM`; 13 to
+ * 23 and 00 are 24-hour time.
+ */
+export const hour24 = (text, isPM) => {
+    const hour = Number(text);
+    if (text === '' || text === '0' || !(hour <= 23)) return null;
+    return hour === 0 || hour > 12 ? hour : (hour % 12) + (isPM ? 12 : 0);
+};
+
+/** Short name of the zone at `jd`, such as "IST", "EST" or "GMT+9". */
+export const zoneName = (jd, timezone) => (timezone === 'Asia/Kolkata' ? 'IST' : getFormatter('en-US', { timeZone: timezone, timeZoneName: 'short' })
+    .formatToParts(fromJD(jd)).find((p) => p.type === 'timeZoneName').value);
 
 /** Julian Day (UT) of the local midnight that starts the civil day containing `jd`. */
 export const getLocalMidnightJD = (jd, timezone) => {

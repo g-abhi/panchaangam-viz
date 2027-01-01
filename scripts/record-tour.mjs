@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 
-const URL = 'http://localhost:5173/panchaangam-viz/?tutorial=1&lang=en';
+const URL = `${process.env.DEV_SERVER ?? 'http://localhost:5173'}/panchaangam-viz/?tutorial=1&lang=en`;
 const CHROME = process.argv[2] ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUTPUT = new globalThis.URL('../docs/tour.gif', import.meta.url);
 const PAGE_SECONDS = [7, 12, 9, 9, 6, 9]; // the second drawing runs for 12 seconds, the fifth for 6
