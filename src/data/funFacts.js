@@ -28,19 +28,19 @@ export const FUN_FACTS = {
             id: "shashtipurthi",
             badge: "The 60-Year Cycle",
             title: "Why Shashtipurthi Celebrates 60 Years of Life",
-            body: "The Vedic calendar cycles through 60 named years (Samvatsarams), repeating endlessly. This is close to a real pattern: Jupiter and Saturn meet about every 20 years, and every third meeting (~59.6 years: about 5 Jupiter orbits and 2 Saturn orbits) returns to nearly the same part of the sky. Shashtipurthi, celebrated at age 60, marks living through all 60 named years."
+            body: "The Vedic calendar cycles through 60 named years (Samvatsara), repeating endlessly. This is close to a real pattern: Jupiter and Saturn meet about every 20 years, and every third meeting (~59.6 years: about 5 Jupiter orbits and 2 Saturn orbits) returns to nearly the same part of the sky. Shashtipurthi, celebrated at age 60, marks living through all 60 named years."
         },
         {
             id: "maasam_names",
             badge: "Star-Named Months",
             title: "How Lunar Months Got Their Names & Order",
-            body: "Each of the 12 lunar months (Maasams) is named after the Nakshatra (star group) where the Full Moon (Pournami) typically occurs that month. The order begins with Chaitra — the spring season when the Sun enters sidereal Aries (Mesha) and the Full Moon rises opposite it in Chitra (~180° away). Each month after that, Earth advances ~30° around the Sun, shifting the Full Moon by ~2–3 Nakshatras along the 27-star zodiac wheel (27 ÷ 12 ≈ 2.25)."
+            body: "Each of the 12 lunar months (Maasa) is named after the Nakshatra (star group) where the Full Moon (Pournami) typically occurs that month. The order begins with Chaitra — the spring season when the Sun enters sidereal Aries (Mesha) and the Full Moon rises opposite it in Chitra (~180° away). Each month after that, Earth advances ~30° around the Sun, shifting the Full Moon by ~2–3 Nakshatras along the 27-star zodiac wheel (27 ÷ 12 ≈ 2.25)."
         },
         {
             id: "chinese_vedic",
             badge: "Lunisolar Parallels",
             title: "Chinese New Year & the Vedic Calendar",
-            body: "Chinese New Year almost always falls on the second New Moon after the Winter Solstice, in late January to mid-February (the next exception is 2034) — which in the Amanta Vedic calendar usually lands on Magha Shukla Padyami (occasionally Phalguna), about 1–2 lunar months before Ugadi (Chaitra Shukla Padyami). The two traditions share several structural features: (1) New Moon-based lunar months with a leap month (Adhika Maasam / Rùnyuè) inserted ~7 times every 19 years whenever a month passes without a solar-sign boundary; (2) a 60-term cycle of named years (60 Samvatsarams vs. 60 Ganzhi), though the Chinese cycle pairs 10 stems with 12 branches and was first used to count days; (3) twelvefold divisions (12 Rasis vs. 12 Earthly Branches), both associated with Jupiter's ~12-year orbit; and (4) lunar mansions along the Moon's path (27 Nakshatras vs. 28 Xiù)."
+            body: "Chinese New Year almost always falls on the second New Moon after the Winter Solstice, in late January to mid-February (the next exception is 2034) — which in the Amanta Vedic calendar usually lands on Magha Shukla Padyami (occasionally Phalguna), about 1–2 lunar months before Ugadi (Chaitra Shukla Padyami). The two traditions share several structural features: (1) New Moon-based lunar months with a leap month (Adhika Maasa / Rùnyuè) inserted ~7 times every 19 years whenever a month passes without a solar-sign boundary; (2) a 60-term cycle of named years (Samvatsara vs. Ganzhi), though the Chinese cycle pairs 10 stems with 12 branches and was first used to count days; (3) twelvefold divisions (12 Rasis vs. 12 Earthly Branches), both associated with Jupiter's ~12-year orbit; and (4) lunar mansions along the Moon's path (27 Nakshatras vs. 28 Xiù)."
         },
         {
             id: "solstice_precession",
@@ -68,9 +68,9 @@ export const FUN_FACTS = {
         },
         {
             id: "leap_year_adhika_comparison",
-            badge: "Leap Years vs. Adhika Maasam",
-            title: "Gregorian Leap Day vs. Vedic Adhika Maasam",
-            body: "Both calendars solve the same astronomical mismatch — integer days or lunar months don't divide evenly into a solar year — but with very different strategies. While the Gregorian calendar inserts one extra day (Feb 29) using a fixed arithmetic rule, the Vedic lunisolar calendar inserts an entire extra lunar month (Adhika Maasam) determined directly from real-time astronomy whenever a lunar month (New Moon to New Moon) passes without a Sankranti (the Sun crossing into a new sidereal Rasi). Rarely, when two Sankrantis fall inside one lunar month, a month is skipped (Kshaya Maasam)."
+            badge: "Leap Years vs. Adhika Maasa",
+            title: "Gregorian Leap Day vs. Vedic Adhika Maasa",
+            body: "Both calendars solve the same astronomical mismatch — integer days or lunar months don't divide evenly into a solar year — but with very different strategies. While the Gregorian calendar inserts one extra day (Feb 29) using a fixed arithmetic rule, the Vedic lunisolar calendar inserts an entire extra lunar month (Adhika Maasa) determined directly from real-time astronomy whenever a lunar month (New Moon to New Moon) passes without a Sankranti (the Sun crossing into a new sidereal Rasi). Rarely, when two Sankrantis fall inside one lunar month, a month is skipped (Kshaya Maasa)."
         },
         {
             id: "calendar_comparison",
@@ -138,7 +138,7 @@ export const FUN_FACTS = {
             id: "chinese_vedic",
             badge: "చాంద్రసౌర పోలికలు",
             title: "చైనీస్ న్యూ ఇయర్ & వైదిక పంచాంగం",
-            body: "చైనీస్ న్యూ ఇయర్ శీతాకాల అయనాంతం (డిసెంబర్ 21) తర్వాత వచ్చే రెండవ అమావాస్య రోజున దాదాపు ఎల్లప్పుడూ వస్తుంది (జనవరి చివర నుండి ఫిబ్రవరి మధ్యలో; తదుపరి మినహాయింపు 2034) — ఇది అమాంత వైదిక పంచాంగంలో చాలాసార్లు మాఘ శుక్ల పాడ్యమి (అప్పుడప్పుడు ఫాల్గుణం) రోజునే పడుతుంది, అంటే ఉగాదికి (చైత్ర శుక్ల పాడ్యమికి) సుమారు 1–2 నెలల ముందు. ఈ రెండు క్యాలెండర్ల నిర్మాణంలో కొన్ని పోలికలు ఉన్నాయి: (1) అమావాస్య నుండి మొదలయ్యే మాసాలు మరియు సూర్య సంక్రమణం జరగని నెలలో అధిక మాసం (Adhika Maasam / Rùnyuè) చేర్చడం (19 ఏళ్లలో ~7 సార్లు); (2) 60 పేర్ల సంవత్సర చక్రం (60 సంవత్సరాలు / 60 Ganzhi) — అయితే చైనీస్ చక్రం 10 కాండాలు, 12 శాఖల కలయికతో ఏర్పడింది; మొదట రోజులను లెక్కించడానికి వాడారు; (3) 12 భాగాల విభజన (12 రాశులు / 12 Earthly Branches), రెండింటికీ గురుడి ~12 ఏళ్ల కక్ష్యతో సంబంధం ఉంది; మరియు (4) చంద్ర మార్గాన్ని నక్షత్ర మండలాలుగా విభజించడం (27 నక్షత్రాలు / 28 Xiù)."
+            body: "చైనీస్ న్యూ ఇయర్ శీతాకాల అయనాంతం (డిసెంబర్ 21) తర్వాత వచ్చే రెండవ అమావాస్య రోజున దాదాపు ఎల్లప్పుడూ వస్తుంది (జనవరి చివర నుండి ఫిబ్రవరి మధ్యలో; తదుపరి మినహాయింపు 2034) — ఇది అమాంత వైదిక పంచాంగంలో చాలాసార్లు మాఘ శుక్ల పాడ్యమి (అప్పుడప్పుడు ఫాల్గుణం) రోజునే పడుతుంది, అంటే ఉగాదికి (చైత్ర శుక్ల పాడ్యమికి) సుమారు 1–2 నెలల ముందు. ఈ రెండు క్యాలెండర్ల నిర్మాణంలో కొన్ని పోలికలు ఉన్నాయి: (1) అమావాస్య నుండి మొదలయ్యే మాసాలు మరియు సూర్య సంక్రమణం జరగని నెలలో అధిక మాసం (Adhika Maasa / Rùnyuè) చేర్చడం (19 ఏళ్లలో ~7 సార్లు); (2) 60 పేర్ల సంవత్సర చక్రం (60 సంవత్సరాలు / 60 Ganzhi) — అయితే చైనీస్ చక్రం 10 కాండాలు, 12 శాఖల కలయికతో ఏర్పడింది; మొదట రోజులను లెక్కించడానికి వాడారు; (3) 12 భాగాల విభజన (12 రాశులు / 12 Earthly Branches), రెండింటికీ గురుడి ~12 ఏళ్ల కక్ష్యతో సంబంధం ఉంది; మరియు (4) చంద్ర మార్గాన్ని నక్షత్ర మండలాలుగా విభజించడం (27 నక్షత్రాలు / 28 Xiù)."
         },
         {
             id: "solstice_precession",

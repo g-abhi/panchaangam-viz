@@ -11,7 +11,7 @@
 | Nakshatra, Pada | Moon's longitude, in steps of 13°20′ and 3°20′ |
 | Yoga | Sun + Moon longitude, in steps of 13°20′ |
 | Lunar month | Named by the Rasi the Sun enters between two new moons. If it enters none, the month is Adhika |
-| Samvatsaram | 60-year cycle with Prabhava in 1987–88, changing at the new moon that begins Chaitra |
+| Year (Samvatsara) | 60-year cycle with Prabhava in 1987–88, changing at the new moon that begins Chaitra |
 | Rahu, Ketu | Mean lunar nodes |
 | Eclipses | Local circumstances for the chosen place |
 

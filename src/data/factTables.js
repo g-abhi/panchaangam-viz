@@ -51,7 +51,7 @@ export const FACT_TABLES = {
         ]),
     },
     leap_year_adhika_comparison: {
-        columns: [cell('Aspect', 'అంశం'), cell('Gregorian leap day', 'గ్రెగోరియన్ లీప్ రోజు'), cell('Vedic Adhika Maasam', 'వైదిక అధిక మాసం')],
+        columns: [cell('Aspect', 'అంశం'), cell('Gregorian leap day', 'గ్రెగోరియన్ లీప్ రోజు'), cell('Vedic Adhika Maasa', 'వైదిక అధిక మాసం')],
         rows: [
             [cell('Cause of drift', 'కారణం'), cell('365.2422 − 365 ≈ +5.8 h/yr', '365.2422 − 365 ≈ +5.8 గం./ఏడాది'), cell('365.256 − 354.37 ≈ +10.9 d/yr', '365.256 − 354.37 ≈ +10.9 రో./ఏడాది')],
             [cell('What is added', 'చేర్చేది'), cell('1 day (Feb 29)', '1 రోజు (ఫిబ్రవరి 29)'), cell('1 lunar month (~29.53 d)', '1 చాంద్రమాసం (~29.53 రో.)')],

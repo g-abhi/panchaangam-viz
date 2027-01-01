@@ -124,6 +124,7 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
     const ayanamsa = swe.get_ayanamsa_ut(jd);
     const lagnamLong = siderealAscendant(swe, jd, location.lat, location.lon, ayanamsa);
 
+    const samvatsaramIdx = samvatsaramIndex(jd);
     return {
         simJD: jd,
         date: formatDateTime(jd, timezone, lang),
@@ -133,7 +134,8 @@ export const computePanchanga = (jd, location, lang = 'en', dayCache = {}) => {
         ayanamsa,
         grahaLongs,
         distances,
-        samvatsaram: SAMVATSARAMS[lang][samvatsaramIndex(jd)],
+        samvatsaram: SAMVATSARAMS[lang][samvatsaramIdx],
+        samvatsaramIdx,
         ayanam: sun >= 270 || sun < 90 ? ui.uttarayanam : ui.dakshinayanam,
         amanta: monthName(month.amanta),
         amantaIdx: month.isAdhika ? -1 : month.amanta,

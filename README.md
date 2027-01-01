@@ -4,7 +4,7 @@ An interactive 3D view of the astronomy behind the Vedic calendar, in English an
 
 A Panchaangam describes where the Sun and Moon are. This app shows the calendar and the sky side by side, so you can see why today is a particular Tithi, Nakshatra or month.
 
-- **Calendar values** for any date from 1800 to 2399 and any city: Tithi, Varam, Nakshatra and Pada, Yoga, Karana, lunar month (Amanta and Purnimanta, with Adhika months), solar month, Samvatsaram, Ayanam, Lagnam, sunrise, sunset, moonrise and moonset.
+- **Calendar values** for any date from 1800 to 2399 and any city: Tithi, Varam, Nakshatra and Pada, Yoga, Karana, lunar month (Amanta and Purnimanta, with Adhika months), solar month, year (Samvatsara), Ayanam, Lagnam, sunrise, sunset, moonrise and moonset.
 - **3D sky** with the Sun, Earth, Moon, five planets, Rahu and Ketu, the 12 Rasis and the 27 Nakshatras. Click anything for details.
 - **Eclipses** visible from the chosen place, with local timings and the shadow drawn in 3D.
 - **Two animations** that explain the sidereal and solar day, and the length of the lunar month.

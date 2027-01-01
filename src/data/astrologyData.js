@@ -205,7 +205,7 @@ export const GRAHA_INFO = {
             revolution: { en: "29.46 Earth years (10,759 d)", te: "29.46 భూమి సం. (10,759 రో.)" },
             tilt: { en: "26.73°", te: "26.73°" },
             fact: {
-                en: "Saturn and Jupiter meet about every 20 years; every third meeting (~60 years: ~2 Saturn and ~5 Jupiter orbits) falls in nearly the same part of the sky, a pattern often linked to the 60-year Samvatsaram cycle.",
+                en: "Saturn and Jupiter meet about every 20 years; every third meeting (~60 years: ~2 Saturn and ~5 Jupiter orbits) falls in nearly the same part of the sky, a pattern often linked to the cycle of 60 named years (Samvatsara).",
                 te: "శని, గురుడు ~20 ఏళ్లకు ఒకసారి కలుస్తాయి; ప్రతి మూడవ కలయిక (~60 ఏళ్లు: శని ~2, గురుడు ~5 ప్రదక్షిణలు) దాదాపు ఒకే చోట జరుగుతుంది — 60 సంవత్సరాల చక్రానికి దీనితో సంబంధం ఉందని తరచూ చెబుతారు."
             }
         }

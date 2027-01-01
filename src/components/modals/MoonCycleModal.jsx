@@ -26,7 +26,7 @@ const COPY = {
         speed: 'Animation speed',
         jump: 'Jump to',
         markers: { start: 'New Moon', sidereal: '27.32 d: same star', synodic: '29.53 d: next New Moon' },
-        lockedNote: 'The red arrow marks the near side. It always points at Earth because the Moon turns once on its axis, relative to the stars, in one 27.32-day orbit. Meanwhile Earth moves about 27° around the Sun, so the Moon needs about 2.21 more days to line up with the Sun again. That is why the lunar month (Maasam) is 29.53 days.',
+        lockedNote: 'The red arrow marks the near side. It always points at Earth because the Moon turns once on its axis, relative to the stars, in one 27.32-day orbit. Meanwhile Earth moves about 27° around the Sun, so the Moon needs about 2.21 more days to line up with the Sun again. That is why the lunar month (Maasa) is 29.53 days.',
         unlockedNote: 'If the Moon did not spin, the purple arrow would keep pointing at the same star, and by Full Moon we would see the far side. The real Moon turns once per orbit, so we never do.',
     },
     te: {

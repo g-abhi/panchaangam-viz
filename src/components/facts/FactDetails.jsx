@@ -1,7 +1,7 @@
 import { Orbit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PLANETARY_DIRECTION_TABLE } from '@/data/astrologyData';
-import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, RASIS } from '@/data/calendarNames';
+import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, RASIS, SAMVATSARAMS } from '@/data/calendarNames';
 import { FACT_TABLES } from '@/data/factTables';
 import { PUSHKARALU_RIVERS } from '@/data/pushkaram';
 import { ECLIPSE_VERSES, NAVAGRAHA_STOTRAM } from '@/data/verses';
@@ -21,27 +21,57 @@ const AnimationButton = ({ onClick, children }) => (
     </Button>
 );
 
-/** Two-line list (Rasi/river, month/Nakshatra) with the current entry marked. */
-const PairList = ({ pairs, activeIndex }) => (
+/** The twelve Rasis and their rivers. */
+const RiverList = ({ lang }) => (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-3">
-        {pairs.map(([title, detail], i) => (
-            <li key={title} className={`rounded px-1.5 py-1 ${i === activeIndex ? 'bg-accent' : ''}`}>
-                <div className="font-semibold">{title}</div>
-                <div className="text-muted-foreground">{detail}</div>
+        {PUSHKARALU_RIVERS.map((river, i) => (
+            <li key={river.en} className="px-1.5 py-1">
+                <div className="font-semibold">{RASIS[lang][i]}</div>
+                <div className="text-muted-foreground">{river[lang]}</div>
             </li>
         ))}
     </ul>
+);
+
+/** The twelve months, numbered down each column from Chaitra, with the current one marked. */
+const MonthList = ({ lang, activeIndex }) => (
+    <ol className="grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-3 gap-y-2 text-xs sm:grid-cols-3 sm:grid-rows-4">
+        {MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => (
+            <li key={origin.en} aria-current={i === activeIndex || undefined} className={`rounded px-1.5 py-1 ${i === activeIndex ? 'bg-accent' : ''}`}>
+                <div className="font-semibold">{i + 1}. {MAASAMS[lang][i]}</div>
+                <div className="text-muted-foreground">{origin[lang]}</div>
+            </li>
+        ))}
+    </ol>
+);
+
+/** The sixty year names, folded away, numbered down four columns of fifteen, with the current one marked. */
+const YearList = ({ lang, ui, activeIndex }) => (
+    <details>
+        <summary className="link w-fit cursor-pointer text-sm">{ui.yearNames}</summary>
+        <ol className="mt-3 grid grid-flow-col grid-cols-4 grid-rows-[repeat(15,auto)] gap-x-1 gap-y-0.5 text-[11px] leading-snug">
+            {SAMVATSARAMS[lang].map((name, i) => (
+                <li key={name} aria-current={i === activeIndex || undefined} className={`min-w-0 rounded px-1 py-0.5 [overflow-wrap:anywhere] ${i === activeIndex ? 'bg-accent font-semibold' : ''}`}>
+                    <span className="block text-[10px] text-muted-foreground">{i + 1}</span>
+                    {name}
+                </li>
+            ))}
+        </ol>
+        <p className="field-label mt-2">{ui.highlightedYearNote}</p>
+    </details>
 );
 
 /** Extra table, list or animation link that belongs to one article. */
 export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAnimation, onOpenMoonAnimation }) {
     switch (id) {
         case 'pushkaralu':
-            return <PairList pairs={PUSHKARALU_RIVERS.map((river, i) => [RASIS[lang][i], river[lang]])} />;
+            return <RiverList lang={lang} />;
+        case 'shashtipurthi':
+            return <YearList lang={lang} ui={ui} activeIndex={data.samvatsaramIdx} />;
         case 'maasam_names':
             return (
                 <>
-                    <PairList activeIndex={data.amantaIdx} pairs={MAASAM_NAKSHATRA_ORIGINS.map((origin, i) => [MAASAMS[lang][i], origin[lang]])} />
+                    <MonthList lang={lang} activeIndex={data.amantaIdx} />
                     <p className="field-label">{ui.highlightedMonthNote}</p>
                 </>
             );

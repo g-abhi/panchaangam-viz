@@ -85,3 +85,5 @@
 54. Fun Facts has the Navagraha Stotram, with the meaning of each verse and a link from each graha to the 3D view.
 55. The Pushkaralu list no longer highlights Jupiter's current Rasi, which could be read as the festival being on now. The note about highlighting moved to the lunar months list, the only one that still follows the selected time.
 56. The Pushkaralu article says that the main celebration lasts about 12 days from Jupiter's entry into the Rasi.
+57. The Shashtipurthi article has the 60 year names in a list that opens, numbered down four columns, and the lunar months are numbered down the columns from Chaitra.
+58. English text gives the Sanskrit words for month and year in brackets, as Maasa and Samvatsara, instead of Maasams and Samvatsarams.
