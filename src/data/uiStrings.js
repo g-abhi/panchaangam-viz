@@ -2,10 +2,8 @@
 // (enforced by tests/content.test.js).
 export const UI_STRINGS = {
     en: {
-        skip: "Skip",
-        back: "Back",
-        next: "Next",
         startExploring: "Start exploring",
+        tourHint: "Click the right side to go on and the left side to go back. Press and hold to pause.",
         dayAnimation: "Animation: sidereal and solar day",
         moonAnimation: "Animation: the lunar month",
         restart: "Restart",
@@ -203,10 +201,8 @@ export const UI_STRINGS = {
         scaleNote: "Distances from the Sun are to scale. Body sizes and the Moon's distance are exaggerated. Directions and angles come from the ephemeris."
     },
     te: {
-        skip: "దాటవేయండి",
-        back: "వెనక్కి",
-        next: "తదుపరి",
         startExploring: "చూడటం ప్రారంభించండి",
+        tourHint: "ముందుకు వెళ్లడానికి కుడి వైపు, వెనక్కి వెళ్లడానికి ఎడమ వైపు నొక్కండి. ఆపడానికి నొక్కి పట్టుకోండి.",
         dayAnimation: "యానిమేషన్: నక్షత్ర దినం, సౌర దినం",
         moonAnimation: "యానిమేషన్: చాంద్రమాసం",
         restart: "మళ్లీ ప్రారంభించు",

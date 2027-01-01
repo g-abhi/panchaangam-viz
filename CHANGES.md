@@ -91,3 +91,4 @@
 60. The card of a Nakshatra explains when its stars are not in the constellation of its Rasi: Mula (stars in Scorpius, counted in Sagittarius), the nine with stars outside the zodiac, and the six cut by a Rasi boundary.
 61. Page 2 of the tutorial stays for exactly one run of its drawing (12 seconds), and the button that opens the panel has a right arrow on every screen size.
 62. The four example eclipses say where each one is seen, and English names them as solar (Surya Grahana) and lunar (Chandra Grahana).
+63. The tutorial works like a story: click the right side to go on and the left side to go back. Skip, Back and Next are gone. Resting the mouse on it no longer pauses the timer; pressing and holding does, as does the pause button, which now resumes where it stopped.
