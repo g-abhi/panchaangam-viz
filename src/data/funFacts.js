@@ -4,7 +4,7 @@ export const FUN_FACTS = {
             id: "pushkaralu",
             badge: "Jupiter's 12-Year Cycle",
             title: "Pushkaralu Are Timed by Jupiter's Rasi",
-            body: "Pushkaralu are river festivals held for twelve major rivers in turn, so each river's festival returns about every 12 years. The river is chosen by the sidereal zodiac sign (Rasi) that Jupiter (Guru) enters, because Jupiter takes about 11.86 years to go around the zodiac. River assignments for some signs vary by region."
+            body: "Pushkaralu are river festivals held for twelve major rivers in turn, so each river's festival returns about every 12 years. The river is chosen by the sidereal zodiac sign (Rasi) that Jupiter (Guru) enters, because Jupiter takes about 11.86 years to go around the zodiac. The main celebration lasts about 12 days from the day Jupiter enters the Rasi. River assignments for some signs vary by region."
         },
         {
             id: "rahu_ketu_eclipses",
@@ -102,7 +102,7 @@ export const FUN_FACTS = {
             id: "pushkaralu",
             badge: "గ్రహ సంచారం",
             title: "పుష్కరాలను నిర్ణయించేది గురుడు ఉన్న రాశి",
-            body: "ప్రతి 12 సంవత్సరాలకు ఒకసారి భారతదేశంలోని 12 ప్రధాన నదులకు పుష్కరాలు జరుపుకుంటారు. ఏ నదికి పుష్కరాలు జరుగుతాయో గురుడు సూర్యుని చుట్టూ తన ~11.86 సంవత్సరాల కక్ష్యలో ప్రస్తుతం ఏ రాశిలో సంచరిస్తున్నాడో దాని ఆధారంగా నిర్ణయిస్తారు. కొన్ని రాశులకు కేటాయించే నది ప్రాంతాన్ని బట్టి మారుతుంది."
+            body: "ప్రతి 12 సంవత్సరాలకు ఒకసారి భారతదేశంలోని 12 ప్రధాన నదులకు పుష్కరాలు జరుపుకుంటారు. ఏ నదికి పుష్కరాలు జరుగుతాయో గురుడు సూర్యుని చుట్టూ తన ~11.86 సంవత్సరాల కక్ష్యలో ప్రస్తుతం ఏ రాశిలో సంచరిస్తున్నాడో దాని ఆధారంగా నిర్ణయిస్తారు. గురుడు రాశిలోకి ప్రవేశించిన రోజు నుండి సుమారు 12 రోజుల పాటు ప్రధాన పుష్కరాలు జరుగుతాయి. కొన్ని రాశులకు కేటాయించే నది ప్రాంతాన్ని బట్టి మారుతుంది."
         },
         {
             id: "rahu_ketu_eclipses",
