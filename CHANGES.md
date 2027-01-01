@@ -75,5 +75,8 @@
 
 45. Pointing at a star in a figure shows its name and what it belongs to. Before, stars outside the 27 Nakshatras, such as Alphard, could be clicked with no visible result.
 46. Ashlesha's serpent follows the real stars of Hydra. Its five own stars, in the head, are marked apart from the rest. The Hydra figure now runs to the tail.
-47. Selecting a graha draws a line from Earth through the graha to its place on the Rasi ring, with the exact position, and lights up that Rasi. The Sun and Moon keep their beams.
+47. Selecting a graha draws a straight line from Earth through it to its place on the Rasi ring, with the exact position, and lights up that Rasi. The Sun and Moon keep their beams.
 48. Pada tags move aside for the names on the ring.
+49. Distances from the Sun are now to scale, with the real oval orbits, and the rings and stars are centred on Earth. Before, distances were compressed and the rings were centred on the Sun, so a planet could appear in front of the wrong Rasi.
+50. Dropdowns no longer show a second arrow in browsers that draw their own.
+51. Mercury no longer has black patches at its poles. Its picture had strips of empty space above and below the map.

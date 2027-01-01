@@ -6,7 +6,7 @@ import { STARS } from '../../data/stars.js';
 import { belongsToTarget, figureSegments, nextTarget, starPosition, targetsOfStar } from '../../lib/sky.js';
 import { starName } from '../../lib/starNames.js';
 import BodyLabel from './BodyLabel.jsx';
-import { R_VIS_CONSTELLATION } from './sceneScale.js';
+import { R_VIS_CONSTELLATION, SKY_SCALE } from './sceneScale.js';
 
 const isTouch = window.matchMedia('(pointer: coarse)').matches;
 const STAR_RADIUS = isTouch ? 36 : 20;
@@ -70,8 +70,9 @@ export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }
         const own = [starsRef.current, linesRef.current];
         if (intersections.some(({ eventObject }) => !own.includes(eventObject))) return null;
         const indices = (mesh) => intersections.filter(({ eventObject }) => eventObject === mesh).map(({ instanceId }) => instanceId);
+        const localRay = ray.clone().applyMatrix4(starsRef.current.matrixWorld.clone().invert());
         const stars = indices(starsRef.current)
-            .sort((a, b) => ray.distanceSqToPoint(STAR_AREAS[a].position) - ray.distanceSqToPoint(STAR_AREAS[b].position));
+            .sort((a, b) => localRay.distanceSqToPoint(STAR_AREAS[a].position) - localRay.distanceSqToPoint(STAR_AREAS[b].position));
         return stars.length > 0 ? STAR_AREAS[stars[0]] : LINE_AREAS[Math.min(...indices(linesRef.current))];
     };
 
@@ -112,7 +113,7 @@ export default function StarHitAreas({ ui, lang, focusTarget, onFocus, onHover }
                 <meshBasicMaterial />
             </instancedMesh>
             {named && (
-                <BodyLabel key={named.id} position={named.position} bodyRadius={STAR_RADIUS / 2} selected={false} className="pointer-events-none text-center text-[12px] leading-snug">
+                <BodyLabel key={named.id} position={named.position} bodyRadius={(STAR_RADIUS / 2) * SKY_SCALE} selected={false} className="pointer-events-none text-center text-[12px] leading-snug">
                     <span className="block font-semibold">{starName(named.id)}</span>
                     <span className="block text-[11px] text-muted-foreground">{describe(named.id, ui, lang)}</span>
                 </BodyLabel>

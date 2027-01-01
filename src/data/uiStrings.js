@@ -83,7 +83,6 @@ export const UI_STRINGS = {
         starInNakshatra: "A star of {name}",
         starInRasi: "In {name}",
         starNear: "In the same constellation as {name}",
-        sightNote: "The line runs from Earth through the planet to this Rasi. It turns a little at the planet, because distances in the 3D view are compressed.",
         starsOf: "Stars of {name}",
         navagrahaNote: "Deva and Asura follow one traditional grouping. Other traditions may group the grahas differently, especially Ketu.",
         graha: "Graha",
@@ -191,7 +190,7 @@ export const UI_STRINGS = {
         funFactsTitle: "The astronomy behind the calendar",
         funFactsSubtitle: "Short explanations, with traditional belief and measured fact kept apart",
         highlightedValuesNote: "Highlighted entries apply at the selected time.",
-        scaleNote: "Not to scale: body sizes are exaggerated and orbital distances follow a square-root scale. Directions and angles come from the ephemeris."
+        scaleNote: "Distances from the Sun are to scale. Body sizes and the Moon's distance are exaggerated. Directions and angles come from the ephemeris."
     },
     te: {
         skip: "దాటవేయండి",
@@ -275,7 +274,6 @@ export const UI_STRINGS = {
         starInNakshatra: "{name} నక్షత్రపు తార",
         starInRasi: "{name} రాశిలోని తార",
         starNear: "{name} ఉన్న తారామండలంలోని తార",
-        sightNote: "గీత భూమి నుండి గ్రహం గుండా ఈ రాశికి వెళుతుంది. 3D దృశ్యంలో దూరాలను తగ్గించి చూపడం వల్ల, అది గ్రహం వద్ద కొద్దిగా వంగుతుంది.",
         starsOf: "{name} రాశి తారలు",
         navagrahaNote: "దేవ, అసుర వర్గాలు ఒక సంప్రదాయ విభజన ప్రకారం చూపబడ్డాయి. ఈ విభజన సంప్రదాయాన్ని బట్టి వేరుగా ఉండవచ్చు, ముఖ్యంగా కేతువు విషయంలో.",
         graha: "గ్రహం",
@@ -382,6 +380,6 @@ export const UI_STRINGS = {
         funFactsTitle: "ఖగోళ విజ్ఞాన విశేషాలు",
         funFactsSubtitle: "సంప్రదాయ నమ్మకాలను, కొలిచిన వాస్తవాలను వేర్వేరుగా చూపే చిన్న వివరణలు",
         highlightedValuesNote: "హైలైట్ చేసిన విలువలు ప్రస్తుతం వర్తించే విలువలను సూచిస్తాయి.",
-        scaleNote: "ఇది నిజమైన నిష్పత్తి కాదు: గ్రహాల పరిమాణాలు పెద్దవిగా, కక్ష్యా దూరాలు వర్గమూల నిష్పత్తిలో చూపబడ్డాయి. దిశలు, కోణాలు మాత్రం ఖగోళ గణన నుండి వచ్చినవే."
+        scaleNote: "సూర్యుని నుండి దూరాలు నిజమైన నిష్పత్తిలో ఉన్నాయి. గ్రహాల పరిమాణాలు, చంద్రుని దూరం పెద్దవిగా చూపబడ్డాయి. దిశలు, కోణాలు ఖగోళ గణన నుండి వచ్చినవే."
     }
 };

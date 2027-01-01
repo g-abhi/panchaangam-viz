@@ -113,6 +113,11 @@
   }
 }
 
+/* Some browsers add their own arrow beside ours. In a rule of its own, because others reject the selector. */
+select::picker-icon {
+  display: none;
+}
+
 @layer components {
   .scene {
     @apply text-foreground;

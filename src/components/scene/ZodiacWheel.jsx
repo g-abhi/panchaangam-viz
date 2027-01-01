@@ -118,7 +118,7 @@ export default function ZodiacWheel({ radius, segments, labels, dataKeys, color,
                         />
                         <BodyLabel
                             position={[innerR - bandWidth * 0.25, 1.8, 0]}
-                            maxDistance={requestedPadas.includes(activeIndex * 4 + pIdx) ? Infinity : 1100}
+                            maxDistance={requestedPadas.includes(activeIndex * 4 + pIdx) ? Infinity : 2200}
                             bodyRadius={2} // moves aside for the names on the ring
                             // Not clickable during a hover, or it could take the mouse from the name that shows it.
                             className={`!px-1 !py-0 text-[11px] tabular-nums ${hoverTarget ? 'pointer-events-none' : ''}`}

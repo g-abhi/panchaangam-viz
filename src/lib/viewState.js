@@ -8,8 +8,8 @@ export const DEFAULT_FOCUS = 'EARTH';
 export const TABS = ['panchaangam', 'glance', 'funfacts'];
 
 export const VIEW_PRESETS = {
-    chakra: { position: [0, 3050, 230], target: [0, 0, 0], focus: 'SUN' },
-    solar: { position: [0, 420, 670], target: [0, 0, 0], focus: 'SUN' },
+    chakra: { position: [0, 6100, 460], followTarget: 'EARTH', focus: 'EARTH' },
+    solar: { position: [0, 360, 575], target: [0, 0, 0], focus: 'SUN' },
     'earth-moon': { position: [0, 72, 112], followTarget: 'EARTH', focus: 'EARTH' },
 };
 

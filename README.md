@@ -59,7 +59,7 @@ docs/ACCURACY.md     methods, conventions and known limits
 
 ## Accuracy
 
-Positions come from the Swiss Ephemeris with the Lahiri ayanamsa. Body sizes and distances in the 3D view are not to scale; directions and angles are. Read [docs/ACCURACY.md](docs/ACCURACY.md) before relying on the output, especially for choosing the date of a festival or ritual.
+Positions come from the Swiss Ephemeris with the Lahiri ayanamsa. In the 3D view, distances from the Sun, directions and angles are to scale; body sizes and the Moon's distance are enlarged. Read [docs/ACCURACY.md](docs/ACCURACY.md) before relying on the output, especially for choosing the date of a festival or ritual.
 
 This is an independent project. It is not affiliated with or endorsed by any space agency or government.
 

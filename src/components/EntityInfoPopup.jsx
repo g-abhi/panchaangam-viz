@@ -71,7 +71,6 @@ function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDay
                 <div className="space-y-3">
                     <Row label={ui.currentRasi}>
                         <Links items={[{ target: `RASI_${rasiIdx}`, label: rasiLabel(rasiIdx, lang), note: formatDegInRasi(longitude) }]} onSelect={onSelect} />
-                        {graha.key.startsWith('PLANET_') && <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{ui.sightNote}</span>}
                     </Row>
                     <Row label={ui.lordOf}>
                         {graha.lordOf.length > 0

@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { starPosition, starsOfTarget, symbolLines } from '../../lib/sky.js';
 import { DEFAULT_FOCUS } from '../../lib/viewState.js';
-import { R_VIS_CONSTELLATION } from './sceneScale.js';
+import { R_SUN_VIS, R_VIS_CONSTELLATION, SKY_SCALE } from './sceneScale.js';
 
 // How close the camera may get to each kind of target, in scene units.
 const MIN_DISTANCE = { SUN: 40, EARTH: 28, MOON: 12, RAHU: 8, KETU: 8, TITHI: 24, PLANET: 18 };
@@ -15,8 +15,16 @@ const APPROACH_DISTANCE = { SUN: 420, EARTH: 150, MOON: 80, RAHU: 80, KETU: 80, 
 const SKY_VIEW_PITCH = THREE.MathUtils.degToRad(24);
 // A graha with a line to its Rasi is seen from Earth's side, a little above, with the Rasi to its left, clear of the card.
 const SIGHT_VIEW_PITCH = THREE.MathUtils.degToRad(16);
+const SIGHT_VIEW_PITCH_OVER_SUN = THREE.MathUtils.degToRad(50); // when the Sun would stand in the way
 const SIGHT_VIEW_TURN = THREE.MathUtils.degToRad(-14);
+/** Whether the Sun, at the origin, would hide `target` from a camera at `distance` in `direction` from it. */
+const sunHides = (target, direction, distance) => {
+    const along = THREE.MathUtils.clamp(-target.dot(direction), 0, distance);
+    return target.clone().addScaledVector(direction, along).length() < R_SUN_VIS * 1.6;
+};
 const UP = new THREE.Vector3(0, 1, 0);
+const R_STARS = R_VIS_CONSTELLATION * SKY_SCALE;
+const MAX_DISTANCE = 9000;
 const CARD_BESIDE_FIGURE_PX = 700;
 
 /** Moves the camera to the selected body, sign or ready-made view, and keeps following it. */
@@ -31,15 +39,20 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
     const lastFramedTargetRef = useRef(null);
     const zodiacReleasedRef = useRef(false);
     const approachRef = useRef(null);
+    const earthPosRef = useRef(new THREE.Vector3());
+    const earthMoveRef = useRef(new THREE.Vector3());
+    const markerPosRef = useRef(new THREE.Vector3());
     const sightRef = useRef(new THREE.Vector3());
 
     const frameZodiacTarget = useCallback((tKey, tight = false) => {
         const obj = targetsRef.current?.[tKey.toLowerCase()];
-        if (!obj) return false;
+        const earthObj = targetsRef.current?.earth;
+        if (!obj || !earthObj) return false;
+        const earth = earthObj.getWorldPosition(new THREE.Vector3());
         obj.updateWorldMatrix(true, false);
         const pos = targetPosRef.current;
         obj.getWorldPosition(pos);
-        const radial = radialRef.current.set(pos.x, 0, pos.z);
+        const radial = radialRef.current.copy(pos).sub(earth).setY(0);
         if (radial.lengthSq() > 0.001) {
             radial.normalize();
         } else {
@@ -54,12 +67,12 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         if (!tight && !isPada) {
             const box = new THREE.Box3().setFromPoints([
                 pos,
-                ...starsOfTarget(tKey).map((id) => new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION))),
-                ...symbolLines(tKey, R_VIS_CONSTELLATION).flat().map((point) => new THREE.Vector3(...point)),
+                ...starsOfTarget(tKey).map((id) => new THREE.Vector3(...starPosition(id, R_STARS)).add(earth)),
+                ...symbolLines(tKey, R_STARS).flat().map((point) => new THREE.Vector3(...point).add(earth)),
             ]);
             const sphere = box.getBoundingSphere(new THREE.Sphere());
             const halfFov = Math.atan(Math.tan(halfVFovRad) * Math.min(1, aspect));
-            const viewDistance = Math.max(isNak ? 760 : 900, (sphere.radius * 1.15) / Math.sin(halfFov));
+            const viewDistance = Math.max(isNak ? 1520 : 1800, (sphere.radius * 1.15) / Math.sin(halfFov));
             // On wide screens the figure sits left of centre, clear of the details card.
             const shift = size.width > CARD_BESIDE_FIGURE_PX ? 0.26 * viewDistance * Math.tan(halfVFovRad) * aspect : 0;
             sphere.center.add(new THREE.Vector3(-radial.z, 0, radial.x).multiplyScalar(shift));
@@ -73,10 +86,10 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         }
 
         const desiredWidth = isPada
-            ? (tight ? 180 : 250)
-            : isNak ? 260 : 470;
+            ? (tight ? 360 : 500)
+            : isNak ? 520 : 940;
         const idealDist = desiredWidth / (2 * aspect * Math.tan(halfVFovRad));
-        const dist = THREE.MathUtils.clamp(idealDist, 180, 900);
+        const dist = THREE.MathUtils.clamp(idealDist, 360, 1800);
 
         // Elevated ~70° pitch slightly inward toward the Sun so the arc sits upright
         const camY = dist * 0.935;
@@ -137,6 +150,16 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
             target?.startsWith('NAK_') ||
             target?.startsWith('PADA_');
 
+        // The rings move with Earth, so the view of a Rasi or Nakshatra moves along.
+        const earth = targetsRef.current.earth;
+        if (earth) {
+            const moved = earthMoveRef.current.copy(earthPosRef.current).negate();
+            moved.add(earth.getWorldPosition(earthPosRef.current));
+            if (isZodiacTarget && lastFramedTargetRef.current === target) {
+                for (const point of [camera.position, controls.target, presetGoalPosRef.current, presetGoalTargetRef.current]) point.add(moved);
+            }
+        }
+
         // One-shot smooth camera glide whenever a new Rasi/Nakshatra/Pada is selected
         if (isZodiacTarget && lastFramedTargetRef.current !== target) {
             if (frameZodiacTarget(target)) {
@@ -153,7 +176,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
             camera.position.lerp(presetGoalPosRef.current, 0.12);
             controls.target.lerp(presetGoalTargetRef.current, 0.12);
             controls.minDistance = isZodiacTarget ? 110 : 12;
-            controls.maxDistance = 4200;
+            controls.maxDistance = MAX_DISTANCE;
             controls.update();
             if (
                 camera.position.distanceTo(presetGoalPosRef.current) < 2.0 &&
@@ -168,7 +191,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         // Let user freely pan/pinch-zoom around a stationary Rasi/Nakshatra once framed
         if (isZodiacTarget && zodiacReleasedRef.current) {
             controls.minDistance = target.startsWith('PADA_') ? 80 : 110;
-            controls.maxDistance = 4200;
+            controls.maxDistance = MAX_DISTANCE;
             controls.update();
             return;
         }
@@ -183,8 +206,10 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
             const distance = offset.length();
             const marker = /^(PLANET|RAHU|KETU)/.test(target) && targetsRef.current.sight;
             if (marker) {
-                const wanted = sightRef.current.copy(targetPos).sub(marker.position).setY(0).normalize()
-                    .applyAxisAngle(UP, SIGHT_VIEW_TURN).multiplyScalar(Math.cos(SIGHT_VIEW_PITCH)).setY(Math.sin(SIGHT_VIEW_PITCH));
+                const wanted = sightRef.current.copy(targetPos).sub(marker.getWorldPosition(markerPosRef.current)).setY(0).normalize()
+                    .applyAxisAngle(UP, SIGHT_VIEW_TURN);
+                const tilt = (pitch) => wanted.setY(0).setLength(Math.cos(pitch)).setY(Math.sin(pitch));
+                if (sunHides(targetPos, tilt(SIGHT_VIEW_PITCH), approachRef.current)) tilt(SIGHT_VIEW_PITCH_OVER_SUN);
                 const direction = offset.divideScalar(distance);
                 const isThere = direction.distanceTo(wanted) < 0.02 && Math.abs(distance / approachRef.current - 1) < 0.03;
                 direction.lerp(wanted, 0.08).normalize();
@@ -198,7 +223,7 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
             }
         }
         controls.minDistance = MIN_DISTANCE[kind] ?? MIN_DISTANCE.SUN;
-        controls.maxDistance = 3600;
+        controls.maxDistance = MAX_DISTANCE;
         controls.update();
     });
     return null;

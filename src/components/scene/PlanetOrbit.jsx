@@ -2,13 +2,12 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import BodyLabel from './BodyLabel.jsx';
 import * as THREE from 'three';
-import OrbitalTrail from './OrbitalTrail.jsx';
+import OrbitPath from './OrbitPath.jsx';
 import { auToVisual, R_EARTH } from './sceneScale.js';
 
 export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, simJDRef, onFocus, targetsRef, focusTarget }) {
     const meshRef = useRef();
-    const { au, color, relRadius, visRadius, ring, name, rotationPeriod, id, brightness = 1, nightGlow } = data;
-    const distance = auToVisual(au);
+    const { color, orbitalPeriod, relRadius, visRadius, ring, name, rotationPeriod, id, brightness = 1, nightGlow } = data;
     const targetKey = `planet_${id}`;
 
     // Register mesh ref for camera tracking & deterministic 60Hz orbit + rotation sync to simJD
@@ -18,6 +17,7 @@ export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, 
             const liveEphemeris = ephemerisRef?.current?.[id] || ephemeris;
             if (liveEphemeris) {
                 const angle = THREE.MathUtils.degToRad(liveEphemeris.long);
+                const distance = auToVisual(liveEphemeris.dist);
                 const x = distance * Math.cos(angle);
                 const z = -distance * Math.sin(angle);
                 meshRef.current.position.set(x, 0, z);
@@ -36,22 +36,7 @@ export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, 
 
     return (
         <group>
-            {/* Orbit Path */}
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[distance - 0.45, distance + 0.45, 128]} />
-                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.45} opacity={0.52} transparent side={THREE.DoubleSide} />
-            </mesh>
-
-            {/* Fading motion trail for fast inner planets */}
-            {id <= 4 && ephemeris && (
-                <OrbitalTrail
-                    radius={distance}
-                    angleDeg={ephemeris.long}
-                    arcDeg={id === 2 ? 52 : id === 3 ? 38 : 28}
-                    color={color}
-                    opacity={0.75}
-                />
-            )}
+            <OrbitPath body={id} periodDays={orbitalPeriod} simJDRef={simJDRef} color={color} long={ephemeris?.long} trailDeg={{ 2: 52, 3: 38, 4: 28 }[id]} />
 
             {/* Planet Mesh */}
             <mesh ref={meshRef} onClick={handleClick}>
@@ -73,7 +58,7 @@ export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, 
                     </mesh>
                 )}
 
-                <BodyLabel position={[0, displayRadius + 1.5, 0]} selected={isActive3D} onClick={handleClick}>
+                <BodyLabel position={[0, 0, 0]} bodyRadius={displayRadius} selected={isActive3D} onClick={handleClick}>
                     {name[lang]}
                 </BodyLabel>
             </mesh>

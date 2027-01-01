@@ -25,7 +25,7 @@ test('older links still work', () => {
 });
 
 test('a view link without a focus uses the centre of that view', () => {
-    assert.equal(readUrlState(loc('?view=chakra')).focus, 'SUN');
+    assert.equal(readUrlState(loc('?view=chakra')).focus, 'EARTH');
 });
 
 test('speed slider is reversible and centred on real time', () => {

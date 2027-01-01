@@ -21,8 +21,8 @@ const BODY_CHAINS = Object.fromEntries(NAKSHATRAS.en.map((_, i) => [`NAK_${i}`, 
 const NO_RAYCAST = () => null;
 const LABEL_GAP = 45;
 const BELOW_RING = -120; // figures centred lower than this are named underneath
-const LABEL_MAX_DISTANCE = 1900;
-const CHOSEN_LABEL_MAX_DISTANCE = 3200; // the camera stands back for large figures
+const LABEL_MAX_DISTANCE = 3800;
+const CHOSEN_LABEL_MAX_DISTANCE = 6400; // the camera stands back for large figures
 
 /** Lines along chains of stars. `lit` ones are thicker. */
 const Lines = ({ chains, color, opacity, lit }) => {

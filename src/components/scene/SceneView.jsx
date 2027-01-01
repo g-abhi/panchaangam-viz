@@ -1,6 +1,7 @@
 import { Component, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { OrbitControls } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
+import { VIEW_PRESETS } from '../../lib/viewState.js';
 import CameraFollower from './CameraFollower.jsx';
 import ResponsiveCameraRig from './ResponsiveCameraRig.jsx';
 import SolarSystem from './SolarSystem.jsx';
@@ -78,7 +79,7 @@ export default function SceneView({ ui, focusTarget, viewPreset, ...sceneProps }
         <SceneErrorBoundary ui={ui}>
             <Canvas
                 key={canvasKey}
-                camera={{ position: [0, 420, 670], fov: 45, far: 10000 }}
+                camera={{ position: VIEW_PRESETS.solar.position, fov: 45, far: 20000 }}
                 dpr={[1, 2]}
                 gl={{ antialias: true }}
                 resize={{ scroll: true, debounce: 50 }}

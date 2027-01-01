@@ -9,7 +9,7 @@ export function Select({ className, wrapperClassName, children, ...props }) {
     return (
         <span className={cn("relative inline-flex items-center", wrapperClassName)}>
             <select
-                className={cn("h-8 w-full cursor-pointer appearance-none rounded border border-input bg-card pl-2.5 pr-8 text-sm font-semibold", className)}
+                className={cn("h-8 w-full cursor-pointer appearance-none rounded border border-input bg-card py-0 pl-2.5 pr-8 text-sm font-semibold leading-[30px]", className)}
                 {...props}
             >
                 {children}

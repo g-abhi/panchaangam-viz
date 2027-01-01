@@ -110,7 +110,7 @@ export default function SiderealSolarModal({ ui, lang, initialPlanetId, onClose 
                             value={planetId}
                             onChange={(e) => { setPlanetId(e.target.value); restart(); }}
                             wrapperClassName="mt-1.5 flex"
-                            className="h-9 bg-background"
+                            className="h-9 bg-background leading-[34px]"
                         >
                             {SIDEREAL_SOLAR_PLANETS.map((p) => <option key={p.id} value={p.id}>{p.label[lang]}</option>)}
                         </Select>

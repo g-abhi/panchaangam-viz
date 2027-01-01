@@ -6,6 +6,7 @@ import { PLANET_DATA } from '../../data/planets.js';
 import { UI_STRINGS } from '../../data/uiStrings.js';
 import { norm } from '../../lib/angles.js';
 import { siderealFlags, swe } from '../../lib/ephemeris.js';
+import { fromSun } from '../../lib/orbits.js';
 import { computePanchanga } from '../../lib/panchanga.js';
 import { REAL_TIME_SPEED } from '../../lib/speed.js';
 import BodyLabel from './BodyLabel.jsx';
@@ -13,6 +14,7 @@ import EclipseShadowCone from './EclipseShadowCone.jsx';
 import GrahaSightLine from './GrahaSightLine.jsx';
 import HighlightBeam from './HighlightBeam.jsx';
 import LunarNodes from './LunarNodes.jsx';
+import OrbitPath from './OrbitPath.jsx';
 import OrbitalTrail from './OrbitalTrail.jsx';
 import PlanetOrbit from './PlanetOrbit.jsx';
 import StarHitAreas from './StarHitAreas.jsx';
@@ -22,7 +24,7 @@ import { useBodyTextures } from './textures.js';
 import TithiElongationArc from './TithiElongationArc.jsx';
 import ZodiacWheel from './ZodiacWheel.jsx';
 import {
-    auToVisual, R_EARTH, R_MOON, R_MOON_ORBIT, R_SUN_VIS, R_VIS_CONSTELLATION, R_VIS_NAK, R_VIS_RASI,
+    auToVisual, R_EARTH, R_MOON, R_MOON_ORBIT, R_SUN_VIS, R_VIS_CONSTELLATION, R_VIS_NAK, R_VIS_RASI, SKY_SCALE,
 } from './sceneScale.js';
 
 const SOLAR_COLOR = '#e3a857';
@@ -30,6 +32,8 @@ const LUNAR_COLOR = '#86b9d6';
 // Brightens the dark texture so the Moon stands out from the black sky; the night side stays darker.
 const MOON_TINT = new THREE.Color().setScalar(2);
 const MOON_MEAN_DISTANCE_AU = 0.002569;
+const BEAM_LENGTH = R_VIS_CONSTELLATION * SKY_SCALE;
+const YEAR_DAYS = 365.256;
 const PANEL_UPDATE_SECONDS = 0.15;
 
 /**
@@ -48,15 +52,13 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
     const moonOrbit = useRef();
     const moonMesh = useRef();
     const sunBeamRef = useRef();
-    const sunBeamMeshRef = useRef();
     const moonBeamRef = useRef();
-    const moonBeamMeshRef = useRef();
     const nodeGroupRef = useRef();
     const simJDRef = useRef(anchor.jd);
     const lastUiUpdateRef = useRef(0);
     const elapsed = useRef(0);
     const last = useRef(null);
-    const earthPosVecRef = useRef(new THREE.Vector3());
+    const aroundEarthRef = useRef();
     const dayCacheRef = useRef({});
 
     const ui = UI_STRINGS[lang];
@@ -111,14 +113,12 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
         simJDRef.current = simJD;
 
         const flags = siderealFlags();
-        const helioFlags = flags | swe.SEFLG_HELCTR;
 
         const sunPos = swe.calc_ut(simJD, swe.SE_SUN, flags);
         const moonPos = swe.calc_ut(simJD, swe.SE_MOON, flags);
 
         for (const { id } of PLANET_DATA) {
-            const res = swe.calc_ut(simJD, id, helioFlags);
-            planetPosRef.current[id] = { long: norm(res[0]), dist: res[2] };
+            planetPosRef.current[id] = fromSun(simJD, id);
         }
         const rahu = norm(swe.calc_ut(simJD, swe.SE_MEAN_NODE, flags)[0]);
         nodePosRef.current.rahu = rahu;
@@ -135,59 +135,13 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
         const pIdx = Math.floor((moon % (360 / 27)) / (360 / 108));
         if (pIdx !== activePada) setActivePada(pIdx);
 
-        // Update Sun & Moon beams to account for parallax
-        const R_BEAM = R_VIS_CONSTELLATION;
-
-        if (targetsRef.current?.earth) {
-            const earthPos = earthPosVecRef.current;
-            targetsRef.current.earth.getWorldPosition(earthPos);
-
-            // 1. Sun Beam (Geocentric Rashi)
-            if (sunBeamRef.current) {
-                sunBeamRef.current.position.copy(earthPos);
-                const sunRad = THREE.MathUtils.degToRad(sun);
-                const targetSunX = R_BEAM * Math.cos(sunRad);
-                const targetSunZ = -R_BEAM * Math.sin(sunRad);
-                const dSunX = targetSunX - earthPos.x;
-                const dSunZ = targetSunZ - earthPos.z;
-                const distSun = Math.sqrt(dSunX * dSunX + dSunZ * dSunZ);
-                sunBeamRef.current.rotation.y = Math.atan2(-dSunZ, dSunX);
-
-                if (sunBeamMeshRef.current) {
-                    const offset = R_EARTH; // Earth radius offset
-                    const height = distSun - offset;
-                    sunBeamMeshRef.current.scale.y = height / (R_BEAM - offset);
-                    sunBeamMeshRef.current.position.x = offset + height / 2;
-                }
-            }
-
-            // 2. Moon Beam (Geocentric Nakshatra)
-            // Aim directly at R_VIS_NAK so the beam crosses the Nakshatra wheel at the exact
-            // geocentric Moon longitude (avoiding parallax shift from aiming at R_VIS_CONSTELLATION).
-            if (moonBeamRef.current) {
-                moonBeamRef.current.position.copy(earthPos);
-                const moonRad = THREE.MathUtils.degToRad(moon);
-                const targetMoonX = R_VIS_NAK * Math.cos(moonRad);
-                const targetMoonZ = -R_VIS_NAK * Math.sin(moonRad);
-                const dMoonX = targetMoonX - earthPos.x;
-                const dMoonZ = targetMoonZ - earthPos.z;
-                const distMoon = Math.sqrt(dMoonX * dMoonX + dMoonZ * dMoonZ);
-                const beamRot = Math.atan2(-dMoonZ, dMoonX);
-                moonBeamRef.current.rotation.y = beamRot;
-
-                if (moonBeamMeshRef.current) {
-                    const offset = R_EARTH; // Earth radius offset
-                    const height = distMoon - offset;
-                    moonBeamMeshRef.current.scale.y = height / (R_BEAM - offset);
-                    moonBeamMeshRef.current.position.x = offset + height / 2;
-                }
-
-                // Sync Moon Orbit mesh to follow this beam exactly (eliminates parallax drift)
-                if (moonOrbit.current && earthOrbit.current) {
-                    moonOrbit.current.rotation.y = beamRot - earthOrbit.current.rotation.y;
-                }
-            }
-        }
+        // The rings, stars and beams are centred on Earth and keep their directions.
+        const earthRad = THREE.MathUtils.degToRad(sun + 180);
+        const earthDistance = auToVisual(sunPos[2]);
+        aroundEarthRef.current?.position.set(earthDistance * Math.cos(earthRad), 0, -earthDistance * Math.sin(earthRad));
+        if (sunBeamRef.current) sunBeamRef.current.rotation.y = THREE.MathUtils.degToRad(sun);
+        if (moonBeamRef.current) moonBeamRef.current.rotation.y = THREE.MathUtils.degToRad(moon);
+        if (moonOrbit.current) moonOrbit.current.rotation.y = THREE.MathUtils.degToRad(moon) - earthRad;
 
         if (now - lastUiUpdateRef.current >= PANEL_UPDATE_SECONDS) {
             lastUiUpdateRef.current = now;
@@ -202,13 +156,11 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
         // 1. Earth Orbit (Prograde CCW)
         if (earthOrbit.current) {
             // Earth is at longitude sun+180 relative to Sun
-            earthOrbit.current.rotation.y = THREE.MathUtils.degToRad(sun + 180);
+            earthOrbit.current.rotation.y = earthRad;
 
-            // Dynamic distance (Ellipticity) - sqrt-compressed AU scaling
-            const r = auToVisual(sunPos[2]);
             // The Earth Unit is the first child group
             const earthUnit = earthOrbit.current.children[0];
-            if (earthUnit) earthUnit.position.set(r, 0, 0);
+            if (earthUnit) earthUnit.position.set(earthDistance, 0, 0);
         }
 
         // 2. Earth Axial Tilt (fixed in inertial space pointing toward Polaris) & Sidereal Rotation
@@ -225,7 +177,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
             earthMesh.current.rotation.y = THREE.MathUtils.degToRad(gst * 15);
         }
 
-        // 3. Moon distance (its direction was set together with the beam above)
+        // 3. Moon distance (its direction was set above)
         if (moonOrbit.current) {
             const mR = R_MOON_ORBIT * (moonPos[2] / MOON_MEAN_DISTANCE_AU);
             const moonMeshGroup = moonOrbit.current.children[0];
@@ -267,82 +219,11 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                         emissiveIntensity={1}
                         toneMapped={true}
                     />
-                    <BodyLabel position={[0, R_SUN_VIS + 3, 0]} selected={focusTarget === 'SUN'} onClick={() => onFocus('SUN')}>{ui.sun}</BodyLabel>
+                    <BodyLabel position={[0, 0, 0]} bodyRadius={R_SUN_VIS} selected={focusTarget === 'SUN'} onClick={() => onFocus('SUN')}>{ui.sun}</BodyLabel>
                 </mesh>
             </group>
             <pointLight intensity={0.8} distance={0} decay={0} color="#fffaed" />
             <hemisphereLight intensity={0.25} groundColor="#111111" color="#ffffff" />
-            {/* Rasi Wheel (Around Sun) - Outer Ring */}
-            <ZodiacWheel
-                radius={R_VIS_RASI}
-                segments={12}
-                labels={RASIS[lang]}
-                dataKeys={RASIS.en}
-                color={SOLAR_COLOR}
-                occupantLabel={ui.sun}
-                activeIndex={activeRasi}
-                labelSize={12.5}
-                bandWidth={44}
-                focused={highlightedLimb === 'rasi'}
-                dimmed={highlightedLimb === 'nakshatra' || highlightedLimb === 'tithi'}
-                targetPrefix="rasi"
-                onHover={setHoverTarget}
-                targetsRef={targetsRef}
-                onFocus={onFocus}
-                focusTarget={focusTarget}
-            />
-
-            {/* Sun Position Beam (Geocentric - from Earth) */}
-            <group ref={sunBeamRef}>
-                <HighlightBeam
-                    angle={0}
-                    radius={R_VIS_CONSTELLATION}
-                    color={SOLAR_COLOR}
-                    active={true}
-                    beamMeshRef={sunBeamMeshRef}
-                    offset={R_EARTH}
-                    beamWidth={highlightedLimb === 'rasi' || highlightedLimb === 'tithi' ? 8.5 : 5.5}
-                />
-            </group>
-
-            {/* Nakshatra Wheel (Around Sun) - Inner Ring */}
-            <ZodiacWheel
-                radius={R_VIS_NAK}
-                segments={27}
-                labels={NAKSHATRAS[lang]}
-                dataKeys={NAKSHATRAS.en}
-                color={LUNAR_COLOR}
-                occupantLabel={ui.moon}
-                activeIndex={activeNak}
-                activePada={activePada}
-                labelSize={11.5}
-                showPadas={true}
-                bandWidth={44}
-                focused={highlightedLimb === 'nakshatra' || highlightedLimb === 'moonRasi'}
-                dimmed={highlightedLimb === 'rasi'}
-                targetPrefix="nak"
-                onHover={setHoverTarget}
-                padaTargets={[focusTarget, panelTarget]}
-                hoverTarget={hoverTarget}
-                markedPada={Math.floor(liveSky.sun / (10 / 3))}
-                targetsRef={targetsRef}
-                onFocus={onFocus}
-                focusTarget={focusTarget}
-            />
-
-            {/* Dynamic Moon Beam projection from Earth */}
-            <group ref={moonBeamRef}>
-                <HighlightBeam
-                    angle={0}
-                    radius={R_VIS_CONSTELLATION}
-                    color={LUNAR_COLOR}
-                    active={true}
-                    beamMeshRef={moonBeamMeshRef}
-                    offset={R_EARTH} // Earth radius
-                    beamWidth={highlightedLimb === 'nakshatra' || highlightedLimb === 'moonRasi' || highlightedLimb === 'tithi' ? 6.5 : 3.5}
-                />
-            </group>
-
             {/* Other Planets (Heliocentric) */}
             {PLANET_DATA.map(p => (
                 <PlanetOrbit
@@ -374,7 +255,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                                     clearcoat={0.3}
                                     clearcoatRoughness={0.1}
                                 />
-                                <BodyLabel position={[0, R_EARTH + 2, 0]} selected={focusTarget === 'EARTH'} onClick={() => onFocus('EARTH')}>{ui.earth}</BodyLabel>
+                                <BodyLabel position={[0, 0, 0]} bodyRadius={R_EARTH} selected={focusTarget === 'EARTH'} onClick={() => onFocus('EARTH')}>{ui.earth}</BodyLabel>
                             </mesh>
                         </group>
                     </group>
@@ -440,27 +321,90 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                 </group>
             </group>
 
-            {/* Earth Orbit Trajectory (Avg radius) */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[auToVisual(1.0) - 0.45, auToVisual(1.0) + 0.45, 128]} />
-                <meshStandardMaterial
-                    color="#60a5fa"
-                    emissive="#60a5fa"
-                    emissiveIntensity={0.6}
-                    opacity={0.6}
-                    transparent
-                    side={THREE.DoubleSide}
-                />
-            </mesh>
+            <OrbitPath body={swe.SE_EARTH} periodDays={YEAR_DAYS} simJDRef={simJDRef} color="#60a5fa" opacity={0.7} />
 
             <ambientLight intensity={0.25} />
 
-            {/^(SUN|MOON|RAHU|KETU|PLANET_)/.test(focusTarget ?? '') && (
-                <GrahaSightLine key={focusTarget} grahaKey={focusTarget} lang={lang} simJDRef={simJDRef} targetsRef={targetsRef} onFocus={onFocus} />
-            )}
+            {/* Everything that is a direction seen from Earth */}
+            <group ref={aroundEarthRef}>
+                <group scale={SKY_SCALE}>
+                    {/* Rasi Wheel - Outer Ring */}
+                    <ZodiacWheel
+                        radius={R_VIS_RASI}
+                        segments={12}
+                        labels={RASIS[lang]}
+                        dataKeys={RASIS.en}
+                        color={SOLAR_COLOR}
+                        occupantLabel={ui.sun}
+                        activeIndex={activeRasi}
+                        labelSize={12.5}
+                        bandWidth={44}
+                        focused={highlightedLimb === 'rasi'}
+                        dimmed={highlightedLimb === 'nakshatra' || highlightedLimb === 'tithi'}
+                        targetPrefix="rasi"
+                        onHover={setHoverTarget}
+                        targetsRef={targetsRef}
+                        onFocus={onFocus}
+                        focusTarget={focusTarget}
+                    />
 
-            <StarHitAreas ui={ui} lang={lang} focusTarget={focusTarget} onFocus={onFocus} onHover={setHoverTarget} />
-            <StarSky ui={ui} lang={lang} activeNak={activeNak} targets={[focusTarget, hoverTarget, panelTarget]} />
+                    {/* Nakshatra Wheel - Inner Ring */}
+                    <ZodiacWheel
+                        radius={R_VIS_NAK}
+                        segments={27}
+                        labels={NAKSHATRAS[lang]}
+                        dataKeys={NAKSHATRAS.en}
+                        color={LUNAR_COLOR}
+                        occupantLabel={ui.moon}
+                        activeIndex={activeNak}
+                        activePada={activePada}
+                        labelSize={11.5}
+                        showPadas={true}
+                        bandWidth={44}
+                        focused={highlightedLimb === 'nakshatra' || highlightedLimb === 'moonRasi'}
+                        dimmed={highlightedLimb === 'rasi'}
+                        targetPrefix="nak"
+                        onHover={setHoverTarget}
+                        padaTargets={[focusTarget, panelTarget]}
+                        hoverTarget={hoverTarget}
+                        markedPada={Math.floor(liveSky.sun / (10 / 3))}
+                        targetsRef={targetsRef}
+                        onFocus={onFocus}
+                        focusTarget={focusTarget}
+                    />
+
+                    <StarHitAreas ui={ui} lang={lang} focusTarget={focusTarget} onFocus={onFocus} onHover={setHoverTarget} />
+                    <StarSky ui={ui} lang={lang} activeNak={activeNak} targets={[focusTarget, hoverTarget, panelTarget]} />
+                </group>
+
+                {/* From Earth to the Sun's Rasi */}
+                <group ref={sunBeamRef}>
+                    <HighlightBeam
+                        angle={0}
+                        radius={BEAM_LENGTH}
+                        color={SOLAR_COLOR}
+                        active={true}
+                        offset={R_EARTH}
+                        beamWidth={highlightedLimb === 'rasi' || highlightedLimb === 'tithi' ? 17 : 11}
+                    />
+                </group>
+
+                {/* From Earth to the Moon's Nakshatra */}
+                <group ref={moonBeamRef}>
+                    <HighlightBeam
+                        angle={0}
+                        radius={BEAM_LENGTH}
+                        color={LUNAR_COLOR}
+                        active={true}
+                        offset={R_EARTH}
+                        beamWidth={highlightedLimb === 'nakshatra' || highlightedLimb === 'moonRasi' || highlightedLimb === 'tithi' ? 13 : 7}
+                    />
+                </group>
+
+                {/^(SUN|MOON|RAHU|KETU|PLANET_)/.test(focusTarget ?? '') && (
+                    <GrahaSightLine key={focusTarget} grahaKey={focusTarget} lang={lang} simJDRef={simJDRef} targetsRef={targetsRef} onFocus={onFocus} />
+                )}
+            </group>
         </group>
     );
 }
