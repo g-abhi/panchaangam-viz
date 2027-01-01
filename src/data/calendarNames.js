@@ -12,7 +12,7 @@ export const RASIS = {
 /** 27 lunar mansions, 13°20' each. */
 export const NAKSHATRAS = {
     en: ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Arudra", "Punarvasu", "Pushyami", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purvashadha", "Uttarashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"],
-    te: ["అశ్విని", "భరణి", "కృత్తిక", "రోహిణి", "మృగశిర", "ఆరుద్ర", "పునర్వసు", "పుష్యమి", "ఆశ్లేష", "మఖ", "పూర్వ ఫల్గుణి", "ఉత్తర ఫల్గుణి", "హస్త", "చిత్త", "స్వాతి", "విశాఖ", "అనూరాధ", "జ్యేష్ఠ", "మూల", "పూర్వాషాఢ", "ఉత్తరాషాఢ", "శ్రవణం", "ధనిష్ఠ", "శతభిషం", "పూర్వాభాద్ర", "ఉత్తరాభాద్ర", "రేవతి"]
+    te: ["అశ్విని", "భరణి", "కృత్తిక", "రోహిణి", "మృగశిర", "ఆరుద్ర", "పునర్వసు", "పుష్యమి", "ఆశ్లేష", "మఖ", "పూర్వ ఫల్గుణి", "ఉత్తర ఫల్గుణి", "హస్త", "చిత్ర", "స్వాతి", "విశాఖ", "అనూరాధ", "జ్యేష్ఠ", "మూల", "పూర్వాషాఢ", "ఉత్తరాషాఢ", "శ్రవణం", "ధనిష్ఠ", "శతభిషం", "పూర్వాభాద్ర", "ఉత్తరాభాద్ర", "రేవతి"]
 };
 
 /** 30 lunar days: 0–14 Shukla Paksha (waxing), 15–29 Krishna Paksha (waning). */
@@ -69,7 +69,7 @@ export const SAMVATSARAMS = {
 
 /** The Nakshatra(s) near which each lunar month's Full Moon falls, giving the month its name. */
 export const MAASAM_NAKSHATRA_ORIGINS = [
-    { en: "Chitra", te: "చిత్త" },
+    { en: "Chitra", te: "చిత్ర" },
     { en: "Vishakha", te: "విశాఖ" },
     { en: "Jyeshtha", te: "జ్యేష్ఠ" },
     { en: "Purva / Uttara Ashadha", te: "పూర్వ / ఉత్తరాషాఢ" },

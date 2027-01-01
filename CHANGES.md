@@ -19,7 +19,7 @@
 12. A failed start-up left a spinner forever. There is now a message and a retry button. The panel also keeps working if WebGL fails.
 13. `?view=earth-moon` links opened near the Sun.
 14. Selecting a distant body only turned the camera. It now travels there.
-15. Labels were huge up close and unreadable from afar. They keep one size, and crowded ones hide.
+15. Labels were huge up close and unreadable from afar. They keep one size. Where labels would pile up around Earth, the less important ones hide until you zoom in.
 16. Many texts stayed in English in Telugu mode, including dates, status, errors and button labels for screen readers.
 17. Dialogs now keep keyboard focus, close one at a time with Escape, and respect reduced-motion settings.
 18. The feedback setting in `.env.example` had a different name from the one the code reads.
@@ -42,7 +42,7 @@
 
 ## Language corrections
 
-32. **Telugu:** మన్మథ, హేవిళంబి, మీన. కోణీయ దూరం for elongation (was "length"). ఉపచ్ఛాయ for penumbral. గ్రహణ పరిమాణం for magnitude (was "intensity"). చాంద్రమాసం for synodic month. రాశి for a single sign (was "zodiac"). సౌర కుటుంబం for solar system. Moon phases have Telugu names.
+32. **Telugu:** చిత్ర (was చిత్త), మన్మథ, హేవిళంబి, మీన. కోణీయ దూరం for elongation (was "length"). ఉపచ్ఛాయ for penumbral. గ్రహణ పరిమాణం for magnitude (was "intensity"). చాంద్రమాసం for synodic month. రాశి for a single sign (was "zodiac"). సౌర కుటుంబం for solar system. Moon phases have Telugu names.
 33. **English:** consistent Dhanishta, Sarvajittu, Shobhana, Naga, Amanta, Purnimanta, Samvatsaram, Rasi, Ayanamsa and Makara Sankranti. Old `focus=dhanista` links still work.
 
 ## Design

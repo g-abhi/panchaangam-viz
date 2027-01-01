@@ -29,7 +29,7 @@ export default function LunarNodes({ nodePos, nodePosRef, lang, onFocus, focusTa
                         <torusGeometry args={[1.7, 0.45, 12, 24]} />
                         <meshStandardMaterial color="#4ade80" emissive="#4ade80" emissiveIntensity={2} />
                     </mesh>
-                    <BodyLabel position={[0, 2, 0]} maxDistance={400} className="!px-2 text-[11px]" selected={focusTarget === 'RAHU'} onClick={() => onFocus('RAHU')}>{rahuLabel}</BodyLabel>
+                    <BodyLabel position={[0, 0, 0]} maxDistance={1600} outwardFrom={rahuGroupRef} className="!px-2 text-[11px]" selected={focusTarget === 'RAHU'} onClick={() => onFocus('RAHU')}>{rahuLabel}</BodyLabel>
                 </group>
             </group>
             {/* Ketu */}
@@ -39,7 +39,7 @@ export default function LunarNodes({ nodePos, nodePosRef, lang, onFocus, focusTa
                         <torusGeometry args={[1.7, 0.45, 12, 24]} />
                         <meshStandardMaterial color="#f87171" emissive="#f87171" emissiveIntensity={2} />
                     </mesh>
-                    <BodyLabel position={[0, 2, 0]} maxDistance={400} className="!px-2 text-[11px]" selected={focusTarget === 'KETU'} onClick={() => onFocus('KETU')}>{ketuLabel}</BodyLabel>
+                    <BodyLabel position={[0, 0, 0]} maxDistance={1600} outwardFrom={ketuGroupRef} className="!px-2 text-[11px]" selected={focusTarget === 'KETU'} onClick={() => onFocus('KETU')}>{ketuLabel}</BodyLabel>
                 </group>
             </group>
         </group>
