@@ -99,7 +99,7 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     disc(sun, Math.max(6, unit * 0.2), '#f5b041');
     text(labels.sun, sun[0], sun[1] + Math.max(6, unit * 0.2) + 9, '#f0d3a0');
     disc(earth, 5, '#60a5fa');
-    text(labels.earth, earth[0], earth[1] + (earth[1] < sun[1] ? -13 : 13), '#bfdbfe');
+    text(labels.earth, earth[0], earth[1] + (earth[1] < sun[1] + unit * 0.6 ? -13 : 13), '#bfdbfe');
     disc(jupiter, 8, JUPITER);
     text(labels.jupiter, jupiter[0] - 15, jupiter[1] + 16, '#f3d9b8', 'right');
     const edge = (longitude) => earth[1] + Math.tan((boundary + 3 - longitude) * RAD) * (panelW - earth[0]);
