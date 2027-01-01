@@ -1,0 +1,66 @@
+import { useId } from 'react';
+import { GRAHA_INFO } from '@/data/astrologyData';
+
+// The same surface pictures as the 3D view, so the browser already has them.
+const SURFACES = {
+    SUN: 'sun_texture', MOON: 'moon_texture',
+    PLANET_2: 'mercury', PLANET_3: 'venus', PLANET_4: 'mars', PLANET_5: 'jupiter', PLANET_6: 'saturn',
+};
+// The 3D view lightens these two dark surfaces as well.
+const BRIGHTNESS = { MOON: 1.7, PLANET_2: 1.5 };
+const CENTRE = 28;
+
+/** Saturn's ring is one shape; its far half goes behind the globe and its near half in front. */
+const Ring = ({ r, half, color }) => {
+    const [outer, inner] = [r * 2.1, r * 1.24];
+    const sweep = half === 'far' ? 1 : 0;
+    return (
+        <path
+            d={`M${CENTRE - outer} ${CENTRE}A${outer} ${outer * 0.3} 0 0 ${sweep} ${CENTRE + outer} ${CENTRE}L${CENTRE + inner} ${CENTRE}A${inner} ${inner * 0.3} 0 0 ${1 - sweep} ${CENTRE - inner} ${CENTRE}Z`}
+            fill={color}
+            opacity="0.7"
+        />
+    );
+};
+
+/** A small picture of a graha as the 3D view shows it: a globe, or a ring for the points Rahu and Ketu. */
+export default function GrahaPicture({ target }) {
+    const id = useId();
+    const { color, isNode } = GRAHA_INFO[target];
+    const isSun = target === 'SUN';
+    const isSaturn = target === 'PLANET_6';
+    const r = isSaturn ? 12 : 18;
+    return (
+        <svg viewBox="0 0 56 56" className="h-14 w-14 shrink-0 rounded bg-black" aria-hidden="true">
+            {isNode ? (
+                <ellipse cx={CENTRE} cy={CENTRE} rx="13" ry="7" fill="none" stroke={color} strokeWidth="5" />
+            ) : (
+                <>
+                    <defs>
+                        <clipPath id={`${id}-globe`}><circle cx={CENTRE} cy={CENTRE} r={r} /></clipPath>
+                        <radialGradient id={`${id}-shade`} cx="0.38" cy="0.35" r="0.72">
+                            <stop offset="0.5" stopColor="#000" stopOpacity="0" />
+                            <stop offset="1" stopColor="#000" stopOpacity="0.75" />
+                        </radialGradient>
+                        <radialGradient id={`${id}-glow`}>
+                            <stop offset="0.6" stopColor="#ff8c00" stopOpacity="0.55" />
+                            <stop offset="1" stopColor="#ff8c00" stopOpacity="0" />
+                        </radialGradient>
+                    </defs>
+                    {isSun && <circle cx={CENTRE} cy={CENTRE} r="28" fill={`url(#${id}-glow)`} />}
+                    {isSaturn && <Ring r={r} half="far" color={color} />}
+                    {/* The map goes once round the globe, so half of it faces us. */}
+                    <image
+                        href={`${import.meta.env.BASE_URL}assets/${SURFACES[target]}.jpg`}
+                        x={CENTRE - r} y={CENTRE - r} width={4 * r} height={2 * r}
+                        preserveAspectRatio="none"
+                        clipPath={`url(#${id}-globe)`}
+                        style={BRIGHTNESS[target] && { filter: `brightness(${BRIGHTNESS[target]})` }}
+                    />
+                    {!isSun && <circle cx={CENTRE} cy={CENTRE} r={r} fill={`url(#${id}-shade)`} />}
+                    {isSaturn && <Ring r={r} half="near" color={color} />}
+                </>
+            )}
+        </svg>
+    );
+}
