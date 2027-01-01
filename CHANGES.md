@@ -9,7 +9,7 @@
 5. **Lunar "obscuration" was wrong.** It repeated the magnitude as a percentage of area. It is now shown for solar eclipses only, and capped at 100%.
 6. **Date picker in UTC+0 zones** could land on the previous day. It also marked today and the selected day in the browser's time zone, not the chosen city's.
 7. **Live time fell behind** after the tab was hidden or the computer slept.
-8. **Picking the same date twice** did not go back to it.
+8. **Picking the same date twice** did not go back to it. The date picker's arrows also missed clicks and its menus closed by themselves while the clock ran.
 9. **Events two or more days away** were marked "(+1)". The number of days is now counted.
 10. **No sunrise in polar regions** now shows "—".
 11. **Degree labels** could show 13°19′ instead of 13°20′.

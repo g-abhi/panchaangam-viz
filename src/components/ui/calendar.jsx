@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Select } from "@/components/ui/select"
 import { setMonth, setYear } from "date-fns"
@@ -5,9 +6,11 @@ import { DayPicker, useNavigation } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
 
+const CaptionContext = createContext(null)
 
 /** Month and year menus with previous/next buttons. */
-function Caption({ displayMonth, locale, fromYear, toYear }) {
+function Caption({ displayMonth }) {
+    const { locale, fromYear, toYear } = useContext(CaptionContext)
     const { goToMonth, previousMonth, nextMonth } = useNavigation()
     const monthName = new Intl.DateTimeFormat(locale, { month: "long" })
     return (
@@ -34,29 +37,35 @@ function Caption({ displayMonth, locale, fromYear, toYear }) {
     )
 }
 
+// Must stay the same object: with a new component on each render, React would replace the buttons and
+// menus several times a second while the clock runs, losing clicks and closing open menus.
+const COMPONENTS = { Caption }
+
 function Calendar({ className, locale = "en-US", fromYear, toYear, ...props }) {
     return (
-        <DayPicker
-            showOutsideDays
-            fromYear={fromYear}
-            toYear={toYear}
-            className={cn("p-3", className)}
-            formatters={{
-                formatWeekdayName: (day) => new Intl.DateTimeFormat(locale, { weekday: "short" }).format(day),
-            }}
-            classNames={{
-                table: "w-full border-collapse",
-                head_cell: "h-8 w-9 text-xs font-normal text-muted-foreground",
-                cell: "p-0 text-center",
-                day: "h-9 w-9 rounded text-sm tabular-nums transition-colors hover:bg-accent",
-                day_selected: "!bg-primary !text-primary-foreground font-semibold",
-                day_today: "font-bold underline underline-offset-4",
-                day_outside: "text-muted-foreground opacity-50",
-                day_disabled: "opacity-30",
-            }}
-            components={{ Caption: (captionProps) => <Caption {...captionProps} locale={locale} fromYear={fromYear} toYear={toYear} /> }}
-            {...props}
-        />
+        <CaptionContext.Provider value={{ locale, fromYear, toYear }}>
+            <DayPicker
+                showOutsideDays
+                fromYear={fromYear}
+                toYear={toYear}
+                className={cn("p-3", className)}
+                formatters={{
+                    formatWeekdayName: (day) => new Intl.DateTimeFormat(locale, { weekday: "short" }).format(day),
+                }}
+                classNames={{
+                    table: "w-full border-collapse",
+                    head_cell: "h-8 w-9 text-xs font-normal text-muted-foreground",
+                    cell: "p-0 text-center",
+                    day: "h-9 w-9 rounded text-sm tabular-nums transition-colors hover:bg-accent",
+                    day_selected: "!bg-primary !text-primary-foreground font-semibold",
+                    day_today: "font-bold underline underline-offset-4",
+                    day_outside: "text-muted-foreground opacity-50",
+                    day_disabled: "opacity-30",
+                }}
+                components={COMPONENTS}
+                {...props}
+            />
+        </CaptionContext.Provider>
     )
 }
 
