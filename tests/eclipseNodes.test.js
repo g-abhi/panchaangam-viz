@@ -31,6 +31,35 @@ test('the Rahu and Ketu article lists the positions the ephemeris gives', () => 
     });
 });
 
+test('the eclipses in the article are seen where it says', () => {
+    const PLACES = {
+        Mazatlan: [-106.41, 23.25], Dallas: [-96.8, 32.78], Sherbrooke: [-71.9, 45.4], 'Los Angeles': [-118.24, 34.05],
+        Cadiz: [-6.29, 36.53], Luxor: [32.64, 25.69], Jeddah: [39.19, 21.49], Sanaa: [44.19, 15.37], Nairobi: [36.82, -1.29],
+        Delhi: [77.21, 28.61], Mumbai: [72.88, 19.08], Hyderabad: [78.49, 17.39], Chennai: [80.27, 13.08], Kolkata: [88.36, 22.57],
+        Tokyo: [139.69, 35.68], Sydney: [151.21, -33.87],
+    };
+    const INDIA = ['Delhi', 'Mumbai', 'Hyderabad', 'Chennai', 'Kolkata'];
+    const geopos = (place) => [...PLACES[place], 0];
+    const solar = (i, place) => {
+        const jd = toJD(Date.parse(MAXIMA[i]));
+        const { tret } = swe.sol_eclipse_when_loc(jd - 0.4, swe.SEFLG_SWIEPH, geopos(place), 0);
+        if (Math.abs(tret[0] - jd) > 0.4) return 'none';
+        return tret[2] > 0 ? 'total' : 'partial';
+    };
+    // Whether the Moon is up when the partial phase begins, totality begins and ends, and the partial phase ends.
+    const lunar = (i, place) => {
+        const { tret } = swe.lun_eclipse_when(toJD(Date.parse(MAXIMA[i])) - 1, swe.SEFLG_SWIEPH, 0, 0);
+        return [2, 4, 5, 3].map((k) => (swe.lun_eclipse_how(tret[k], swe.SEFLG_SWIEPH, geopos(place)).attr[6] > 0 ? 1 : 0)).join('');
+    };
+    for (const place of ['Mazatlan', 'Dallas', 'Sherbrooke']) assert.equal(solar(0, place), 'total', place);
+    for (const place of INDIA) assert.equal(solar(0, place), 'none', place);
+    for (const place of [...INDIA, 'Tokyo', 'Nairobi', 'Sydney']) assert.equal(lunar(1, place), '1111', place);
+    for (const place of ['Tokyo', 'Sydney', 'Los Angeles']) assert.equal(lunar(2, place), '1111', place);
+    for (const place of INDIA) assert.equal(lunar(2, place), '0001', place);
+    for (const place of ['Cadiz', 'Luxor', 'Jeddah', 'Sanaa']) assert.equal(solar(3, place), 'total', place);
+    for (const place of INDIA) assert.equal(solar(3, place), 'partial', place);
+});
+
 const DEG = Math.PI / 180;
 const AU_KM = 149597870.7;
 const wrap = (angle) => ((((angle % 360) + 540) % 360) - 180);

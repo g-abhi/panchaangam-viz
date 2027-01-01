@@ -19,8 +19,8 @@ export const FACT_TABLES = {
     eclipse_limits: {
         columns: [
             { en: 'Moon to Rahu or Ketu', te: 'చంద్రునికి, రాహు/కేతువుకు దూరం' },
-            { en: 'New Moon: Surya Grahana', te: 'అమావాస్య: సూర్య గ్రహణం' },
-            { en: 'Full Moon: Chandra Grahana', te: 'పౌర్ణమి: చంద్ర గ్రహణం' },
+            { en: 'New Moon: solar eclipse (Surya Grahana)', te: 'అమావాస్య: సూర్య గ్రహణం' },
+            { en: 'Full Moon: lunar eclipse (Chandra Grahana)', te: 'పౌర్ణమి: చంద్ర గ్రహణం' },
         ],
         rows: [
             ['0°–9°', { en: 'Always', te: 'తప్పక ఉంటుంది' }, { en: 'Always', te: 'తప్పక ఉంటుంది' }],
@@ -36,10 +36,17 @@ export const FACT_TABLES = {
             { en: "Node nearest the Moon", te: 'చంద్రునికి దగ్గరి పాతం' },
         ],
         rows: [
-            [{ en: 'Surya, 8 Apr 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Rahu, 4° away', te: 'రాహువు, 4° దూరం' }],
-            [{ en: 'Chandra, 7 Sep 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo 21°', te: 'సింహ 21°' }, { en: 'Aquarius 21°', te: 'కుంభ 21°' }, { en: 'Rahu, 3° away', te: 'రాహువు, 3° దూరం' }],
-            [{ en: 'Chandra, 3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius 18°', te: 'కుంభ 18°' }, { en: 'Leo 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
-            [{ en: 'Surya, 2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
+            [{ en: 'Solar (Surya Grahana)\n8 Apr 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Rahu, 4° away', te: 'రాహువు, 4° దూరం' }],
+            [{ en: 'Lunar (Chandra Grahana)\n7 Sep 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo 21°', te: 'సింహ 21°' }, { en: 'Aquarius 21°', te: 'కుంభ 21°' }, { en: 'Rahu, 3° away', te: 'రాహువు, 3° దూరం' }],
+            [{ en: 'Lunar (Chandra Grahana)\n3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius 18°', te: 'కుంభ 18°' }, { en: 'Leo 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
+            [{ en: 'Solar (Surya Grahana)\n2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
+        ],
+        // Where each one is seen, in the order of the rows.
+        rowNotes: [
+            cell('Total in parts of Mexico, the USA and Canada. Not visible from India.', 'మెక్సికో, అమెరికా, కెనడాలలోని కొన్ని ప్రాంతాలలో సంపూర్ణం. భారతదేశంలో కనిపించదు.'),
+            cell('Totality visible from India and most of Asia, East Africa and Australia.', 'భారతదేశం, ఆసియాలో ఎక్కువ భాగం, తూర్పు ఆఫ్రికా, ఆస్ట్రేలియాలలో సంపూర్ణ దశ కనిపిస్తుంది.'),
+            cell('Totality visible from East Asia, Australia and western North America. In most of India, only the end is visible, at moonrise.', 'తూర్పు ఆసియా, ఆస్ట్రేలియా, పశ్చిమ ఉత్తర అమెరికాలలో సంపూర్ణ దశ కనిపిస్తుంది. భారతదేశంలో ఎక్కువ ప్రాంతాలలో చంద్రోదయ సమయంలో గ్రహణం చివరి భాగం మాత్రమే కనిపిస్తుంది.'),
+            cell('Total in parts of southern Spain, North Africa, Saudi Arabia and Yemen. Partial in most of India.', 'దక్షిణ స్పెయిన్, ఉత్తర ఆఫ్రికా, సౌదీ అరేబియా, యెమెన్‌లలోని కొన్ని ప్రాంతాలలో సంపూర్ణం. భారతదేశంలో ఎక్కువ ప్రాంతాలలో పాక్షికం.'),
         ],
     },
     nakshatra_stars: {
