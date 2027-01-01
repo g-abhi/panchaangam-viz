@@ -12,7 +12,7 @@ A Pañcāṅga describes where the Sun and Moon are. This app shows the calendar
 - **3D sky** with the Sun, Earth, Moon, five planets, Rāhu and Ketu, the 12 Rāśis and the 27 Nakṣatras. Click anything for details.
 - **Eclipses** visible from the chosen place, with local timings and the shadow drawn in 3D.
 - **Three animations** that explain the sidereal and solar day, the length of the lunar month, and Jupiter's backward motion.
-- **A glossary** of key terms, linked from the texts.
+- **A glossary** of key terms, linked from the texts, and a **search** (`/`) for terms, articles and parts of the 3D view.
 - **A six-page tour**, short articles, light and dark modes, and links that open a given view.
 
 ## Run it

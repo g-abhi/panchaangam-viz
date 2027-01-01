@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Eye } from 'lucide-react';
+import { Eye, Search } from 'lucide-react';
 import EntityInfoPopup from '@/components/EntityInfoPopup';
 import GlossaryTab from '@/components/GlossaryTab';
+import SearchModal from '@/components/SearchModal';
 import FunFactsTab from '@/components/facts/FunFactsTab';
 import FeedbackModal from '@/components/modals/FeedbackModal';
 import JupiterLoopModal from '@/components/modals/JupiterLoopModal';
@@ -60,10 +61,11 @@ export default function Panchanga() {
     const [readingPlace, setReadingPlace] = useState(null); // { tab, scroll } of the text that linked to the glossary
     const panelRef = useRef(null);
     const scrollToRestore = useRef(null);
+    const [article, setArticle] = useState(null); // { id } of the article to scroll to
     const splitPane = useSplitPane();
     const [isPanelOpen, setIsPanelOpen] = useState(() => window.innerWidth >= LARGE_SCREEN_PX);
     const [showTour, setShowTour] = useState(() => initial.tutorial || !readSetting(TOUR_SEEN_KEY));
-    const [modal, setModal] = useState(null); // { type: 'feedback' | 'moon' | 'day', planetId? }
+    const [modal, setModal] = useState(null); // { type: 'search' | 'feedback' | 'moon' | 'day' | 'jupiter', planetId? }
 
     // Simulation
     const [location, setLocation] = useState(DEFAULT_LOCATION);
@@ -143,6 +145,9 @@ export default function Panchanga() {
         if (scrollToRestore.current !== null && panelRef.current) panelRef.current.scrollTop = scrollToRestore.current;
         scrollToRestore.current = null;
     }, [activeTab]);
+    useEffect(() => {
+        if (article) document.getElementById(`fact-${article.id}`)?.scrollIntoView();
+    }, [article]);
 
     const skyLinks = useMemo(() => ({ select, define }), [select, define]);
 
@@ -188,6 +193,29 @@ export default function Panchanga() {
     const openMoonAnimation = () => setModal({ type: 'moon' });
     const openJupiterAnimation = () => setModal({ type: 'jupiter' });
 
+    const openSearchResult = ({ target, sky: skyItem, term: termId, article: articleId, view, animation }) => {
+        if (target) select(target, skyItem);
+        else if (termId) define(termId);
+        else if (view) showView(view);
+        else if (animation) setModal({ type: animation });
+        else {
+            changeTab('funfacts');
+            setIsPanelOpen(true);
+            setArticle({ id: articleId });
+        }
+    };
+    const isCovered = showTour || modal !== null;
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            const isShortcut = (e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !e.target.closest?.('input, select, textarea'));
+            if (!isShortcut || isCovered) return;
+            e.preventDefault();
+            setModal({ type: 'search' });
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isCovered]);
+
     const { eclipse } = data;
     const isShadowFalling = eclipse?.shadowStartJD && data.simJD >= eclipse.shadowStartJD && data.simJD <= eclipse.shadowEndJD;
     const isLive = !paused && isRealTime(speed) && Math.abs(data.simJD - nowJD()) < LIVE_TOLERANCE_DAYS;
@@ -204,6 +232,7 @@ export default function Panchanga() {
                                 onLangChange={changeLang}
                                 theme={theme}
                                 onToggleTheme={toggleTheme}
+                                onSearch={() => setModal({ type: 'search' })}
                                 onOpenTour={() => setShowTour(true)}
                                 onHide={() => setIsPanelOpen(false)}
                                 activeTab={activeTab}
@@ -309,7 +338,12 @@ export default function Panchanga() {
                                 <button type="button" onClick={() => setIsPanelOpen(true)} aria-label={ui.showPanel} className="flex h-9 items-center gap-2 rounded border border-input bg-card px-3 font-display text-sm font-bold hover:bg-accent">
                                     {ui.title}<Eye className="h-4 w-4" aria-hidden="true" />
                                 </button>
-                                <LanguageToggle lang={lang} onChange={changeLang} />
+                                <div className="flex items-center gap-1.5">
+                                    <button type="button" className="icon-button" onClick={() => setModal({ type: 'search' })} aria-label={ui.search} title={ui.search}>
+                                        <Search className="h-4 w-4" />
+                                    </button>
+                                    <LanguageToggle lang={lang} onChange={changeLang} />
+                                </div>
                             </div>
                         )}
                     </div>
@@ -317,6 +351,7 @@ export default function Panchanga() {
             </div>
 
             {showTour && <Tour ui={ui} lang={lang} onLangChange={changeLang} onClose={closeTour} />}
+            {modal?.type === 'search' && <SearchModal ui={ui} lang={lang} onChoose={openSearchResult} onClose={closeModal} />}
             {modal?.type === 'feedback' && <FeedbackModal ui={ui} onClose={closeModal} />}
             {modal?.type === 'day' && <SiderealSolarModal ui={ui} lang={lang} initialPlanetId={modal.planetId} onClose={closeModal} />}
             {modal?.type === 'jupiter' && <JupiterLoopModal ui={ui} lang={lang} onClose={closeModal} />}

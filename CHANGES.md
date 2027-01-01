@@ -110,3 +110,5 @@
 79. English text uses American spelling and dates: color, center, September 7, 2025.
 80. Graha, Rāśi, Nakṣatra and Pāda link to the glossary like the other key terms. Labels, table headings, notes and sources have links too; titles, buttons and the tour do not. A link covers both names: Jupiter (Guru).
 81. Glossary meanings are hidden until their term is chosen. A term opened from a link is already open.
+82. In the animation of Jupiter's backward motion, the Rāśis no longer move with Earth. Fixed parallel lines show the direction of the start of Leo, which is the same from everywhere on Earth's orbit.
+83. Search (the magnifying glass, `/` or Ctrl/Cmd+K) opens grahas, Rāśis, Nakṣatras, stars, constellations, glossary terms, articles, views and animations. It finds both languages and the usual spellings of Sanskrit.

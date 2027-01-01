@@ -22,6 +22,9 @@ const COPY = {
         title: 'Why Jupiter seems to move backward',
         scale: 'Distances from the Sun to scale',
         view: 'Seen from Earth',
+        tiltUp: 'Line tilts up: Leo',
+        tiltDown: 'Line tilts down: Cancer',
+        start: 'Start of Leo',
         date: 'Date',
         place: 'Jupiter is in',
         seen: 'Seen from Earth',
@@ -32,12 +35,15 @@ const COPY = {
         speed: 'Animation speed',
         jump: 'Jump to',
         markers: { enters: '1. Enters Leo', leaves: '2. Back to Cancer', overtakes: 'Earth overtakes', returns: '3. Leo again' },
-        note: (first, back, last) => `The line from Earth shows where Jupiter appears among the Rāśis. Jupiter always moves forward around the Sun, but while Earth overtakes it, the line swings back. So Jupiter crosses the start of Leo three times: forward on ${first}, backward on ${back}, and forward again on ${last}, this time to stay. The Godavari Pushkaralu of 2027 are announced to begin on the day of the third crossing.`,
+        note: (first, back, last) => `The dashed line from Earth shows where Jupiter appears among the Rāśis. The Rāśis do not move. They are so far away that the start of Leo is in the same direction from every part of Earth's orbit, as the thin parallel lines show. Jupiter always moves forward around the Sun, but while Earth overtakes it, the dashed line swings back. So Jupiter crosses the start of Leo three times: forward on ${first}, backward on ${back}, and forward again on ${last}, this time to stay. The Godavari Pushkaralu of 2027 are announced to begin on the day of the third crossing.`,
     },
     te: {
         title: 'గురుడు వెనుకకు కదులుతున్నట్లు ఎందుకు కనిపిస్తాడు?',
         scale: 'సూర్యుని నుండి దూరాలు నిజ నిష్పత్తిలో',
         view: 'భూమి నుండి చూస్తే',
+        tiltUp: 'గీత పైకి: సింహ',
+        tiltDown: 'గీత కిందికి: కర్కాటక',
+        start: 'సింహ ప్రారంభం',
         date: 'తేదీ',
         place: 'గురుడు ఉన్న రాశి',
         seen: 'భూమి నుండి చూస్తే',
@@ -48,7 +54,7 @@ const COPY = {
         speed: 'యానిమేషన్ వేగం',
         jump: 'ఇక్కడికి వెళ్లండి',
         markers: { enters: '1. సింహ ప్రవేశం', leaves: '2. తిరిగి కర్కాటకం', overtakes: 'భూమి దాటడం', returns: '3. మళ్లీ సింహం' },
-        note: (first, back, last) => `భూమి నుండి గీసిన గీత గురుడు ఏ రాశిలో కనిపిస్తాడో చూపుతుంది. గురుడు సూర్యుని చుట్టూ ఎప్పుడూ ముందుకే కదులుతాడు; కానీ భూమి గురుడిని దాటే సమయంలో ఆ గీత వెనుకకు జరుగుతుంది. అందువల్ల గురుడు సింహ రాశి ప్రారంభాన్ని మూడు సార్లు దాటుతాడు: ${first}న ముందుకు, ${back}న వెనుకకు, ${last}న మళ్లీ ముందుకు. ఈసారి ఆ రాశిలోనే ఉంటాడు. 2027 గోదావరి పుష్కరాలు మూడవసారి దాటే రోజున మొదలవుతాయని ప్రకటించారు.`,
+        note: (first, back, last) => `భూమి నుండి గీసిన చుక్కల గీత గురుడు ఏ రాశిలో కనిపిస్తాడో చూపుతుంది. రాశులు కదలవు. అవి ఎంతో దూరంలో ఉన్నాయి కాబట్టి, భూమి తన కక్ష్యలో ఎక్కడ ఉన్నా సింహ రాశి ప్రారంభం ఒకే దిశలో ఉంటుంది; సన్నని సమాంతర గీతలు ఆ దిశను చూపుతాయి. గురుడు సూర్యుని చుట్టూ ఎప్పుడూ ముందుకే కదులుతాడు; కానీ భూమి గురుడిని దాటే సమయంలో చుక్కల గీత వెనుకకు జరుగుతుంది. అందువల్ల గురుడు సింహ రాశి ప్రారంభాన్ని మూడు సార్లు దాటుతాడు: ${first}న ముందుకు, ${back}న వెనుకకు, ${last}న మళ్లీ ముందుకు. ఈసారి ఆ రాశిలోనే ఉంటాడు. 2027 గోదావరి పుష్కరాలు మూడవసారి దాటే రోజున మొదలవుతాయని ప్రకటించారు.`,
     },
 };
 
@@ -81,6 +87,7 @@ export default function JupiterLoopModal({ ui, lang, onClose }) {
             ticks: TICK_DAYS.map((day) => ({ day, label: format.month(day) })),
             labels: {
                 before: RASIS[lang][LEO - 1], after: RASIS[lang][LEO], view: t.view,
+                tiltUp: t.tiltUp, tiltDown: t.tiltDown, start: t.start,
                 sun: ui.sun, earth: ui.earth, jupiter: GRAHA_INFO.PLANET_5.name[lang],
             },
         });

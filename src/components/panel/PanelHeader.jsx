@@ -1,4 +1,4 @@
-import { BookOpen, Moon, Sun, X } from 'lucide-react';
+import { BookOpen, Moon, Search, Sun, X } from 'lucide-react';
 import LanguageToggle from './LanguageToggle';
 
 const TABS = [
@@ -8,7 +8,7 @@ const TABS = [
     { id: 'glossary', key: 'tabGlossary' },
 ];
 
-export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleTheme, onOpenTour, onHide, activeTab, onTabChange }) {
+export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleTheme, onSearch, onOpenTour, onHide, activeTab, onTabChange }) {
     const themeLabel = theme === 'dark' ? ui.lightMode : ui.darkMode;
     return (
         <header className="shrink-0 border-b px-4 pt-4 sm:px-5 wide:pt-5">
@@ -16,6 +16,9 @@ export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleThe
                 <h1 className="text-xl font-bold leading-tight phone:text-base">{ui.title}</h1>
                 <div className="flex items-center gap-1.5 phone:gap-1">
                     <LanguageToggle lang={lang} onChange={onLangChange} />
+                    <button type="button" className="icon-button" onClick={onSearch} aria-label={ui.search} title={ui.search}>
+                        <Search className="h-4 w-4" />
+                    </button>
                     <button type="button" className="icon-button" onClick={onOpenTour} aria-label={ui.quickTour} title={ui.quickTour}>
                         <BookOpen className="h-4 w-4" />
                     </button>

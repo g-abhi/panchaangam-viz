@@ -10,7 +10,8 @@ const JUPITER = '#d9a066';
 const font = (size, weight = 600) => `${weight} ${size}px Lora, "Noto Serif Telugu", serif`;
 
 /**
- * `boundary` is the longitude where one Rashi ends and the next begins; `labels` are { before, after, sun, earth, jupiter, view }.
+ * `boundary` is the longitude where one Rashi ends and the next begins; `labels` are { before, after, tiltUp, tiltDown, start, sun,
+ * earth, jupiter, view }.
  * `crossings` are days; `ticks` are { day, label } for the time axis.
  */
 export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks, labels }) {
@@ -58,9 +59,9 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     const top = 44;
     const unit = Math.min((panelW - 30) / 7.4, (H - top - 20) / 2.5); // pixels per AU
     const sun = [14 + unit * 1.05, top + (H - top) / 2];
-    // Turned so that the boundary between the two Rashis points almost to the right.
+    // Turned so that the boundary between the two Rashis is straight to the right.
     const place = ([x, y]) => {
-        const angle = -(boundary + 3) * RAD;
+        const angle = -boundary * RAD;
         return [
             sun[0] + unit * (x * Math.cos(angle) - y * Math.sin(angle)),
             sun[1] - unit * (x * Math.sin(angle) + y * Math.cos(angle)),
@@ -69,7 +70,7 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     const earth = place(now.earth);
     const jupiter = place(now.jupiter);
     const toward = (longitude, length = W) => {
-        const angle = (longitude - boundary - 3) * RAD;
+        const angle = (longitude - boundary) * RAD;
         return [earth[0] + length * Math.cos(angle), earth[1] - length * Math.sin(angle)];
     };
 
@@ -77,17 +78,9 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     ctx.beginPath();
     ctx.rect(0, 0, panelW, H);
     ctx.clip();
-    // The two Rashis as seen from Earth: fixed directions, so their wedges move along with it.
-    for (const [from, color] of [[boundary - 30, 'rgba(134, 185, 214, 0.13)'], [boundary, 'rgba(227, 168, 87, 0.17)']]) {
-        ctx.beginPath();
-        ctx.moveTo(...earth);
-        ctx.lineTo(...toward(from));
-        ctx.lineTo(...toward(from + 30));
-        ctx.closePath();
-        ctx.fillStyle = color;
-        ctx.fill();
-    }
-    line([earth, toward(boundary)], 'rgba(240, 211, 160, 0.75)');
+    // The start of a Rashi is so far away that it is in the same direction from everywhere here, hence the parallel lines.
+    // They do not move. The line to Jupiter is level with them when Jupiter crosses from one Rashi into the other.
+    for (let y = sun[1] - 4 * unit; y <= H; y += unit * 0.5) line([[0, y], [panelW, y]], 'rgba(240, 211, 160, 0.2)', 1);
     for (const radius of [1, 5.3]) {
         ctx.beginPath();
         ctx.arc(...sun, radius * unit, 0, Math.PI * 2);
@@ -102,9 +95,9 @@ export function drawJupiterLoop(canvas, { path, days, boundary, crossings, ticks
     text(labels.earth, earth[0], earth[1] + (earth[1] < sun[1] + unit * 0.6 ? -13 : 13), '#bfdbfe');
     disc(jupiter, 8, JUPITER);
     text(labels.jupiter, jupiter[0] - 15, jupiter[1] + 16, '#f3d9b8', 'right');
-    const edge = (longitude) => earth[1] + Math.tan((boundary + 3 - longitude) * RAD) * (panelW - earth[0]);
-    text(labels.after, panelW - 8, edge(boundary) - 14, '#f0d3a0', 'right');
-    text(labels.before, panelW - 8, edge(boundary) + 14, '#a9cfe4', 'right');
+    text(labels.tiltUp, panelW - 8, top + 12, '#f0d3a0', 'right');
+    text(`${labels.start} →`, panelW - 8, H - 30, 'rgba(240, 211, 160, 0.75)', 'right', 10);
+    text(labels.tiltDown, panelW - 8, H - 13, '#a9cfe4', 'right');
     ctx.restore();
 
     // ── Seen from Earth ──
