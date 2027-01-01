@@ -1,6 +1,7 @@
 import { Crown, Shield, Sparkles } from 'lucide-react';
 import { GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, formatDegInRasi } from '@/data/astrologyData';
 import { RASIS } from '@/data/calendarNames';
+import HelpTip from './HelpTip';
 
 const TeamIcon = ({ team, ...props }) => (team === 'deva' ? <Sparkles {...props} /> : <Shield {...props} />);
 
@@ -12,7 +13,12 @@ export default function NavagrahaTable({ ui, lang, grahaLongs, onSelect }) {
                 <thead>
                     <tr className="border-b">
                         <th className="field-label py-1.5 pr-2 font-normal">{ui.graha}</th>
-                        <th className="field-label py-1.5 pr-2 font-normal">{ui.currentRasi}</th>
+                        <th className="field-label py-1.5 pr-2 font-normal">
+                            <span className="inline-flex items-center gap-1">
+                                {ui.currentRasi}
+                                <HelpTip label={`${ui.currentRasi}: ${ui.explain}`}>{ui.degreesDesc}</HelpTip>
+                            </span>
+                        </th>
                         <th className="field-label py-1.5 font-normal">{ui.lordOf}</th>
                     </tr>
                 </thead>

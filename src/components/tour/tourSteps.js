@@ -31,7 +31,7 @@ export const TOUR_STEPS = [
             points: [
                 ['Drag to turn, scroll or pinch to zoom', 'Drag with the right button or two fingers to slide.'],
                 ['Click any body, Rasi or Nakshatra', 'The camera goes there and a card opens with its details.'],
-                ['Use the bar at the bottom', 'Zodiac, Solar system and Earth & Moon are ready-made views. Reset brings you back.'],
+                ['Use the bar at the bottom', 'Zodiac, Solar System and Earth & Moon are ready-made views. Reset brings you back.'],
             ],
         },
         te: {

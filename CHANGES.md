@@ -19,7 +19,7 @@
 12. A failed start-up left a spinner forever. There is now a message and a retry button. The panel also keeps working if WebGL fails. Planet images now load together instead of one by one, with a "Loading the sky" message, so the 3D view no longer stays black for several seconds on a first visit.
 13. `?view=earth-moon` links opened near the Sun.
 14. Selecting a distant body only turned the camera. It now travels there.
-15. Labels were huge up close and unreadable from afar. They keep one size. Where labels would pile up around Earth, the less important ones hide until you zoom in.
+15. Labels were huge up close and unreadable from afar. They keep one size, and the Moon, Rahu and Ketu labels move aside so that they do not cover each other. The Moon's label always shows; Rahu and Ketu hide only in the widest view.
 16. Many texts stayed in English in Telugu mode, including dates, status, errors and button labels for screen readers.
 17. Dialogs now keep keyboard focus, close one at a time with Escape, and respect reduced-motion settings.
 18. The feedback setting in `.env.example` had a different name from the one the code reads.
@@ -49,7 +49,7 @@
 
 34. New light theme based on tweakcn's Vintage Paper, a matching dark theme, and a black sky in both. The choice is remembered.
 35. Removed neon glows, pulsing tags, wide capitals and phrases such as "Astronomical Sandbox" and "Cosmic Engine Stats". Small text is larger and darker. All dropdowns share one style, with even space around the arrow. Numbered lists read down each column, so the Tithi list has Shukla on the left and Krishna on the right.
-36. The beams and rings now match the colours named in the legend.
+36. The beams and rings now match the colours named in the legend. The Moon and Mercury are lighter, to stand out from the black sky. A "?" explains the degrees and arcminutes in the graha table. The Rahu and Ketu cards and a new article explain how the two nodes are used to calculate solar and lunar eclipses.
 37. New six-page tour covering the 3D controls, how to read the scene, time and place, the five parts, eclipses and animations. It waits when you point at it and stops advancing once you navigate.
 
 ## Code

@@ -3,6 +3,19 @@
 const cell = (en, te) => ({ en, te });
 
 export const FACT_TABLES = {
+    // Checked against the ephemeris in tests/eclipseNodes.test.js.
+    rahu_ketu_eclipses: {
+        columns: [
+            { en: 'Eclipse', te: 'గ్రహణం' }, { en: 'Sun', te: 'సూర్యుడు' }, { en: 'Moon', te: 'చంద్రుడు' },
+            { en: "Node nearest the Moon", te: 'చంద్రునికి దగ్గరి పాతం' },
+        ],
+        rows: [
+            [{ en: 'Surya, 8 Apr 2024', te: 'సూర్య, 8 ఏప్రిల్ 2024' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Pisces 25°', te: 'మీన 25°' }, { en: 'Rahu, 4° away', te: 'రాహువు, 4° దూరం' }],
+            [{ en: 'Chandra, 7 Sep 2025', te: 'చంద్ర, 7 సెప్టెంబర్ 2025' }, { en: 'Leo 21°', te: 'సింహ 21°' }, { en: 'Aquarius 21°', te: 'కుంభ 21°' }, { en: 'Rahu, 3° away', te: 'రాహువు, 3° దూరం' }],
+            [{ en: 'Chandra, 3 Mar 2026', te: 'చంద్ర, 3 మార్చి 2026' }, { en: 'Aquarius 18°', te: 'కుంభ 18°' }, { en: 'Leo 18°', te: 'సింహ 18°' }, { en: 'Ketu, 4° away', te: 'కేతువు, 4° దూరం' }],
+            [{ en: 'Surya, 2 Aug 2027', te: 'సూర్య, 2 ఆగస్టు 2027' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Cancer 15°', te: 'కర్కాటక 15°' }, { en: 'Ketu, 2° away', te: 'కేతువు, 2° దూరం' }],
+        ],
+    },
     leap_year_adhika_comparison: {
         columns: [cell('Aspect', 'అంశం'), cell('Gregorian leap day', 'గ్రెగోరియన్ లీప్ రోజు'), cell('Vedic Adhika Maasam', 'వైదిక అధిక మాసం')],
         rows: [

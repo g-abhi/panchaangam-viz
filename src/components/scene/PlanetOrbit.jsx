@@ -7,7 +7,7 @@ import { auToVisual, R_EARTH } from './sceneScale.js';
 
 export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, simJDRef, onFocus, targetsRef, focusTarget }) {
     const meshRef = useRef();
-    const { au, color, relRadius, visRadius, ring, name, rotationPeriod, id } = data;
+    const { au, color, relRadius, visRadius, ring, name, rotationPeriod, id, brightness = 1, nightGlow } = data;
     const distance = auToVisual(au);
     const targetKey = `planet_${id}`;
 
@@ -58,11 +58,12 @@ export default function PlanetOrbit({ data, ephemeris, ephemerisRef, lang, map, 
                 <sphereGeometry args={[displayRadius, 32, 32]} />
                 <meshStandardMaterial
                     map={map}
-                    color={map ? "#ffffff" : color}
+                    color={map ? new THREE.Color().setScalar(brightness) : color}
                     roughness={1.0}
                     metalness={0.0}
-                    emissive={color}
-                    emissiveIntensity={0.05}
+                    emissiveMap={nightGlow ? map : null}
+                    emissive={nightGlow ? '#ffffff' : color}
+                    emissiveIntensity={nightGlow ?? 0.05}
                 />
 
                 {ring && (

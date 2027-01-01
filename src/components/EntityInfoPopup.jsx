@@ -93,6 +93,13 @@ function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDay
                 <p className="mt-3 text-[13px] leading-relaxed text-foreground/85">{science.fact[lang]}</p>
             </div>
 
+            {graha.eclipseUse && (
+                <div className="border-t pt-3">
+                    <h3 className="section-title">{ui.eclipseUse}</h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-foreground/85">{graha.eclipseUse[lang]}</p>
+                </div>
+            )}
+
             {graha.simPlanetId && (
                 <Button onClick={() => onOpenDayAnimation(graha.simPlanetId)} className="w-full gap-2">
                     <Orbit className="h-4 w-4" />{ui.dayAnimation}

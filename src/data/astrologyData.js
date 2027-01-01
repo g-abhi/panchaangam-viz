@@ -224,6 +224,10 @@ export const GRAHA_INFO = {
         },
         team: 'asura',
         simPlanetId: null,
+        eclipseUse: {
+            en: "Traditional astronomers compute the Sun, the Moon and Rahu for the end of Amavasya (for Surya Grahana) or Pournami (for Chandra Grahana). The Moon's distance from the nearer node gives its latitude (vikshepa). The closer it is to the node, the smaller the latitude and the deeper the eclipse; too far away, and there is none. Rahu is the point that is calculated (the texts call it pata, the node), and it moves backwards through the Rasis. Both kinds of eclipse can happen near Rahu: the solar eclipse of 8 April 2024 and the lunar eclipse of 7 September 2025 did.",
+            te: "సూర్య గ్రహణానికి అమావాస్య ముగిసే సమయానికి, చంద్ర గ్రహణానికి పౌర్ణమి ముగిసే సమయానికి సూర్యుడు, చంద్రుడు, రాహువు స్థానాలను సంప్రదాయ గణనలో కనుగొంటారు. దగ్గరి పాతం నుండి చంద్రుని దూరాన్ని బట్టి దాని విక్షేపం (అక్షాంశం) తెలుస్తుంది. పాతానికి ఎంత దగ్గరగా ఉంటే విక్షేపం అంత తక్కువ, గ్రహణం అంత ఎక్కువ; చాలా దూరంగా ఉంటే గ్రహణం ఉండదు. గణనలో కనుగొనే బిందువు రాహువే (గ్రంథాలలో దీని పేరు పాతం); ఇది రాశులలో వెనుకకు కదులుతుంది. రెండు రకాల గ్రహణాలూ రాహువు దగ్గర రావచ్చు: 2024 ఏప్రిల్ 8 సూర్య గ్రహణం, 2025 సెప్టెంబర్ 7 చంద్ర గ్రహణం అలాంటివే."
+        },
         science: {
             rotation: { en: "N/A (mathematical orbital point)", te: "వర్తించదు (గణిత కక్ష్యా బిందువు)" },
             rotationDir: { en: "CW / Retrograde drift", te: "సవ్య / వక్ర గమనం (CW)" },
@@ -249,6 +253,10 @@ export const GRAHA_INFO = {
         },
         team: 'asura',
         simPlanetId: null,
+        eclipseUse: {
+            en: "Traditional astronomers compute the Sun, the Moon and Rahu for the end of Amavasya (for Surya Grahana) or Pournami (for Chandra Grahana). The Moon's distance from the nearer node gives its latitude (vikshepa). The closer it is to the node, the smaller the latitude and the deeper the eclipse; too far away, and there is none. Ketu is always exactly opposite Rahu, so its place is Rahu's plus 180°. Both kinds of eclipse can happen near Ketu: the lunar eclipse of 3 March 2026 and the solar eclipse of 2 August 2027 do.",
+            te: "సూర్య గ్రహణానికి అమావాస్య ముగిసే సమయానికి, చంద్ర గ్రహణానికి పౌర్ణమి ముగిసే సమయానికి సూర్యుడు, చంద్రుడు, రాహువు స్థానాలను సంప్రదాయ గణనలో కనుగొంటారు. దగ్గరి పాతం నుండి చంద్రుని దూరాన్ని బట్టి దాని విక్షేపం (అక్షాంశం) తెలుస్తుంది. పాతానికి ఎంత దగ్గరగా ఉంటే విక్షేపం అంత తక్కువ, గ్రహణం అంత ఎక్కువ; చాలా దూరంగా ఉంటే గ్రహణం ఉండదు. కేతువు ఎప్పుడూ రాహువుకు సరిగ్గా ఎదురుగా ఉంటుంది, కాబట్టి రాహువు స్థానానికి 180° కలిపితే కేతువు స్థానం వస్తుంది. రెండు రకాల గ్రహణాలూ కేతువు దగ్గర రావచ్చు: 2026 మార్చి 3 చంద్ర గ్రహణం, 2027 ఆగస్టు 2 సూర్య గ్రహణం అలాంటివే."
+        },
         science: {
             rotation: { en: "N/A (mathematical orbital point)", te: "వర్తించదు (గణిత కక్ష్యా బిందువు)" },
             rotationDir: { en: "CW / Retrograde drift", te: "సవ్య / వక్ర గమనం (CW)" },

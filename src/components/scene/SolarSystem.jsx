@@ -26,6 +26,8 @@ import {
 
 const SOLAR_COLOR = '#e3a857';
 const LUNAR_COLOR = '#86b9d6';
+// Brightens the dark texture so the Moon stands out from the black sky; the night side stays darker.
+const MOON_TINT = new THREE.Color().setScalar(2);
 const MOON_MEAN_DISTANCE_AU = 0.002569;
 const PANEL_UPDATE_SECONDS = 0.15;
 
@@ -397,13 +399,14 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
                             <sphereGeometry args={[R_MOON, 32, 32]} />
                             <meshStandardMaterial
                                 map={moonMap}
-                                color={eclipseType === 'LUNAR' ? "#ef4444" : "#ffffff"}
+                                color={eclipseType === 'LUNAR' ? '#ef4444' : MOON_TINT}
                                 roughness={0.9}
                                 metalness={0.1}
-                                emissive={eclipseType === 'LUNAR' ? "#991b1b" : "#000000"}
-                                emissiveIntensity={eclipseType === 'LUNAR' ? 0.5 : 0}
+                                emissiveMap={eclipseType === 'LUNAR' ? null : moonMap}
+                                emissive={eclipseType === 'LUNAR' ? '#991b1b' : '#ffffff'}
+                                emissiveIntensity={eclipseType === 'LUNAR' ? 0.5 : 0.12}
                             />
-                            <BodyLabel position={[0, R_MOON + 1.5, 0]} maxDistance={700} selected={focusTarget === 'MOON'} onClick={() => onFocus('MOON')}>{ui.moon}</BodyLabel>
+                            <BodyLabel position={[0, 0, 0]} bodyRadius={R_MOON} outwardFrom={moonOrbit} selected={focusTarget === 'MOON'} onClick={() => onFocus('MOON')}>{ui.moon}</BodyLabel>
                         </mesh>
                         {eclipseType === 'SOLAR' && (
                             <group position={[R_MOON_ORBIT, 0, 0]}>
