@@ -31,7 +31,7 @@ export const TOUR_STEPS = [
             points: [
                 ['Drag to turn, scroll or pinch to zoom', 'Drag with the right button or two fingers to slide.'],
                 ['Click any body, Rasi or Nakshatra', 'The camera goes there and a card opens with its details.'],
-                ['Use the bar at the bottom', 'Zodiac, Solar System and Earth & Moon are ready-made views. Reset brings you back.'],
+                ['Use the bar at the bottom', 'Zodiac, Solar System and Earth & Moon are ready-made views. Solar System brings you back to the full view.'],
             ],
         },
         te: {
@@ -40,7 +40,7 @@ export const TOUR_STEPS = [
             points: [
                 ['తిప్పడానికి డ్రాగ్, జూమ్‌కు స్క్రోల్ లేదా పించ్', 'పక్కకు జరపడానికి కుడి బటన్‌తో లేదా రెండు వేళ్లతో డ్రాగ్ చేయండి.'],
                 ['ఏదైనా గ్రహం, రాశి లేదా నక్షత్రాన్ని క్లిక్ చేయండి', 'కెమెరా అక్కడికి వెళ్తుంది; వివరాల కార్డ్ తెరుచుకుంటుంది.'],
-                ['కింది బార్‌ను వాడండి', 'రాశిచక్రం, సౌర కుటుంబం, భూమి & చంద్రుడు సిద్ధంగా ఉన్న దృశ్యాలు. రీసెట్ మొదటి దృశ్యానికి తెస్తుంది.'],
+                ['కింది బార్‌ను వాడండి', 'రాశిచక్రం, సౌర కుటుంబం, భూమి & చంద్రుడు సిద్ధంగా ఉన్న దృశ్యాలు. సౌర కుటుంబం నొక్కితే పూర్తి దృశ్యానికి తిరిగి వస్తారు.'],
             ],
         },
     },

@@ -19,7 +19,7 @@ const buttonClass = (active) =>
     `whitespace-nowrap rounded px-2 py-1.5 sm:px-2.5 text-xs font-medium transition-colors ${active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground'}`;
 
 /** Ready-made camera views and the colour legend, at the bottom of the 3D view. */
-export default function ViewBar({ ui, activeView, onView, onReset }) {
+export default function ViewBar({ ui, activeView, onView }) {
     const [showLegend, setShowLegend] = useState(false);
     return (
         <div className="absolute bottom-4 left-1/2 z-[250] flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 flex-col items-center gap-2">
@@ -47,7 +47,6 @@ export default function ViewBar({ ui, activeView, onView, onReset }) {
                         {ui[key]}
                     </button>
                 ))}
-                <button type="button" onClick={onReset} className={buttonClass(false)}>{ui.reset}</button>
                 <span className="mx-1 h-4 w-px shrink-0 bg-border" />
                 <button type="button" aria-expanded={showLegend} onClick={() => setShowLegend((v) => !v)} className={buttonClass(showLegend)}>
                     {ui.legend}

@@ -115,11 +115,6 @@ export default function Panchaangam() {
         setViewPreset({ id, ...VIEW_PRESETS[id], stamp: stampRef.current });
     };
 
-    const resetView = () => {
-        setHighlight(null);
-        showView('solar');
-    };
-
     const zoomTo = (target) => {
         stampRef.current += 1;
         setFocusTarget(target);
@@ -263,7 +258,7 @@ export default function Panchaangam() {
                                 {eclipseName(eclipse, ui)} · {eclipseClassLabel(eclipse, ui)}
                             </p>
                         )}
-                        <ViewBar ui={ui} activeView={viewPreset?.id} onView={showView} onReset={resetView} />
+                        <ViewBar ui={ui} activeView={viewPreset?.id} onView={showView} />
                         {!isPanelOpen && (
                             <div className="absolute inset-x-4 top-4 z-40 flex items-center justify-between gap-3">
                                 <button type="button" onClick={() => setIsPanelOpen(true)} aria-label={ui.showPanel} className="h-9 rounded border border-input bg-card px-3 font-display text-sm font-bold hover:bg-accent">
