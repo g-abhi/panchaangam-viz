@@ -29,6 +29,13 @@ export const GLOSSARY = [
                 },
             },
             {
+                id: 'nakshatra', en: 'Lunar mansion (Nakṣatra)', te: 'నక్షత్రం',
+                def: {
+                    en: 'One of 27 equal parts, 13°20′ each, of the Sun’s yearly path, named after stars in that direction. The day’s Nakṣatra is the one the Moon is in. It crosses about one a day.',
+                    te: 'సూర్యుని వార్షిక మార్గంలోని 27 సమాన భాగాలలో (ఒక్కోటి 13°20′) ఒకటి. ఆ దిశలోని తారల పేరు దానికి ఉంటుంది. చంద్రుడు ఉన్న నక్షత్రమే ఆ రోజు నక్షత్రం; చంద్రుడు రోజుకు సుమారు ఒకటి దాటుతాడు.',
+                },
+            },
+            {
                 id: 'yoga', en: 'Yoga', te: 'యోగం', match: ['Yogas?', `యోగ(?:ం|ా)${T}`],
                 def: {
                     en: 'In the calendar, one of 27 equal steps of 13°20′ in the sum of the Sun’s and Moon’s longitudes. It is not the practice of postures, though the word, “joining”, is the same.',
@@ -40,6 +47,20 @@ export const GLOSSARY = [
                 def: {
                     en: 'Half of a Tithi: 6° of the angle between the Moon and the Sun. Eleven names fill the 60 places of a lunar month; seven of them repeat.',
                     te: 'తిథిలో సగం: సూర్యచంద్రుల మధ్య కోణంలో 6°. చాంద్రమాసంలోని 60 కరణాలకు 11 పేర్లు ఉన్నాయి; వాటిలో ఏడు మళ్లీ మళ్లీ వస్తాయి.',
+                },
+            },
+            {
+                id: 'rashi', en: 'Zodiac sign (Rāśi)', te: 'రాశి',
+                def: {
+                    en: 'One of twelve equal parts, 30° each, of the Sun’s yearly path. It shares its name with a constellation but is not the same as it.',
+                    te: 'సూర్యుని వార్షిక మార్గంలోని పన్నెండు సమాన భాగాలలో (ఒక్కోటి 30°) ఒకటి. దానికి ఒక తారామండలం పేరే ఉంటుంది, కానీ రెండూ ఒకటి కావు.',
+                },
+            },
+            {
+                id: 'pada', en: 'Quarter (Pāda)', te: 'పాదం',
+                def: {
+                    en: 'A quarter of a Nakṣatra, 3°20′. Nine Pādas make one Rāśi.',
+                    te: 'నక్షత్రంలో నాలుగో వంతు, 3°20′. తొమ్మిది పాదాలు ఒక రాశి.',
                 },
             },
             {
@@ -148,27 +169,6 @@ export const GLOSSARY = [
                 def: {
                     en: 'One of the nine moving bodies of the calendar: the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rāhu and Ketu. The word means “seizer”. It is wider than “planet”: it includes the Sun, the Moon and two points that have no body.',
                     te: 'పంచాంగంలోని కదిలే తొమ్మిదింటిలో ఒకటి: సూర్యుడు, చంద్రుడు, కుజుడు, బుధుడు, గురుడు, శుక్రుడు, శని, రాహువు, కేతువు. ఈ పదానికి “పట్టుకునేది” అని అర్థం. ఆధునిక “గ్రహం” (planet) కంటే దీని అర్థం విస్తృతం: సూర్యుడు, చంద్రుడు, భౌతిక రూపం లేని రెండు బిందువులూ ఇందులో ఉన్నాయి.',
-                },
-            },
-            {
-                id: 'rashi', en: 'Zodiac sign (Rāśi)', te: 'రాశి',
-                def: {
-                    en: 'One of twelve equal parts, 30° each, of the Sun’s yearly path. It shares its name with a constellation but is not the same as it.',
-                    te: 'సూర్యుని వార్షిక మార్గంలోని పన్నెండు సమాన భాగాలలో (ఒక్కోటి 30°) ఒకటి. దానికి ఒక తారామండలం పేరే ఉంటుంది, కానీ రెండూ ఒకటి కావు.',
-                },
-            },
-            {
-                id: 'nakshatra', en: 'Lunar mansion (Nakṣatra)', te: 'నక్షత్రం',
-                def: {
-                    en: 'One of 27 equal parts, 13°20′ each, of the same path, named after stars in that direction. The Moon crosses about one a day.',
-                    te: 'అదే మార్గంలోని 27 సమాన భాగాలలో (ఒక్కోటి 13°20′) ఒకటి. ఆ దిశలోని తారల పేరు దానికి ఉంటుంది. చంద్రుడు రోజుకు సుమారు ఒక నక్షత్రాన్ని దాటుతాడు.',
-                },
-            },
-            {
-                id: 'pada', en: 'Quarter (Pāda)', te: 'పాదం',
-                def: {
-                    en: 'A quarter of a Nakṣatra, 3°20′. Nine Pādas make one Rāśi.',
-                    te: 'నక్షత్రంలో నాలుగో వంతు, 3°20′. తొమ్మిది పాదాలు ఒక రాశి.',
                 },
             },
             {
