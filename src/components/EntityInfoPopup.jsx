@@ -57,7 +57,7 @@ const Links = ({ items, onSelect }) => items.map(({ target, label, note }, i) =>
     </span>
 ));
 
-function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose, onOpenDayAnimation, onOpenMoonAnimation }) {
+function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose, onOpenDayAnimation, onOpenMoonAnimation, onOpenJupiterAnimation }) {
     const { science, isNode, isGraha } = graha;
     const text = (value) => <SkyText self={graha.key}>{value}</SkyText>;
     const team = graha.team && GRAHA_TEAMS[graha.team];
@@ -125,6 +125,11 @@ function GrahaDetails({ graha, ui, lang, longitude, distance, onSelect, onClose,
             {graha.simPlanetId && (
                 <Button onClick={() => onOpenDayAnimation(graha.simPlanetId)} className="w-full gap-2">
                     <Orbit className="h-4 w-4" />{ui.dayAnimation}
+                </Button>
+            )}
+            {graha.key === 'PLANET_5' && (
+                <Button onClick={onOpenJupiterAnimation} className="w-full gap-2">
+                    <Orbit className="h-4 w-4" />{ui.jupiterAnimation}
                 </Button>
             )}
             {isMoon && (
@@ -223,7 +228,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
 }
 
 /** Details of whatever was last selected in the 3D view: a body, a Rasi or a Nakshatra. */
-export default function EntityInfoPopup({ target, ui, lang, data, isPanelOpen, onSelect, onClose, onZoom, onOpenDayAnimation, onOpenMoonAnimation }) {
+export default function EntityInfoPopup({ target, ui, lang, data, isPanelOpen, onSelect, onClose, onZoom, onOpenDayAnimation, onOpenMoonAnimation, onOpenJupiterAnimation }) {
     useEffect(() => {
         if (!target) return undefined;
         const onKeyDown = (e) => {
@@ -243,7 +248,7 @@ export default function EntityInfoPopup({ target, ui, lang, data, isPanelOpen, o
     } else if (kind === 'NAK') {
         body = <NakshatraDetails index={Number(number)} moonNakIdx={data.nakIdx} moonPada={data.pada} onZoom={onZoom} {...shared} />;
     } else if (GRAHA_INFO[target]) {
-        body = <GrahaDetails graha={GRAHA_INFO[target]} longitude={data.grahaLongs[target]} distance={data.distances[target]} onOpenDayAnimation={onOpenDayAnimation} onOpenMoonAnimation={onOpenMoonAnimation} {...shared} />;
+        body = <GrahaDetails graha={GRAHA_INFO[target]} longitude={data.grahaLongs[target]} distance={data.distances[target]} onOpenDayAnimation={onOpenDayAnimation} onOpenMoonAnimation={onOpenMoonAnimation} onOpenJupiterAnimation={onOpenJupiterAnimation} {...shared} />;
     }
     if (!body) return null;
 

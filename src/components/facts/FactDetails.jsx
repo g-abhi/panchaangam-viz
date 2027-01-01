@@ -81,10 +81,15 @@ const YearList = ({ lang, ui, activeIndex }) => (
 );
 
 /** Extra table, list or animation link that belongs to one article. */
-export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAnimation, onOpenMoonAnimation }) {
+export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAnimation, onOpenMoonAnimation, onOpenJupiterAnimation }) {
     switch (id) {
         case 'pushkaralu':
-            return <RiverList lang={lang} />;
+            return (
+                <>
+                    <RiverList lang={lang} />
+                    <AnimationButton onClick={onOpenJupiterAnimation}>{ui.jupiterAnimation}</AnimationButton>
+                </>
+            );
         case 'shashtipurthi':
             return <YearList lang={lang} ui={ui} activeIndex={data.samvatsaramIdx} />;
         case 'maasam_names':

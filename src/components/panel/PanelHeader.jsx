@@ -1,4 +1,4 @@
-import { BookOpen, Moon, PanelLeftClose, Sun } from 'lucide-react';
+import { BookOpen, Moon, Sun, X } from 'lucide-react';
 import LanguageToggle from './LanguageToggle';
 
 const TABS = [
@@ -22,7 +22,7 @@ export default function PanelHeader({ ui, lang, onLangChange, theme, onToggleThe
                         {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                     </button>
                     <button type="button" className="icon-button" onClick={onHide} aria-label={ui.hidePanel} title={ui.hidePanel}>
-                        <PanelLeftClose className="h-4 w-4 -rotate-90 wide:rotate-0" />
+                        <X className="h-4 w-4" />
                     </button>
                 </div>
             </div>

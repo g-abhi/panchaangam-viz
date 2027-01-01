@@ -3,6 +3,7 @@ import { Eye } from 'lucide-react';
 import EntityInfoPopup from '@/components/EntityInfoPopup';
 import FunFactsTab from '@/components/facts/FunFactsTab';
 import FeedbackModal from '@/components/modals/FeedbackModal';
+import JupiterLoopModal from '@/components/modals/JupiterLoopModal';
 import MoonCycleModal from '@/components/modals/MoonCycleModal';
 import SiderealSolarModal from '@/components/modals/SiderealSolarModal';
 import LanguageToggle from '@/components/panel/LanguageToggle';
@@ -156,6 +157,7 @@ export default function Panchaangam() {
     const closeDetails = useCallback(() => setDetailsTarget(null), []);
     const openDayAnimation = (planetId) => setModal({ type: 'day', planetId });
     const openMoonAnimation = () => setModal({ type: 'moon' });
+    const openJupiterAnimation = () => setModal({ type: 'jupiter' });
 
     const { eclipse } = data;
     const isShadowFalling = eclipse?.shadowStartJD && data.simJD >= eclipse.shadowStartJD && data.simJD <= eclipse.shadowEndJD;
@@ -212,7 +214,7 @@ export default function Panchaangam() {
                                 )}
                                 {activeTab === 'glance' && <LimbsTab ui={ui} lang={lang} data={data} />}
                                 {activeTab === 'funfacts' && (
-                                    <FunFactsTab onSelect={select} ui={ui} lang={lang} data={data} onOpenDayAnimation={openDayAnimation} onOpenMoonAnimation={openMoonAnimation} />
+                                    <FunFactsTab onSelect={select} ui={ui} lang={lang} data={data} onOpenDayAnimation={openDayAnimation} onOpenMoonAnimation={openMoonAnimation} onOpenJupiterAnimation={openJupiterAnimation} />
                                 )}
                                 <footer className="mt-6 flex flex-wrap gap-x-5 gap-y-1 border-t pt-4 text-[13px]">
                                     <button type="button" onClick={() => setModal({ type: 'feedback' })} className="link">{ui.feedback}</button>
@@ -262,6 +264,7 @@ export default function Panchaangam() {
                         onZoom={zoomTo}
                         onOpenDayAnimation={openDayAnimation}
                         onOpenMoonAnimation={openMoonAnimation}
+                        onOpenJupiterAnimation={openJupiterAnimation}
                     />
 
                     <div className="scene">
@@ -286,6 +289,7 @@ export default function Panchaangam() {
             {showTour && <Tour ui={ui} lang={lang} onLangChange={changeLang} onClose={closeTour} />}
             {modal?.type === 'feedback' && <FeedbackModal ui={ui} onClose={closeModal} />}
             {modal?.type === 'day' && <SiderealSolarModal ui={ui} lang={lang} initialPlanetId={modal.planetId} onClose={closeModal} />}
+            {modal?.type === 'jupiter' && <JupiterLoopModal ui={ui} lang={lang} onClose={closeModal} />}
             {modal?.type === 'moon' && <MoonCycleModal ui={ui} lang={lang} onClose={closeModal} />}
         </SkyLinksContext.Provider>
     );

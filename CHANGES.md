@@ -101,3 +101,5 @@
 70. Every mention of a graha, Earth, Rasi, Nakshatra, star or drawn constellation in articles, cards, tables, help, the legend and the animation windows is a link to it in the 3D view (the first mention in each paragraph). `src/lib/skyNames.js` finds the names.
 71. All tables share one style: small grey column names, no bold first column, more space between rows.
 72. The Pushkaralu article explains why Jupiter seems to move backward, and which of its two entries into a Rasi has set recent festivals.
+73. An animation shows why Jupiter seems to move backward and how it enters Leo twice before the Godavari Pushkaralu of 2027. It opens from the Pushkaralu article and Jupiter's card.
+74. The button that hides the panel is an X, like the other close buttons.
