@@ -1,0 +1,101 @@
+import { memo, useLayoutEffect, useMemo, useRef } from 'react';
+import { Line } from '@react-three/drei';
+import * as THREE from 'three';
+import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
+import { NAKSHATRA_FIGURES, SKY_FIGURES } from '../../data/constellations.js';
+import { STARS } from '../../data/stars.js';
+import { starPosition, starSize, starsOfTarget } from '../../lib/sky.js';
+import BodyLabel from './BodyLabel.jsx';
+import { R_VIS_CONSTELLATION } from './sceneScale.js';
+
+const STAR_IDS = Object.keys(STARS);
+const NAKSHATRA_STARS = new Set(Object.values(NAKSHATRA_FIGURES).flatMap(({ stars }) => stars));
+const STAR_COLORS = {
+    plain: new THREE.Color('#aeb9c9'),
+    nakshatra: new THREE.Color('#cfe8fb'),
+    lit: new THREE.Color('#ffe9a8'),
+};
+const NO_RAYCAST = () => null;
+const LABEL_GAP = 45;
+const BELOW_RING = -120; // figures centred lower than this are named underneath
+const LABEL_MAX_DISTANCE = 1900;
+
+/** Lines along chains of stars. `lit` ones are thicker. */
+const Lines = ({ chains, color, opacity, lit }) => {
+    const points = useMemo(() => chains.flatMap((chain) => chain.slice(1).flatMap((id, i) => [
+        starPosition(chain[i], R_VIS_CONSTELLATION), starPosition(id, R_VIS_CONSTELLATION),
+    ])), [chains]);
+    if (points.length === 0) return null;
+    return <Line segments points={points} color={color} transparent opacity={opacity} depthWrite={false} lineWidth={lit ? 2.2 : 1} raycast={NO_RAYCAST} />;
+};
+
+/** Name on the side of a figure away from the zodiac ring. */
+const FigureLabel = ({ stars, tone, children }) => {
+    const position = useMemo(() => {
+        const box = new THREE.Box3().setFromPoints(stars.map((id) => new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION))));
+        const center = box.getCenter(new THREE.Vector3());
+        return [center.x, center.y > BELOW_RING ? box.max.y + LABEL_GAP : box.min.y - LABEL_GAP, center.z];
+    }, [stars]);
+    return (
+        <BodyLabel position={position} maxDistance={LABEL_MAX_DISTANCE} className={`pointer-events-none whitespace-nowrap text-[12px] ${tone}`}>
+            {children}
+        </BodyLabel>
+    );
+};
+
+/**
+ * The real stars behind the zodiac ring, in their true directions and drawn by true brightness.
+ * The stars of each Nakshatra stand out; those of the Moon's Nakshatra and of every Nakshatra or
+ * Rasi in `targets` are lit. The ones in `targets` are named or, without any, the Moon's.
+ */
+function StarSky({ ui, lang, activeNak, targets }) {
+    const starsRef = useRef();
+    const chosen = [...new Set(targets.filter((t) => /^(NAK|RASI)_/.test(t ?? '')))];
+    const shown = [...new Set([`NAK_${activeNak}`, ...chosen])];
+    const shownKey = shown.join();
+
+    useLayoutEffect(() => {
+        const lit = new Set(shownKey.split(',').flatMap(starsOfTarget));
+        const matrix = new THREE.Matrix4();
+        STAR_IDS.forEach((id, i) => {
+            const size = starSize(id) * (lit.has(id) ? 1.35 : 1);
+            matrix.makeScale(size, size, size).setPosition(...starPosition(id, R_VIS_CONSTELLATION));
+            starsRef.current.setMatrixAt(i, matrix);
+            starsRef.current.setColorAt(i, lit.has(id) ? STAR_COLORS.lit : NAKSHATRA_STARS.has(id) ? STAR_COLORS.nakshatra : STAR_COLORS.plain);
+        });
+        starsRef.current.instanceMatrix.needsUpdate = true;
+        starsRef.current.instanceColor.needsUpdate = true;
+    }, [shownKey]);
+
+    return (
+        <group>
+            <instancedMesh ref={starsRef} args={[undefined, undefined, STAR_IDS.length]} frustumCulled={false} raycast={NO_RAYCAST}>
+                <sphereGeometry args={[1, 24, 16]} />
+                <meshBasicMaterial toneMapped={false} />
+            </instancedMesh>
+
+            {SKY_FIGURES.map(({ name, rasi, lines }) => {
+                const isShown = rasi !== undefined && shown.includes(`RASI_${rasi}`);
+                return <Lines key={name} chains={lines} color={isShown ? '#e3a857' : '#8494aa'} opacity={isShown ? 0.9 : 0.35} lit={isShown} />;
+            })}
+            {NAKSHATRAS.en.map((name, i) => {
+                const isShown = shown.includes(`NAK_${i}`);
+                return <Lines key={name} chains={NAKSHATRA_FIGURES[name].lines} color={isShown ? '#a5dcff' : '#86b9d6'} opacity={isShown ? 1 : 0.6} lit={isShown} />;
+            })}
+
+            {(chosen.length > 0 ? chosen : shown).map((target) => {
+                const [kind, index] = target.split('_');
+                const isNakshatra = kind === 'NAK';
+                return (
+                    <FigureLabel key={target} stars={starsOfTarget(target)} tone={isNakshatra ? 'text-lunar' : 'text-solar'}>
+                        {isNakshatra
+                            ? `${NAKSHATRAS[lang][index]} · ${NAKSHATRA_FIGURES[NAKSHATRAS.en[index]].label[lang]}`
+                            : ui.starsOf.replace('{name}', RASIS[lang][index])}
+                    </FigureLabel>
+                );
+            })}
+        </group>
+    );
+}
+
+export default memo(StarSky, (a, b) => a.lang === b.lang && a.activeNak === b.activeNak && a.targets.join() === b.targets.join());

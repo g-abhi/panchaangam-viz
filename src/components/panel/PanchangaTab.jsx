@@ -1,4 +1,5 @@
-import { MoonStar, Sunrise, Sunset } from 'lucide-react';
+import { Sunrise, Sunset } from 'lucide-react';
+import { Moonrise, Moonset } from '@/components/ui/moon-icons';
 import { GRAHA_INFO } from '@/data/astrologyData';
 import { VARAM_GRAHAS, VARAM_SUFFIX } from '@/data/calendarNames';
 import EclipseCard from './EclipseCard';
@@ -72,8 +73,8 @@ export default function PanchangaTab({ ui, lang, data, highlight, onHighlight, o
             <section className="grid grid-cols-2 gap-x-5 gap-y-3.5 border-t pt-4">
                 <RiseSet icon={Sunrise} label={ui.sunrise} value={data.sunrise} tone="text-solar" />
                 <RiseSet icon={Sunset} label={ui.sunset} value={data.sunset} tone="text-solar" />
-                <RiseSet icon={MoonStar} label={ui.moonrise} value={data.moonrise} tone="text-lunar" />
-                <RiseSet icon={MoonStar} label={ui.moonset} value={data.moonset} tone="text-lunar" />
+                <RiseSet icon={Moonrise} label={ui.moonrise} value={data.moonrise} tone="text-lunar" />
+                <RiseSet icon={Moonset} label={ui.moonset} value={data.moonset} tone="text-lunar" />
             </section>
 
             <div className="border-t pt-4">

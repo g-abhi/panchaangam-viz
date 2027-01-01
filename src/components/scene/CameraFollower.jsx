@@ -1,13 +1,19 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { starPosition, starsOfTarget } from '../../lib/sky.js';
 import { DEFAULT_FOCUS } from '../../lib/viewState.js';
+import { R_VIS_CONSTELLATION } from './sceneScale.js';
 
 // How close the camera may get to each kind of target, in scene units.
 const MIN_DISTANCE = { SUN: 40, EARTH: 28, MOON: 12, RAHU: 8, KETU: 8, TITHI: 24, PLANET: 18 };
 
 // How close the camera comes by itself when a far-away body is selected.
 const APPROACH_DISTANCE = { SUN: 420, EARTH: 150, MOON: 80, RAHU: 80, KETU: 80, TITHI: 150, PLANET: 170 };
+
+// Selecting a sign or Nakshatra shows it with its stars behind, from inside the ring and a little above.
+const SKY_VIEW_PITCH = THREE.MathUtils.degToRad(24);
+const CARD_BESIDE_FIGURE_PX = 700;
 
 /** Moves the camera to the selected body, sign or ready-made view, and keeps following it. */
 export default function CameraFollower({ target, targetsRef, viewPreset }) {
@@ -39,11 +45,29 @@ export default function CameraFollower({ target, targetsRef, viewPreset }) {
         const isNak = tKey.startsWith('NAK_');
         const aspect = Math.max(0.4, size.width / Math.max(1, size.height));
         const halfVFovRad = THREE.MathUtils.degToRad((camera.fov || 45) / 2);
+
+        if (!tight && !isPada) {
+            const box = new THREE.Box3().setFromPoints([
+                pos, ...starsOfTarget(tKey).map((id) => new THREE.Vector3(...starPosition(id, R_VIS_CONSTELLATION))),
+            ]);
+            const sphere = box.getBoundingSphere(new THREE.Sphere());
+            const halfFov = Math.atan(Math.tan(halfVFovRad) * Math.min(1, aspect));
+            const viewDistance = Math.max(isNak ? 760 : 900, (sphere.radius * 1.15) / Math.sin(halfFov));
+            // On wide screens the figure sits left of centre, clear of the details card.
+            const shift = size.width > CARD_BESIDE_FIGURE_PX ? 0.26 * viewDistance * Math.tan(halfVFovRad) * aspect : 0;
+            sphere.center.add(new THREE.Vector3(-radial.z, 0, radial.x).multiplyScalar(shift));
+            presetGoalTargetRef.current.copy(sphere.center);
+            presetGoalPosRef.current.copy(sphere.center)
+                .addScaledVector(radial, -viewDistance * Math.cos(SKY_VIEW_PITCH))
+                .setY(sphere.center.y + viewDistance * Math.sin(SKY_VIEW_PITCH));
+            presetActiveRef.current = true;
+            zodiacReleasedRef.current = false;
+            return true;
+        }
+
         const desiredWidth = isPada
             ? (tight ? 180 : 250)
-            : isNak
-                ? (tight ? 260 : 360)
-                : (tight ? 470 : 760);
+            : isNak ? 260 : 470;
         const idealDist = desiredWidth / (2 * aspect * Math.tan(halfVFovRad));
         const dist = THREE.MathUtils.clamp(idealDist, 180, 900);
 

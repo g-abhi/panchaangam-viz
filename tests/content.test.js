@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import * as names from '../src/data/calendarNames.js';
 import { UI_STRINGS } from '../src/data/uiStrings.js';
 import { FUN_FACTS } from '../src/data/funFacts.js';
-import { NAKSHATRA_CONSTELLATIONS } from '../src/data/constellations.js';
+import { NAKSHATRA_FIGURES } from '../src/data/constellations.js';
+import { GRAHA_INFO } from '../src/data/astrologyData.js';
+import { GRAHA_ORIGINS, NAKSHATRA_ORIGINS, RASI_ORIGINS } from '../src/data/nameOrigins.js';
 import { PUSHKARALU_RIVERS } from '../src/data/pushkaram.js';
 
 const SIZES = {
@@ -33,6 +35,13 @@ test('every weekday ends in the word for day, so that the graha part can be link
     assert.equal(new Set(names.VARAM_GRAHAS).size, 7);
 });
 
+test('every card explains its name in both languages', () => {
+    assert.equal(NAKSHATRA_ORIGINS.length, 27);
+    assert.equal(RASI_ORIGINS.length, 12);
+    assert.deepEqual(Object.keys(GRAHA_ORIGINS).sort(), Object.keys(GRAHA_INFO).sort());
+    for (const { en, te } of [...NAKSHATRA_ORIGINS, ...RASI_ORIGINS, ...Object.values(GRAHA_ORIGINS)]) assert.ok(en && te);
+});
+
 test('every Nakshatra has a figure', () => {
-    assert.deepEqual(Object.keys(NAKSHATRA_CONSTELLATIONS), names.NAKSHATRAS.en);
+    assert.deepEqual(Object.keys(NAKSHATRA_FIGURES), names.NAKSHATRAS.en);
 });

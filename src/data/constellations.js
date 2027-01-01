@@ -1,268 +1,61 @@
-// Stylised asterism figures for the 27 Nakshatras.
-//
-// These are recognisable drawings, NOT star-catalogue positions: coordinates are
-// normalised to [0, 1] with [0.5, 0.5] at the centre. `edges` lists explicit point
-// pairs to join, and `yogataras` marks the principal (junction) star of each figure.
-export const NAKSHATRA_CONSTELLATIONS = {
-    // 1. Ashwini — Horse's head arc in Aries (Hamal, Sheratan, Mesarthim)
-    "Ashwini": {
-        label: "Aries (β/γ Ari)",
-        points: [[0.18, 0.48], [0.44, 0.62], [0.68, 0.58], [0.84, 0.34]],
-        edges: [[0, 1], [1, 2], [2, 3]],
-        yogataras: [1]
-    },
-    // 2. Bharani — Musca Borealis triangle (35, 39, 41 Ari)
-    "Bharani": {
-        label: "41 Arietis",
-        points: [[0.25, 0.30], [0.50, 0.80], [0.76, 0.35]],
-        edges: [[0, 1], [1, 2], [2, 0]],
-        yogataras: [1]
-    },
-    // 3. Krittika — Pleiades (7 Sisters) / Flame-razor
-    "Krittika": {
-        label: "Flame · Pleiades (M45)",
-        points: [
-            [0.20, 0.42], [0.36, 0.54], [0.50, 0.60],
-            [0.64, 0.72], [0.80, 0.56], [0.76, 0.34], [0.56, 0.36],
-            [0.44, 0.76]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 2], [2, 7]],
-        yogataras: [2]
-    },
-    // 4. Rohini — Chariot V-shape (Hyades & Aldebaran)
-    "Rohini": {
-        label: "Chariot · Aldebaran",
-        points: [
-            [0.14, 0.84], [0.32, 0.58], [0.50, 0.30], [0.68, 0.58], [0.86, 0.84]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4]],
-        yogataras: [3]
-    },
-    // 5. Mrigashira — Deer's head with branching antlers
-    "Mrigashira": {
-        label: "Deer's Head (λ Ori)",
-        points: [
-            [0.50, 0.20], [0.36, 0.52], [0.64, 0.52], [0.50, 0.64], // face
-            [0.26, 0.86], [0.16, 0.70], [0.74, 0.86], [0.84, 0.70]  // antlers
-        ],
-        edges: [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [1, 5], [2, 6], [2, 7]],
-        yogataras: [3]
-    },
-    // 6. Arudra — Teardrop / radiant diamond (Betelgeuse)
-    "Arudra": {
-        label: "Teardrop · Betelgeuse",
-        points: [
-            [0.50, 0.88], [0.30, 0.46], [0.50, 0.16], [0.70, 0.46]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]],
-        yogataras: [2]
-    },
-    // 7. Punarvasu — Bow & arrow (Castor & Pollux)
-    "Punarvasu": {
-        label: "Bow · Castor & Pollux",
-        points: [
-            [0.26, 0.84], [0.60, 0.68], [0.68, 0.50], [0.60, 0.32], [0.26, 0.16], // bow arc
-            [0.18, 0.50], [0.86, 0.50]                                            // arrow
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4], [5, 6]],
-        yogataras: [0, 4]
-    },
-    // 8. Pushyami — Lotus blossom (δ Cnc)
-    "Pushyami": {
-        label: "Lotus · Cancer (δ Cnc)",
-        points: [
-            [0.50, 0.16], [0.50, 0.34], // stem
-            [0.50, 0.84], [0.30, 0.68], [0.70, 0.68], // center & inner petals
-            [0.16, 0.48], [0.84, 0.48]                // outer petals
-        ],
-        edges: [[0, 1], [1, 3], [1, 4], [3, 2], [4, 2], [1, 5], [5, 3], [1, 6], [6, 4]],
-        yogataras: [1]
-    },
-    // 9. Ashlesha — Coiled serpent head of Hydra (ε Hyd)
-    "Ashlesha": {
-        label: "Hydra's Head",
-        points: [
-            [0.22, 0.62], [0.30, 0.80], [0.52, 0.82], [0.64, 0.64], [0.52, 0.48], [0.34, 0.46],
-            [0.62, 0.34], [0.82, 0.18] // neck trailing down
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [4, 6], [6, 7]],
-        yogataras: [2]
-    },
-    // 10. Magha — Iconic Leo Sickle / backwards question mark (Regulus)
-    "Magha": {
-        label: "Leo Sickle · Regulus",
-        points: [
-            [0.68, 0.18], [0.66, 0.44], [0.50, 0.58], [0.34, 0.68], [0.36, 0.84], [0.56, 0.88]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
-        yogataras: [0]
-    },
-    // 11. Purva Phalguni — Couch / hindquarters box of Leo (Zosma / Chertan)
-    "Purva Phalguni": {
-        label: "Leo Hindquarters",
-        points: [
-            [0.24, 0.72], [0.66, 0.76], [0.76, 0.34], [0.28, 0.30]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 0]],
-        yogataras: [1]
-    },
-    // 12. Uttara Phalguni — Lion's tail triangle (Denebola / β Leo)
-    "Uttara Phalguni": {
-        label: "Denebola (β Leo)",
-        points: [
-            [0.28, 0.76], [0.28, 0.28], [0.80, 0.50]
-        ],
-        edges: [[0, 1], [1, 2], [2, 0]],
-        yogataras: [2]
-    },
-    // 13. Hasta — Open Hand / 5-finger palm (associated with Corvus)
-    "Hasta": {
-        label: "Open Hand (Corvus)",
-        points: [
-            [0.36, 0.16], [0.62, 0.16],               // wrist
-            [0.28, 0.44], [0.68, 0.46],               // palm sides
-            [0.14, 0.56],                             // thumb tip
-            [0.28, 0.80],                             // index finger
-            [0.44, 0.88],                             // middle finger
-            [0.58, 0.82],                             // ring finger
-            [0.74, 0.70]                              // pinky finger
-        ],
-        edges: [
-            [0, 1], [1, 3], [3, 2], [2, 0],           // palm
-            [2, 4], [2, 5], [2, 6], [3, 6], [3, 7], [3, 8] // 5 splayed fingers
-        ],
-        yogataras: [3]
-    },
-    // 14. Chitra — Bright jewel Spica in Virgo (α Vir)
-    "Chitra": {
-        label: "Spica (α Vir)",
-        points: [
-            [0.50, 0.50], [0.24, 0.76], [0.76, 0.72], [0.50, 0.16], [0.50, 0.86]
-        ],
-        edges: [[1, 0], [2, 0], [3, 0], [4, 0]],
-        yogataras: [0]
-    },
-    // 15. Swati — Boötes kite with Arcturus at the base (α Boo)
-    "Swati": {
-        label: "Boötes · Arcturus",
-        points: [
-            [0.50, 0.16], [0.30, 0.44], [0.72, 0.46],
-            [0.24, 0.70], [0.50, 0.88], [0.74, 0.72]
-        ],
-        edges: [[0, 1], [0, 2], [1, 3], [3, 4], [4, 5], [5, 2], [1, 2]],
-        yogataras: [0]
-    },
-    // 16. Vishakha — Triumphal archway / torana (Libra)
-    "Vishakha": {
-        label: "Archway · Libra",
-        points: [
-            [0.20, 0.16], [0.22, 0.62], [0.50, 0.84], [0.78, 0.62], [0.80, 0.16]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 3]],
-        yogataras: [1, 3]
-    },
-    // 17. Anuradha — Scorpius three-prong crown / lotus arc (β/δ/π Sco)
-    "Anuradha": {
-        label: "Scorpius Crown",
-        points: [
-            [0.34, 0.80], [0.52, 0.58], [0.46, 0.34], [0.28, 0.18], // curved brow
-            [0.76, 0.52]                                             // stem toward Antares
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [1, 4]],
-        yogataras: [1]
-    },
-    // 18. Jyeshtha — Antares heart flanked by σ/τ Sco (α Sco)
-    "Jyeshtha": {
-        label: "Antares (α Sco)",
-        points: [
-            [0.26, 0.72], [0.50, 0.54], [0.72, 0.34], [0.84, 0.18]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3]],
-        yogataras: [1]
-    },
-    // 19. Mula — Scorpius tail hook & stinger (λ/υ Sco · Shaula)
-    "Mula": {
-        label: "Scorpius Sting",
-        points: [
-            [0.22, 0.84], [0.28, 0.56], [0.40, 0.32], [0.60, 0.24], [0.78, 0.34], [0.82, 0.54], [0.68, 0.58]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]],
-        yogataras: [5]
-    },
-    // 20. Purvashadha — Sagittarius Teapot bow & spout (δ/ε Sgr)
-    "Purvashadha": {
-        label: "Sagittarius Spout",
-        points: [
-            [0.22, 0.32], [0.56, 0.20], [0.54, 0.62], [0.78, 0.80], [0.84, 0.50]
-        ],
-        edges: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 2]],
-        yogataras: [2]
-    },
-    // 21. Uttarashadha — Sagittarius Teapot handle (σ/ζ Sgr · Nunki)
-    "Uttarashadha": {
-        label: "Sagittarius Handle (σ Sgr)",
-        points: [
-            [0.26, 0.68], [0.54, 0.82], [0.78, 0.64], [0.74, 0.28], [0.30, 0.26]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2]],
-        yogataras: [2]
-    },
-    // 22. Shravana — Aquila flying eagle / 3-star Altair line
-    "Shravana": {
-        label: "Aquila · Altair",
-        points: [
-            [0.34, 0.72], [0.50, 0.58], [0.66, 0.44], // Tarazed, Altair, Alshain
-            [0.18, 0.42], [0.82, 0.70],               // wings
-            [0.44, 0.18]                              // tail
-        ],
-        edges: [[0, 1], [1, 2], [0, 3], [2, 4], [1, 5]],
-        yogataras: [1]
-    },
-    // 23. Dhanishta — Hourglass drum (Damaru / Delphinus)
-    "Dhanishta": {
-        label: "Drum (Delphinus)",
-        points: [
-            [0.26, 0.80], [0.74, 0.80], [0.50, 0.50], [0.26, 0.20], [0.74, 0.20]
-        ],
-        edges: [[0, 1], [0, 2], [1, 2], [2, 3], [2, 4], [3, 4]],
-        yogataras: [2]
-    },
-    // 24. Shatabhisha — Circular ring of Aquarius (λ Aqr)
-    "Shatabhisha": {
-        label: "Aquarius Ring",
-        points: [
-            [0.50, 0.86], [0.76, 0.76], [0.86, 0.50], [0.76, 0.24],
-            [0.50, 0.14], [0.24, 0.24], [0.14, 0.50], [0.24, 0.76]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]],
-        yogataras: [0]
-    },
-    // 25. Purva Bhadrapada — West side of Great Square of Pegasus
-    "Purva Bhadrapada": {
-        label: "Pegasus (West)",
-        points: [
-            [0.32, 0.80], [0.68, 0.80], [0.68, 0.24], [0.32, 0.24]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 0]],
-        yogataras: [3]
-    },
-    // 26. Uttara Bhadrapada — East side of Great Square + Andromeda link
-    "Uttara Bhadrapada": {
-        label: "Pegasus · Algenib",
-        points: [
-            [0.24, 0.78], [0.64, 0.78], [0.64, 0.22], [0.24, 0.22], [0.86, 0.88]
-        ],
-        edges: [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4]],
-        yogataras: [2]
-    },
-    // 27. Revati — Clear swimming fish silhouette (ζ Psc)
-    "Revati": {
-        label: "Fish · Pisces (ζ Psc)",
-        points: [
-            [0.14, 0.72], [0.14, 0.28], [0.34, 0.50], // tail fin
-            [0.58, 0.72], [0.84, 0.50], [0.58, 0.28]  // fish body & head
-        ],
-        edges: [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2]],
-        yogataras: [4]
-    }
+// Star figures for the sky behind the zodiac ring.
+// Stars are named by catalogue designation ("alLeo" is α Leonis); their real positions and
+// magnitudes are in stars.js, which `npm run build:stars` regenerates from these lists.
+// Each entry of `lines` is a chain of stars joined in order.
+
+/**
+ * The stars of each Nakshatra, in the usual identification (E. Burgess, 1860). Texts differ on
+ * some of them. Shatabhisha ("a hundred") and Revati (32 in some lists) are marked by their principal star.
+ */
+export const NAKSHATRA_FIGURES = {
+    'Ashwini': { label: { en: 'Aries', te: 'మేష రాశి' }, stars: ['alAri', 'beAri', 'gaAri'], lines: [['alAri', 'beAri', 'gaAri']] },
+    'Bharani': { label: { en: 'Aries', te: 'మేష రాశి' }, stars: ['35Ari', '39Ari', '41Ari'], lines: [['35Ari', '39Ari', '41Ari', '35Ari']] },
+    'Krittika': { label: { en: 'Pleiades', te: 'కృత్తికల గుంపు (Pleiades)' }, stars: ['16Tau', '17Tau', '19Tau', '20Tau', '23Tau', 'etTau', '27Tau'], lines: [['19Tau', '17Tau', '23Tau', 'etTau', '20Tau', '19Tau'], ['etTau', '27Tau']] },
+    'Rohini': { label: { en: 'Taurus', te: 'వృషభ రాశి' }, stars: ['alTau', 'th-2Tau', 'gaTau', 'de-1Tau', 'epTau'], lines: [['alTau', 'th-2Tau', 'gaTau', 'de-1Tau', 'epTau']] },
+    'Mrigashira': { label: { en: 'Orion', te: 'ఓరియన్ (Orion)' }, stars: ['laOri', 'ph-1Ori', 'ph-2Ori'], lines: [['ph-1Ori', 'laOri', 'ph-2Ori', 'ph-1Ori']] },
+    'Arudra': { label: { en: 'Betelgeuse, in Orion', te: 'బీటెల్‌జూస్ (Betelgeuse)' }, stars: ['alOri'], lines: [] },
+    'Punarvasu': { label: { en: 'Castor and Pollux, in Gemini', te: 'కాస్టర్, పోలక్స్ (Castor, Pollux)' }, stars: ['alGem', 'beGem'], lines: [['alGem', 'beGem']] },
+    'Pushyami': { label: { en: 'Cancer', te: 'కర్కాటక రాశి' }, stars: ['gaCnc', 'deCnc', 'thCnc'], lines: [['gaCnc', 'deCnc', 'thCnc']] },
+    'Ashlesha': { label: { en: 'head of Hydra', te: 'హైడ్రా తల (Hydra)' }, stars: ['deHya', 'epHya', 'etHya', 'rhHya', 'siHya'], lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya']] },
+    'Magha': { label: { en: 'Leo', te: 'సింహ రాశి' }, stars: ['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo'], lines: [['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo']] },
+    'Purva Phalguni': { label: { en: 'Leo', te: 'సింహ రాశి' }, stars: ['deLeo', 'thLeo'], lines: [['deLeo', 'thLeo']] },
+    'Uttara Phalguni': { label: { en: 'Leo', te: 'సింహ రాశి' }, stars: ['beLeo', '93Leo'], lines: [['beLeo', '93Leo']] },
+    'Hasta': { label: { en: 'Corvus', te: 'కార్వస్ (Corvus)' }, stars: ['alCrv', 'beCrv', 'gaCrv', 'deCrv', 'epCrv'], lines: [['alCrv', 'epCrv', 'gaCrv', 'deCrv', 'beCrv', 'epCrv']] },
+    'Chitra': { label: { en: 'Spica, in Virgo', te: 'స్పైకా (Spica)' }, stars: ['alVir'], lines: [] },
+    'Swati': { label: { en: 'Arcturus, in Boötes', te: 'ఆర్క్‌టురస్ (Arcturus)' }, stars: ['alBoo'], lines: [] },
+    'Vishakha': { label: { en: 'Libra', te: 'తుల రాశి' }, stars: ['al-2Lib', 'beLib', 'gaLib', 'io-1Lib'], lines: [['al-2Lib', 'beLib', 'gaLib', 'io-1Lib', 'al-2Lib']] },
+    'Anuradha': { label: { en: 'Scorpius', te: 'వృశ్చిక రాశి' }, stars: ['be-1Sco', 'deSco', 'piSco'], lines: [['be-1Sco', 'deSco', 'piSco']] },
+    'Jyeshtha': { label: { en: 'Antares, in Scorpius', te: 'అంటారెస్ (Antares)' }, stars: ['alSco', 'siSco', 'taSco'], lines: [['siSco', 'alSco', 'taSco']] },
+    'Mula': { label: { en: 'tail of Scorpius', te: 'వృశ్చికం తోక' }, stars: ['epSco', 'mu-1Sco', 'ze-2Sco', 'etSco', 'thSco', 'io-1Sco', 'kaSco', 'laSco', 'upSco'], lines: [['epSco', 'mu-1Sco', 'ze-2Sco', 'etSco', 'thSco', 'io-1Sco', 'kaSco', 'laSco', 'upSco']] },
+    'Purvashadha': { label: { en: 'Sagittarius', te: 'ధనుస్సు రాశి' }, stars: ['deSgr', 'epSgr'], lines: [['deSgr', 'epSgr']] },
+    'Uttarashadha': { label: { en: 'Sagittarius', te: 'ధనుస్సు రాశి' }, stars: ['siSgr', 'zeSgr'], lines: [['siSgr', 'zeSgr']] },
+    'Shravana': { label: { en: 'Altair, in Aquila', te: 'ఆల్టెయిర్ (Altair)' }, stars: ['alAql', 'beAql', 'gaAql'], lines: [['gaAql', 'alAql', 'beAql']] },
+    'Dhanishta': { label: { en: 'Delphinus', te: 'డెల్ఫినస్ (Delphinus)' }, stars: ['alDel', 'beDel', 'deDel', 'ga-2Del'], lines: [['beDel', 'alDel', 'ga-2Del', 'deDel', 'beDel']] },
+    'Shatabhisha': { label: { en: 'Aquarius', te: 'కుంభ రాశి' }, stars: ['laAqr'], lines: [] },
+    'Purva Bhadrapada': { label: { en: 'Pegasus', te: 'పెగాసస్ (Pegasus)' }, stars: ['alPeg', 'bePeg'], lines: [['alPeg', 'bePeg']] },
+    'Uttara Bhadrapada': { label: { en: 'Pegasus and Andromeda', te: 'పెగాసస్, ఆండ్రోమెడా (Pegasus, Andromeda)' }, stars: ['gaPeg', 'alAnd'], lines: [['gaPeg', 'alAnd']] },
+    'Revati': { label: { en: 'Pisces', te: 'మీన రాశి' }, stars: ['zePsc'], lines: [] },
 };
+
+/** The modern constellations those stars belong to, with the usual stick figures. `rasi` is the Rasi of the same name. */
+export const SKY_FIGURES = [
+    { name: 'Aries', rasi: 0, lines: [['41Ari', 'alAri', 'beAri', 'gaAri']] },
+    { name: 'Taurus', rasi: 1, lines: [['zeTau', 'alTau', 'th-2Tau', 'gaTau', 'de-1Tau', 'epTau', 'beTau'], ['gaTau', 'laTau', 'xiTau', 'omiTau']] },
+    { name: 'Gemini', rasi: 2, lines: [['alGem', 'taGem', 'epGem', 'muGem', 'etGem'], ['epGem', 'nuGem'], ['taGem', 'ioGem', 'upGem', 'beGem'], ['upGem', 'kaGem'], ['upGem', 'deGem', 'zeGem', 'gaGem'], ['deGem', 'laGem', 'xiGem']] },
+    { name: 'Cancer', rasi: 3, lines: [['ioCnc', 'gaCnc', 'deCnc', 'alCnc'], ['deCnc', 'beCnc']] },
+    { name: 'Leo', rasi: 4, lines: [['alLeo', 'etLeo', 'ga-1Leo', 'zeLeo', 'muLeo', 'epLeo'], ['ga-1Leo', 'deLeo', 'beLeo', 'thLeo', 'alLeo'], ['deLeo', 'thLeo']] },
+    { name: 'Virgo', rasi: 5, lines: [['alVir', 'thVir', 'gaVir', 'etVir', 'beVir', 'nuVir'], ['gaVir', 'deVir', 'epVir'], ['deVir', 'zeVir', 'alVir'], ['zeVir', 'taVir', '109Vir'], ['alVir', 'kaVir', 'laVir']] },
+    { name: 'Libra', rasi: 6, lines: [['siLib', 'al-2Lib', 'beLib', 'gaLib'], ['al-2Lib', 'gaLib'], ['gaLib', 'upLib', 'taLib']] },
+    { name: 'Scorpius', rasi: 7, lines: [['be-1Sco', 'deSco', 'piSco', 'rhSco'], ['deSco', 'siSco', 'alSco', 'taSco', 'epSco', 'mu-1Sco', 'ze-2Sco', 'etSco', 'thSco', 'io-1Sco', 'kaSco', 'laSco', 'upSco']] },
+    { name: 'Sagittarius', rasi: 8, lines: [['ga-2Sgr', 'deSgr', 'epSgr', 'ga-2Sgr'], ['deSgr', 'laSgr', 'phSgr', 'deSgr'], ['phSgr', 'siSgr', 'taSgr', 'zeSgr', 'phSgr'], ['zeSgr', 'epSgr'], ['laSgr', 'muSgr'], ['siSgr', 'omiSgr', 'piSgr']] },
+    { name: 'Capricornus', rasi: 9, lines: [['al-2Cap', 'be-1Cap', 'psCap', 'omeCap', 'zeCap', 'epCap', 'deCap', 'gaCap', 'ioCap', 'thCap', 'al-2Cap']] },
+    { name: 'Aquarius', rasi: 10, lines: [['epAqr', 'beAqr', 'alAqr', 'gaAqr', 'ze-1Aqr', 'etAqr'], ['alAqr', 'thAqr', 'laAqr', 'phAqr', 'ps-1Aqr'], ['laAqr', 'ta-2Aqr', 'deAqr']] },
+    { name: 'Pisces', rasi: 11, lines: [['gaPsc', 'kaPsc', 'laPsc', 'ioPsc', 'thPsc', 'gaPsc'], ['ioPsc', 'omePsc', 'dePsc', 'epPsc', 'zePsc', 'nuPsc', 'alPsc', 'omiPsc', 'etPsc', 'phPsc', 'upPsc', 'taPsc']] },
+    { name: 'Orion', lines: [['laOri', 'alOri', 'gaOri', 'laOri'], ['alOri', 'zeOri', 'epOri', 'deOri', 'gaOri'], ['zeOri', 'kaOri', 'beOri', 'deOri']] },
+    { name: 'Hydra, head', lines: [['epHya', 'deHya', 'siHya', 'etHya', 'rhHya', 'epHya', 'zeHya', 'thHya', 'ioHya', 'alHya']] },
+    { name: 'Corvus', lines: [['alCrv', 'epCrv', 'gaCrv', 'deCrv', 'beCrv', 'epCrv']] },
+    { name: 'Boötes', lines: [['alBoo', 'epBoo', 'deBoo', 'beBoo', 'gaBoo', 'rhBoo', 'alBoo', 'etBoo'], ['alBoo', 'zeBoo']] },
+    { name: 'Aquila', lines: [['gaAql', 'alAql', 'beAql'], ['alAql', 'deAql', 'laAql'], ['gaAql', 'zeAql', 'deAql'], ['deAql', 'etAql', 'thAql']] },
+    { name: 'Delphinus', lines: [['epDel', 'beDel', 'alDel', 'ga-2Del', 'deDel', 'beDel']] },
+    { name: 'Pegasus', lines: [['alPeg', 'bePeg', 'alAnd', 'gaPeg', 'alPeg', 'zePeg', 'thPeg', 'epPeg'], ['bePeg', 'etPeg']] },
+];

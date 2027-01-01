@@ -2,7 +2,6 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { NAKSHATRAS, RASIS } from '../../data/calendarNames.js';
-import { NAKSHATRA_CONSTELLATIONS } from '../../data/constellations.js';
 import { PLANET_DATA } from '../../data/planets.js';
 import { UI_STRINGS } from '../../data/uiStrings.js';
 import { norm } from '../../lib/angles.js';
@@ -10,12 +9,12 @@ import { siderealFlags, swe } from '../../lib/ephemeris.js';
 import { computePanchanga } from '../../lib/panchanga.js';
 import { REAL_TIME_SPEED } from '../../lib/speed.js';
 import BodyLabel from './BodyLabel.jsx';
-import Constellation from './Constellation.jsx';
 import EclipseShadowCone from './EclipseShadowCone.jsx';
 import HighlightBeam from './HighlightBeam.jsx';
 import LunarNodes from './LunarNodes.jsx';
 import OrbitalTrail from './OrbitalTrail.jsx';
 import PlanetOrbit from './PlanetOrbit.jsx';
+import StarSky from './StarSky.jsx';
 import SunCorona from './SunCorona.jsx';
 import { useBodyTextures } from './textures.js';
 import TithiElongationArc from './TithiElongationArc.jsx';
@@ -454,31 +453,7 @@ function SolarSystem({ speed, paused, anchor, location, lang, onUpdate, targetsR
 
             <ambientLight intensity={0.25} />
 
-            {/* Master Celestial Sky (Uniform Stars) */}
-            {/* 1. Nakshatra Layer (High Res) */}
-            {NAKSHATRAS.en.map((key, i) => {
-                const angleStep = (Math.PI * 2) / 27;
-                const angle = (i + 0.5) * angleStep;
-                const isSelected = i === activeNak;
-                const data = NAKSHATRA_CONSTELLATIONS[key];
-                const points = data?.points || [[0.5, 0.5]];
-                const yogataras = data?.yogataras || [];
-
-                return (
-                    <group key={`sky-nak-${i}`} rotation={[0, angle, 0]}>
-                        <group position={[R_VIS_CONSTELLATION, 0, 0]}>
-                            <Constellation
-                                points={points}
-                                edges={data?.edges}
-                                label={data?.label}
-                                active={isSelected}
-                                scale={44}
-                                yogataras={yogataras}
-                            />
-                        </group>
-                    </group>
-                );
-            })}
+            <StarSky ui={ui} lang={lang} activeNak={activeNak} targets={[focusTarget, hoverTarget, panelTarget]} />
         </group>
     );
 }

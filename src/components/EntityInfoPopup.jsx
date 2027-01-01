@@ -5,6 +5,7 @@ import {
     GRAHA_INFO, GRAHA_TEAMS, NAVAGRAHA_KEYS, RASI_LORDS, formatArcminDMS, formatDegInRasi, getNakshatraPadas,
 } from '@/data/astrologyData';
 import { NAKSHATRAS, RASIS } from '@/data/calendarNames';
+import { GRAHA_ORIGINS, NAKSHATRA_ORIGINS, RASI_ORIGINS } from '@/data/nameOrigins';
 import { nakshatrasInRasi } from '@/lib/padas';
 
 const rasiLabel = (idx, lang) =>
@@ -32,6 +33,13 @@ const Row = ({ label, children }) => (
     </div>
 );
 
+const NameOrigin = ({ origin, ui, lang }) => (
+    <div>
+        <div className="field-label">{ui.nameOrigin}</div>
+        <p className="mt-0.5 text-[13px] leading-relaxed text-foreground/85">{origin[lang]}</p>
+    </div>
+);
+
 /** Comma-separated links to other bodies or signs. */
 const Links = ({ items, onSelect }) => items.map(({ target, label, note }, i) => (
     <span key={target}>
@@ -53,6 +61,7 @@ function GrahaDetails({ graha, ui, lang, longitude, onSelect, onClose, onOpenDay
     return (
         <>
             <Header title={graha.name[lang]} tag={kind} detail={graha.sanskrit[lang]} color={graha.color} ui={ui} onClose={onClose} />
+            <NameOrigin origin={GRAHA_ORIGINS[graha.key]} ui={ui} lang={lang} />
             {isGraha && (
                 <div className="space-y-3">
                     <Row label={ui.currentRasi}>
@@ -130,6 +139,7 @@ function RasiDetails({ index, ui, lang, grahaLongs, onSelect, onClose, onZoom })
                 ui={ui}
                 onClose={onClose}
             />
+            <NameOrigin origin={RASI_ORIGINS[index]} ui={ui} lang={lang} />
             <Row label={ui.rasiLord}>
                 <Links items={[{ target: lord, label: GRAHA_INFO[lord].name[lang] }]} onSelect={onSelect} />
             </Row>
@@ -158,6 +168,7 @@ function NakshatraDetails({ index, ui, lang, moonNakIdx, moonPada, onSelect, onC
     return (
         <>
             <Header title={NAKSHATRAS[lang][index]} tag={`${ui.nakshatra} ${index + 1}/27`} detail={`${info.absStart} – ${info.absEnd}`} ui={ui} onClose={onClose} />
+            <NameOrigin origin={NAKSHATRA_ORIGINS[index]} ui={ui} lang={lang} />
             <table className="w-full border-collapse text-left text-[13px] tabular-nums">
                 <thead>
                     <tr className="border-b">
