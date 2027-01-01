@@ -10,6 +10,3 @@ export const roughly = (value, lang) => {
     } else if (value >= 1e6) return `${round(value / 1e6).toLocaleString('en-US')} million`;
     return round(value).toLocaleString(lang === 'te' ? 'en-IN' : 'en-US');
 };
-
-/** Every digit, grouped the way the reader's language does it. */
-export const exactly = (value, lang) => value.toLocaleString(lang === 'te' ? 'en-IN' : 'en-US');

@@ -38,7 +38,7 @@ Ending times are solved from the ephemeris.
 
 ## Content that varies by tradition
 
-- **Yojanas.** The cards turn modern distances into yojanas with the Surya Siddhanta's figure for Earth's diameter, 1,600 yojanas (1.59), and the real 12,742 km. That makes a yojana about 7.96 km. Other texts imply other lengths. The orbits in verses 12.85 to 12.89 are circumferences around Earth, not distances from the Sun. The distances beside them follow the rule in 12.84. The Sanskrit is from GRETIL, and its numbers were compared with Burgess's translation. We joined GRETIL's split words and read `pañcabāṇa` where it has `pañcavāṇa`.
+- **Yojanas.** The cards turn modern distances into yojanas with the Surya Siddhanta's figure for Earth's diameter, 1,600 yojanas (1.59), and the real 12,742 km. That makes a yojana about 7.96 km. Other texts imply other lengths.
 
 - **Navagraha Stotram.** The text follows Vignanam. Other copies differ in a few words: `kṣīrodārṇavasambhavam` for the Moon, `maṅgalaṃ` for Mars, `sattvaguṇopetaṃ` for Mercury and `mahāvīryaṃ` for Rahu. In Ketu's verse, `tārakāgrahamastakam` has been explained in more than one way. The closing verses on benefits are translated as part of the hymn, not as claims by the app.
 - **Pushkaralu rivers.** Lists differ, notably for Scorpio and Sagittarius.
@@ -47,7 +47,7 @@ Ending times are solved from the ephemeris.
 
 ## Eclipse distance limits
 
-The limits in the Rahu and Ketu article (15° and 18° for solar, 9° and 12° for lunar) are checked against every New and Full Moon from 2001 to 2100, using the mean nodes. The same article gives average limits worked out from the Surya Siddhanta's own numbers: 12° and 17½°. They differ slightly because that text takes the Moon's greatest latitude as 4½° (verse 1.68), and the modern value is about 5.1°.
+The limits in the Rahu and Ketu article (15° and 18° for solar, 9° and 12° for lunar) are checked against every New and Full Moon from 2001 to 2100, using the mean nodes.
 
 ## What the tests check
 

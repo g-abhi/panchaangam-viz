@@ -79,18 +79,3 @@ test('the distance limits hold for every New and Full Moon from 2001 to 2100', (
     assert.ok(Math.abs(limits[0].count - 224) <= 1, `${limits[0].count} solar`);
     assert.ok(Math.abs(limits[1].count - 143) <= 1, `${limits[1].count} lunar`);
 });
-
-test("the Surya Siddhanta's own values give the average limits quoted in the article", () => {
-    const moonMotion = 790.58; // mean daily motions, in arcminutes
-    const sunMotion = 59.14;
-    const greatestLatitude = 21600 / 80;                                 // 1.68
-    const [sun, moon, earth] = [6500, 480, 1600];                        // yojanas: 4.1, 1.59
-    const moonDisc = moon / 15;                                          // 4.3: 15 yojanas to 1'
-    const sunDisc = (sun * 324000) / 4331500 / 15;                       // 4.2-3, orbits from 12.85-86
-    const shadowDisc = (earth - ((sun - earth) * moon) / sun) / 15;      // 4.4-5
-    const parallax = (moonMotion - sunMotion) / 15;                      // 5.10, at its greatest
-    const limit = (gap) => Math.asin(gap / greatestLatitude) / DEG;
-    assert.equal(greatestLatitude, 270);
-    assert.equal(Math.round(limit((moonDisc + shadowDisc) / 2)), 12);
-    assert.equal(Math.round(limit((moonDisc + sunDisc) / 2 + parallax) * 2) / 2, 17.5);
-});

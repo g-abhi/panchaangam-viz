@@ -80,8 +80,7 @@ export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAni
                 <>
                     <h4 className="section-title pt-1">{ui.eclipseLimits}</h4>
                     <FactTable {...FACT_TABLES.eclipse_limits} lang={lang} />
-                    <p className="field-label">{ui.eclipseLimitsNote}</p>
-                    <p className="pb-2 text-[13px] leading-relaxed text-foreground/85">{ui.eclipseLimitsSiddhanta}</p>
+                    <p className="field-label pb-2">{ui.eclipseLimitsNote}</p>
                     <h4 className="section-title">{ui.eclipseExamples}</h4>
                     <FactTable {...FACT_TABLES[id]} lang={lang} />
                     <VerseQuote {...ECLIPSE_VERSES} lang={lang} />

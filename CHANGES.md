@@ -87,3 +87,4 @@
 56. The Pushkaralu article says that the main celebration lasts about 12 days from Jupiter's entry into the Rasi.
 57. The Shashtipurthi article has the 60 year names in a list that opens, numbered down four columns, and the lunar months are numbered down the columns from Chaitra.
 58. English text gives the Sanskrit words for month and year in brackets, as Maasa and Samvatsara, instead of Maasams and Samvatsarams.
+59. The cards show distances in AU, kilometres and yojanas only. The Surya Siddhanta's Earth-centred orbits and the eclipse limits we had worked out from its numbers are gone; its eclipse steps and verses 4.6 and 4.9 stay in Fun Facts.
