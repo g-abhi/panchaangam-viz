@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as names from '../src/data/calendarNames.js';
 import { UI_STRINGS } from '../src/data/uiStrings.js';
+import { NAVAGRAHA_STOTRAM } from '../src/data/verses.js';
 import { FUN_FACTS } from '../src/data/funFacts.js';
 import { NAKSHATRA_FIGURES } from '../src/data/constellations.js';
 import { GRAHA_INFO } from '../src/data/astrologyData.js';
@@ -44,4 +45,15 @@ test('every card explains its name in both languages', () => {
 
 test('every Nakshatra has a figure', () => {
     assert.deepEqual(Object.keys(NAKSHATRA_FIGURES), names.NAKSHATRAS.en);
+});
+
+test('the Navagraha Stotram has a verse for each graha, in weekday order, in both scripts', () => {
+    const { verses } = NAVAGRAHA_STOTRAM;
+    assert.deepEqual(verses.map(({ target }) => target), [undefined, 'SUN', 'MOON', 'PLANET_4', 'PLANET_2', 'PLANET_5', 'PLANET_3', 'PLANET_6', 'RAHU', 'KETU', undefined, undefined, undefined]);
+    for (const { devanagari, telugu, roman, meaning } of verses) {
+        for (const text of [devanagari, telugu, roman]) assert.equal(text.split('\n').length, 2);
+        assert.match(devanagari, /^[\u0900-\u097F\s]+$/);
+        assert.match(telugu, /^[\u0C00-\u0C7F\u0964\u0965\s]+$/);
+        assert.ok(meaning.en && meaning.te);
+    }
 });

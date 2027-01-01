@@ -203,7 +203,7 @@ export default function Panchaangam() {
                                 )}
                                 {activeTab === 'glance' && <LimbsTab ui={ui} lang={lang} data={data} />}
                                 {activeTab === 'funfacts' && (
-                                    <FunFactsTab ui={ui} lang={lang} data={data} onOpenDayAnimation={openDayAnimation} onOpenMoonAnimation={openMoonAnimation} />
+                                    <FunFactsTab onSelect={select} ui={ui} lang={lang} data={data} onOpenDayAnimation={openDayAnimation} onOpenMoonAnimation={openMoonAnimation} />
                                 )}
                                 <footer className="mt-6 flex flex-wrap gap-x-5 gap-y-1 border-t pt-4 text-[13px]">
                                     <button type="button" onClick={() => setModal({ type: 'feedback' })} className="link">{ui.feedback}</button>

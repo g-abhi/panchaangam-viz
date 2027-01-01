@@ -4,7 +4,7 @@ import { PLANETARY_DIRECTION_TABLE } from '@/data/astrologyData';
 import { MAASAMS, MAASAM_NAKSHATRA_ORIGINS, RASIS } from '@/data/calendarNames';
 import { FACT_TABLES } from '@/data/factTables';
 import { PUSHKARALU_RIVERS } from '@/data/pushkaram';
-import { ECLIPSE_VERSES } from '@/data/verses';
+import { ECLIPSE_VERSES, NAVAGRAHA_STOTRAM } from '@/data/verses';
 import FactTable from './FactTable';
 import VerseQuote from './VerseQuote';
 
@@ -34,7 +34,7 @@ const PairList = ({ pairs, activeIndex }) => (
 );
 
 /** Extra table, list or animation link that belongs to one article. */
-export default function FactDetails({ id, lang, ui, data, onOpenDayAnimation, onOpenMoonAnimation }) {
+export default function FactDetails({ id, lang, ui, data, onSelect, onOpenDayAnimation, onOpenMoonAnimation }) {
     switch (id) {
         case 'pushkaralu':
             return <PairList activeIndex={data.jupiterRasiIdx} pairs={PUSHKARALU_RIVERS.map((river, i) => [RASIS[lang][i], river[lang]])} />;
@@ -52,6 +52,8 @@ export default function FactDetails({ id, lang, ui, data, onOpenDayAnimation, on
                     <VerseQuote {...ECLIPSE_VERSES} lang={lang} />
                 </>
             );
+        case 'navagraha_stotram':
+            return <VerseQuote {...NAVAGRAHA_STOTRAM} lang={lang} onSelect={onSelect} />;
         case 'spin_orbit_directions':
             return (
                 <>

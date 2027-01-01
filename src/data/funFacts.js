@@ -13,6 +13,12 @@ export const FUN_FACTS = {
             body: "The Moon's path is tilted about 5° to the Sun's path. The two cross at Rahu, where the Moon passes to the north, and at Ketu, directly opposite. At most New and Full Moons the Moon is too far north or south for an eclipse. One can happen only when the Sun and Moon are near these two points.\n\nThe Surya Siddhanta, a classical astronomy text, uses them in this order (verses 4.6–15, and chapter 5 for the solar eclipse):\n1. Find when Amavasya ends (for Surya Grahana, a solar eclipse) or Pournami ends (for Chandra Grahana, a lunar eclipse).\n2. Find the places of the Sun, the Moon and Rahu at that moment.\n3. From the Moon's distance to Rahu or Ketu, find its latitude (vikshepa), north or south of the Sun's path.\n4. Add the radii of the two discs: the Sun and Moon for Surya Grahana, or the Moon and Earth's shadow for Chandra Grahana. If the latitude is smaller than this sum, there is an eclipse, and the difference shows how much is covered.\n5. From the same figures and the daily motions, find the beginning (sparsha), middle (madhya) and end (moksha). A solar eclipse also needs a correction for the observer's place on Earth (lambana and nati, or parallax).\n\nIn the Puranic story, Rahu and Ketu swallow the Sun and Moon. The astronomy texts describe shadows instead: the Moon covers the Sun, and Earth's shadow covers the Moon. It is sometimes said that Rahu causes one kind of eclipse and Ketu the other, but either kind can happen at either point, as the table shows. This app uses the modern Swiss Ephemeris for its eclipse times, not the older formulas."
         },
         {
+            id: "navagraha_stotram",
+            badge: "Hymn to the Nine Grahas",
+            title: "The Navagraha Stotram and Its Meaning",
+            body: "This Sanskrit hymn greets each of the nine grahas in one verse. Its closing verses credit it to the sage Vyasa and list the benefits that tradition promises to those who recite it.\n\nAfter an opening salutation, the first seven verses follow the days of the week, from the Sun (Sunday) to Saturn (Saturday). Rahu and Ketu, which have no weekday, come after them. Most verses give a graha's colour, family and role: Jupiter teaches the gods, Venus teaches the Daityas, and Saturn is the slow-moving son of the Sun.\n\nChoose a name to see that graha in the 3D view."
+        },
+        {
             id: "bhugol",
             badge: "Etymology & Geometry",
             title: "The Sanskrit Word \"Bhugol\" Means Round Earth",
@@ -103,6 +109,12 @@ export const FUN_FACTS = {
             badge: "సూర్య, చంద్ర గ్రహణాలు",
             title: "గ్రహణాల గణనలో రాహు–కేతువుల పాత్ర",
             body: "చంద్రుని మార్గం సూర్యుని మార్గానికి సుమారు 5° వంపుతో ఉంటుంది. ఈ రెండు మార్గాలు కలిసే బిందువులే రాహువు, కేతువు. చంద్రుడు ఉత్తరం వైపు దాటే చోటు రాహువు, దానికి సరిగ్గా ఎదురుగా ఉన్నది కేతువు. చాలా అమావాస్యలు, పౌర్ణములలో చంద్రుడు బాగా ఉత్తరాన లేదా దక్షిణాన ఉండటం వల్ల గ్రహణం రాదు. సూర్యుడు, చంద్రుడు ఈ బిందువుల దగ్గర ఉన్నప్పుడే గ్రహణం వస్తుంది.\n\nప్రాచీన ఖగోళ గ్రంథమైన సూర్య సిద్ధాంతంలో గణన క్రమం ఇది (4.6–15 శ్లోకాలు; సూర్య గ్రహణానికి 5వ అధ్యాయం):\n1. సూర్య గ్రహణానికి అమావాస్య ముగిసే సమయాన్ని, చంద్ర గ్రహణానికి పౌర్ణమి ముగిసే సమయాన్ని కనుగొనాలి.\n2. ఆ సమయానికి సూర్యుడు, చంద్రుడు, రాహువు స్థానాలను కనుగొనాలి.\n3. రాహువు లేదా కేతువు నుండి చంద్రుని దూరాన్ని బట్టి, సూర్యుని మార్గానికి చంద్రుడు ఎంత ఉత్తరాన లేదా దక్షిణాన ఉన్నాడో (విక్షేపం) కనుగొనాలి.\n4. రెండు బింబాల వ్యాసార్ధాలను కలపాలి: సూర్య గ్రహణానికి సూర్య, చంద్ర బింబాలు; చంద్ర గ్రహణానికి చంద్ర బింబం, భూమి నీడ. విక్షేపం ఈ మొత్తం కంటే తక్కువైతే గ్రహణం ఉంటుంది; ఆ తేడా ఎంత భాగం కప్పబడుతుందో చెబుతుంది.\n5. ఇవే విలువలు, రోజువారీ గమనాల నుండి స్పర్శ (ప్రారంభం), మధ్యం, మోక్షం (ముగింపు) సమయాలను కనుగొనాలి. సూర్య గ్రహణానికి చూసే ప్రదేశాన్ని బట్టి లంబనం, నతి అనే సవరణలు కూడా అవసరం.\n\nపురాణ కథలో రాహు–కేతువులు సూర్యచంద్రులను మింగుతారు. ఖగోళ గ్రంథాలు మాత్రం నీడలతో వివరిస్తాయి: సూర్యుని చంద్రుడు కప్పుతాడు, చంద్రుని భూమి నీడ కప్పుతుంది. ఒక రకం గ్రహణానికి రాహువు, మరో రకానికి కేతువు కారణమని కొన్నిసార్లు చెబుతారు; కానీ ఏ గ్రహణమైనా ఏ బిందువు దగ్గరైనా రావచ్చని పట్టిక చూపుతుంది. ఈ యాప్ గ్రహణ సమయాలకు పాత సూత్రాలను కాక ఆధునిక Swiss Ephemeris ను ఉపయోగిస్తుంది."
+        },
+        {
+            id: "navagraha_stotram",
+            badge: "తొమ్మిది గ్రహాల స్తుతి",
+            title: "నవగ్రహ స్తోత్రం, దాని అర్థం",
+            body: "ఈ సంస్కృత స్తోత్రం నవగ్రహాలలో ఒక్కొక్కరికి ఒక్కో శ్లోకంతో నమస్కరిస్తుంది. దీన్ని వ్యాస మహర్షి చెప్పారని చివరి శ్లోకాలు చెబుతాయి; పారాయణ వల్ల కలుగుతాయని సంప్రదాయం నమ్మే ఫలితాలను కూడా వివరిస్తాయి.\n\nధ్యాన శ్లోకం తరువాత మొదటి ఏడు శ్లోకాలు వారాల క్రమంలో ఉంటాయి: సూర్యుడు (ఆదివారం) నుండి శని (శనివారం) వరకు. వారం లేని రాహు, కేతువులు వాటి తరువాత వస్తారు. చాలా శ్లోకాలు గ్రహం రంగు, వంశం, పాత్రను చెబుతాయి: గురుడు దేవతలకు గురువు, శుక్రుడు దైత్యులకు గురువు, శని నెమ్మదిగా కదిలే సూర్యపుత్రుడు.\n\nఒక గ్రహాన్ని 3D దృశ్యంలో చూడటానికి దాని పేరును ఎంచుకోండి."
         },
         {
             id: "bhugol",
