@@ -43,6 +43,11 @@ export default function FactDetails({ id, lang, ui, data, onOpenDayAnimation, on
         case 'rahu_ketu_eclipses':
             return (
                 <>
+                    <h4 className="section-title pt-1">{ui.eclipseLimits}</h4>
+                    <FactTable {...FACT_TABLES.eclipse_limits} lang={lang} />
+                    <p className="field-label">{ui.eclipseLimitsNote}</p>
+                    <p className="pb-2 text-[13px] leading-relaxed text-foreground/85">{ui.eclipseLimitsSiddhanta}</p>
+                    <h4 className="section-title">{ui.eclipseExamples}</h4>
                     <FactTable {...FACT_TABLES[id]} lang={lang} />
                     <VerseQuote {...ECLIPSE_VERSES} lang={lang} />
                 </>

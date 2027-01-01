@@ -3,7 +3,21 @@
 const cell = (en, te) => ({ en, te });
 
 export const FACT_TABLES = {
-    // Checked against the ephemeris in tests/eclipseNodes.test.js.
+    // Both eclipse tables are checked against the ephemeris in tests/eclipseNodes.test.js.
+    eclipse_limits: {
+        columns: [
+            { en: 'Moon to Rahu or Ketu', te: 'చంద్రునికి, రాహు/కేతువుకు దూరం' },
+            { en: 'New Moon: Surya Grahana', te: 'అమావాస్య: సూర్య గ్రహణం' },
+            { en: 'Full Moon: Chandra Grahana', te: 'పౌర్ణమి: చంద్ర గ్రహణం' },
+        ],
+        rows: [
+            ['0°–9°', { en: 'Always', te: 'తప్పక ఉంటుంది' }, { en: 'Always', te: 'తప్పక ఉంటుంది' }],
+            ['9°–12°', { en: 'Always', te: 'తప్పక ఉంటుంది' }, { en: 'Sometimes', te: 'కొన్నిసార్లు' }],
+            ['12°–15°', { en: 'Always', te: 'తప్పక ఉంటుంది' }, { en: 'No', te: 'ఉండదు' }],
+            ['15°–18°', { en: 'Sometimes', te: 'కొన్నిసార్లు' }, { en: 'No', te: 'ఉండదు' }],
+            [{ en: 'Over 18°', te: '18° పైన' }, { en: 'No', te: 'ఉండదు' }, { en: 'No', te: 'ఉండదు' }],
+        ],
+    },
     rahu_ketu_eclipses: {
         columns: [
             { en: 'Eclipse', te: 'గ్రహణం' }, { en: 'Sun', te: 'సూర్యుడు' }, { en: 'Moon', te: 'చంద్రుడు' },

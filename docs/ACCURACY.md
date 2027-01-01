@@ -38,6 +38,10 @@ Ending times are solved from the ephemeris.
 - **Deva and Asura groups of the grahas.** Sources differ, notably on Ketu. The app shows one grouping and says so.
 - **The 60-year cycle and Jupiter–Saturn conjunctions.** The periods are close (about 59.6 years), but the app does not claim that one was derived from the other.
 
+## Eclipse distance limits
+
+The limits in the Rahu and Ketu article (15° and 18° for solar, 9° and 12° for lunar) are checked against every New and Full Moon from 2001 to 2100, using the mean nodes. The same article gives average limits worked out from the Surya Siddhanta's own numbers: 12° and 17½°. They differ slightly because that text takes the Moon's greatest latitude as 4½° (verse 1.68), and the modern value is about 5.1°.
+
 ## What the tests check
 
 `npm test` compares the app with independently known dates: Ugadi 2025, the Adhika months of 2023 and 2026, Makara Sankranti 2025, the total lunar eclipse of 7 September 2025 from Hyderabad and the total solar eclipse of 8 April 2024 from Dallas, among others.
